@@ -9,7 +9,7 @@
 #include <Akonadi/AccountBase>
 #include <Akonadi/AgentBase>
 #include <Akonadi/FreeBusyProviderBase>
-#include <Akonadi/ResourceWidgetBase>
+#include <Akonadi/ResourceBase>
 
 #include "calendarhandler.h"
 #include "generichandler.h"
@@ -22,7 +22,7 @@ class Job;
 
 class GoogleResourceState;
 
-class GoogleResource : public Akonadi::ResourceWidgetBase,
+class GoogleResource : public Akonadi::ResourceBase,
                        public Akonadi::AgentBase::ObserverV3,
                        public Akonadi::AgentBase::TagObserver,
                        public Akonadi::FreeBusyProviderBase,
