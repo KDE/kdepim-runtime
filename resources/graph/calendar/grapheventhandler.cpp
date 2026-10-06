@@ -32,7 +32,9 @@ const QString kGraphDateTimeFormat = QStringLiteral("yyyy-MM-ddTHH:mm:ss.0000000
 constexpr QByteArrayView kCustomApp("GRAPH");
 constexpr QByteArrayView kKeepServerRecurrence("KEEP-SERVER-RECURRENCE");
 // The server's rule as read (X-KDE-GRAPH-SERVER-RECURRENCE), in the form toJson()
-// writes it. It goes out again where KDE has no rule of its own to write.
+// writes it; its range carries the start date it was read with. KOrganizer's editor
+// rewrites parts of a rule from the start date on every save (week start, start day,
+// day of month, position); those parts go back as the server has them.
 constexpr QByteArrayView kServerRecurrence("SERVER-RECURRENCE");
 
 // Graph day names, Monday first like KCalendarCore's day bits (Monday = bit 0 = day 1).
@@ -403,6 +405,84 @@ void addRelativeDays(Recurrence *r, int pos, const QBitArray &days, bool yearly)
     return QJsonDocument::fromJson(stored.toUtf8()).object().value(QLatin1String("recurrence")).toObject();
 }
 
+// "first".."fourth" from the week of the month a date lies in, and "last" when it is
+// in the last seven days — the positions KOrganizer's editor can derive from a start.
+[[nodiscard]] bool isPositionOf(const QString &index, const QDate &date)
+{
+    return index == positionToGraph((date.day() - 1) / 7 + 1) || (index == QLatin1String("last") && date.day() + 7 > date.daysInMonth());
+}
+
+// The local rule with what KOrganizer's editor substituted put back as the server has
+// it. The editor rebuilds a rule from the start date on every save: it checks the start
+// day among the weekdays and takes the day of month, the month and the position from
+// the start (and writes Monday as week start; recurrenceToJson() keeps the server's).
+// A part differs deliberately when the editor could have shown the server's value, or
+// when the local value is not what the editor derives from the start. Another type or
+// start date is a new rule altogether.
+[[nodiscard]] QJsonObject undoEditorRewrites(const QJsonObject &server, const QJsonObject &local, const QDate &start)
+{
+    const QJsonObject serverPattern = server.value(QLatin1String("pattern")).toObject();
+    QJsonObject localPattern = local.value(QLatin1String("pattern")).toObject();
+    const QString type = serverPattern.value(QLatin1String("type")).toString();
+    if (localPattern.value(QLatin1String("type")).toString() != type
+        || local.value(QLatin1String("range")).toObject().value(QLatin1String("startDate"))
+            != server.value(QLatin1String("range")).toObject().value(QLatin1String("startDate"))) {
+        return local;
+    }
+    const QString startDay = dayToGraph(start.dayOfWeek());
+    const int month = serverPattern.value(QLatin1String("month")).toInt();
+    QStringList keys = serverPattern.keys() + localPattern.keys();
+    keys.removeDuplicates();
+    for (const QString &key : std::as_const(keys)) {
+        const QJsonValue serverValue = serverPattern.value(key);
+        const QJsonValue localValue = localPattern.value(key);
+        if (serverValue == localValue || serverValue.isUndefined()) {
+            continue;
+        }
+        if (key == QLatin1String("daysOfWeek") && type == QLatin1String("weekly")) {
+            // The editor always keeps the start day checked; drop it again when the
+            // server's rule did not have it, whatever else the user changed.
+            const QJsonArray serverDays = serverValue.toArray();
+            if (serverDays.contains(startDay)) {
+                continue;
+            }
+            QJsonArray days;
+            for (const auto &day : localValue.toArray()) {
+                if (day.toString() != startDay) {
+                    days.append(day);
+                }
+            }
+            if (!days.isEmpty()) {
+                localPattern.insert(key, days);
+            }
+            continue;
+        }
+        bool editorCouldShowServer = true;
+        bool derivedFromStart = false;
+        if (key == QLatin1String("daysOfWeek")) {
+            editorCouldShowServer = serverValue.toArray() == QJsonArray{startDay};
+            derivedFromStart = localValue.toArray() == QJsonArray{startDay};
+        } else if (key == QLatin1String("dayOfMonth")) {
+            // "The last day" is day 31 (or the month's length) in Graph.
+            const int serverDay = serverValue.toInt();
+            editorCouldShowServer = serverDay == start.day() || (serverDay == longestMonth(month) && start.day() == start.daysInMonth());
+            derivedFromStart = localValue.toInt() == start.day();
+        } else if (key == QLatin1String("month")) {
+            editorCouldShowServer = serverValue.toInt() == start.month();
+            derivedFromStart = localValue.toInt() == start.month();
+        } else if (key == QLatin1String("index")) {
+            editorCouldShowServer = isPositionOf(serverValue.toString(), start);
+            derivedFromStart = isPositionOf(localValue.toString(), start);
+        }
+        if (!editorCouldShowServer && derivedFromStart) {
+            localPattern.insert(key, serverValue);
+        }
+    }
+    QJsonObject merged = local;
+    merged.insert(QStringLiteral("pattern"), localPattern);
+    return merged;
+}
+
 } // namespace
 
 namespace GraphEventHandler
@@ -564,6 +644,14 @@ QJsonObject recurrenceToJson(const Incidence::Ptr &incidence)
         qCWarning(GRAPH_LOG) << "recurrence rule of" << incidence->uid() << "has no Graph equivalent, not writing it";
         return server;
     }
+    // KOrganizer's editor writes Monday as week start whatever the rule had, and offers
+    // no way to choose one; keep the server's, which decides the weeks of a series that
+    // repeats every other week.
+    const QJsonObject serverPattern = server.value(QLatin1String("pattern")).toObject();
+    if (pattern.value(QLatin1String("type")) == QLatin1String("weekly") && r->defaultRRuleConst()->weekStart() == 1
+        && serverPattern.value(QLatin1String("type")) == QLatin1String("weekly") && serverPattern.contains(QLatin1String("firstDayOfWeek"))) {
+        pattern.insert(QStringLiteral("firstDayOfWeek"), serverPattern.value(QLatin1String("firstDayOfWeek")));
+    }
 
     // Graph requires range.type and range.startDate.
     QJsonObject rangeObj;
@@ -584,7 +672,9 @@ QJsonObject recurrenceToJson(const Incidence::Ptr &incidence)
     QJsonObject recurrence;
     recurrence.insert(QStringLiteral("pattern"), pattern);
     recurrence.insert(QStringLiteral("range"), rangeObj);
-    return recurrence;
+    // What the editor only rewrote goes back as the server has it; when that was all,
+    // this is the server's rule unchanged.
+    return server.isEmpty() ? recurrence : undoEditorRewrites(server, recurrence, startDate);
 }
 
 QString mimeType()

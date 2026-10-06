@@ -16,6 +16,8 @@
 #include <QTest>
 #include <QTimeZone>
 
+#include <functional>
+
 using namespace KCalendarCore;
 
 namespace
@@ -816,6 +818,207 @@ private Q_SLOTS:
             // The server's rule goes out unchanged (also right for a create elsewhere).
             QCOMPARE(GraphEventHandler::toJson(event).value(QLatin1String("recurrence")).toObject(), before);
         }
+    }
+
+    void shouldKeepRulesTheEditorOnlyRewrote()
+    {
+        // KOrganizer's editor rebuilds every rule from the start date when saving, even
+        // when only the title changed. Each case: the server's rule, the editor's
+        // rewrite of it; the server's rule must be what goes out.
+        struct Case {
+            const char *name = nullptr;
+            QString start;
+            QJsonObject pattern;
+            std::function<void(Recurrence *)> editor;
+        };
+        QJsonObject biweekly{{QStringLiteral("type"), QStringLiteral("weekly")},
+                             {QStringLiteral("interval"), 2},
+                             {QStringLiteral("firstDayOfWeek"), QStringLiteral("sunday")},
+                             {QStringLiteral("daysOfWeek"), QJsonArray{QStringLiteral("sunday"), QStringLiteral("tuesday")}}};
+        QJsonObject tuesdays{{QStringLiteral("type"), QStringLiteral("weekly")},
+                             {QStringLiteral("interval"), 1},
+                             {QStringLiteral("firstDayOfWeek"), QStringLiteral("monday")},
+                             {QStringLiteral("daysOfWeek"), QJsonArray{QStringLiteral("tuesday")}}};
+        const QList<Case> cases{
+            // Week start becomes Monday: shifts every other Tuesday by a week.
+            {"week start",
+             QStringLiteral("2026-10-04T08:00:00.0000000"),
+             biweekly,
+             [](Recurrence *r) {
+                 QBitArray days(7);
+                 days.setBit(1);
+                 days.setBit(6);
+                 r->setWeekly(2, days);
+             }},
+            // A start off the pattern: the editor adds the start day (a Monday).
+            {"start day",
+             QStringLiteral("2026-10-05T08:00:00.0000000"),
+             tuesdays,
+             [](Recurrence *r) {
+                 QBitArray days(7);
+                 days.setBit(0);
+                 days.setBit(1);
+                 r->setWeekly(1, days);
+             }},
+            // ...and takes the day of month from the start.
+            {"day of month",
+             QStringLiteral("2026-10-10T08:00:00.0000000"),
+             absolutePattern(QStringLiteral("absoluteMonthly"), 15),
+             [](Recurrence *r) {
+                 r->setMonthly(1);
+                 r->addMonthlyDate(10);
+             }},
+        };
+        for (const Case &c : cases) {
+            const Event::Ptr event = GraphEventHandler::toEvent(seriesJson(c.start, c.start, c.pattern, QStringLiteral("UTC")));
+            QVERIFY2(event, c.name);
+            const QJsonObject server = GraphEventHandler::toJson(event).value(QLatin1String("recurrence")).toObject();
+            event->recurrence()->unsetRecurs();
+            c.editor(event->recurrence());
+            event->setSummary(QStringLiteral("Renamed in KOrganizer"));
+            QVERIFY2(event->recurs(), c.name);
+            QCOMPARE(GraphEventHandler::toJson(event).value(QLatin1String("recurrence")).toObject(), server);
+        }
+    }
+
+    void shouldKeepTheWeekStartWhenTheTimeChanges()
+    {
+        // Moving a fortnightly Sunday/Tuesday series from 10:00 to 11:00 in KOrganizer:
+        // the editor rewrites the week start to Monday, which would shift every other
+        // Tuesday by a week for everyone.
+        const QJsonObject pattern{{QStringLiteral("type"), QStringLiteral("weekly")},
+                                  {QStringLiteral("interval"), 2},
+                                  {QStringLiteral("firstDayOfWeek"), QStringLiteral("sunday")},
+                                  {QStringLiteral("daysOfWeek"), QJsonArray{QStringLiteral("sunday"), QStringLiteral("tuesday")}}};
+        const Event::Ptr event = GraphEventHandler::toEvent(
+            seriesJson(QStringLiteral("2026-10-04T10:00:00.0000000"), QStringLiteral("2026-10-04T11:00:00.0000000"), pattern, QStringLiteral("UTC")));
+        QVERIFY(event);
+        event->setDtStart(event->dtStart().addSecs(3600));
+        event->setDtEnd(event->dtEnd().addSecs(3600));
+        event->recurrence()->unsetRecurs();
+        QBitArray days(7);
+        days.setBit(1);
+        days.setBit(6);
+        event->recurrence()->setWeekly(2, days);
+        QCOMPARE(writtenPattern(event).value(QLatin1String("firstDayOfWeek")).toString(), QStringLiteral("sunday"));
+
+        // Even with a deliberate change, the week start stays the server's.
+        event->recurrence()->unsetRecurs();
+        days.setBit(3);
+        event->recurrence()->setWeekly(2, days);
+        const QJsonObject changed = writtenPattern(event);
+        QCOMPARE(changed.value(QLatin1String("daysOfWeek")).toArray().size(), 3);
+        QCOMPARE(changed.value(QLatin1String("firstDayOfWeek")).toString(), QStringLiteral("sunday"));
+    }
+
+    void shouldWriteADeliberateSwitchBetweenLastAndFourth()
+    {
+        // 26 October 2026 is both the last and the fourth Monday; the editor shows the
+        // server's "last", so choosing "fourth" is the user's decision.
+        const QJsonObject last = relativePattern(QStringLiteral("relativeMonthly"), QStringLiteral("last"), QJsonArray{QStringLiteral("monday")});
+        const Event::Ptr event = GraphEventHandler::toEvent(
+            seriesJson(QStringLiteral("2026-10-26T08:00:00.0000000"), QStringLiteral("2026-10-26T09:00:00.0000000"), last, QStringLiteral("UTC")));
+        QVERIFY(event);
+        event->recurrence()->unsetRecurs();
+        event->recurrence()->setMonthly(1);
+        event->recurrence()->addMonthlyPos(4, 1);
+        QCOMPARE(writtenPattern(event).value(QLatin1String("index")).toString(), QStringLiteral("fourth"));
+
+        // Likewise "the last day" -> "day 30" on 30 November.
+        const Event::Ptr lastDay = GraphEventHandler::toEvent(seriesJson(QStringLiteral("2026-11-30T08:00:00.0000000"),
+                                                                         QStringLiteral("2026-11-30T09:00:00.0000000"),
+                                                                         absolutePattern(QStringLiteral("absoluteMonthly"), 31),
+                                                                         QStringLiteral("UTC")));
+        QVERIFY(lastDay);
+        lastDay->recurrence()->unsetRecurs();
+        lastDay->recurrence()->setMonthly(1);
+        lastDay->recurrence()->addMonthlyDate(30);
+        QCOMPARE(writtenPattern(lastDay).value(QLatin1String("dayOfMonth")).toInt(), 30);
+    }
+
+    void shouldWriteADeliberateChangeWithoutTheEditorsAdditions()
+    {
+        // Tuesday and Thursday, the series starting on a Monday that is no occurrence.
+        // The user changes Thursday to Friday; the editor adds the start day on top.
+        const QJsonObject pattern{{QStringLiteral("type"), QStringLiteral("weekly")},
+                                  {QStringLiteral("interval"), 1},
+                                  {QStringLiteral("firstDayOfWeek"), QStringLiteral("sunday")},
+                                  {QStringLiteral("daysOfWeek"), QJsonArray{QStringLiteral("tuesday"), QStringLiteral("thursday")}}};
+        const Event::Ptr event = GraphEventHandler::toEvent(
+            seriesJson(QStringLiteral("2026-10-05T08:00:00.0000000"), QStringLiteral("2026-10-05T09:00:00.0000000"), pattern, QStringLiteral("UTC")));
+        QVERIFY(event);
+        event->recurrence()->unsetRecurs();
+        QBitArray days(7);
+        days.setBit(0); // Monday, the start day
+        days.setBit(1);
+        days.setBit(4);
+        event->recurrence()->setWeekly(1, days);
+        QCOMPARE(writtenPattern(event).value(QLatin1String("daysOfWeek")).toArray(), (QJsonArray{QStringLiteral("tuesday"), QStringLiteral("friday")}));
+    }
+
+    void shouldWriteAMovedSeriesStart()
+    {
+        // Same rule, a week later: the new start date must reach the server.
+        const QJsonObject pattern{{QStringLiteral("type"), QStringLiteral("weekly")},
+                                  {QStringLiteral("interval"), 1},
+                                  {QStringLiteral("firstDayOfWeek"), QStringLiteral("monday")},
+                                  {QStringLiteral("daysOfWeek"), QJsonArray{QStringLiteral("monday")}}};
+        const Event::Ptr event = GraphEventHandler::toEvent(
+            seriesJson(QStringLiteral("2026-10-05T08:00:00.0000000"), QStringLiteral("2026-10-05T09:00:00.0000000"), pattern, QStringLiteral("UTC")));
+        QVERIFY(event);
+        event->setDtStart(event->dtStart().addDays(7));
+        event->setDtEnd(event->dtEnd().addDays(7));
+        const QJsonObject range = GraphEventHandler::toJson(event).value(QLatin1String("recurrence")).toObject().value(QLatin1String("range")).toObject();
+        QCOMPARE(range.value(QLatin1String("startDate")).toString(), QStringLiteral("2026-10-12"));
+    }
+
+    void shouldWriteRulesTheUserChanged()
+    {
+        QJsonObject weekly{{QStringLiteral("type"), QStringLiteral("weekly")},
+                           {QStringLiteral("interval"), 1},
+                           {QStringLiteral("firstDayOfWeek"), QStringLiteral("sunday")},
+                           {QStringLiteral("daysOfWeek"), QJsonArray{QStringLiteral("monday")}}};
+        // Every other week instead of every week.
+        Event::Ptr event = GraphEventHandler::toEvent(
+            seriesJson(QStringLiteral("2026-10-05T08:00:00.0000000"), QStringLiteral("2026-10-05T09:00:00.0000000"), weekly, QStringLiteral("UTC")));
+        QVERIFY(event);
+        QBitArray monday(7);
+        monday.setBit(0);
+        event->recurrence()->unsetRecurs(); // the editor starts from scratch
+        event->recurrence()->setWeekly(2, monday);
+        QJsonObject pattern = writtenPattern(event);
+        QCOMPARE(pattern.value(QLatin1String("interval")).toInt(), 2);
+        // The editor cannot set a week start, so the server's stays.
+        QCOMPARE(pattern.value(QLatin1String("firstDayOfWeek")).toString(), QStringLiteral("sunday"));
+
+        // Another weekday.
+        event = GraphEventHandler::toEvent(
+            seriesJson(QStringLiteral("2026-10-05T08:00:00.0000000"), QStringLiteral("2026-10-05T09:00:00.0000000"), weekly, QStringLiteral("UTC")));
+        QBitArray mondayFriday(7);
+        mondayFriday.setBit(0);
+        mondayFriday.setBit(4);
+        event->recurrence()->unsetRecurs();
+        event->recurrence()->setWeekly(1, mondayFriday);
+        QCOMPARE(writtenPattern(event).value(QLatin1String("daysOfWeek")).toArray(), (QJsonArray{QStringLiteral("monday"), QStringLiteral("friday")}));
+
+        // A new start: the editor's day of month is then the user's choice.
+        event = GraphEventHandler::toEvent(seriesJson(QStringLiteral("2026-10-15T08:00:00.0000000"),
+                                                      QStringLiteral("2026-10-15T09:00:00.0000000"),
+                                                      absolutePattern(QStringLiteral("absoluteMonthly"), 15),
+                                                      QStringLiteral("UTC")));
+        event->setDtStart(QDateTime(QDate(2026, 10, 20), QTime(8, 0), QTimeZone::utc()));
+        event->setDtEnd(event->dtStart().addSecs(3600));
+        event->recurrence()->unsetRecurs();
+        event->recurrence()->setMonthly(1);
+        event->recurrence()->addMonthlyDate(20);
+        QCOMPARE(writtenPattern(event).value(QLatin1String("dayOfMonth")).toInt(), 20);
+
+        // Ending the series after five times.
+        event = GraphEventHandler::toEvent(
+            seriesJson(QStringLiteral("2026-10-05T08:00:00.0000000"), QStringLiteral("2026-10-05T09:00:00.0000000"), weekly, QStringLiteral("UTC")));
+        event->recurrence()->setDuration(5);
+        const QJsonObject range = GraphEventHandler::toJson(event).value(QLatin1String("recurrence")).toObject().value(QLatin1String("range")).toObject();
+        QCOMPARE(range.value(QLatin1String("numberOfOccurrences")).toInt(), 5);
     }
 
     void shouldEndASeriesTheUserMadeSingle()
