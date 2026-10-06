@@ -8,6 +8,7 @@
 #include "calendar/grapheventhandler.h"
 
 #include <KCalendarCore/Attendee>
+#include <KCalendarCore/ICalFormat>
 #include <KCalendarCore/Recurrence>
 
 #include <QJsonArray>
@@ -53,6 +54,34 @@ QJsonObject seriesJson(const QString &start, const QString &end, const QJsonObje
     recurrence.insert(QStringLiteral("range"), range);
     json.insert(QStringLiteral("recurrence"), recurrence);
     return json;
+}
+
+QJsonObject relativePattern(const QString &type, const QString &index, const QJsonArray &days, int month = 0)
+{
+    QJsonObject pattern;
+    pattern.insert(QStringLiteral("type"), type);
+    pattern.insert(QStringLiteral("interval"), 1);
+    pattern.insert(QStringLiteral("index"), index);
+    pattern.insert(QStringLiteral("daysOfWeek"), days);
+    pattern.insert(QStringLiteral("month"), month);
+    pattern.insert(QStringLiteral("dayOfMonth"), 0);
+    return pattern;
+}
+
+QJsonObject absolutePattern(const QString &type, int dayOfMonth, int month = 0)
+{
+    QJsonObject pattern;
+    pattern.insert(QStringLiteral("type"), type);
+    pattern.insert(QStringLiteral("interval"), 1);
+    pattern.insert(QStringLiteral("dayOfMonth"), dayOfMonth);
+    pattern.insert(QStringLiteral("month"), month);
+    pattern.insert(QStringLiteral("index"), QStringLiteral("first"));
+    return pattern;
+}
+
+QJsonObject writtenPattern(const Event::Ptr &event)
+{
+    return GraphEventHandler::toJson(event).value(QLatin1String("recurrence")).toObject().value(QLatin1String("pattern")).toObject();
 }
 
 QJsonObject emailAddress(const QString &name, const QString &address)
@@ -485,6 +514,332 @@ private Q_SLOTS:
         const Event::Ptr event = GraphEventHandler::toEvent(json);
         QVERIFY(event);
         QCOMPARE(event->dtStart().timeZone(), QTimeZone::systemTimeZone());
+    }
+
+    void shouldCountWeeksFromTheSeriesWeekStart()
+    {
+        // Every other week on Sunday and Monday, weeks starting on Sunday as in
+        // Outlook: Sunday and the following Monday belong to the same week.
+        QJsonObject pattern;
+        pattern.insert(QStringLiteral("type"), QStringLiteral("weekly"));
+        pattern.insert(QStringLiteral("interval"), 2);
+        pattern.insert(QStringLiteral("daysOfWeek"), QJsonArray{QStringLiteral("sunday"), QStringLiteral("monday")});
+        pattern.insert(QStringLiteral("firstDayOfWeek"), QStringLiteral("sunday"));
+        const Event::Ptr event = GraphEventHandler::toEvent(
+            seriesJson(QStringLiteral("2026-10-04T08:00:00.0000000"), QStringLiteral("2026-10-04T09:00:00.0000000"), pattern, QStringLiteral("UTC")));
+        QVERIFY(event);
+        const Recurrence *r = event->recurrence();
+        QCOMPARE(r->weekStart(), 7);
+        QVERIFY(r->recursOn(QDate(2026, 10, 4), QTimeZone::utc()));
+        QVERIFY(r->recursOn(QDate(2026, 10, 5), QTimeZone::utc()));
+        QVERIFY(!r->recursOn(QDate(2026, 10, 11), QTimeZone::utc()));
+        QVERIFY(!r->recursOn(QDate(2026, 10, 12), QTimeZone::utc()));
+        QVERIFY(r->recursOn(QDate(2026, 10, 18), QTimeZone::utc()));
+        QVERIFY(r->recursOn(QDate(2026, 10, 19), QTimeZone::utc()));
+        QCOMPARE(writtenPattern(event).value(QLatin1String("firstDayOfWeek")).toString(), QStringLiteral("sunday"));
+    }
+
+    void shouldMapNthWeekdayOfTheMonth()
+    {
+        // "Every first Monday", starting Monday 2026-10-05.
+        const QJsonObject pattern = relativePattern(QStringLiteral("relativeMonthly"), QStringLiteral("first"), QJsonArray{QStringLiteral("monday")});
+        const Event::Ptr event = GraphEventHandler::toEvent(
+            seriesJson(QStringLiteral("2026-10-05T08:00:00.0000000"), QStringLiteral("2026-10-05T09:00:00.0000000"), pattern, QStringLiteral("UTC")));
+        QVERIFY(event);
+        const Recurrence *r = event->recurrence();
+        QCOMPARE(r->recurrenceType(), static_cast<ushort>(Recurrence::rMonthlyPos));
+        QVERIFY(r->recursOn(QDate(2026, 11, 2), QTimeZone::utc()));
+        QVERIFY(!r->recursOn(QDate(2026, 11, 5), QTimeZone::utc()));
+        QVERIFY(r->recursOn(QDate(2026, 12, 7), QTimeZone::utc()));
+
+        const QJsonObject back = writtenPattern(event);
+        QCOMPARE(back.value(QLatin1String("type")).toString(), QStringLiteral("relativeMonthly"));
+        QCOMPARE(back.value(QLatin1String("index")).toString(), QStringLiteral("first"));
+        QCOMPARE(back.value(QLatin1String("daysOfWeek")).toArray(), QJsonArray{QStringLiteral("monday")});
+    }
+
+    void shouldMapTheFirstOfSeveralWeekdays()
+    {
+        // "The first weekday of every month": one occurrence a month, not five.
+        const QJsonArray weekdays{QStringLiteral("monday"),
+                                  QStringLiteral("tuesday"),
+                                  QStringLiteral("wednesday"),
+                                  QStringLiteral("thursday"),
+                                  QStringLiteral("friday")};
+        const QJsonObject pattern = relativePattern(QStringLiteral("relativeMonthly"), QStringLiteral("first"), weekdays);
+        const Event::Ptr event = GraphEventHandler::toEvent(
+            seriesJson(QStringLiteral("2026-07-01T08:00:00.0000000"), QStringLiteral("2026-07-01T09:00:00.0000000"), pattern, QStringLiteral("UTC")));
+        QVERIFY(event);
+        const Recurrence *r = event->recurrence();
+        QVERIFY(r->recursOn(QDate(2026, 8, 3), QTimeZone::utc())); // 1 August is a Saturday
+        QVERIFY(!r->recursOn(QDate(2026, 8, 4), QTimeZone::utc()));
+        QVERIFY(r->recursOn(QDate(2026, 12, 1), QTimeZone::utc()));
+        QVERIFY(!r->recursOn(QDate(2026, 12, 2), QTimeZone::utc()));
+
+        const QJsonObject back = writtenPattern(event);
+        QCOMPARE(back.value(QLatin1String("type")).toString(), QStringLiteral("relativeMonthly"));
+        QCOMPARE(back.value(QLatin1String("index")).toString(), QStringLiteral("first"));
+        QCOMPARE(back.value(QLatin1String("daysOfWeek")).toArray(), weekdays);
+    }
+
+    void shouldMapNthWeekdayOfAYear()
+    {
+        // "The last Thursday of November".
+        const QJsonObject pattern = relativePattern(QStringLiteral("relativeYearly"), QStringLiteral("last"), QJsonArray{QStringLiteral("thursday")}, 11);
+        const Event::Ptr event = GraphEventHandler::toEvent(
+            seriesJson(QStringLiteral("2026-11-26T18:00:00.0000000"), QStringLiteral("2026-11-26T20:00:00.0000000"), pattern, QStringLiteral("UTC")));
+        QVERIFY(event);
+        const Recurrence *r = event->recurrence();
+        QVERIFY(r->recursOn(QDate(2027, 11, 25), QTimeZone::utc()));
+        QVERIFY(!r->recursOn(QDate(2027, 11, 26), QTimeZone::utc()));
+
+        const QJsonObject back = writtenPattern(event);
+        QCOMPARE(back.value(QLatin1String("type")).toString(), QStringLiteral("relativeYearly"));
+        QCOMPARE(back.value(QLatin1String("index")).toString(), QStringLiteral("last"));
+        QCOMPARE(back.value(QLatin1String("month")).toInt(), 11);
+        QCOMPARE(back.value(QLatin1String("daysOfWeek")).toArray(), QJsonArray{QStringLiteral("thursday")});
+    }
+
+    void shouldPutMissingMonthDaysOnTheLastDay()
+    {
+        // Outlook's "day 31 of every month" falls on the last day of shorter months.
+        const QJsonObject pattern = absolutePattern(QStringLiteral("absoluteMonthly"), 31);
+        const Event::Ptr event = GraphEventHandler::toEvent(
+            seriesJson(QStringLiteral("2026-01-31T08:00:00.0000000"), QStringLiteral("2026-01-31T09:00:00.0000000"), pattern, QStringLiteral("UTC")));
+        QVERIFY(event);
+        const Recurrence *r = event->recurrence();
+        QVERIFY(r->recursOn(QDate(2026, 2, 28), QTimeZone::utc()));
+        QVERIFY(r->recursOn(QDate(2026, 3, 31), QTimeZone::utc()));
+        QVERIFY(!r->recursOn(QDate(2026, 3, 30), QTimeZone::utc()));
+        QVERIFY(r->recursOn(QDate(2026, 4, 30), QTimeZone::utc()));
+
+        const QJsonObject back = writtenPattern(event);
+        QCOMPARE(back.value(QLatin1String("type")).toString(), QStringLiteral("absoluteMonthly"));
+        QCOMPARE(back.value(QLatin1String("dayOfMonth")).toInt(), 31);
+    }
+
+    void shouldReadDay31AsTheLastDayOfTheMonth()
+    {
+        // Day 31 of every month and 29 February every year are "the last day", a rule
+        // KOrganizer's editor can show and keep.
+        const Event::Ptr monthly = GraphEventHandler::toEvent(seriesJson(QStringLiteral("2026-01-31T08:00:00.0000000"),
+                                                                         QStringLiteral("2026-01-31T09:00:00.0000000"),
+                                                                         absolutePattern(QStringLiteral("absoluteMonthly"), 31),
+                                                                         QStringLiteral("UTC")));
+        QVERIFY(monthly);
+        QCOMPARE(monthly->recurrence()->recurrenceType(), static_cast<ushort>(Recurrence::rMonthlyDay));
+        QCOMPARE(monthly->recurrence()->monthDays(), QList<int>{-1});
+
+        QJsonObject json = seriesJson(QStringLiteral("2028-02-29T00:00:00.0000000"),
+                                      QStringLiteral("2028-03-01T00:00:00.0000000"),
+                                      absolutePattern(QStringLiteral("absoluteYearly"), 29, 2));
+        json.insert(QStringLiteral("isAllDay"), true);
+        const Event::Ptr yearly = GraphEventHandler::toEvent(json);
+        QVERIFY(yearly);
+        QCOMPARE(yearly->recurrence()->recurrenceType(), static_cast<ushort>(Recurrence::rYearlyMonth));
+    }
+
+    void shouldWriteTheLastDayOfTheMonthFromKde()
+    {
+        // KOrganizer's "monthly on the last day" is BYMONTHDAY=-1; Graph has it as day 31.
+        const QDateTime start(QDate(2026, 10, 31), QTime(12, 0), QTimeZone::utc());
+        Event::Ptr event(new Event);
+        event->setDtStart(start);
+        event->setDtEnd(start.addSecs(3600));
+        event->recurrence()->setMonthly(1);
+        event->recurrence()->addMonthlyDate(-1);
+        QJsonObject pattern = writtenPattern(event);
+        QCOMPARE(pattern.value(QLatin1String("type")).toString(), QStringLiteral("absoluteMonthly"));
+        QCOMPARE(pattern.value(QLatin1String("dayOfMonth")).toInt(), 31);
+
+        // The same yearly, in February: day 29, which Outlook moves to the 28th when needed.
+        Event::Ptr feb(new Event);
+        feb->setDtStart(QDateTime(QDate(2027, 2, 28), QTime(12, 0), QTimeZone::utc()));
+        feb->setDtEnd(feb->dtStart().addSecs(3600));
+        feb->recurrence()->setYearly(1);
+        feb->recurrence()->addYearlyMonth(2);
+        feb->recurrence()->addYearlyDate(-1);
+        pattern = writtenPattern(feb);
+        QCOMPARE(pattern.value(QLatin1String("type")).toString(), QStringLiteral("absoluteYearly"));
+        QCOMPARE(pattern.value(QLatin1String("month")).toInt(), 2);
+        QCOMPARE(pattern.value(QLatin1String("dayOfMonth")).toInt(), 29);
+
+        // Other days counted from the end have no Graph form.
+        Event::Ptr second(new Event);
+        second->setDtStart(start);
+        second->setDtEnd(start.addSecs(3600));
+        second->recurrence()->setMonthly(1);
+        second->recurrence()->addMonthlyDate(-2);
+        QVERIFY(!GraphEventHandler::toJson(second).contains(QLatin1String("recurrence")));
+    }
+
+    void shouldTakeTheDayOfMonthFromThePattern()
+    {
+        // The pattern, not the start date, says which day recurs.
+        const QJsonObject pattern = absolutePattern(QStringLiteral("absoluteMonthly"), 15);
+        const Event::Ptr event = GraphEventHandler::toEvent(
+            seriesJson(QStringLiteral("2026-07-15T08:00:00.0000000"), QStringLiteral("2026-07-15T09:00:00.0000000"), pattern, QStringLiteral("UTC")));
+        QVERIFY(event);
+        QVERIFY(event->recurrence()->recursOn(QDate(2026, 8, 15), QTimeZone::utc()));
+        QCOMPARE(writtenPattern(event).value(QLatin1String("dayOfMonth")).toInt(), 15);
+    }
+
+    void shouldMapYearlyAllDaySeries()
+    {
+        // A birthday from Exchange's birthday calendar, exactly as Graph returns it.
+        QJsonObject json = seriesJson(QStringLiteral("1974-10-02T00:00:00.0000000"),
+                                      QStringLiteral("1974-10-03T00:00:00.0000000"),
+                                      absolutePattern(QStringLiteral("absoluteYearly"), 2, 10),
+                                      QStringLiteral("Romance Standard Time"));
+        json.insert(QStringLiteral("isAllDay"), true);
+        json.insert(QStringLiteral("originalStartTimeZone"), QStringLiteral("UTC"));
+
+        const Event::Ptr event = GraphEventHandler::toEvent(json);
+        QVERIFY(event);
+        QVERIFY(event->allDay());
+        QCOMPARE(event->dtStart().date(), QDate(1974, 10, 2));
+        QCOMPARE(event->dtEnd().date(), QDate(1974, 10, 2));
+        QVERIFY(event->recurrence()->recursOn(QDate(2026, 10, 2), QTimeZone::systemTimeZone()));
+        QVERIFY(!event->recurrence()->recursOn(QDate(2026, 10, 3), QTimeZone::systemTimeZone()));
+
+        const QJsonObject back = GraphEventHandler::toJson(event).value(QLatin1String("recurrence")).toObject();
+        const QJsonObject backPattern = back.value(QLatin1String("pattern")).toObject();
+        QCOMPARE(backPattern.value(QLatin1String("type")).toString(), QStringLiteral("absoluteYearly"));
+        QCOMPARE(backPattern.value(QLatin1String("month")).toInt(), 10);
+        QCOMPARE(backPattern.value(QLatin1String("dayOfMonth")).toInt(), 2);
+        QCOMPARE(back.value(QLatin1String("range")).toObject().value(QLatin1String("startDate")).toString(), QStringLiteral("1974-10-02"));
+    }
+
+    void shouldPutFebruary29OnTheLastDayInCommonYears()
+    {
+        QJsonObject json = seriesJson(QStringLiteral("2028-02-29T00:00:00.0000000"),
+                                      QStringLiteral("2028-03-01T00:00:00.0000000"),
+                                      absolutePattern(QStringLiteral("absoluteYearly"), 29, 2));
+        json.insert(QStringLiteral("isAllDay"), true);
+        const Event::Ptr event = GraphEventHandler::toEvent(json);
+        QVERIFY(event);
+        QVERIFY(event->recurrence()->recursOn(QDate(2029, 2, 28), QTimeZone::systemTimeZone()));
+        QVERIFY(event->recurrence()->recursOn(QDate(2032, 2, 29), QTimeZone::systemTimeZone()));
+        QVERIFY(!event->recurrence()->recursOn(QDate(2032, 2, 28), QTimeZone::systemTimeZone()));
+        QCOMPARE(writtenPattern(event).value(QLatin1String("dayOfMonth")).toInt(), 29);
+    }
+
+    void shouldWriteRulesCreatedInKde()
+    {
+        const auto newEvent = [] {
+            const QDateTime start(QDate(2026, 10, 13), QTime(8, 0), QTimeZone::utc()); // a Tuesday
+            Event::Ptr event(new Event);
+            event->setDtStart(start);
+            event->setDtEnd(start.addSecs(3600));
+            return event;
+        };
+
+        // "Every second Tuesday", as KOrganizer's editor builds it.
+        Event::Ptr event = newEvent();
+        event->recurrence()->setMonthly(1);
+        event->recurrence()->addMonthlyPos(2, 2);
+        QJsonObject pattern = writtenPattern(event);
+        QCOMPARE(pattern.value(QLatin1String("type")).toString(), QStringLiteral("relativeMonthly"));
+        QCOMPARE(pattern.value(QLatin1String("index")).toString(), QStringLiteral("second"));
+        QCOMPARE(pattern.value(QLatin1String("daysOfWeek")).toArray(), QJsonArray{QStringLiteral("tuesday")});
+
+        // Plain monthly and yearly rules repeat the start date.
+        event = newEvent();
+        event->recurrence()->setMonthly(1);
+        pattern = writtenPattern(event);
+        QCOMPARE(pattern.value(QLatin1String("type")).toString(), QStringLiteral("absoluteMonthly"));
+        QCOMPARE(pattern.value(QLatin1String("dayOfMonth")).toInt(), 13);
+        event = newEvent();
+        event->recurrence()->setYearly(1);
+        pattern = writtenPattern(event);
+        QCOMPARE(pattern.value(QLatin1String("type")).toString(), QStringLiteral("absoluteYearly"));
+        QCOMPARE(pattern.value(QLatin1String("month")).toInt(), 10);
+        QCOMPARE(pattern.value(QLatin1String("dayOfMonth")).toInt(), 13);
+    }
+
+    void shouldNotWriteRulesWithoutGraphEquivalent()
+    {
+        const QDateTime start(QDate(2026, 10, 5), QTime(8, 0), QTimeZone::utc());
+        Event::Ptr event(new Event);
+        event->setDtStart(start);
+        event->setDtEnd(start.addSecs(3600));
+        // "The first Monday and the last Friday": two positions, no Graph form. Leaving
+        // the recurrence out of the update keeps the server's series untouched.
+        event->recurrence()->setMonthly(1);
+        event->recurrence()->addMonthlyPos(1, 1);
+        event->recurrence()->addMonthlyPos(-1, 5);
+        QVERIFY(event->recurs());
+        QVERIFY(!GraphEventHandler::toJson(event).contains(QLatin1String("recurrence")));
+    }
+
+    void shouldKeepASeriesItCouldNotRead()
+    {
+        // A pattern this mapping does not know arrives as a single event. Editing it in
+        // KDE must not send "recurrence": null, which would end the series on the server.
+        QJsonObject pattern;
+        pattern.insert(QStringLiteral("type"), QStringLiteral("everyFullMoon"));
+        pattern.insert(QStringLiteral("interval"), 1);
+        const Event::Ptr event =
+            GraphEventHandler::toEvent(seriesJson(QStringLiteral("2026-10-05T08:00:00.0000000"), QStringLiteral("2026-10-05T09:00:00.0000000"), pattern));
+        QVERIFY(event);
+        QVERIFY(!event->recurs());
+        event->setSummary(QStringLiteral("Renamed in KDE"));
+        QVERIFY(!GraphEventHandler::toJson(event).contains(QLatin1String("recurrence")));
+
+        // The mark survives the iCalendar round trip through the Akonadi cache.
+        KCalendarCore::ICalFormat format;
+        const auto cached = format.fromString(format.toICalString(event)).dynamicCast<Event>();
+        QVERIFY(cached);
+        QVERIFY(!GraphEventHandler::toJson(cached).contains(QLatin1String("recurrence")));
+    }
+
+    void shouldKeepSeriesTheEditorCannotRepresent()
+    {
+        // KOrganizer's editor has no form for BYSETPOS rules and drops them whenever an
+        // event is saved, even when only the title changed. That must not end the
+        // series on the server.
+        const QJsonArray weekdays{QStringLiteral("monday"),
+                                  QStringLiteral("tuesday"),
+                                  QStringLiteral("wednesday"),
+                                  QStringLiteral("thursday"),
+                                  QStringLiteral("friday")};
+        const QList<QJsonObject> patterns{relativePattern(QStringLiteral("relativeMonthly"), QStringLiteral("first"), weekdays),
+                                          absolutePattern(QStringLiteral("absoluteMonthly"), 30)};
+        for (const QJsonObject &pattern : patterns) {
+            const Event::Ptr event = GraphEventHandler::toEvent(
+                seriesJson(QStringLiteral("2026-01-31T08:00:00.0000000"), QStringLiteral("2026-01-31T09:00:00.0000000"), pattern, QStringLiteral("UTC")));
+            QVERIFY(event);
+            QCOMPARE(event->recurrence()->recurrenceType(), static_cast<ushort>(Recurrence::rOther));
+            const QJsonObject before = GraphEventHandler::toJson(event).value(QLatin1String("recurrence")).toObject();
+            event->recurrence()->unsetRecurs(); // what the editor's save does
+            event->setSummary(QStringLiteral("Renamed in KOrganizer"));
+            // The server's rule goes out unchanged (also right for a create elsewhere).
+            QCOMPARE(GraphEventHandler::toJson(event).value(QLatin1String("recurrence")).toObject(), before);
+        }
+    }
+
+    void shouldEndASeriesTheUserMadeSingle()
+    {
+        // A rule the editor shows can only disappear by choosing "no recurrence".
+        const QJsonObject pattern = relativePattern(QStringLiteral("relativeMonthly"), QStringLiteral("first"), QJsonArray{QStringLiteral("monday")});
+        const Event::Ptr event = GraphEventHandler::toEvent(
+            seriesJson(QStringLiteral("2026-10-05T08:00:00.0000000"), QStringLiteral("2026-10-05T09:00:00.0000000"), pattern, QStringLiteral("UTC")));
+        QVERIFY(event);
+        event->recurrence()->unsetRecurs();
+        const QJsonObject json = GraphEventHandler::toJson(event);
+        QVERIFY(json.contains(QLatin1String("recurrence")));
+        QVERIFY(json.value(QLatin1String("recurrence")).isNull());
+    }
+
+    void shouldClearTheRecurrenceOfASingleEvent()
+    {
+        const QDateTime start(QDate(2026, 10, 5), QTime(8, 0), QTimeZone::utc());
+        Event::Ptr event(new Event);
+        event->setDtStart(start);
+        event->setDtEnd(start.addSecs(3600));
+        const QJsonObject json = GraphEventHandler::toJson(event);
+        QVERIFY(json.contains(QLatin1String("recurrence")));
+        QVERIFY(json.value(QLatin1String("recurrence")).isNull());
     }
 };
 

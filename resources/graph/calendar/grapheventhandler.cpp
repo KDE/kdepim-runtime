@@ -10,18 +10,77 @@
 #include <KCalendarCore/Attendee>
 #include <KCalendarCore/Person>
 #include <KCalendarCore/Recurrence>
+#include <KCalendarCore/RecurrenceRule>
 
 #include <QBitArray>
 #include <QDate>
 #include <QDateTime>
 #include <QHash>
 #include <QJsonArray>
+#include <QJsonDocument>
 
 using namespace KCalendarCore;
 
 namespace
 {
 const QString kGraphDateTimeFormat = QStringLiteral("yyyy-MM-ddTHH:mm:ss.0000000");
+
+// Marks a series whose recurrence KDE may lose without the user asking for it
+// (X-KDE-GRAPH-KEEP-SERVER-RECURRENCE): one that could not be read, or one that
+// KOrganizer's editor cannot represent (BYSETPOS) and drops on every save. toJson()
+// then never sends "recurrence": null for it; the next delta restores the series.
+constexpr QByteArrayView kCustomApp("GRAPH");
+constexpr QByteArrayView kKeepServerRecurrence("KEEP-SERVER-RECURRENCE");
+// The server's rule as read (X-KDE-GRAPH-SERVER-RECURRENCE), in the form toJson()
+// writes it. It goes out again where KDE has no rule of its own to write.
+constexpr QByteArrayView kServerRecurrence("SERVER-RECURRENCE");
+
+// Graph day names, Monday first like KCalendarCore's day bits (Monday = bit 0 = day 1).
+constexpr const char *kDayNames[] = {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"};
+
+// Graph's patternedRecurrence index values; KCalendarCore positions 1..4 and -1.
+constexpr const char *kIndexNames[] = {"first", "second", "third", "fourth"};
+
+// 1 = Monday .. 7 = Sunday, 0 if unknown.
+[[nodiscard]] int dayFromGraph(const QString &name)
+{
+    for (int i = 0; i < 7; ++i) {
+        if (name == QLatin1String(kDayNames[i])) {
+            return i + 1;
+        }
+    }
+    return 0;
+}
+
+[[nodiscard]] QString dayToGraph(int day)
+{
+    return QLatin1String(kDayNames[(day - 1) % 7]);
+}
+
+// 1..4 or -1 ("last"), 0 if unknown.
+[[nodiscard]] int positionFromGraph(const QString &index)
+{
+    if (index == QLatin1String("last")) {
+        return -1;
+    }
+    for (int i = 0; i < 4; ++i) {
+        if (index == QLatin1String(kIndexNames[i])) {
+            return i + 1;
+        }
+    }
+    return 0;
+}
+
+[[nodiscard]] QString positionToGraph(int pos)
+{
+    if (pos == -1) {
+        return QStringLiteral("last");
+    }
+    if (pos >= 1 && pos <= 4) {
+        return QLatin1String(kIndexNames[pos - 1]);
+    }
+    return {};
+}
 
 // Windows name of an IANA zone. Ids that are older than CLDR's table ("Europe/Kiev",
 // "US/Eastern", "Asia/Calcutta") have none: take the name of the zone they are an
@@ -126,6 +185,224 @@ const QString kGraphDateTimeFormat = QStringLiteral("yyyy-MM-ddTHH:mm:ss.0000000
     return recurs ? QTimeZone::systemTimeZone() : instant.timeRepresentation();
 }
 
+// Shortest and longest length of a month (1..12), or of any month for 0.
+[[nodiscard]] int shortestMonth(int month)
+{
+    return month > 0 ? QDate(2001, month, 1).daysInMonth() : 28;
+}
+
+[[nodiscard]] int longestMonth(int month)
+{
+    return month > 0 ? QDate(2000, month, 1).daysInMonth() : 31;
+}
+
+// A day of the month as Outlook applies it: days that a month lacks fall on its last
+// day ("day 31" is the 30th in April). A day no month exceeds is "the last day"
+// (BYMONTHDAY=-1), which KOrganizer's editor can show; other days past the shortest
+// month are the last of the days from its length up to the given day (BYSETPOS=-1).
+void addMonthDay(Recurrence *r, int day, int month)
+{
+    const bool yearly = month > 0;
+    const auto add = [r, yearly](int d) {
+        if (yearly) {
+            r->addYearlyDate(d);
+        } else {
+            r->addMonthlyDate(static_cast<short>(d));
+        }
+    };
+    if (day <= shortestMonth(month)) {
+        add(day);
+        return;
+    }
+    if (day >= longestMonth(month)) {
+        add(-1);
+        return;
+    }
+    for (int d = shortestMonth(month); d <= day; ++d) {
+        add(d);
+    }
+    r->defaultRRule()->setBySetPos({-1});
+}
+
+// Inverse of addMonthDay(): the Graph dayOfMonth of a rule's BYMONTHDAY/BYSETPOS,
+// or 0 if the combination cannot be expressed.
+[[nodiscard]] int monthDayFromRule(const RecurrenceRule *rule, int month, const QDate &start)
+{
+    const QList<int> &days = rule->byMonthDays();
+    const QList<int> &setPos = rule->bySetPos();
+    if (days.isEmpty()) {
+        return setPos.isEmpty() ? start.day() : 0;
+    }
+    if (setPos.isEmpty()) {
+        if (days.size() != 1) {
+            return 0;
+        }
+        const int day = days.constFirst();
+        if (day == -1) {
+            // "The last day": Outlook puts the longest month's last day on every
+            // shorter month's last day.
+            return longestMonth(month);
+        }
+        return day > 0 ? day : 0;
+    }
+    // The "last of shortest..day" shape written by addMonthDay().
+    const int shortest = shortestMonth(month);
+    if (setPos != QList<int>{-1} || days.constFirst() != shortest) {
+        return 0;
+    }
+    for (int i = 1; i < days.size(); ++i) {
+        if (days.at(i) != shortest + i) {
+            return 0;
+        }
+    }
+    return days.constLast();
+}
+
+// "The <index> <days> of the month": a single day becomes a positioned day
+// (BYDAY=1MO); several days are a set to pick from (BYDAY=MO,TU;BYSETPOS=1), which is
+// what Graph means by e.g. "first weekday".
+void addRelativeDays(Recurrence *r, int pos, const QBitArray &days, bool yearly)
+{
+    const bool single = days.count(true) == 1;
+    if (yearly) {
+        r->addYearlyPos(static_cast<short>(single ? pos : 0), days);
+    } else {
+        r->addMonthlyPos(static_cast<short>(single ? pos : 0), days);
+    }
+    if (!single) {
+        r->defaultRRule()->setBySetPos({pos});
+    }
+}
+
+// Inverse of addRelativeDays(): fills index/daysOfWeek, false if not expressible.
+[[nodiscard]] bool relativeDaysFromRule(const RecurrenceRule *rule, QJsonObject &pattern)
+{
+    const QList<RecurrenceRule::WDayPos> &byDays = rule->byDays();
+    const QList<int> &setPos = rule->bySetPos();
+    int pos = 0;
+    QBitArray days(7);
+    if (setPos.isEmpty()) {
+        // Only one positioned day: "first Monday and first Tuesday" has no Graph form.
+        if (byDays.size() != 1) {
+            return false;
+        }
+        pos = byDays.constFirst().pos();
+        days.setBit(byDays.constFirst().day() - 1);
+    } else {
+        if (setPos.size() != 1) {
+            return false;
+        }
+        pos = setPos.constFirst();
+        for (const auto &d : byDays) {
+            if (d.pos() != 0) {
+                return false;
+            }
+            days.setBit(d.day() - 1);
+        }
+    }
+    const QString index = positionToGraph(pos);
+    if (index.isEmpty()) {
+        return false;
+    }
+    QJsonArray daysOfWeek;
+    for (int i = 0; i < 7; ++i) {
+        if (days.testBit(i)) {
+            daysOfWeek.append(dayToGraph(i + 1));
+        }
+    }
+    pattern.insert(QStringLiteral("index"), index);
+    pattern.insert(QStringLiteral("daysOfWeek"), daysOfWeek);
+    return true;
+}
+
+// RecurrenceRule -> Graph recurrencePattern; empty if the rule has no Graph equivalent.
+[[nodiscard]] QJsonObject patternFromRule(const RecurrenceRule *rule, const QDate &start)
+{
+    if (!rule->bySeconds().isEmpty() || !rule->byMinutes().isEmpty() || !rule->byHours().isEmpty() || !rule->byYearDays().isEmpty()
+        || !rule->byWeekNumbers().isEmpty()) {
+        return {};
+    }
+    const QList<RecurrenceRule::WDayPos> &byDays = rule->byDays();
+    const QList<int> &months = rule->byMonths();
+
+    QJsonObject pattern;
+    pattern.insert(QStringLiteral("interval"), qMax(1, static_cast<int>(rule->frequency())));
+    switch (rule->recurrenceType()) {
+    case RecurrenceRule::rDaily:
+        if (!byDays.isEmpty() || !rule->byMonthDays().isEmpty() || !months.isEmpty() || !rule->bySetPos().isEmpty()) {
+            return {};
+        }
+        pattern.insert(QStringLiteral("type"), QStringLiteral("daily"));
+        return pattern;
+    case RecurrenceRule::rWeekly: {
+        if (!rule->byMonthDays().isEmpty() || !months.isEmpty() || !rule->bySetPos().isEmpty()) {
+            return {};
+        }
+        QBitArray days(7);
+        for (const auto &d : byDays) {
+            if (d.pos() != 0) {
+                return {};
+            }
+            days.setBit(d.day() - 1);
+        }
+        if (days.count(true) == 0) {
+            // Graph requires at least one day; a plain weekly rule repeats the start day.
+            days.setBit(start.dayOfWeek() - 1);
+        }
+        QJsonArray daysOfWeek;
+        for (int i = 0; i < 7; ++i) {
+            if (days.testBit(i)) {
+                daysOfWeek.append(dayToGraph(i + 1));
+            }
+        }
+        pattern.insert(QStringLiteral("type"), QStringLiteral("weekly"));
+        pattern.insert(QStringLiteral("daysOfWeek"), daysOfWeek);
+        pattern.insert(QStringLiteral("firstDayOfWeek"), dayToGraph(rule->weekStart()));
+        return pattern;
+    }
+    case RecurrenceRule::rMonthly:
+    case RecurrenceRule::rYearly: {
+        const bool yearly = rule->recurrenceType() == RecurrenceRule::rYearly;
+        int month = 0;
+        if (yearly) {
+            if (months.size() > 1) {
+                return {};
+            }
+            month = months.isEmpty() ? start.month() : months.constFirst();
+            pattern.insert(QStringLiteral("month"), month);
+        } else if (!months.isEmpty()) {
+            return {};
+        }
+        if (byDays.isEmpty()) {
+            const int day = monthDayFromRule(rule, month, start);
+            if (day <= 0) {
+                return {};
+            }
+            pattern.insert(QStringLiteral("type"), yearly ? QStringLiteral("absoluteYearly") : QStringLiteral("absoluteMonthly"));
+            pattern.insert(QStringLiteral("dayOfMonth"), day);
+            return pattern;
+        }
+        if (!rule->byMonthDays().isEmpty() || !relativeDaysFromRule(rule, pattern)) {
+            return {};
+        }
+        pattern.insert(QStringLiteral("type"), yearly ? QStringLiteral("relativeYearly") : QStringLiteral("relativeMonthly"));
+        return pattern;
+    }
+    default:
+        return {};
+    }
+}
+
+// The server's rule stored by applyRecurrence(), if any.
+[[nodiscard]] QJsonObject storedServerRecurrence(const Incidence::Ptr &incidence)
+{
+    const QString stored = incidence->customProperty(kCustomApp.toByteArray(), kServerRecurrence.toByteArray());
+    if (stored.isEmpty()) {
+        return {};
+    }
+    return QJsonDocument::fromJson(stored.toUtf8()).object().value(QLatin1String("recurrence")).toObject();
+}
+
 } // namespace
 
 namespace GraphEventHandler
@@ -194,32 +471,52 @@ void applyRecurrence(const QJsonObject &recurrence, const Incidence::Ptr &incide
         return;
     }
     const QString type = pattern.value(QLatin1String("type")).toString();
-    const int interval = pattern.value(QLatin1String("interval")).toInt(1);
+    const int interval = qMax(1, pattern.value(QLatin1String("interval")).toInt(1));
     Recurrence *r = incidence->recurrence();
+    const QDate start = incidence->dateTime(Incidence::RoleRecurrenceStart).date();
+
+    QBitArray days(7);
+    const QJsonArray daysOfWeek = pattern.value(QLatin1String("daysOfWeek")).toArray();
+    for (const auto &d : daysOfWeek) {
+        const int day = dayFromGraph(d.toString());
+        if (day > 0) {
+            days.setBit(day - 1);
+        }
+    }
+    // Graph sends 0 for fields that do not apply to the pattern type.
+    const int dayOfMonth = pattern.value(QLatin1String("dayOfMonth")).toInt();
+    const int month = pattern.value(QLatin1String("month")).toInt();
 
     if (type == QLatin1String("daily")) {
         r->setDaily(interval);
     } else if (type == QLatin1String("weekly")) {
-        QBitArray days(7);
-        static const QHash<QString, int> dayMap = {{QStringLiteral("monday"), 0},
-                                                   {QStringLiteral("tuesday"), 1},
-                                                   {QStringLiteral("wednesday"), 2},
-                                                   {QStringLiteral("thursday"), 3},
-                                                   {QStringLiteral("friday"), 4},
-                                                   {QStringLiteral("saturday"), 5},
-                                                   {QStringLiteral("sunday"), 6}};
-        const QJsonArray daysOfWeek = pattern.value(QLatin1String("daysOfWeek")).toArray();
-        for (const auto &d : daysOfWeek) {
-            const int idx = dayMap.value(d.toString(), -1);
-            if (idx >= 0) {
-                days.setBit(idx);
-            }
+        if (days.count(true) == 0 && start.isValid()) {
+            days.setBit(start.dayOfWeek() - 1);
         }
-        r->setWeekly(interval, days);
-    } else if (type == QLatin1String("absoluteMonthly") || type == QLatin1String("relativeMonthly")) {
+        const int weekStart = dayFromGraph(pattern.value(QLatin1String("firstDayOfWeek")).toString());
+        r->setWeekly(interval, days, weekStart > 0 ? weekStart : 7); // Graph's default is Sunday
+    } else if (type == QLatin1String("absoluteMonthly")) {
         r->setMonthly(interval);
-    } else if (type == QLatin1String("absoluteYearly") || type == QLatin1String("relativeYearly")) {
+        addMonthDay(r, dayOfMonth > 0 ? dayOfMonth : start.day(), 0);
+    } else if (type == QLatin1String("absoluteYearly")) {
         r->setYearly(interval);
+        const int m = month > 0 ? month : start.month();
+        r->addYearlyMonth(static_cast<short>(m));
+        addMonthDay(r, dayOfMonth > 0 ? dayOfMonth : start.day(), m);
+    } else if (type == QLatin1String("relativeMonthly") || type == QLatin1String("relativeYearly")) {
+        const int pos = positionFromGraph(pattern.value(QLatin1String("index")).toString());
+        const int index = pos != 0 ? pos : 1; // Graph's default is "first"
+        if (days.count(true) == 0 && start.isValid()) {
+            days.setBit(start.dayOfWeek() - 1);
+        }
+        if (type == QLatin1String("relativeMonthly")) {
+            r->setMonthly(interval);
+            addRelativeDays(r, index, days, false);
+        } else {
+            r->setYearly(interval);
+            r->addYearlyMonth(static_cast<short>(month > 0 ? month : start.month()));
+            addRelativeDays(r, index, days, true);
+        }
     } else {
         qCWarning(GRAPH_LOG) << "unsupported recurrence pattern type" << type;
         return; // treat as single occurrence
@@ -234,6 +531,14 @@ void applyRecurrence(const QJsonObject &recurrence, const Incidence::Ptr &incide
             r->setEndDate(end);
         }
     }
+
+    const QJsonObject asWritten = recurrenceToJson(incidence);
+    if (!asWritten.isEmpty()) {
+        const QJsonObject stored{{QStringLiteral("recurrence"), asWritten}};
+        incidence->setCustomProperty(kCustomApp.toByteArray(),
+                                     kServerRecurrence.toByteArray(),
+                                     QString::fromUtf8(QJsonDocument(stored).toJson(QJsonDocument::Compact)));
+    }
 }
 
 QJsonObject recurrenceToJson(const Incidence::Ptr &incidence)
@@ -242,48 +547,22 @@ QJsonObject recurrenceToJson(const Incidence::Ptr &incidence)
         return {};
     }
     const Recurrence *r = incidence->recurrence();
+    if (r->rRules().size() != 1 || !r->exRules().isEmpty()) {
+        qCWarning(GRAPH_LOG) << "recurrence of" << incidence->uid() << "has several rules; Graph supports one, not writing it";
+        return {};
+    }
     // Dates of the range are in the recurrence's zone, the one the start is written in.
     const bool allDay = r->allDay();
     const QDateTime anchor = incidence->dateTime(Incidence::RoleRecurrenceStart);
     const QTimeZone zone = allDay ? QTimeZone::utc() : writableZone(anchor);
     const QDate startDate = allDay ? anchor.date() : anchor.toTimeZone(zone).date();
 
-    QJsonObject pattern;
-    pattern.insert(QStringLiteral("interval"), qMax(1, static_cast<int>(r->frequency())));
-    switch (r->recurrenceType()) {
-    case Recurrence::rDaily:
-        pattern.insert(QStringLiteral("type"), QStringLiteral("daily"));
-        break;
-    case Recurrence::rWeekly: {
-        static const char *dayNames[] = {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"};
-        QJsonArray daysOfWeek;
-        const QBitArray days = r->days();
-        for (int i = 0; i < 7 && i < days.size(); ++i) {
-            if (days.testBit(i)) {
-                daysOfWeek.append(QLatin1String(dayNames[i]));
-            }
-        }
-        if (daysOfWeek.isEmpty()) {
-            // Graph requires at least one day; fall back to the start day.
-            daysOfWeek.append(QLatin1String(dayNames[startDate.dayOfWeek() - 1]));
-        }
-        pattern.insert(QStringLiteral("type"), QStringLiteral("weekly"));
-        pattern.insert(QStringLiteral("daysOfWeek"), daysOfWeek);
-        break;
-    }
-    case Recurrence::rMonthlyDay:
-        pattern.insert(QStringLiteral("type"), QStringLiteral("absoluteMonthly"));
-        pattern.insert(QStringLiteral("dayOfMonth"), r->monthDays().isEmpty() ? startDate.day() : r->monthDays().constFirst());
-        break;
-    case Recurrence::rYearlyMonth:
-        pattern.insert(QStringLiteral("type"), QStringLiteral("absoluteYearly"));
-        pattern.insert(QStringLiteral("dayOfMonth"), startDate.day());
-        pattern.insert(QStringLiteral("month"), startDate.month());
-        break;
-    default:
-        // No Graph equivalent (e.g. "every first Monday"); write no recurrence
-        // rather than a wrong one.
-        return {};
+    const QJsonObject server = storedServerRecurrence(incidence);
+    QJsonObject pattern = patternFromRule(r->defaultRRuleConst(), startDate);
+    if (pattern.isEmpty()) {
+        // Without a rule of our own, the server's series stays as it is.
+        qCWarning(GRAPH_LOG) << "recurrence rule of" << incidence->uid() << "has no Graph equivalent, not writing it";
+        return server;
     }
 
     // Graph requires range.type and range.startDate.
@@ -409,6 +688,9 @@ KCalendarCore::Event::Ptr toEvent(const QJsonObject &json)
     const QJsonObject recurrence = json.value(QLatin1String("recurrence")).toObject();
     if (!recurrence.isEmpty()) {
         applyRecurrence(recurrence, event);
+        if (!event->recurs() || event->recurrence()->recurrenceType() == Recurrence::rOther) {
+            event->setCustomProperty(kCustomApp.toByteArray(), kKeepServerRecurrence.toByteArray(), QStringLiteral("1"));
+        }
     }
 
     return event;
@@ -446,9 +728,24 @@ QJsonObject toJson(const KCalendarCore::Event::Ptr &event)
     }
     json.insert(QStringLiteral("showAs"), event->transparency() == Event::Transparent ? QStringLiteral("free") : QStringLiteral("busy"));
 
-    const QJsonObject recurrence = recurrenceToJson(event);
-    if (!recurrence.isEmpty()) {
-        json.insert(QStringLiteral("recurrence"), recurrence);
+    if (!event->recurs()) {
+        // Explicitly, so that an update turns a series on the server into a single
+        // event — unless the series may have been lost unasked (see above): then the
+        // server's rule goes out again, which also keeps it when the event is created
+        // anew in another calendar.
+        if (event->customProperty(kCustomApp.toByteArray(), kKeepServerRecurrence.toByteArray()).isEmpty()) {
+            json.insert(QStringLiteral("recurrence"), QJsonValue::Null);
+        } else {
+            const QJsonObject server = storedServerRecurrence(event);
+            if (!server.isEmpty()) {
+                json.insert(QStringLiteral("recurrence"), server);
+            }
+        }
+    } else {
+        const QJsonObject recurrence = recurrenceToJson(event);
+        if (!recurrence.isEmpty()) {
+            json.insert(QStringLiteral("recurrence"), recurrence);
+        }
     }
     return json;
 }

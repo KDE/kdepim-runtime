@@ -3,7 +3,7 @@
     SPDX-License-Identifier: LGPL-2.0-or-later
 
     Maps between Graph `event` resources and KCalendarCore::Event. Read (toEvent) covers
-    the common fields plus simple recurrences; write (toJson) mirrors them back.
+    the common fields plus recurrences; write (toJson) mirrors them back.
     Graph hands out start/end as UTC instants. Timed events are moved into the zone
     they were created in (recurrenceTimeZone / originalStartTimeZone), because a
     recurrence is expanded in the zone of its start: anchored to UTC, a series would
@@ -29,6 +29,7 @@ namespace GraphEventHandler
 [[nodiscard]] QJsonObject toJson(const KCalendarCore::Event::Ptr &event);
 
 /// Apply a Graph patternedRecurrence to an incidence (shared with the todo handler).
+/// The incidence's dtStart must already be set.
 void applyRecurrence(const QJsonObject &recurrence, const KCalendarCore::Incidence::Ptr &incidence);
 
 /// Incidence recurrence -> Graph patternedRecurrence (empty if not recurring or the
