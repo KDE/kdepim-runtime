@@ -163,7 +163,8 @@ private:
     void postPimItem(const Akonadi::Item &item, const QString &path, const QJsonObject &body);
     // Contact photos live on a separate endpoint; upload after the JSON write, then commit.
     void putContactPhotoThenCommit(const Akonadi::Item &item);
-    void patchPimItem(const Akonadi::Item &item, const QString &path, const QJsonObject &body);
+    // onSuccess runs once the server took the update, before the change is committed.
+    void patchPimItem(const Akonadi::Item &item, const QString &path, const QJsonObject &body, const std::function<void()> &onSuccess = {});
     // Graph has no move API for events/tasks: recreate in the destination, delete the
     // original, then continue with the next item (sequential; commits when done).
     void movePimItem(const Akonadi::Item::List &items,
@@ -188,5 +189,10 @@ private:
     QHash<QString, int> mSpecialFolderIndex; // remoteId -> kSpecialFolders index
     Akonadi::Collection::List mExtraCollections; // calendars + contacts
     QSet<QString> mKnownExtraIds; // to report server-side deletions (no delta for these)
+    // Due dates this resource wrote, per task: the server's modification time as read,
+    // and the due date written since. Until a sync delivers the task again (with a new
+    // modification time), the written one is what the server has
+    // (see GraphTodoHandler::serverDue()).
+    QHash<Akonadi::Item::Id, std::pair<QString, QString>> mWrittenDue;
     QTimer *mPollTimer = nullptr;
 };

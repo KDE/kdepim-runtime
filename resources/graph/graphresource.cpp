@@ -825,9 +825,25 @@ void GraphResource::itemChanged(const Item &item, const QSet<QByteArray> &partId
     } else if (mime == GraphTodoHandler::mimeType() && item.hasPayload<KCalendarCore::Incidence::Ptr>()) {
         auto todo = item.payload<KCalendarCore::Incidence::Ptr>().dynamicCast<KCalendarCore::Todo>();
         if (todo) {
+            const QString readModified = GraphTodoHandler::serverModified(todo);
+            const auto written = mWrittenDue.constFind(item.id());
+            if (written != mWrittenDue.cend() && !readModified.isEmpty() && written->first == readModified) {
+                // No sync since an earlier change wrote a due date: that is the server's now.
+                todo = KCalendarCore::Todo::Ptr(todo->clone());
+                GraphTodoHandler::setServerDue(todo, written->second);
+            } else if (written != mWrittenDue.cend()) {
+                mWrittenDue.erase(written); // a sync brought the task back since
+            }
+            const QJsonObject body = GraphTodoHandler::toJson(todo);
+            const QString sentDue = body.value(QLatin1String("dueDateTime")).toObject().value(QLatin1String("dateTime")).toString().left(10);
             patchPimItem(item,
                          QStringLiteral("/me/todo/lists/%1/tasks/%2").arg(item.parentCollection().remoteId(), item.remoteId()),
-                         GraphTodoHandler::toJson(todo));
+                         body,
+                         [this, id = item.id(), readModified, sentDue] {
+                             if (!sentDue.isEmpty()) {
+                                 mWrittenDue.insert(id, {readModified, sentDue});
+                             }
+                         });
             return;
         }
     }
@@ -919,16 +935,19 @@ void GraphResource::createMimeMessage(const QByteArray &rawMime,
     create->start();
 }
 
-void GraphResource::patchPimItem(const Akonadi::Item &item, const QString &path, const QJsonObject &body)
+void GraphResource::patchPimItem(const Akonadi::Item &item, const QString &path, const QJsonObject &body, const std::function<void()> &onSuccess)
 {
     auto req = new GraphRequest(mClient, this);
     req->setMethod(GraphRequest::Method::Patch);
     req->setPath(path);
     req->setBody(body);
-    connect(req, &KJob::result, this, [this, item](KJob *job) {
+    connect(req, &KJob::result, this, [this, item, onSuccess](KJob *job) {
         if (job->error()) {
             cancelTask(job->errorText());
         } else {
+            if (onSuccess) {
+                onSuccess();
+            }
             putContactPhotoThenCommit(item);
         }
     });
@@ -971,7 +990,7 @@ void GraphResource::itemAdded(const Item &item, const Collection &collection)
             todo = item.payload<KCalendarCore::Incidence::Ptr>().dynamicCast<KCalendarCore::Todo>();
         }
         if (todo) {
-            postPimItem(item, QStringLiteral("/me/todo/lists/%1/tasks").arg(collection.remoteId()), GraphTodoHandler::toJson(todo));
+            postPimItem(item, QStringLiteral("/me/todo/lists/%1/tasks").arg(collection.remoteId()), GraphTodoHandler::toJsonForCreate(todo));
         } else {
             qCWarning(GRAPH_LOG) << "todo itemAdded without usable payload";
             changeProcessed();
@@ -1047,7 +1066,7 @@ void GraphResource::movePimItem(const Item::List &items,
             cancelTask(i18n("Cannot move task %1: no payload", item.remoteId()));
             return;
         }
-        body = GraphTodoHandler::toJson(todo);
+        body = GraphTodoHandler::toJsonForCreate(todo);
     } else {
         const auto event =
             item.hasPayload<KCalendarCore::Incidence::Ptr>() ? item.payload<KCalendarCore::Incidence::Ptr>().dynamicCast<KCalendarCore::Event>() : nullptr;

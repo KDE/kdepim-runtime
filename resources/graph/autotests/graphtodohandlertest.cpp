@@ -141,6 +141,71 @@ private Q_SLOTS:
         QCOMPARE(todo->dtDue().date(), date);
     }
 
+    void shouldLeaveOutADueDateWrittenBefore()
+    {
+        // After writing a new due date of a recurring task, a second edit must not send
+        // it again (To Do would move the task on by one occurrence).
+        QJsonObject json;
+        json.insert(QStringLiteral("id"), QStringLiteral("AAMkTask10"));
+        json.insert(QStringLiteral("dueDateTime"), taskDateTime(QStringLiteral("2026-10-19T00:00:00.0000000"), QStringLiteral("W. Europe Standard Time")));
+        QJsonObject pattern{{QStringLiteral("type"), QStringLiteral("weekly")},
+                            {QStringLiteral("interval"), 1},
+                            {QStringLiteral("daysOfWeek"), QJsonArray{QStringLiteral("monday")}}};
+        json.insert(QStringLiteral("recurrence"), QJsonObject{{QStringLiteral("pattern"), pattern}});
+        const Todo::Ptr todo = GraphTodoHandler::toTodo(json);
+        QVERIFY(todo);
+        QCOMPARE(GraphTodoHandler::serverDue(todo), QStringLiteral("2026-10-19"));
+        todo->setDtDue(QDateTime(QDate(2026, 10, 21), QTime(0, 0)), true);
+        QVERIFY(GraphTodoHandler::toJson(todo).contains(QLatin1String("dueDateTime")));
+        GraphTodoHandler::setServerDue(todo, QStringLiteral("2026-10-21"));
+        QVERIFY(!GraphTodoHandler::toJson(todo).contains(QLatin1String("dueDateTime")));
+    }
+
+    void shouldNotRewriteTheDueDateOfARecurringTask()
+    {
+        // To Do moves a recurring task's due date on by one occurrence whenever it is
+        // written; an unchanged one stays out of the update.
+        QJsonObject json;
+        json.insert(QStringLiteral("id"), QStringLiteral("AAMkTask8"));
+        json.insert(QStringLiteral("dueDateTime"), taskDateTime(localMidnightUtc(QDate(2026, 10, 5))));
+        QJsonObject pattern{{QStringLiteral("type"), QStringLiteral("weekly")},
+                            {QStringLiteral("interval"), 1},
+                            {QStringLiteral("daysOfWeek"), QJsonArray{QStringLiteral("monday")}}};
+        json.insert(QStringLiteral("recurrence"), QJsonObject{{QStringLiteral("pattern"), pattern}});
+        const Todo::Ptr todo = GraphTodoHandler::toTodo(json);
+        QVERIFY(todo);
+        QVERIFY(todo->recurs());
+        QCOMPARE(todo->dtDue().date(), QDate(2026, 10, 5));
+        todo->setSummary(QStringLiteral("Renamed"));
+        QVERIFY(!GraphTodoHandler::toJson(todo).contains(QLatin1String("dueDateTime")));
+
+        // A due date changed in KDE is written.
+        todo->setDtDue(QDateTime(QDate(2026, 10, 12), QTime(0, 0)), true);
+        QCOMPARE(GraphTodoHandler::toJson(todo).value(QLatin1String("dueDateTime")).toObject().value(QLatin1String("dateTime")).toString(),
+                 QStringLiteral("2026-10-12T00:00:00.0000000"));
+    }
+
+    void shouldSendTheDueDateWhenCreatingAMovedTask()
+    {
+        // Moving or copying a recurring task creates it anew: its due date must go along,
+        // even though it is the one read from the server.
+        QJsonObject json;
+        json.insert(QStringLiteral("id"), QStringLiteral("AAMkTask11"));
+        json.insert(QStringLiteral("lastModifiedDateTime"), QStringLiteral("2026-10-01T10:00:00.0000000Z"));
+        json.insert(QStringLiteral("dueDateTime"), taskDateTime(QStringLiteral("2026-10-19T00:00:00.0000000"), QStringLiteral("W. Europe Standard Time")));
+        QJsonObject pattern{{QStringLiteral("type"), QStringLiteral("weekly")},
+                            {QStringLiteral("interval"), 1},
+                            {QStringLiteral("daysOfWeek"), QJsonArray{QStringLiteral("monday")}}};
+        json.insert(QStringLiteral("recurrence"), QJsonObject{{QStringLiteral("pattern"), pattern}});
+        const Todo::Ptr todo = GraphTodoHandler::toTodo(json);
+        QVERIFY(todo);
+        QCOMPARE(GraphTodoHandler::serverModified(todo), QStringLiteral("2026-10-01T10:00:00.0000000Z"));
+        QVERIFY(!GraphTodoHandler::toJson(todo).contains(QLatin1String("dueDateTime")));
+        QVERIFY(GraphTodoHandler::toJsonForCreate(todo).contains(QLatin1String("dueDateTime")));
+        // ...without touching the original.
+        QCOMPARE(GraphTodoHandler::serverDue(todo), QStringLiteral("2026-10-19"));
+    }
+
     void shouldWriteADueDateFromKdeAtLocalMidnight()
     {
         // A due date set in KOrganizer is a floating date: written in the system zone,
