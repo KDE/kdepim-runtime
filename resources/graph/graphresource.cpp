@@ -67,6 +67,8 @@ constexpr int kMillisecondsPerMinute = 60 * 1000;
 // 1: the stored deltaLinks no longer carry $top, which capped every delta round at
 // 200 messages.
 constexpr int kMailSyncStateVersion = 1;
+// Version 1 stores event time zones, recurrence patterns and task time zones.
+constexpr int kPimSyncStateVersion = 1;
 
 // Graph uses a different endpoint family per collection type; mail is the default.
 enum class CollectionKind {
@@ -1505,7 +1507,16 @@ void GraphResource::clearFolderSyncState()
 // ----- delta-link (sync state) helpers -----
 int GraphResource::syncStateVersion(const Collection &col)
 {
-    return collectionKind(col) == CollectionKind::Mail ? kMailSyncStateVersion : 0;
+    switch (collectionKind(col)) {
+    case CollectionKind::Mail:
+        return kMailSyncStateVersion;
+    case CollectionKind::Calendar:
+    case CollectionKind::Todo:
+        return kPimSyncStateVersion;
+    case CollectionKind::Contacts:
+        return 0;
+    }
+    return 0;
 }
 
 QString GraphResource::collectionDeltaLink(const Collection &col)
