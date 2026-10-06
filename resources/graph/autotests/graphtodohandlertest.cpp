@@ -26,6 +26,15 @@ QJsonObject taskDateTime(const QString &dateTime, const QString &timeZone = QStr
     o.insert(QStringLiteral("timeZone"), timeZone);
     return o;
 }
+// How Graph hands out a To Do date written as midnight by a client whose zone is this
+// system's shifted by @p shiftHours: in UTC. Keeps the tests independent of where they run.
+QString localMidnightUtc(const QDate &date, int shiftHours = 0)
+{
+    return QDateTime(date, QTime(0, 0), QTimeZone::systemTimeZone())
+        .toUTC()
+        .addSecs(-shiftHours * 3600)
+        .toString(QStringLiteral("yyyy-MM-ddTHH:mm:ss.0000000"));
+}
 } // namespace
 
 class GraphTodoHandlerTest : public QObject
@@ -49,8 +58,8 @@ private Q_SLOTS:
         body.insert(QStringLiteral("content"), QStringLiteral("Belege äöü sammeln"));
         json.insert(QStringLiteral("body"), body);
         // Graph uses 7 fractional digits; the parser must cope with them.
-        json.insert(QStringLiteral("startDateTime"), taskDateTime(QStringLiteral("2026-07-10T08:00:00.0000000")));
-        json.insert(QStringLiteral("dueDateTime"), taskDateTime(QStringLiteral("2026-07-31T22:00:00.0000000")));
+        json.insert(QStringLiteral("startDateTime"), taskDateTime(localMidnightUtc(QDate(2026, 7, 10))));
+        json.insert(QStringLiteral("dueDateTime"), taskDateTime(localMidnightUtc(QDate(2026, 8, 1))));
         json.insert(QStringLiteral("importance"), QStringLiteral("high"));
         json.insert(QStringLiteral("status"), QStringLiteral("inProgress"));
         json.insert(QStringLiteral("categories"), QJsonArray{QStringLiteral("Privat")});
@@ -60,8 +69,10 @@ private Q_SLOTS:
         QCOMPARE(todo->uid(), QStringLiteral("AAMkTask1"));
         QCOMPARE(todo->summary(), QStringLiteral("Steuererklärung"));
         QCOMPARE(todo->description(), QStringLiteral("Belege äöü sammeln"));
-        QCOMPARE(todo->dtStart(), QDateTime(QDate(2026, 7, 10), QTime(8, 0), QTimeZone::utc()));
-        QCOMPARE(todo->dtDue(), QDateTime(QDate(2026, 7, 31), QTime(22, 0), QTimeZone::utc()));
+        // Start and due are dates in To Do, handed out as local midnight in UTC.
+        QVERIFY(todo->allDay());
+        QCOMPARE(todo->dtStart().date(), QDate(2026, 7, 10));
+        QCOMPARE(todo->dtDue().date(), QDate(2026, 8, 1));
         QCOMPARE(todo->priority(), 1);
         QCOMPARE(todo->status(), Incidence::StatusInProcess);
         QVERIFY(!todo->isCompleted());
@@ -75,8 +86,71 @@ private Q_SLOTS:
         json.insert(QStringLiteral("dueDateTime"), taskDateTime(QStringLiteral("2026-07-10T12:00:00.0000000"), QStringLiteral("Europe/Berlin")));
         const Todo::Ptr todo = GraphTodoHandler::toTodo(json);
         QVERIFY(todo);
-        // Instant comparison: 12:00 Berlin summer time == 10:00 UTC.
-        QCOMPARE(todo->dtDue(), QDateTime(QDate(2026, 7, 10), QTime(10, 0), QTimeZone::utc()));
+        // A named zone carries the date itself.
+        QCOMPARE(todo->dtDue().date(), QDate(2026, 7, 10));
+    }
+
+    void shouldResolveWindowsTimeZones()
+    {
+        // Outlook-created reminders carry a Windows zone name, which QTimeZone does
+        // not know; read as UTC the reminder would ring two hours late.
+        QJsonObject json;
+        json.insert(QStringLiteral("id"), QStringLiteral("AAMkTask5"));
+        json.insert(QStringLiteral("title"), QStringLiteral("Anrufen"));
+        json.insert(QStringLiteral("isReminderOn"), true);
+        json.insert(QStringLiteral("reminderDateTime"), taskDateTime(QStringLiteral("2026-10-05T09:00:00.0000000"), QStringLiteral("W. Europe Standard Time")));
+        json.insert(QStringLiteral("dueDateTime"), taskDateTime(QStringLiteral("2026-10-06T00:00:00.0000000"), QStringLiteral("W. Europe Standard Time")));
+        const Todo::Ptr todo = GraphTodoHandler::toTodo(json);
+        QVERIFY(todo);
+        QCOMPARE(todo->alarms().constFirst()->time(), QDateTime(QDate(2026, 10, 5), QTime(7, 0), QTimeZone::utc()));
+        QCOMPARE(todo->dtDue().date(), QDate(2026, 10, 6));
+
+        // Written back, the due date stays the 6th, at midnight of the local zone.
+        const QJsonObject back = GraphTodoHandler::toJson(todo);
+        QCOMPARE(back.value(QLatin1String("dueDateTime")).toObject().value(QLatin1String("dateTime")).toString(),
+                 QStringLiteral("2026-10-06T00:00:00.0000000"));
+        // The reminder is a moment, written in UTC.
+        QCOMPARE(back.value(QLatin1String("reminderDateTime")).toObject().value(QLatin1String("dateTime")).toString(),
+                 QStringLiteral("2026-10-05T07:00:00.0000000"));
+        QCOMPARE(back.value(QLatin1String("reminderDateTime")).toObject().value(QLatin1String("timeZone")).toString(), QStringLiteral("UTC"));
+    }
+
+    void shouldReadDueDatesWrittenAtMidnight_data()
+    {
+        QTest::addColumn<QDate>("date");
+        QTest::addColumn<int>("shift");
+        // To Do's own clients write midnight in the user's zone; Graph returns it in UTC.
+        // A client in another zone (up to eleven hours away) still gives the same date.
+        // Summer and winter: UTC+13 in New Zealand's summer, and the like.
+        for (const QDate &date : {QDate(2026, 12, 5), QDate(2026, 7, 5)}) {
+            for (int shift : {0, 2, -5, 11, -11}) {
+                QTest::addRow("%s %+d h", qPrintable(date.toString(Qt::ISODate)), shift) << date << shift;
+            }
+        }
+    }
+
+    void shouldReadDueDatesWrittenAtMidnight()
+    {
+        QFETCH(QDate, date);
+        QFETCH(int, shift);
+        QJsonObject json;
+        json.insert(QStringLiteral("id"), QStringLiteral("AAMkTask7"));
+        json.insert(QStringLiteral("dueDateTime"), taskDateTime(localMidnightUtc(date, shift)));
+        const Todo::Ptr todo = GraphTodoHandler::toTodo(json);
+        QVERIFY(todo);
+        QCOMPARE(todo->dtDue().date(), date);
+    }
+
+    void shouldWriteADueDateFromKdeAtLocalMidnight()
+    {
+        // A due date set in KOrganizer is a floating date: written in the system zone,
+        // not converted to the evening before in UTC.
+        Todo::Ptr todo(new Todo);
+        todo->setSummary(QStringLiteral("Steuer"));
+        todo->setDtDue(QDateTime(QDate(2026, 10, 5), QTime(0, 0)), true);
+        todo->setAllDay(true);
+        const QJsonObject due = GraphTodoHandler::toJson(todo).value(QLatin1String("dueDateTime")).toObject();
+        QCOMPARE(due.value(QLatin1String("dateTime")).toString(), QStringLiteral("2026-10-05T00:00:00.0000000"));
     }
 
     void shouldMapCompletion()
@@ -128,7 +202,7 @@ private Q_SLOTS:
         Todo::Ptr todo(new Todo);
         todo->setSummary(QStringLiteral("Review"));
         todo->setDescription(QStringLiteral("Kapitel 3"));
-        todo->setDtDue(QDateTime(QDate(2026, 7, 31), QTime(22, 0), QTimeZone::utc()));
+        todo->setDtDue(QDateTime(QDate(2026, 7, 31), QTime(17, 30))); // a time To Do drops
         todo->setPriority(9);
         todo->setCategories(QStringList{QStringLiteral("Arbeit")});
         Alarm::Ptr alarm = todo->newAlarm();
@@ -140,7 +214,7 @@ private Q_SLOTS:
         QCOMPARE(json.value(QLatin1String("title")).toString(), QStringLiteral("Review"));
         QCOMPARE(json.value(QLatin1String("body")).toObject().value(QLatin1String("content")).toString(), QStringLiteral("Kapitel 3"));
         QCOMPARE(json.value(QLatin1String("dueDateTime")).toObject().value(QLatin1String("dateTime")).toString(),
-                 QStringLiteral("2026-07-31T22:00:00.0000000"));
+                 QStringLiteral("2026-07-31T00:00:00.0000000"));
         QCOMPARE(json.value(QLatin1String("importance")).toString(), QStringLiteral("low"));
         QCOMPARE(json.value(QLatin1String("status")).toString(), QStringLiteral("notStarted"));
         QCOMPARE(json.value(QLatin1String("isReminderOn")).toBool(), true);
@@ -184,12 +258,14 @@ private Q_SLOTS:
         body.insert(QStringLiteral("contentType"), QStringLiteral("text"));
         body.insert(QStringLiteral("content"), QStringLiteral("Body"));
         json.insert(QStringLiteral("body"), body);
-        json.insert(QStringLiteral("dueDateTime"), taskDateTime(QStringLiteral("2026-07-31T22:00:00.0000000")));
+        json.insert(QStringLiteral("dueDateTime"), taskDateTime(localMidnightUtc(QDate(2026, 8, 1))));
 
-        const QJsonObject back = GraphTodoHandler::toJson(GraphTodoHandler::toTodo(json));
+        QJsonObject back = GraphTodoHandler::toJson(GraphTodoHandler::toTodo(json));
         QCOMPARE(back.value(QLatin1String("title")), json.value(QLatin1String("title")));
         QCOMPARE(back.value(QLatin1String("body")), json.value(QLatin1String("body")));
-        QCOMPARE(back.value(QLatin1String("dueDateTime")), json.value(QLatin1String("dueDateTime")));
+        // The due date survives the round trip as a date (local midnight, 1 August).
+        back.insert(QStringLiteral("id"), QStringLiteral("AAMkTask6"));
+        QCOMPARE(GraphTodoHandler::toTodo(back)->dtDue().date(), QDate(2026, 8, 1));
     }
 };
 

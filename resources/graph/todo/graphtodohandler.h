@@ -3,9 +3,9 @@
     SPDX-License-Identifier: LGPL-2.0-or-later
 
     Maps between Graph `todoTask` resources (Microsoft To Do) and KCalendarCore::Todo.
-    Task times come as a naive local timestamp plus a separate timeZone field (the
-    To Do API ignores the Prefer: outlook.timezone header), so parsing resolves the
-    zone explicitly.
+    Task times come as a naive local timestamp plus a separate timeZone field, which
+    may be a Windows name (the To Do API ignores the Prefer: outlook.timezone header);
+    parsing resolves the zone with GraphEventHandler::parseDateTimeTimeZone().
 */
 
 #pragma once
