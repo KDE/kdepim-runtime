@@ -27,6 +27,34 @@ QJsonObject graphDateTime(const QString &dateTime)
     return o;
 }
 
+QJsonObject graphDateTime(const QString &dateTime, const QString &timeZone)
+{
+    QJsonObject o;
+    o.insert(QStringLiteral("dateTime"), dateTime);
+    o.insert(QStringLiteral("timeZone"), timeZone);
+    return o;
+}
+
+// A series as Graph returns it: UTC instants, the creation zone beside them.
+QJsonObject seriesJson(const QString &start, const QString &end, const QJsonObject &pattern, const QString &recurrenceTimeZone = {})
+{
+    QJsonObject json;
+    json.insert(QStringLiteral("id"), QStringLiteral("AAMkAGI2"));
+    json.insert(QStringLiteral("start"), graphDateTime(start));
+    json.insert(QStringLiteral("end"), graphDateTime(end));
+    QJsonObject range;
+    range.insert(QStringLiteral("type"), QStringLiteral("noEnd"));
+    range.insert(QStringLiteral("startDate"), start.left(10));
+    if (!recurrenceTimeZone.isEmpty()) {
+        range.insert(QStringLiteral("recurrenceTimeZone"), recurrenceTimeZone);
+    }
+    QJsonObject recurrence;
+    recurrence.insert(QStringLiteral("pattern"), pattern);
+    recurrence.insert(QStringLiteral("range"), range);
+    json.insert(QStringLiteral("recurrence"), recurrence);
+    return json;
+}
+
 QJsonObject emailAddress(const QString &name, const QString &address)
 {
     QJsonObject email;
@@ -308,6 +336,155 @@ private Q_SLOTS:
         QCOMPARE(back.value(QLatin1String("body")), json.value(QLatin1String("body")));
         QCOMPARE(back.value(QLatin1String("start")), json.value(QLatin1String("start")));
         QCOMPARE(back.value(QLatin1String("end")), json.value(QLatin1String("end")));
+    }
+    void shouldKeepTheWallClockTimeOfASeriesAcrossDst()
+    {
+        // A weekly 06:45 series created in Berlin during summer time, as Graph returns it.
+        QJsonObject pattern;
+        pattern.insert(QStringLiteral("type"), QStringLiteral("weekly"));
+        pattern.insert(QStringLiteral("interval"), 1);
+        pattern.insert(QStringLiteral("daysOfWeek"), QJsonArray{QStringLiteral("wednesday")});
+        pattern.insert(QStringLiteral("firstDayOfWeek"), QStringLiteral("sunday"));
+        QJsonObject json = seriesJson(QStringLiteral("2026-06-24T04:45:00.0000000"),
+                                      QStringLiteral("2026-06-24T06:00:00.0000000"),
+                                      pattern,
+                                      QStringLiteral("W. Europe Standard Time"));
+        json.insert(QStringLiteral("originalStartTimeZone"), QStringLiteral("Europe/Berlin"));
+
+        const Event::Ptr event = GraphEventHandler::toEvent(json);
+        QVERIFY(event);
+        const QTimeZone berlin("Europe/Berlin");
+        QCOMPARE(event->dtStart().timeZone(), berlin);
+        QCOMPARE(event->dtStart(), QDateTime(QDate(2026, 6, 24), QTime(4, 45), QTimeZone::utc()));
+        // Winter: still 06:45 local, i.e. 05:45 UTC instead of 04:45.
+        QCOMPARE(event->recurrence()->recurTimesOn(QDate(2026, 12, 2), berlin), QList<QTime>{QTime(6, 45)});
+
+        const QJsonObject back = GraphEventHandler::toJson(event);
+        const QJsonObject start = back.value(QLatin1String("start")).toObject();
+        QCOMPARE(start.value(QLatin1String("dateTime")).toString(), QStringLiteral("2026-06-24T06:45:00.0000000"));
+        QCOMPARE(start.value(QLatin1String("timeZone")).toString(), QStringLiteral("W. Europe Standard Time"));
+        const QJsonObject range = back.value(QLatin1String("recurrence")).toObject().value(QLatin1String("range")).toObject();
+        QCOMPARE(range.value(QLatin1String("recurrenceTimeZone")).toString(), QStringLiteral("W. Europe Standard Time"));
+        QCOMPARE(range.value(QLatin1String("startDate")).toString(), QStringLiteral("2026-06-24"));
+    }
+
+    void shouldWriteASeriesCreatedInKdeInItsZone()
+    {
+        const QTimeZone berlin("Europe/Berlin");
+        Event::Ptr event(new Event);
+        event->setDtStart(QDateTime(QDate(2026, 7, 6), QTime(10, 0), berlin));
+        event->setDtEnd(QDateTime(QDate(2026, 7, 6), QTime(11, 0), berlin));
+        event->recurrence()->setWeekly(1);
+
+        const QJsonObject json = GraphEventHandler::toJson(event);
+        const QJsonObject start = json.value(QLatin1String("start")).toObject();
+        QCOMPARE(start.value(QLatin1String("dateTime")).toString(), QStringLiteral("2026-07-06T10:00:00.0000000"));
+        QCOMPARE(start.value(QLatin1String("timeZone")).toString(), QStringLiteral("W. Europe Standard Time"));
+        QCOMPARE(json.value(QLatin1String("end")).toObject().value(QLatin1String("dateTime")).toString(), QStringLiteral("2026-07-06T11:00:00.0000000"));
+        const QJsonObject recurrence = json.value(QLatin1String("recurrence")).toObject();
+        QCOMPARE(recurrence.value(QLatin1String("range")).toObject().value(QLatin1String("recurrenceTimeZone")).toString(),
+                 QStringLiteral("W. Europe Standard Time"));
+        QCOMPARE(recurrence.value(QLatin1String("pattern")).toObject().value(QLatin1String("daysOfWeek")).toArray(), QJsonArray{QStringLiteral("monday")});
+    }
+
+    void shouldWriteLegacyZoneIdsWithTheirWindowsName_data()
+    {
+        // Legacy id, and the current id it is an alias of.
+        QTest::addColumn<QByteArray>("ianaId");
+        QTest::addColumn<QByteArray>("currentId");
+        QTest::newRow("Europe/Kiev") << QByteArrayLiteral("Europe/Kiev") << QByteArrayLiteral("Europe/Kyiv");
+        QTest::newRow("US/Eastern") << QByteArrayLiteral("US/Eastern") << QByteArrayLiteral("America/New_York");
+        QTest::newRow("Asia/Calcutta") << QByteArrayLiteral("Asia/Calcutta") << QByteArrayLiteral("Asia/Kolkata");
+        QTest::newRow("Asia/Saigon") << QByteArrayLiteral("Asia/Saigon") << QByteArrayLiteral("Asia/Ho_Chi_Minh");
+    }
+
+    void shouldWriteLegacyZoneIdsWithTheirWindowsName()
+    {
+        // Older systems still use ids that CLDR's Windows table lacks. Written as UTC,
+        // a series would drift at every daylight-saving change.
+        QFETCH(QByteArray, ianaId);
+        QFETCH(QByteArray, currentId);
+        const QString windowsId = QString::fromLatin1(QTimeZone::ianaIdToWindowsId(currentId));
+        QVERIFY(!windowsId.isEmpty());
+        const QTimeZone zone(ianaId);
+        if (!zone.isValid()) {
+            QSKIP("time zone id not known to this system");
+        }
+        Event::Ptr event(new Event);
+        event->setDtStart(QDateTime(QDate(2026, 7, 6), QTime(10, 0), zone));
+        event->setDtEnd(event->dtStart().addSecs(3600));
+        event->recurrence()->setWeekly(1);
+        const QJsonObject json = GraphEventHandler::toJson(event);
+        QCOMPARE(json.value(QLatin1String("start")).toObject().value(QLatin1String("timeZone")).toString(), windowsId);
+        QCOMPARE(json.value(QLatin1String("start")).toObject().value(QLatin1String("dateTime")).toString(), QStringLiteral("2026-07-06T10:00:00.0000000"));
+        QCOMPARE(
+            json.value(QLatin1String("recurrence")).toObject().value(QLatin1String("range")).toObject().value(QLatin1String("recurrenceTimeZone")).toString(),
+            windowsId);
+    }
+
+    void shouldWriteFloatingTimesInTheSystemZone()
+    {
+        Event::Ptr event(new Event);
+        event->setDtStart(QDateTime(QDate(2026, 7, 6), QTime(10, 0)));
+        event->setDtEnd(QDateTime(QDate(2026, 7, 6), QTime(11, 0)));
+
+        const QJsonObject start = GraphEventHandler::toJson(event).value(QLatin1String("start")).toObject();
+        QCOMPARE(start.value(QLatin1String("dateTime")).toString(), QStringLiteral("2026-07-06T10:00:00.0000000"));
+        QCOMPARE(GraphEventHandler::timeZoneFromGraph(start.value(QLatin1String("timeZone")).toString()).offsetFromUtc(event->dtStart()),
+                 QTimeZone::systemTimeZone().offsetFromUtc(event->dtStart()));
+    }
+
+    void shouldResolveGraphTimeZoneNames()
+    {
+        QCOMPARE(GraphEventHandler::timeZoneFromGraph(QStringLiteral("W. Europe Standard Time")).id(), QByteArrayLiteral("Europe/Berlin"));
+        QCOMPARE(GraphEventHandler::timeZoneFromGraph(QStringLiteral("Europe/Berlin")).id(), QByteArrayLiteral("Europe/Berlin"));
+        QCOMPARE(GraphEventHandler::timeZoneFromGraph(QStringLiteral("Pacific Standard Time")).id(), QByteArrayLiteral("America/Los_Angeles"));
+        QCOMPARE(GraphEventHandler::timeZoneFromGraph(QStringLiteral("UTC")), QTimeZone::utc());
+        QCOMPARE(GraphEventHandler::timeZoneFromGraph(QStringLiteral("tzone://Microsoft/Utc")), QTimeZone::utc());
+        QVERIFY(!GraphEventHandler::timeZoneFromGraph(QStringLiteral("tzone://Microsoft/Custom")).isValid());
+        QVERIFY(!GraphEventHandler::timeZoneFromGraph(QString()).isValid());
+    }
+
+    void shouldParseTimesInTheirNamedZone()
+    {
+        const QDateTime dt =
+            GraphEventHandler::parseDateTimeTimeZone(graphDateTime(QStringLiteral("2026-10-05T09:00:00.0000000"), QStringLiteral("W. Europe Standard Time")));
+        QCOMPARE(dt, QDateTime(QDate(2026, 10, 5), QTime(7, 0), QTimeZone::utc()));
+        // An unknown zone is read as UTC rather than dropped.
+        const QDateTime unknown =
+            GraphEventHandler::parseDateTimeTimeZone(graphDateTime(QStringLiteral("2026-10-05T09:00:00.0000000"), QStringLiteral("tzone://Microsoft/Custom")));
+        QCOMPARE(unknown, QDateTime(QDate(2026, 10, 5), QTime(9, 0), QTimeZone::utc()));
+    }
+
+    void shouldMoveSingleEventsIntoTheirOriginalZones()
+    {
+        QJsonObject json;
+        json.insert(QStringLiteral("id"), QStringLiteral("AAMkAGI2"));
+        json.insert(QStringLiteral("start"), graphDateTime(QStringLiteral("2026-07-10T08:00:00.0000000")));
+        json.insert(QStringLiteral("end"), graphDateTime(QStringLiteral("2026-07-10T18:00:00.0000000")));
+        json.insert(QStringLiteral("originalStartTimeZone"), QStringLiteral("W. Europe Standard Time"));
+        json.insert(QStringLiteral("originalEndTimeZone"), QStringLiteral("Eastern Standard Time"));
+
+        const Event::Ptr event = GraphEventHandler::toEvent(json);
+        QVERIFY(event);
+        QCOMPARE(event->dtStart().timeZone().id(), QByteArrayLiteral("Europe/Berlin"));
+        QCOMPARE(event->dtEnd().timeZone().id(), QByteArrayLiteral("America/New_York"));
+        // Same instants as Graph sent.
+        QCOMPARE(event->dtStart(), QDateTime(QDate(2026, 7, 10), QTime(8, 0), QTimeZone::utc()));
+        QCOMPARE(event->dtEnd(), QDateTime(QDate(2026, 7, 10), QTime(18, 0), QTimeZone::utc()));
+    }
+
+    void shouldExpandSeriesWithoutKnownZoneInTheLocalZone()
+    {
+        QJsonObject pattern;
+        pattern.insert(QStringLiteral("type"), QStringLiteral("daily"));
+        pattern.insert(QStringLiteral("interval"), 1);
+        QJsonObject json = seriesJson(QStringLiteral("2026-07-06T08:00:00.0000000"), QStringLiteral("2026-07-06T09:00:00.0000000"), pattern);
+        json.insert(QStringLiteral("originalStartTimeZone"), QStringLiteral("tzone://Microsoft/Custom"));
+
+        const Event::Ptr event = GraphEventHandler::toEvent(json);
+        QVERIFY(event);
+        QCOMPARE(event->dtStart().timeZone(), QTimeZone::systemTimeZone());
     }
 };
 

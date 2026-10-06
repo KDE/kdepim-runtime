@@ -4,8 +4,10 @@
 
     Maps between Graph `event` resources and KCalendarCore::Event. Read (toEvent) covers
     the common fields plus simple recurrences; write (toJson) mirrors them back.
-    Times are requested from Graph in UTC (Prefer: outlook.timezone="UTC") so we never
-    have to translate Windows time-zone names.
+    Graph hands out start/end as UTC instants. Timed events are moved into the zone
+    they were created in (recurrenceTimeZone / originalStartTimeZone), because a
+    recurrence is expanded in the zone of its start: anchored to UTC, a series would
+    drift by an hour at every daylight-saving change.
 */
 
 #pragma once
@@ -13,6 +15,7 @@
 #include <KCalendarCore/Event>
 #include <QJsonObject>
 #include <QString>
+#include <QTimeZone>
 
 namespace GraphEventHandler
 {
@@ -31,4 +34,17 @@ void applyRecurrence(const QJsonObject &recurrence, const KCalendarCore::Inciden
 /// Incidence recurrence -> Graph patternedRecurrence (empty if not recurring or the
 /// rule has no Graph equivalent). Shared with the todo handler.
 [[nodiscard]] QJsonObject recurrenceToJson(const KCalendarCore::Incidence::Ptr &incidence);
+
+/// Graph time-zone name (Windows name such as "W. Europe Standard Time", IANA id or
+/// "UTC") -> QTimeZone; invalid if the name is empty or unknown.
+[[nodiscard]] QTimeZone timeZoneFromGraph(const QString &name);
+
+/// Graph dateTimeTimeZone -> QDateTime in the zone it names. A missing zone means
+/// UTC; an unknown one is logged and treated as UTC.
+[[nodiscard]] QDateTime parseDateTimeTimeZone(const QJsonObject &dtz);
+
+/// QDateTime -> Graph dateTimeTimeZone: the wall-clock time in its own zone, named
+/// the Windows way; UTC for zones Graph has no name for. Floating times are taken
+/// in the system zone.
+[[nodiscard]] QJsonObject toDateTimeTimeZone(const QDateTime &dt);
 }

@@ -14,55 +14,178 @@
 #include <QBitArray>
 #include <QDate>
 #include <QDateTime>
+#include <QHash>
 #include <QJsonArray>
-#include <QTimeZone>
 
 using namespace KCalendarCore;
 
 namespace
 {
-// Graph dateTimeTimeZone -> QDateTime. Times are requested in UTC via the Prefer header,
-// so the string is UTC; all-day events carry a date at midnight.
-QDateTime parseGraphDateTime(const QJsonObject &dtz, bool allDay)
+const QString kGraphDateTimeFormat = QStringLiteral("yyyy-MM-ddTHH:mm:ss.0000000");
+
+// Windows name of an IANA zone. Ids that are older than CLDR's table ("Europe/Kiev",
+// "US/Eastern", "Asia/Calcutta") have none: take the name of the zone they are an
+// alias of, else of a zone with the same rules for the next years.
+[[nodiscard]] QByteArray windowsIdFor(const QTimeZone &zone)
 {
-    const QString raw = dtz.value(QLatin1String("dateTime")).toString();
-    if (raw.isEmpty()) {
-        return {};
+    static QHash<QByteArray, QByteArray> cache;
+    const QByteArray id = zone.id();
+    const auto cached = cache.constFind(id);
+    if (cached != cache.constEnd()) {
+        return cached.value();
     }
-    // Graph uses 7 fractional digits; QDateTime::fromString(Qt::ISODateWithMs) wants <=3.
-    QString normalized = raw;
-    const int dot = normalized.indexOf(QLatin1Char('.'));
-    if (dot >= 0) {
-        normalized = normalized.left(dot);
+    QByteArray windowsId = QTimeZone::ianaIdToWindowsId(id);
+    if (windowsId.isEmpty()) {
+        const QList<QByteArray> all = QTimeZone::availableTimeZoneIds();
+        for (const QByteArray &candidate : all) {
+            const QByteArray candidateWindowsId = QTimeZone::ianaIdToWindowsId(candidate);
+            if (!candidateWindowsId.isEmpty() && candidate != id && QTimeZone(candidate).hasAlternativeName(id)) {
+                windowsId = candidateWindowsId;
+                break;
+            }
+        }
     }
-    QDateTime dt = QDateTime::fromString(normalized, QStringLiteral("yyyy-MM-ddTHH:mm:ss"));
-    dt.setTimeZone(QTimeZone::utc());
-    if (allDay) {
-        // Take the date verbatim (converting the UTC midnight to local time would
-        // shift the day for zones west of UTC).
-        return QDateTime(dt.date(), QTime(0, 0));
+    if (windowsId.isEmpty()) {
+        const QDateTime now = QDateTime::currentDateTimeUtc();
+        const auto rules = [&now](const QTimeZone &z) {
+            QList<std::pair<qint64, int>> list;
+            const auto transitions = z.transitions(now, now.addYears(3));
+            list.reserve(transitions.size());
+            for (const auto &t : transitions) {
+                list.append({t.atUtc.toSecsSinceEpoch(), t.offsetFromUtc});
+            }
+            return list;
+        };
+        const auto own = rules(zone);
+        const QList<QByteArray> candidates = QTimeZone::availableTimeZoneIds(zone.standardTimeOffset(now));
+        for (const QByteArray &candidate : candidates) {
+            const QByteArray candidateWindowsId = QTimeZone::ianaIdToWindowsId(candidate);
+            const QTimeZone candidateZone(candidate);
+            if (!candidateWindowsId.isEmpty() && candidateZone.offsetFromUtc(now) == zone.offsetFromUtc(now) && rules(candidateZone) == own) {
+                windowsId = candidateWindowsId;
+                break;
+            }
+        }
     }
-    return dt;
+    cache.insert(id, windowsId);
+    return windowsId;
 }
 
-QJsonObject utcDateTime(const QDateTime &dt, bool allDay)
+// Zone name Graph accepts for a zone: "UTC" or a Windows name, which every Exchange
+// version understands. Empty if the zone has no Windows equivalent.
+[[nodiscard]] QString timeZoneToGraph(const QTimeZone &zone)
+{
+    if (zone.timeSpec() == Qt::UTC || zone.id() == "UTC") {
+        return QStringLiteral("UTC");
+    }
+    return QString::fromLatin1(windowsIdFor(zone));
+}
+
+// The zone a timed incidence is written in: its own when Graph has a name for it (so
+// a series keeps its wall-clock time across daylight-saving changes), else UTC.
+[[nodiscard]] QTimeZone writableZone(const QDateTime &dt)
+{
+    QTimeZone zone = dt.timeRepresentation();
+    if (zone.timeSpec() == Qt::LocalTime) {
+        zone = QTimeZone::systemTimeZone();
+    }
+    if (zone.timeSpec() == Qt::TimeZone && !timeZoneToGraph(zone).isEmpty()) {
+        return zone;
+    }
+    return QTimeZone::utc();
+}
+
+// All-day events carry a bare date: midnight, written as UTC like Outlook does.
+[[nodiscard]] QJsonObject toAllDayDateTime(const QDate &date)
 {
     QJsonObject o;
-    if (allDay) {
-        // Take the date verbatim: converting a local midnight to UTC would shift the
-        // day for zones east of UTC.
-        o.insert(QStringLiteral("dateTime"), QString(dt.date().toString(Qt::ISODate) + QLatin1String("T00:00:00.0000000")));
-    } else {
-        o.insert(QStringLiteral("dateTime"), dt.toUTC().toString(QStringLiteral("yyyy-MM-ddTHH:mm:ss.0000000")));
-    }
+    o.insert(QStringLiteral("dateTime"), QString(date.toString(Qt::ISODate) + QLatin1String("T00:00:00.0000000")));
     o.insert(QStringLiteral("timeZone"), QStringLiteral("UTC"));
     return o;
+}
+
+// The zone a timed event lives in. Graph returns UTC instants; a series is expanded in
+// its recurrenceTimeZone, a single event belongs to the zone it was created in.
+[[nodiscard]] QTimeZone eventZone(const QJsonObject &json, const QDateTime &instant)
+{
+    const QJsonObject recurrence = json.value(QLatin1String("recurrence")).toObject();
+    const bool recurs = !recurrence.isEmpty();
+    if (recurs) {
+        const QTimeZone zone =
+            GraphEventHandler::timeZoneFromGraph(recurrence.value(QLatin1String("range")).toObject().value(QLatin1String("recurrenceTimeZone")).toString());
+        if (zone.isValid()) {
+            return zone;
+        }
+    }
+    const QTimeZone zone = GraphEventHandler::timeZoneFromGraph(json.value(QLatin1String("originalStartTimeZone")).toString());
+    if (zone.isValid()) {
+        return zone;
+    }
+    // Custom zones ("tzone://Microsoft/Custom") have no id. A series anchored to UTC
+    // would drift at daylight-saving changes, so the local zone is the better guess.
+    return recurs ? QTimeZone::systemTimeZone() : instant.timeRepresentation();
 }
 
 } // namespace
 
 namespace GraphEventHandler
 {
+QTimeZone timeZoneFromGraph(const QString &name)
+{
+    if (name.isEmpty()) {
+        return {};
+    }
+    if (name == QLatin1String("UTC") || name == QLatin1String("tzone://Microsoft/Utc")) {
+        return QTimeZone::utc();
+    }
+    // Graph mixes IANA ids ("Europe/Berlin") and Windows names ("W. Europe Standard
+    // Time"), even within one event; QTimeZone only knows the former directly.
+    const QByteArray id = name.toUtf8();
+    if (QTimeZone::isTimeZoneIdAvailable(id)) {
+        return QTimeZone(id);
+    }
+    const QByteArray iana = QTimeZone::windowsIdToDefaultIanaId(id);
+    if (!iana.isEmpty()) {
+        return QTimeZone(iana);
+    }
+    return {};
+}
+
+QDateTime parseDateTimeTimeZone(const QJsonObject &dtz)
+{
+    QString raw = dtz.value(QLatin1String("dateTime")).toString();
+    if (raw.isEmpty()) {
+        return {};
+    }
+    // Graph uses 7 fractional digits; QDateTime::fromString(Qt::ISODateWithMs) wants <=3.
+    const int dot = raw.indexOf(QLatin1Char('.'));
+    if (dot >= 0) {
+        raw = raw.left(dot);
+    }
+    QDateTime dt = QDateTime::fromString(raw, QStringLiteral("yyyy-MM-ddTHH:mm:ss"));
+    if (!dt.isValid()) {
+        return {};
+    }
+    // The timestamp is the wall-clock time in the named zone.
+    const QString tz = dtz.value(QLatin1String("timeZone")).toString();
+    QTimeZone zone = tz.isEmpty() ? QTimeZone::utc() : timeZoneFromGraph(tz);
+    if (!zone.isValid()) {
+        qCWarning(GRAPH_LOG) << "unknown time zone" << tz << "- reading" << raw << "as UTC";
+        zone = QTimeZone::utc();
+    }
+    dt.setTimeZone(zone);
+    return dt;
+}
+
+QJsonObject toDateTimeTimeZone(const QDateTime &dt)
+{
+    const QTimeZone zone = writableZone(dt);
+    QJsonObject o;
+    o.insert(QStringLiteral("dateTime"), dt.toTimeZone(zone).toString(kGraphDateTimeFormat));
+    o.insert(QStringLiteral("timeZone"), timeZoneToGraph(zone));
+    return o;
+}
+
 void applyRecurrence(const QJsonObject &recurrence, const Incidence::Ptr &incidence)
 {
     const QJsonObject pattern = recurrence.value(QLatin1String("pattern")).toObject();
@@ -119,7 +242,11 @@ QJsonObject recurrenceToJson(const Incidence::Ptr &incidence)
         return {};
     }
     const Recurrence *r = incidence->recurrence();
-    const QDate startDate = incidence->dtStart().date();
+    // Dates of the range are in the recurrence's zone, the one the start is written in.
+    const bool allDay = r->allDay();
+    const QDateTime anchor = incidence->dateTime(Incidence::RoleRecurrenceStart);
+    const QTimeZone zone = allDay ? QTimeZone::utc() : writableZone(anchor);
+    const QDate startDate = allDay ? anchor.date() : anchor.toTimeZone(zone).date();
 
     QJsonObject pattern;
     pattern.insert(QStringLiteral("interval"), qMax(1, static_cast<int>(r->frequency())));
@@ -162,14 +289,15 @@ QJsonObject recurrenceToJson(const Incidence::Ptr &incidence)
     // Graph requires range.type and range.startDate.
     QJsonObject rangeObj;
     rangeObj.insert(QStringLiteral("startDate"), startDate.toString(Qt::ISODate));
-    rangeObj.insert(QStringLiteral("recurrenceTimeZone"), QStringLiteral("UTC"));
+    rangeObj.insert(QStringLiteral("recurrenceTimeZone"), timeZoneToGraph(zone));
     const int duration = r->duration();
     if (duration > 0) {
         rangeObj.insert(QStringLiteral("type"), QStringLiteral("numbered"));
         rangeObj.insert(QStringLiteral("numberOfOccurrences"), duration);
-    } else if (duration == 0 && r->endDate().isValid()) {
+    } else if (duration == 0 && r->endDateTime().isValid()) {
+        const QDate endDate = allDay ? r->endDate() : r->endDateTime().toTimeZone(zone).date();
         rangeObj.insert(QStringLiteral("type"), QStringLiteral("endDate"));
-        rangeObj.insert(QStringLiteral("endDate"), r->endDate().toString(Qt::ISODate));
+        rangeObj.insert(QStringLiteral("endDate"), endDate.toString(Qt::ISODate));
     } else {
         rangeObj.insert(QStringLiteral("type"), QStringLiteral("noEnd"));
     }
@@ -179,10 +307,7 @@ QJsonObject recurrenceToJson(const Incidence::Ptr &incidence)
     recurrence.insert(QStringLiteral("range"), rangeObj);
     return recurrence;
 }
-} // namespace
 
-namespace GraphEventHandler
-{
 QString mimeType()
 {
     return QStringLiteral("application/x-vnd.akonadi.calendar.event");
@@ -207,13 +332,34 @@ KCalendarCore::Event::Ptr toEvent(const QJsonObject &json)
 
     const bool allDay = json.value(QLatin1String("isAllDay")).toBool();
     event->setAllDay(allDay);
-    event->setDtStart(parseGraphDateTime(json.value(QLatin1String("start")).toObject(), allDay));
-    QDateTime end = parseGraphDateTime(json.value(QLatin1String("end")).toObject(), allDay);
-    if (allDay && end.isValid()) {
-        // Graph's all-day end is exclusive (midnight of the next day); KCalendarCore
-        // expects the inclusive last day — otherwise every all-day event shows two days.
-        end = end.addDays(-1);
+    QDateTime start = parseDateTimeTimeZone(json.value(QLatin1String("start")).toObject());
+    QDateTime end = parseDateTimeTimeZone(json.value(QLatin1String("end")).toObject());
+    if (allDay) {
+        // Graph sends all-day boundaries as midnight in their own zone; take the dates
+        // verbatim (converting them would shift the day on one side of UTC).
+        if (start.isValid()) {
+            start = QDateTime(start.date(), QTime(0, 0));
+        }
+        if (end.isValid()) {
+            // Graph's all-day end is exclusive (midnight of the next day); KCalendarCore
+            // expects the inclusive last day — otherwise every all-day event shows two days.
+            end = QDateTime(end.date().addDays(-1), QTime(0, 0));
+        }
+    } else if (start.isValid()) {
+        const QTimeZone startZone = eventZone(json, start);
+        start = start.toTimeZone(startZone);
+        // A series keeps one zone for both ends; a single event may end elsewhere
+        // (a flight), so its end follows originalEndTimeZone when Graph names one.
+        QTimeZone endZone = startZone;
+        if (json.value(QLatin1String("recurrence")).toObject().isEmpty()) {
+            const QTimeZone original = timeZoneFromGraph(json.value(QLatin1String("originalEndTimeZone")).toString());
+            if (original.isValid()) {
+                endZone = original;
+            }
+        }
+        end = end.toTimeZone(endZone);
     }
+    event->setDtStart(start);
     event->setDtEnd(end);
 
     event->setLocation(json.value(QLatin1String("location")).toObject().value(QLatin1String("displayName")).toString());
@@ -280,9 +426,14 @@ QJsonObject toJson(const KCalendarCore::Event::Ptr &event)
 
     const bool allDay = event->allDay();
     json.insert(QStringLiteral("isAllDay"), allDay);
-    json.insert(QStringLiteral("start"), utcDateTime(event->dtStart(), allDay));
-    // Mirror the inclusive/exclusive conversion from toEvent().
-    json.insert(QStringLiteral("end"), utcDateTime(allDay ? event->dtEnd().addDays(1) : event->dtEnd(), allDay));
+    if (allDay) {
+        json.insert(QStringLiteral("start"), toAllDayDateTime(event->dtStart().date()));
+        // Mirror the inclusive/exclusive conversion from toEvent().
+        json.insert(QStringLiteral("end"), toAllDayDateTime(event->dtEnd().date().addDays(1)));
+    } else {
+        json.insert(QStringLiteral("start"), toDateTimeTimeZone(event->dtStart()));
+        json.insert(QStringLiteral("end"), toDateTimeTimeZone(event->dtEnd()));
+    }
 
     if (!event->location().isEmpty()) {
         QJsonObject loc;

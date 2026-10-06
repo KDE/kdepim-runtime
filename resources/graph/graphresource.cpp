@@ -696,9 +696,6 @@ bool GraphResource::retrieveItems(const Akonadi::Item::List &items, [[maybe_unus
                 } else {
                     req->setPath(QStringLiteral("/me/contacts/%1").arg(item.remoteId()));
                 }
-                if (isEvent) {
-                    req->addHeader("Prefer", "outlook.timezone=\"UTC\"");
-                }
                 connect(req, &KJob::result, this, [this, item, req, isEvent, isTodo, pending, remaining](KJob *j) {
                     if (!j->error()) {
                         Item filled(item);
