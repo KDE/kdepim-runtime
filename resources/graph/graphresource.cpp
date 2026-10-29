@@ -585,6 +585,11 @@ void GraphResource::fetchItemsJobFinished(KJob *job)
     qCDebug(GRAPH_LOG) << "mail delta" << fj->collection().name() << "changed:" << fj->changedItems().size() << "removed:" << fj->removedItems().size()
                        << "deltaLink:" << (fj->deltaLink().isEmpty() ? "none" : "present");
     // Delta returns light stubs (id/flags); payload is fetched on demand below.
+    if (fj->isFullListing()) {
+        // Also drops what an incomplete earlier sync left behind locally.
+        syncItemsFull(fj->collection(), fj->changedItems(), fj->deltaLink());
+        return;
+    }
     deliverItemsIncremental(fj->collection(), fj->changedItems(), fj->removedItems(), fj->deltaLink());
 }
 
@@ -637,13 +642,23 @@ void GraphResource::deliverItemsIncremental(const Collection &collection, const 
 
 void GraphResource::syncItemsIncremental(const Collection &collection, const Item::List &changed, const Item::List &removed, const QString &deltaLink)
 {
-    // Run the ItemSync ourselves instead of via itemsRetrievedIncremental() so the
+    // Connect before feeding: an empty delta finishes inside setIncrementalSyncItems().
+    createItemSync(collection, deltaLink)->setIncrementalSyncItems(changed, removed);
+}
+
+void GraphResource::syncItemsFull(const Collection &collection, const Item::List &items, const QString &deltaLink)
+{
+    createItemSync(collection, deltaLink)->setFullSyncItems(items);
+}
+
+ItemSync *GraphResource::createItemSync(const Collection &collection, const QString &deltaLink)
+{
+    // Run the ItemSync ourselves instead of via itemsRetrieved[Incremental]() so the
     // deltaLink is persisted only after the local commit succeeded. Saving it upfront
     // (as ResourceBase's flow forces) silently loses the whole batch when the commit
     // fails: the next delta starts after the never-applied changes.
     auto sync = new ItemSync(collection, {}, this);
     sync->setTransactionMode(ItemSync::SingleTransaction);
-    // Connect before feeding: an empty delta finishes inside setIncrementalSyncItems().
     connect(sync, &ItemSync::result, this, [this, collection, deltaLink](KJob *job) {
         if (job->error()) {
             cancelTask(job->errorText());
@@ -652,7 +667,7 @@ void GraphResource::syncItemsIncremental(const Collection &collection, const Ite
         saveCollectionDeltaLink(collection, deltaLink);
         itemsRetrievalDone();
     });
-    sync->setIncrementalSyncItems(changed, removed);
+    return sync;
 }
 
 bool GraphResource::retrieveItems(const Akonadi::Item::List &items, [[maybe_unused]] const QSet<QByteArray> &parts)
