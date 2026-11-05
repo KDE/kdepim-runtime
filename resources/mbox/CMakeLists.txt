@@ -1,4 +1,3 @@
-
 set(mboxresource_common_SRCS
     deleteditemsattribute.cpp
     deleteditemsattribute.h
@@ -16,15 +15,18 @@ set(mboxresource_SRCS
 
 # mboxresource.cpp needs UI files generated for another target. We must be sure the files
 # were created before building the akonadi_mbox_resource target.
-add_custom_target(generated_headers
+add_custom_target(
+    generated_headers
     DEPENDS
-    ${CMAKE_CURRENT_BINARY_DIR}/ui_compactpage.h
-    ${CMAKE_CURRENT_BINARY_DIR}/ui_lockfilepage.h
+        ${CMAKE_CURRENT_BINARY_DIR}/ui_compactpage.h
+        ${CMAKE_CURRENT_BINARY_DIR}/ui_lockfilepage.h
 )
 set_source_files_properties(
     ${CMAKE_CURRENT_BINARY_DIR}/ui_compactpage.h
     ${CMAKE_CURRENT_BINARY_DIR}/ui_lockfilepage.h
-    PROPERTIES GENERATED TRUE
+    PROPERTIES
+        GENERATED
+            TRUE
 )
 
 ecm_qt_declare_logging_category(mboxresource_SRCS HEADER mboxresource_debug.h IDENTIFIER MBOXRESOURCE_LOG CATEGORY_NAME org.kde.pim.mboxresource
@@ -32,7 +34,6 @@ ecm_qt_declare_logging_category(mboxresource_SRCS HEADER mboxresource_debug.h ID
     OLD_CATEGORY_NAMES log_mboxresource
     EXPORT KDEPIMRUNTIME
 )
-
 
 install(FILES mboxresource.desktop DESTINATION "${KDE_INSTALL_DATAROOTDIR}/akonadi/agents")
 
@@ -43,7 +44,12 @@ qt_add_dbus_adaptor(mboxresource_SRCS
 
 add_executable(akonadi_mbox_resource ${mboxresource_SRCS})
 if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
-    set_target_properties(akonadi_mbox_resource PROPERTIES UNITY_BUILD ON)
+    set_target_properties(
+        akonadi_mbox_resource
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
 endif()
 add_dependencies(akonadi_mbox_resource generated_headers)
 
@@ -55,7 +61,8 @@ if(APPLE)
     )
 endif()
 
-target_link_libraries(akonadi_mbox_resource
+target_link_libraries(
+    akonadi_mbox_resource
     KF6::I18n
     KPim6::Mbox
     KPim6::AkonadiCore
@@ -66,7 +73,11 @@ target_link_libraries(akonadi_mbox_resource
     akonadi-singlefileresource
 )
 
-install(TARGETS akonadi_mbox_resource ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+install(
+    TARGETS
+        akonadi_mbox_resource
+        ${KDE_INSTALL_TARGETS_DEFAULT_ARGS}
+)
 if(BUILD_TESTING)
     add_subdirectory(autotests)
 endif()
@@ -76,13 +87,15 @@ kcoreaddons_add_plugin(mboxconfig
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
 
-target_sources(mboxconfig PRIVATE
-    mboxconfig.cpp
-    lockmethodpage.cpp
-    compactpage.cpp
-    lockmethodpage.h
-    compactpage.h
-    ${mboxresource_common_SRCS}
+target_sources(
+    mboxconfig
+    PRIVATE
+        mboxconfig.cpp
+        lockmethodpage.cpp
+        compactpage.cpp
+        lockmethodpage.h
+        compactpage.h
+        ${mboxresource_common_SRCS}
 )
 
 ki18n_wrap_ui(mboxconfig
@@ -90,7 +103,8 @@ ki18n_wrap_ui(mboxconfig
     lockfilepage.ui
 )
 
-target_link_libraries(mboxconfig
+target_link_libraries(
+    mboxconfig
     KPim6::AkonadiCore
     KF6::ConfigWidgets
     KF6::KIOWidgets
@@ -99,8 +113,16 @@ target_link_libraries(mboxconfig
     akonadi-singlefileresource-widget
 )
 if(HAVE_ACTIVITY_SUPPORT)
-    target_link_libraries(mboxconfig
-        KPim6::PimCommonActivities
-    )
+    target_link_libraries(mboxconfig KPim6::PimCommonActivities)
 endif()
 
+include(../shared/singlefileresource/SingleFileResourceConfigQuick.cmake)
+add_singlefileresource_config_quick(mboxconfigquick
+    URI org.kde.akonadi.mboxconfig
+    SOURCES
+        mboxconfigquick.cpp
+        mboxconfigquick.h
+        ${mboxresource_common_SRCS}
+    QML_FILES MBoxConfigurationPage.qml
+    LINK_LIBRARIES KPim6::Mbox
+)
