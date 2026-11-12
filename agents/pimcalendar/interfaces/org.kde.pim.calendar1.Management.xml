@@ -1,0 +1,53 @@
+<!--
+SPDX-FileCopyrightText: 2026 Noham Devillers <noham.devillers@enioka.com>
+SPDX-License-Identifier: LGPL-2.0-or-later
+-->
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+        "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<node>
+    <!--
+    Management interface for pim calendars
+    Allows to retrieve the list of dav Servers and Calendars, and notifies about the changes in the server list
+    -->
+    <interface name="org.kde.pim.calendar1.Management">
+        <!-- Returns the list of dav Servers
+        Return a list of dictionaries, each dictionary contains the keys :
+        "id" : the unique identifier of the server
+        "path" : the dbus path of the server
+        -->
+        <method name="getServers">
+            <arg name="servers" type="aa{sv}" direction="out"/>
+            <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QList&lt;QVariantMap&gt;"/>
+        </method>
+        <!-- Returns the complete list of calendars
+        Return a list of calendars items, each calendar containing :
+        s : the unique identifier of the calendar
+        a{sv} : a dictionary containing the calendar properties :
+            "id" : the unique identifier of the calendar
+            "path" : the dbus path of the calendar
+            "name" : optional, the display name of the calendar
+            "color" : optional, the color of the calendar in the HexArgb format
+        -->
+        <method name="getCalendars">
+            <arg name="calendars" type="a(sa{sv})" direction="out"/>
+            <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="PimCalendarItemList"/>
+        </method>
+        <!-- Signals when a dav server is created
+        The signal contains the information of the created server, with :
+        s : the unique identifier of the server
+        a{sv} : a dictionary containing the server properties :
+            "id" : the unique identifier of the server
+            "path" : the dbus path of the server
+        -->
+        <signal name="serverCreated">
+            <arg name="server" type="(sa{sv})" direction="out"/>
+            <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="PimCalendarItem"/>
+        </signal>
+        <!-- Signals when a dav server is deleted
+        The signal contains the unique identifier of the deleted server
+        -->
+        <signal name="serverDeleted">
+            <arg name="serverId" type="s" direction="out"/>
+        </signal>
+    </interface>
+</node>

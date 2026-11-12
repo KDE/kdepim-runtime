@@ -1,0 +1,64 @@
+<!--
+SPDX-FileCopyrightText: 2026 Noham Devillers <noham.devillers@enioka.com>
+SPDX-License-Identifier: LGPL-2.0-or-later
+-->
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+        "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<node>
+    <!--
+    Individual calendar interface for pim calendars.
+    Allows to retrieve the calendar properties and the list of events in the calendar, as well as a particular event, or events in a given time range.
+    Notifies about the changes in the events list.
+    All events are returned as a string in the ICAL format. An event and its exceptions are returned as different ICAL strings.
+    -->
+    <interface name="org.kde.pim.calendar1.Calendar">
+        <!-- The unique identifier of the calendar -->
+        <property name="id" type="s" access="read"/>
+        <!-- "name" : optional property, the display name of the calendar -->
+        <property name="name" type="s" access="read"/>
+        <!-- "color" : optional property, the color of the calendar in the HexArgb format -->
+        <property name="color" type="s" access="read"/>
+        <!-- Returns the event with the given ICAL uid
+        in argument "itemId" : the uid of the event
+        out argument "events" : the event and its exceptions in the ICAL format (one ICAL string per event / exception)
+        -->
+        <method name="getEvent">
+            <arg name="itemId" type="s" direction="in"/>
+            <arg name="events" type="as" direction="out"/>
+        </method>
+        <!-- Returns the complete list of events in the calendar
+        All events are returned as a string in the ICAL format. An event and its exceptions are returned as different ICAL strings.
+        -->
+        <method name="getEvents">
+            <arg name="events" type="as" direction="out"/>
+        </method>
+        <!-- Returns the list of events in the calendar in the given time range
+        in argument "startTime" : the start time of the range
+        in argument "endTime" : the end time of the range
+        All events are returned as a string in the ICAL format. An event and its exceptions are returned as different ICAL strings.
+        -->
+        <method name="getEventsRange">
+            <arg name="startTime" type="t" direction="in"/>
+            <arg name="endTime" type="t" direction="in"/>
+            <arg name="events" type="as" direction="out"/>
+        </method>
+        <!-- Notifies when an event is added to the calendar
+        The signal contains the added event in the ICAL format
+        -->
+        <signal name="eventAdded">
+            <arg name="icalEvent" type="s" direction="out"/>
+        </signal>
+        <!-- Notifies when an event is deleted in the calendar
+        The signal contains the deleted event in the ICAL format
+        -->
+        <signal name="eventDeleted">
+            <arg name="icalEvent" type="s" direction="out"/>
+        </signal>
+        <!-- Notifies when an existing event is modified in the calendar
+        The signal contains the modified event in the ICAL format
+        -->
+        <signal name="eventChanged">
+            <arg name="icalEvent" type="s" direction="out"/>
+        </signal>
+    </interface>
+</node>

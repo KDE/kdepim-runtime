@@ -1,13 +1,15 @@
 /*
- * SPDX-FileCopyrightText: 2026 Noham Devillers <noham.devillers@enioka.com>
- *
- * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
- *
- */
+    SPDX-FileCopyrightText: 2026 Noham Devillers <noham.devillers@enioka.com>
+
+    SPDX-License-Identifier: LGPL-2.0-or-later
+*/
 
 #pragma once
 
+#include "interfaces/pimcalendar_types.h"
+
 #include <Akonadi/AgentBase>
+#include <QMap>
 
 namespace Akonadi
 {
@@ -17,5 +19,19 @@ class PimCalendarAgent : public AgentBase
 public:
     explicit PimCalendarAgent(const QString &id);
     ~PimCalendarAgent() override;
+
+    [[nodiscard]] QList<QVariantMap> getServers() const;
+    [[nodiscard]] PimCalendarItemList getCalendars() const;
+
+Q_SIGNALS:
+    /**
+     * Emitted when a new server is created
+     */
+    void serverCreated(PimCalendarItem server);
+
+    /**
+     * Emitted when a server is deleted
+     */
+    void serverDeleted(const QString &serverId);
 };
 }

@@ -1,0 +1,63 @@
+<!--
+SPDX-FileCopyrightText: 2026 Noham Devillers <noham.devillers@enioka.com>
+SPDX-License-Identifier: LGPL-2.0-or-later
+-->
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+        "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<node>
+    <!--
+    Individual dav server interface for pim calendars
+    Allows to retrieve the server properties and the list of calendars of the server
+    Notifies about the changes in the calendar list
+    -->
+    <interface name="org.kde.pim.calendar1.Server">
+        <!-- The unique identifier of the server -->
+        <property name="id" type="s" access="read"/>
+        <!-- Returns the list of calendars of the server
+        Return a list of dictionaries, each dictionary contains the keys :
+            "id" : the unique identifier of the calendar
+            "path" : the dbus path of the calendar
+            "name" : optional, the display name of the calendar
+            "color" : optional, the color of the calendar in the HexArgb format
+        -->
+        <method name="getCalendars">
+            <arg name="calendars" type="aa{sv}" direction="out"/>
+            <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QList&lt;QVariantMap&gt;"/>
+        </method>
+        <!-- Notifies about the creation of a new calendar
+        The signal contains a calendar item with the information of the created calendar :
+            s : the unique identifier of the calendar
+            a{sv} : a dictionary containing the calendar properties :
+                "id" : the unique identifier of the calendar
+                "path" : the dbus path of the calendar
+                "name" : optional, the display name of the calendar
+                "color" : optional, the color of the calendar in the HexArgb format
+        -->
+        <signal name="calendarCreated">
+            <arg name="calendar" type="(sa{sv})" direction="out"/>
+            <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="PimCalendarItem"/>
+        </signal>
+        <!-- Notifies about the modification of an existing calendar
+        The signal contains a calendar item with the information of the modified calendar :
+            s : the unique identifier of the calendar
+            a{sv} : a dictionary containing the calendar properties :
+                "id" : the unique identifier of the calendar
+                "path" : the dbus path of the calendar
+                "name" : optional, the display name of the calendar
+                "color" : optional, the color of the calendar in the HexArgb format
+        -->
+        <signal name="calendarChanged">
+            <arg name="calendar" type="(sa{sv})" direction="out"/>
+            <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="PimCalendarItem"/>
+        </signal>
+        <!-- Notifies about the deletion of an existing calendar
+        The signal contains :
+            s serverId : the unique identifier of the server
+            s calendarId : the unique identifier of the calendar
+        -->
+        <signal name="calendarDeleted">
+            <arg name="serverId" type="s" direction="out"/>
+            <arg name="calendarId" type="s" direction="out"/>
+        </signal>
+    </interface>
+</node>
