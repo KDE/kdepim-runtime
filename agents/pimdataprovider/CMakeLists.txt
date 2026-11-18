@@ -51,6 +51,7 @@ target_link_libraries(
     KPim6::AkonadiAgentBase
     KPim6::AkonadiCore
     KF6::CalendarCore
+    KF6::ConfigCore
     Qt6::DBus
 )
 
