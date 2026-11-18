@@ -60,7 +60,7 @@ PimDataProviderAgent::PimDataProviderAgent(const QString &id)
     for (const AgentInstance &instance : instances) {
         if (supportsEvents(instance)) {
             const QString serverUrl = extractDavUrl(instance);
-            mServers.insert(serverUrl, std::make_shared<PimDataProviderServer>(serverUrl));
+            mServers.insert(serverUrl, std::make_shared<PimDataProviderServer>(serverUrl, instance.identifier()));
         }
     }
     QDBusConnection::sessionBus().registerObject(QStringLiteral("/org/pim/dataprovider/Calendar/Management"), this, QDBusConnection::ExportAdaptors);
@@ -106,7 +106,7 @@ void PimDataProviderAgent::slotServerAdded(const AgentInstance &instance)
     if (mServers.contains(serverId)) {
         return;
     }
-    mServers.insert(serverId, std::make_shared<PimDataProviderServer>(serverId));
+    mServers.insert(serverId, std::make_shared<PimDataProviderServer>(serverId, instance.identifier()));
 
     const QString path = QStringLiteral("/org/pim/dataprovider/Calendar/Servers/") + encodeForDBusPath(serverId);
     const QVariantMap serverMap = {
