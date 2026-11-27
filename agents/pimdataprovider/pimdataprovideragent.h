@@ -44,6 +44,8 @@ private:
     void slotServerAdded(const Akonadi::AgentInstance &instance);
     void slotServerRemoved(const Akonadi::AgentInstance &instance);
 
+    void slotServerFinishedLoading(bool loadSucceeded, const QString &serverId);
+
     void slotCalendarAdded(const Akonadi::Collection &collection);
     void slotCalendarUpdated(const Akonadi::Collection &collection);
     void slotCalendarRemoved(const Akonadi::Collection &collection);
@@ -52,6 +54,8 @@ private:
     void slotEventUpdated(const Item &item, const QSet<QByteArray> &partIdentifiers);
     void slotEventRemoved(const Item &item);
     void slotEventMoved(const Akonadi::Item &item, const Akonadi::Collection &collectionSource, const Akonadi::Collection &collectionDestination);
+
+    void insertServer(const AgentInstance &instance);
 
     Monitor *mMonitor = nullptr;
     QMap<QString, std::shared_ptr<PimDataProviderServer>> mServers;

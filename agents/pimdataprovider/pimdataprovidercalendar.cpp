@@ -177,13 +177,22 @@ void PimDataProviderCalendar::removeEvent(const Akonadi::Item &item)
 
 void PimDataProviderCalendar::slotInitialEventsFetched(KJob *job)
 {
+    const QString path = QStringLiteral("/org/pim/dataprovider/Calendar/Servers/") + encodeForDBusPath(mServerId) + QStringLiteral("/Calendar/")
+        + encodeForDBusPath(mCalendarId);
+    QVariantMap calendarMap;
+    calendarMap.insert(QStringLiteral("path"), path);
+    calendarMap.insert(QStringLiteral("id"), mCalendarId);
+    calendarMap.insert(QStringLiteral("name"), mName);
+    calendarMap.insert(QStringLiteral("color"), mColor);
     if (job->error()) {
         qCWarning(PIMDATAPROVIDER_LOG) << "Error fetching initial events: " << job->errorString();
+        Q_EMIT calendarFinishedLoading(false, calendarMap);
         return;
     }
     const auto fetchJob = qobject_cast<Akonadi::ItemFetchJob *>(job);
     if (!fetchJob) {
         qCWarning(PIMDATAPROVIDER_LOG()) << "Error fetching initial events : could not get the result of the ItemFetchJob";
+        Q_EMIT calendarFinishedLoading(false, calendarMap);
         return;
     }
     const Akonadi::Item::List items = fetchJob->items();
@@ -196,9 +205,8 @@ void PimDataProviderCalendar::slotInitialEventsFetched(KJob *job)
             mEventUIDs.insert(item.id(), {event->uid(), event->hasRecurrenceId() ? event->recurrenceId() : QDateTime()});
         }
     }
-    const QString path = QStringLiteral("/org/pim/dataprovider/Calendar/Servers/") + encodeForDBusPath(mServerId) + QStringLiteral("/Calendar/")
-        + encodeForDBusPath(mCalendarId);
     QDBusConnection::sessionBus().registerObject(path, this, QDBusConnection::ExportAdaptors);
+    Q_EMIT calendarFinishedLoading(true, calendarMap);
 }
 
 } // namespace Akonadi

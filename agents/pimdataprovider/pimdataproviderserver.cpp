@@ -88,20 +88,7 @@ void PimDataProviderServer::addCalendar(const Collection &collection)
     calendar->setName(name);
     calendar->setColor(color);
     mCalendars.insert(calendarId, calendar);
-
-    const QString path = QStringLiteral("/org/pim/dataprovider/Calendar/Servers/") + encodeForDBusPath(mServerId) + QStringLiteral("/Calendar/")
-        + encodeForDBusPath(calendar->id());
-    QVariantMap calendarMap;
-    calendarMap.insert(QStringLiteral("path"), path);
-    calendarMap.insert(QStringLiteral("id"), calendarId);
-    calendarMap.insert(QStringLiteral("name"), name);
-    calendarMap.insert(QStringLiteral("color"), color);
-
-    PimDataProviderItem item;
-    item.id = mServerId;
-    item.data = calendarMap;
-
-    Q_EMIT calendarCreated(item);
+    connect(calendar.get(), &PimDataProviderCalendar::calendarFinishedLoading, this, &PimDataProviderServer::slotCalendarFinishedLoading);
 }
 
 void PimDataProviderServer::updateCalendar(const Collection &collection)
@@ -182,11 +169,13 @@ void PimDataProviderServer::slotInitialCalendarsFetched(KJob *job)
 {
     if (job->error()) {
         qCWarning(PIMDATAPROVIDER_LOG()) << "Error fetching initial calendars: " << job->errorString();
+        Q_EMIT serverFinishedLoading(false, mServerId);
         return;
     }
     const auto fetchJob = qobject_cast<CollectionFetchJob *>(job);
     if (!fetchJob) {
         qCWarning(PIMDATAPROVIDER_LOG()) << "Error fetching initial calendars : could not get the result of the CollectionFetchJob";
+        Q_EMIT serverFinishedLoading(false, mServerId);
         return;
     }
     const Collection::List collections = fetchJob->collections();
@@ -208,10 +197,25 @@ void PimDataProviderServer::slotInitialCalendarsFetched(KJob *job)
             calendar->setName(name);
             calendar->setColor(color);
             mCalendars.insert(calendarId, calendar);
+            connect(calendar.get(), &PimDataProviderCalendar::calendarFinishedLoading, this, &PimDataProviderServer::slotCalendarFinishedLoading);
         }
     }
     const QString path = QStringLiteral("/org/pim/dataprovider/Calendar/Servers/") + encodeForDBusPath(mServerId);
     QDBusConnection::sessionBus().registerObject(path, this, QDBusConnection::ExportAdaptors);
+    Q_EMIT serverFinishedLoading(true, mServerId);
+}
+
+void PimDataProviderServer::slotCalendarFinishedLoading(bool loadSucceeded, const QVariantMap &calendarMap)
+{
+    if (!loadSucceeded) {
+        mCalendars.remove(calendarMap.value(QStringLiteral("id")).toString());
+        return;
+    }
+    PimDataProviderItem item;
+    item.id = mServerId;
+    item.data = calendarMap;
+
+    Q_EMIT calendarCreated(item);
 }
 
 } // namespace Akonadi

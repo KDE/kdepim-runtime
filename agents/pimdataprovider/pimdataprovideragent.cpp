@@ -71,9 +71,7 @@ PimDataProviderAgent::PimDataProviderAgent(const QString &id)
     const AgentInstance::List instances = AgentManager::self()->instances();
     for (const AgentInstance &instance : instances) {
         if (supportsEvents(instance)) {
-            const QString serverUrl = extractDavUrl(instance);
-            mServers.insert(instance.identifier(), std::make_shared<PimDataProviderServer>(serverUrl, instance.identifier()));
-            mMonitor->setResourceMonitored(instance.identifier().toLatin1());
+            insertServer(instance);
         }
     }
     QDBusConnection::sessionBus().registerObject(QStringLiteral("/org/pim/dataprovider/Calendar/Management"), this, QDBusConnection::ExportAdaptors);
@@ -118,10 +116,22 @@ void PimDataProviderAgent::slotServerAdded(const AgentInstance &instance)
     if (mServers.contains(instance.identifier())) {
         return;
     }
-    const QString serverId = extractDavUrl(instance);
-    mServers.insert(instance.identifier(), std::make_shared<PimDataProviderServer>(serverId, instance.identifier()));
-    mMonitor->setResourceMonitored(instance.identifier().toLatin1());
+    insertServer(instance);
+}
 
+void PimDataProviderAgent::slotServerRemoved(const AgentInstance &instance)
+{
+    if (auto server = mServers.take(instance.identifier())) {
+        Q_EMIT serverDeleted(extractDavUrl(instance));
+    }
+}
+
+void PimDataProviderAgent::slotServerFinishedLoading(bool loadSucceeded, const QString &serverId)
+{
+    if (!loadSucceeded) {
+        mServers.remove(serverId);
+        return;
+    }
     const QString path = QStringLiteral("/org/pim/dataprovider/Calendar/Servers/") + encodeForDBusPath(serverId);
     const QVariantMap serverMap = {
         {u"path"_s, path},
@@ -132,13 +142,6 @@ void PimDataProviderAgent::slotServerAdded(const AgentInstance &instance)
     item.id = serverId;
     item.data = serverMap;
     Q_EMIT serverCreated(item);
-}
-
-void PimDataProviderAgent::slotServerRemoved(const AgentInstance &instance)
-{
-    if (auto server = mServers.take(instance.identifier())) {
-        Q_EMIT serverDeleted(extractDavUrl(instance));
-    }
 }
 
 void PimDataProviderAgent::slotCalendarAdded(const Collection &collection)
@@ -199,6 +202,15 @@ void PimDataProviderAgent::slotEventMoved(const Akonadi::Item &item,
     if (auto const server = mServers.value(resourceId)) {
         server->moveEvent(item, collectionSource, collectionDestination);
     }
+}
+
+void PimDataProviderAgent::insertServer(const AgentInstance &instance)
+{
+    const QString serverId = extractDavUrl(instance);
+    auto server = std::make_shared<PimDataProviderServer>(serverId, instance.identifier());
+    mServers.insert(instance.identifier(), server);
+    connect(server.get(), &PimDataProviderServer::serverFinishedLoading, this, &PimDataProviderAgent::slotServerFinishedLoading);
+    mMonitor->setResourceMonitored(instance.identifier().toLatin1());
 }
 
 } // namespace Akonadi
