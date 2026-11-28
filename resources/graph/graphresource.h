@@ -169,7 +169,9 @@ private:
                      const Akonadi::Collection &destination);
 
     // Per-collection delta state (the @odata.deltaLink) is stored as a collection
-    // attribute, exactly like EwsSyncStateAttribute.
+    // attribute, exactly like EwsSyncStateAttribute, tagged with the version of the
+    // sync state it belongs to.
+    [[nodiscard]] static int syncStateVersion(const Akonadi::Collection &col);
     [[nodiscard]] static QString collectionDeltaLink(const Akonadi::Collection &col);
     void saveCollectionDeltaLink(Akonadi::Collection col, const QString &deltaLink);
 

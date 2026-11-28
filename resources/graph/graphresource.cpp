@@ -63,6 +63,10 @@ const SpecialFolder kSpecialFolders[] = {
     {"outbox", SpecialMailCollections::Outbox, "outbox", "mail-folder-outbox"},
 };
 constexpr int kMillisecondsPerMinute = 60 * 1000;
+// Version of the mail sync state. Raising it lists the mail folders afresh once.
+// 1: the stored deltaLinks no longer carry $top, which capped every delta round at
+// 200 messages.
+constexpr int kMailSyncStateVersion = 1;
 
 // Graph uses a different endpoint family per collection type; mail is the default.
 enum class CollectionKind {
@@ -1468,15 +1472,27 @@ void GraphResource::clearFolderSyncState()
 }
 
 // ----- delta-link (sync state) helpers -----
+int GraphResource::syncStateVersion(const Collection &col)
+{
+    return collectionKind(col) == CollectionKind::Mail ? kMailSyncStateVersion : 0;
+}
+
 QString GraphResource::collectionDeltaLink(const Collection &col)
 {
     const auto *attr = col.attribute<GraphSyncStateAttribute>();
-    return attr ? attr->deltaLink() : QString();
+    if (!attr) {
+        return {};
+    }
+    if (attr->version() < syncStateVersion(col)) {
+        qCDebug(GRAPH_LOG) << "listing" << col.name() << "afresh, its sync state is outdated";
+        return {};
+    }
+    return attr->deltaLink();
 }
 
 void GraphResource::saveCollectionDeltaLink(Collection col, const QString &deltaLink)
 {
-    col.addAttribute(new GraphSyncStateAttribute(deltaLink));
+    col.addAttribute(new GraphSyncStateAttribute(deltaLink, syncStateVersion(col)));
     auto job = new CollectionModifyJob(col, this);
     job->start();
 }
