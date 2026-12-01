@@ -418,3 +418,14 @@ std::optional<KDAV::Protocol> Utils::protocolFromCollection(const Akonadi::Colle
     }
     return std::nullopt;
 }
+
+QString Utils::itemDisplayName(const Akonadi::Item &item)
+{
+    if (item.hasPayload<IncidencePtr>()) {
+        return item.payload<IncidencePtr>()->summary();
+    }
+    if (item.hasPayload<KContacts::Addressee>()) {
+        return item.payload<KContacts::Addressee>().formattedName();
+    }
+    return {};
+}

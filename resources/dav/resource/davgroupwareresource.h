@@ -137,6 +137,11 @@ private:
 
     bool configurationIsValid();
     void retryAfterFailure(const QString &errorMessage);
+    /**
+     * Tells the user that the change failed in @p job.
+     * @p changeName names what the change is about (e.g. an event's summary), if known.
+     */
+    void notifyChangeFailure(const KDAV::DavJobBase *job, const QString &changeName);
     void listItemsForCollection(const KDAV::DavUrl &davUrl, const Akonadi::Collection &collection);
     void syncItemsForCollection(const KDAV::DavUrl &davUrl, const Akonadi::Collection &collection);
 
