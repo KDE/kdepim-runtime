@@ -20,7 +20,9 @@
 class DavState;
 class DavItemCache;
 class DavFreeBusyHandler;
+class KNotification;
 
+#include <QPointer>
 #include <QSet>
 
 class DavGroupwareResource : public Akonadi::ResourceWidgetBase,
@@ -137,6 +139,11 @@ private:
 
     bool configurationIsValid();
     void retryAfterFailure(const QString &errorMessage);
+    /**
+     * Tells the user that the change failed in @p job.
+     * @p changeName names what the change is about (e.g. an event's summary), if known.
+     */
+    void notifyChangeFailure(const KDAV::DavJobBase *job, const QString &changeName);
     void listItemsForCollection(const KDAV::DavUrl &davUrl, const Akonadi::Collection &collection);
     void syncItemsForCollection(const KDAV::DavUrl &davUrl, const Akonadi::Collection &collection);
 
@@ -171,6 +178,8 @@ private:
 
     Akonadi::Collection mDavCollectionRoot;
     QMap<QString, std::shared_ptr<DavItemCache>> mDavItemCache;
+    // Notifications still shown, by their first line
+    QHash<QString, QPointer<KNotification>> mFailureNotifications;
     // collections retrieved by retrieveCollections that have yet to get their items retrieved in retrieveItems
     QSet<QString> mRetrievedCollections;
     DavFreeBusyHandler *const mFreeBusyHandler;

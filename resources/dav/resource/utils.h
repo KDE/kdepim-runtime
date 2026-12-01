@@ -70,6 +70,12 @@ createDavItem(const Akonadi::Item &item, const Akonadi::Collection &collection, 
 bool parseDavData(const KDAV::DavItem &source, Akonadi::Item &target, Akonadi::Item::List &extraItems);
 
 /**
+ * Returns a name for @p item that the user recognizes (e.g. an event's summary),
+ * or an empty string if its payload has none.
+ */
+[[nodiscard]] QString itemDisplayName(const Akonadi::Item &item);
+
+/**
  * Converts given list of tags into iCal categories
  */
 [[nodiscard]] QStringList tagsToCategories(const Akonadi::Tag::List &tags);

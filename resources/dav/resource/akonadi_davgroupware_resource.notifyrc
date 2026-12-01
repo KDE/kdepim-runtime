@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 David Faure <faure@kde.org>
+# SPDX-License-Identifier: LGPL-2.0-or-later
+
+[Global]
+IconName=folder-remote
+Name=DAV Groupware
+Comment=Access your CalDAV and CardDAV calendars, contacts and tasks
+
+[Event/changeFailed]
+Name=Changes not sent
+Comment=Local changes could not be sent to the server
+Urgency=Normal
+Action=Popup
