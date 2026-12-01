@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-10 00:58+0000\n"
+"POT-Creation-Date: 2026-12-01 01:01+0000\n"
 "PO-Revision-Date: 2026-08-24 19:39\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -93,63 +93,63 @@ msgstr "无法连接到主 Microsoft 365 (Graph) 资源"
 msgid "Message to be sent has no MIME payload"
 msgstr "要发送的消息没有 MIME 有效负载"
 
-#: graphresource.cpp:167
+#: graphresource.cpp:171
 #, kde-format
 msgctxt "@info:status"
 msgid "Authenticating with Microsoft 365"
 msgstr "正在使用 Microsoft 365 进行身份验证"
 
-#: graphresource.cpp:181
+#: graphresource.cpp:185
 #, kde-format
 msgctxt "@info:status"
 msgid "Migrating item identifiers"
 msgstr "正在迁移项目标识符"
 
-#: graphresource.cpp:186
+#: graphresource.cpp:190
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to migrate item identifiers: %1"
 msgstr "迁移项目标识符失败：%1"
 
-#: graphresource.cpp:204
+#: graphresource.cpp:208
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "就绪"
 
-#: graphresource.cpp:222
+#: graphresource.cpp:226
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed: %1"
 msgstr "身份验证失败：%1"
 
-#: graphresource.cpp:294 graphresource.cpp:551
+#: graphresource.cpp:298 graphresource.cpp:555
 #, kde-format
 msgid "Waiting for the item identifier migration to finish"
 msgstr "正在等待项目标识符迁移完成"
 
-#: graphresource.cpp:380
+#: graphresource.cpp:384
 #, kde-format
 msgctxt "@item mail folder"
 msgid "Contacts"
 msgstr "联系人"
 
-#: graphresource.cpp:732 graphresource.cpp:759
+#: graphresource.cpp:751 graphresource.cpp:778
 #, kde-format
 msgid "The requested items no longer exist"
 msgstr "请求的项目不存在"
 
-#: graphresource.cpp:1031
+#: graphresource.cpp:1050
 #, kde-format
 msgid "Cannot move task %1: no payload"
 msgstr "无法移动任务 %1：没有有效负载"
 
-#: graphresource.cpp:1039
+#: graphresource.cpp:1058
 #, kde-format
 msgid "Cannot move event %1: no payload"
 msgstr "无法移动事件 %1：没有有效负载"
 
-#: graphresource.cpp:1154
+#: graphresource.cpp:1173
 #, kde-format
 msgid "Moving contacts between folders is not supported"
 msgstr "不支持在文件夹之间移动联系人"

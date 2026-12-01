@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-10 00:58+0000\n"
+"POT-Creation-Date: 2026-12-01 01:01+0000\n"
 "PO-Revision-Date: 2026-10-28 10:57+0100\n"
 "Last-Translator: Roman Paholík <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <opensuse-translation@opensuse.org>\n"
@@ -93,63 +93,63 @@ msgstr "Nie je možné pripojiť sa k hlavnému prostriedku Microsoft 365 (Graph
 msgid "Message to be sent has no MIME payload"
 msgstr "Správa na odoslanie nemá žiadny obsah MIME"
 
-#: graphresource.cpp:167
+#: graphresource.cpp:171
 #, kde-format
 msgctxt "@info:status"
 msgid "Authenticating with Microsoft 365"
 msgstr "Overuje sa v Microsoft 365"
 
-#: graphresource.cpp:181
+#: graphresource.cpp:185
 #, kde-format
 msgctxt "@info:status"
 msgid "Migrating item identifiers"
 msgstr "Migrujú sa identifikátory položiek"
 
-#: graphresource.cpp:186
+#: graphresource.cpp:190
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to migrate item identifiers: %1"
 msgstr "Migrácia identifikátorov položiek zlyhala: %1"
 
-#: graphresource.cpp:204
+#: graphresource.cpp:208
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "Pripravené"
 
-#: graphresource.cpp:222
+#: graphresource.cpp:226
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed: %1"
 msgstr "Overenie zlyhalo: %1"
 
-#: graphresource.cpp:294 graphresource.cpp:551
+#: graphresource.cpp:298 graphresource.cpp:555
 #, kde-format
 msgid "Waiting for the item identifier migration to finish"
 msgstr "Čaká sa na dokončenie migrácie identifikátorov položiek"
 
-#: graphresource.cpp:380
+#: graphresource.cpp:384
 #, kde-format
 msgctxt "@item mail folder"
 msgid "Contacts"
 msgstr "Kontakty"
 
-#: graphresource.cpp:732 graphresource.cpp:759
+#: graphresource.cpp:751 graphresource.cpp:778
 #, kde-format
 msgid "The requested items no longer exist"
 msgstr "Požadované položky už neexistujú"
 
-#: graphresource.cpp:1031
+#: graphresource.cpp:1050
 #, kde-format
 msgid "Cannot move task %1: no payload"
 msgstr "Úlohu %1 nie je možné presunúť: chýba obsah"
 
-#: graphresource.cpp:1039
+#: graphresource.cpp:1058
 #, kde-format
 msgid "Cannot move event %1: no payload"
 msgstr "Udalosť %1 nie je možné presunúť: chýba obsah"
 
-#: graphresource.cpp:1154
+#: graphresource.cpp:1173
 #, kde-format
 msgid "Moving contacts between folders is not supported"
 msgstr "Presúvanie kontaktov medzi priečinkami nie je podporované"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-10 00:58+0000\n"
+"POT-Creation-Date: 2026-12-01 01:01+0000\n"
 "PO-Revision-Date: 2026-10-07 04:09+0200\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -93,63 +93,63 @@ msgstr "Microsoft 365-ის (Graph) მთავარ რესურსთა
 msgid "Message to be sent has no MIME payload"
 msgstr "გასაგზავნ შეტყობინებას MIME სასარგებლო დატვირთვა არ აქვს"
 
-#: graphresource.cpp:167
+#: graphresource.cpp:171
 #, kde-format
 msgctxt "@info:status"
 msgid "Authenticating with Microsoft 365"
 msgstr "ავთენტიკაცია Microsoft 365-ზე"
 
-#: graphresource.cpp:181
+#: graphresource.cpp:185
 #, kde-format
 msgctxt "@info:status"
 msgid "Migrating item identifiers"
 msgstr "ელემენტის იდენტიფიკატორების მიგრაცია"
 
-#: graphresource.cpp:186
+#: graphresource.cpp:190
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to migrate item identifiers: %1"
 msgstr "ელემენტის იდენტიფიკატორების მიგრაცია ჩავარდა: %1"
 
-#: graphresource.cpp:204
+#: graphresource.cpp:208
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "მზადაა"
 
-#: graphresource.cpp:222
+#: graphresource.cpp:226
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed: %1"
 msgstr "ავთენტიკაცია ჩავარდა: %1"
 
-#: graphresource.cpp:294 graphresource.cpp:551
+#: graphresource.cpp:298 graphresource.cpp:555
 #, kde-format
 msgid "Waiting for the item identifier migration to finish"
 msgstr "ელემენტის იდენტიფიკაციის მიგრაციის დასასრულის მოლოდინი"
 
-#: graphresource.cpp:380
+#: graphresource.cpp:384
 #, kde-format
 msgctxt "@item mail folder"
 msgid "Contacts"
 msgstr "კონტაქტები"
 
-#: graphresource.cpp:732 graphresource.cpp:759
+#: graphresource.cpp:751 graphresource.cpp:778
 #, kde-format
 msgid "The requested items no longer exist"
 msgstr "მოთხოვნილი ელემენტი აღარ არსებობს"
 
-#: graphresource.cpp:1031
+#: graphresource.cpp:1050
 #, kde-format
 msgid "Cannot move task %1: no payload"
 msgstr "ამოცანის %1 გადატანა შეუძლებელია: სასარგებლო დატვირთვის გარეშე"
 
-#: graphresource.cpp:1039
+#: graphresource.cpp:1058
 #, kde-format
 msgid "Cannot move event %1: no payload"
 msgstr "მოვლენის %1 გადატანა შეუძლებელია: სასარგებლო დატვირთვის გარეშე"
 
-#: graphresource.cpp:1154
+#: graphresource.cpp:1173
 #, kde-format
 msgid "Moving contacts between folders is not supported"
 msgstr "საქაღალდეებს შორის კონტაქტების გადატანა მხარდაჭერილი არაა"

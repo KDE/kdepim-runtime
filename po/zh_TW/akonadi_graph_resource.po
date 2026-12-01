@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-10 00:58+0000\n"
+"POT-Creation-Date: 2026-12-01 01:01+0000\n"
 "PO-Revision-Date: 2026-09-17 01:03+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -92,63 +92,63 @@ msgstr ""
 msgid "Message to be sent has no MIME payload"
 msgstr "要送出的訊息沒有 MIME 負載"
 
-#: graphresource.cpp:167
+#: graphresource.cpp:171
 #, kde-format
 msgctxt "@info:status"
 msgid "Authenticating with Microsoft 365"
 msgstr ""
 
-#: graphresource.cpp:181
+#: graphresource.cpp:185
 #, kde-format
 msgctxt "@info:status"
 msgid "Migrating item identifiers"
 msgstr ""
 
-#: graphresource.cpp:186
+#: graphresource.cpp:190
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to migrate item identifiers: %1"
 msgstr ""
 
-#: graphresource.cpp:204
+#: graphresource.cpp:208
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "已就緒"
 
-#: graphresource.cpp:222
+#: graphresource.cpp:226
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed: %1"
 msgstr "認證失敗：%1"
 
-#: graphresource.cpp:294 graphresource.cpp:551
+#: graphresource.cpp:298 graphresource.cpp:555
 #, kde-format
 msgid "Waiting for the item identifier migration to finish"
 msgstr ""
 
-#: graphresource.cpp:380
+#: graphresource.cpp:384
 #, kde-format
 msgctxt "@item mail folder"
 msgid "Contacts"
 msgstr "聯絡人"
 
-#: graphresource.cpp:732 graphresource.cpp:759
+#: graphresource.cpp:751 graphresource.cpp:778
 #, kde-format
 msgid "The requested items no longer exist"
 msgstr "要求的項目已不存在"
 
-#: graphresource.cpp:1031
+#: graphresource.cpp:1050
 #, kde-format
 msgid "Cannot move task %1: no payload"
 msgstr "無法移動工作項目 %1：無負載"
 
-#: graphresource.cpp:1039
+#: graphresource.cpp:1058
 #, kde-format
 msgid "Cannot move event %1: no payload"
 msgstr "無法移動事件 %1：無負載"
 
-#: graphresource.cpp:1154
+#: graphresource.cpp:1173
 #, kde-format
 msgid "Moving contacts between folders is not supported"
 msgstr "不支援在資料夾間移動聯絡人"

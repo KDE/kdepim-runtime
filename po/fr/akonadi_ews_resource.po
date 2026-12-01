@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2020, 2021, 2023, 2024, 2025, 2026 Xavier Besnard <xavier.besnard@kde.org>
+# SPDX-FileCopyrightText: 2020-2021, 2023-2026 Xavier Besnard <xavier.besnard@kde.org>
 # Vincent Pinon <vpinon@kde.org>, 2017, 2018.
 # Simon Depiets <sdepiets@gmail.com>, 2018, 2019.
 msgid ""
@@ -6,9 +6,9 @@ msgstr ""
 "Project-Id-Version: akonadi_ews_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 01:05+0000\n"
-"PO-Revision-Date: 2026-01-06 15:59+0100\n"
+"PO-Revision-Date: 2026-11-27 11:06+0100\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
-"Language-Team: \n"
+"Language-Team: fr\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -16,13 +16,13 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Accelerator-Marker: &\n"
 "X-Environment: kde\n"
-"X-Generator: Lokalize 25.12.0\n"
+"X-Generator: Lokalize 26.08.3\n"
 "X-Text-Markup: kde4\n"
 
 #: ewsautodiscoveryjob.cpp:45 ewsautodiscoveryjob.cpp:52
 #, kde-format
 msgid "Incorrect email address"
-msgstr "Adresse électronique non valable"
+msgstr "Adresse de courriel non valable"
 
 #: ewsautodiscoveryjob.cpp:116
 #, kde-format
@@ -1289,6 +1289,8 @@ msgid ""
 "Calendar folders synchronized once in full to fetch items stored without "
 "payload by earlier versions"
 msgstr ""
+"Les dossiers d'agendas sont synchronisés une fois en totalité pour recharger "
+"les éléments enregistrés sans contenu utile par les versions antérieures"
 
 #: ewssubscriptionwidget.cpp:178
 #, kde-format
