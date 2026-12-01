@@ -79,6 +79,7 @@ set(davgroupwareresource_SRCS
 
 install(FILES davgroupwareresource.desktop DESTINATION "${KDE_INSTALL_DATAROOTDIR}/akonadi/agents")
 install(FILES org.kde.akonadi_davgroupware_resource.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+install(FILES akonadi_davgroupware_resource.notifyrc DESTINATION ${KDE_INSTALL_KNOTIFYRCDIR})
 
 file(GLOB providersFiles "../services/*.desktop")
 install(FILES ${providersFiles} DESTINATION "${KDE_INSTALL_DATADIR}/akonadi/davgroupware-providers")
@@ -113,6 +114,7 @@ target_link_libraries(
     KPim6::AkonadiAgentWidgetBase
     KPim6::AkonadiCore
     KPim6::AkonadiCalendarCore
+    KF6::Notifications
     qt6keychain
 )
 if(DAV_ENABLE_PUSH_NOTIFICATIONS)

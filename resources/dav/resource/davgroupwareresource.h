@@ -20,7 +20,9 @@
 class DavState;
 class DavItemCache;
 class DavFreeBusyHandler;
+class KNotification;
 
+#include <QPointer>
 #include <QSet>
 
 class DavGroupwareResource : public Akonadi::ResourceWidgetBase,
@@ -136,7 +138,12 @@ private:
                         int responseCode);
 
     bool configurationIsValid();
-    void retryAfterFailure(const QString &errorMessage);
+    /**
+     * Defers the current change, to send it again later, and notifies the user.
+     * @p changeName names what the change is about (e.g. an event's summary), if known.
+     * @p isAddition tells that the change adds an item or a collection, which deleting it locally discards.
+     */
+    void retryAfterFailure(const QString &errorMessage, const QString &changeName = QString(), bool isAddition = false);
     void listItemsForCollection(const KDAV::DavUrl &davUrl, const Akonadi::Collection &collection);
     void syncItemsForCollection(const KDAV::DavUrl &davUrl, const Akonadi::Collection &collection);
 
@@ -171,6 +178,7 @@ private:
 
     Akonadi::Collection mDavCollectionRoot;
     QMap<QString, std::shared_ptr<DavItemCache>> mDavItemCache;
+    QPointer<KNotification> mRetryNotification;
     // collections retrieved by retrieveCollections that have yet to get their items retrieved in retrieveItems
     QSet<QString> mRetrievedCollections;
     DavFreeBusyHandler *const mFreeBusyHandler;

@@ -5,6 +5,7 @@
  */
 
 #include "resourcetask.h"
+#include "utils.h"
 
 #include <KDAV/DavJobBase>
 
@@ -96,7 +97,7 @@ void ResourceTask::onError(ErrorType errorType)
 void ResourceTask::onDavJobError(const KDAV::DavJobBase *job)
 {
     if (job->error()) {
-        if (job->canRetryLater()) {
+        if (Utils::canRetryChange(job)) {
             onError(ErrorType::Retryable);
             m_errorMessage = job->errorString();
         } else {

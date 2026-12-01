@@ -18,6 +18,7 @@
 
 namespace KDAV
 {
+class DavJobBase;
 class DavUrl;
 class DavItem;
 class DavCollection;
@@ -68,6 +69,17 @@ createDavItem(const Akonadi::Item &item, const Akonadi::Collection &collection, 
  * Parses the DAV data contained in @p source and puts it in @p target and @extraItems.
  */
 bool parseDavData(const KDAV::DavItem &source, Akonadi::Item &target, Akonadi::Item::List &extraItems);
+
+/**
+ * Returns true if a change that failed in @p job should be sent again later, rather than dropped.
+ */
+[[nodiscard]] bool canRetryChange(const KDAV::DavJobBase *job);
+
+/**
+ * Returns a name for @p item that the user recognizes (e.g. an event's summary),
+ * or an empty string if its payload has none.
+ */
+[[nodiscard]] QString itemDisplayName(const Akonadi::Item &item);
 
 /**
  * Converts given list of tags into iCal categories

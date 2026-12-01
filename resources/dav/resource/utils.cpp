@@ -12,6 +12,7 @@
 
 #include <KDAV/DavCollection>
 #include <KDAV/DavItem>
+#include <KDAV/DavJobBase>
 #include <KDAV/DavPushSupport>
 #include <KDAV/DavUrl>
 #include <KDAV/ProtocolInfo>
@@ -417,4 +418,22 @@ std::optional<KDAV::Protocol> Utils::protocolFromCollection(const Akonadi::Colle
         }
     }
     return std::nullopt;
+}
+
+bool Utils::canRetryChange(const KDAV::DavJobBase *job)
+{
+    // Some servers answer 403 while the network denies access (e.g. off a VPN).
+    // Dropping the change would lose it for good, so retry and let the user see the error.
+    return job->canRetryLater() || job->latestResponseCode() == 403;
+}
+
+QString Utils::itemDisplayName(const Akonadi::Item &item)
+{
+    if (item.hasPayload<IncidencePtr>()) {
+        return item.payload<IncidencePtr>()->summary();
+    }
+    if (item.hasPayload<KContacts::Addressee>()) {
+        return item.payload<KContacts::Addressee>().formattedName();
+    }
+    return {};
 }

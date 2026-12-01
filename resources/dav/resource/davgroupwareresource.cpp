@@ -43,6 +43,7 @@
 #include <KDAV/EtagCache>
 
 #include <KDAV/ProtocolInfo>
+#include <KNotification>
 
 #include <KCalendarCore/Event>
 #include <KCalendarCore/FreeBusy>
@@ -1097,8 +1098,8 @@ void DavGroupwareResource::onCollectionAddedFinished(KJob *job)
 
     if (job->error()) {
         qCCritical(DAVRESOURCE_LOG) << "Error when creating calendar:" << job->error() << job->errorString();
-        if (createJob->canRetryLater()) {
-            retryAfterFailure(job->errorString());
+        if (Utils::canRetryChange(createJob)) {
+            retryAfterFailure(job->errorString(), job->property("collection").value<Collection>().displayName(), true);
         } else {
             cancelTask(i18n("Unable to create collection: %1", job->errorText()));
         }
@@ -1578,8 +1579,8 @@ void DavGroupwareResource::onItemAddedFinished(KJob *job)
 
     if (createJob->error()) {
         qCCritical(DAVRESOURCE_LOG) << "Error when uploading item:" << createJob->error() << createJob->errorString();
-        if (createJob->canRetryLater()) {
-            retryAfterFailure(createJob->errorString());
+        if (Utils::canRetryChange(createJob)) {
+            retryAfterFailure(createJob->errorString(), Utils::itemDisplayName(item), true);
         } else {
             cancelTask(i18n("Unable to add item: %1", createJob->errorString()));
         }
@@ -1623,8 +1624,8 @@ void DavGroupwareResource::onItemChangedFinished(KJob *job)
         qCCritical(DAVRESOURCE_LOG) << "Error when uploading item:" << modifyJob->error() << modifyJob->errorString();
         if (modifyJob->hasConflict()) {
             handleConflict(item, dependentItems, modifyJob->freshItem(), isRemoval, modifyJob->freshResponseCode());
-        } else if (modifyJob->canRetryLater()) {
-            retryAfterFailure(modifyJob->errorString());
+        } else if (Utils::canRetryChange(modifyJob)) {
+            retryAfterFailure(modifyJob->errorString(), Utils::itemDisplayName(item));
         } else {
             cancelTask(i18n("Unable to change item: %1", modifyJob->errorString()));
         }
@@ -1886,9 +1887,35 @@ bool DavGroupwareResource::configurationIsValid()
     return true;
 }
 
-void DavGroupwareResource::retryAfterFailure(const QString &errorMessage)
+void DavGroupwareResource::retryAfterFailure(const QString &errorMessage, const QString &changeName, bool isAddition)
 {
     Q_EMIT status(Broken, errorMessage);
+    // Update the notification if it is still shown, sending it again would leak it
+    const bool isNew = !mRetryNotification;
+    if (isNew) {
+        mRetryNotification = new KNotification(u"changeRetry"_s, KNotification::CloseOnTimeout);
+        mRetryNotification->setComponentName(u"akonadi_davgroupware_resource"_s);
+        mRetryNotification->setIconName(u"dialog-warning"_s);
+        connect(mRetryNotification, &KNotification::closed, this, [this]() {
+            mRetryNotification = nullptr;
+        });
+    }
+    mRetryNotification->setTitle(i18nc("@title", "%1: changes not sent", name()));
+    if (changeName.isEmpty()) {
+        mRetryNotification->setText(i18n("Your changes could not be sent to the server and will be sent again later.\n%1", errorMessage));
+    } else if (isAddition) {
+        mRetryNotification->setText(
+            i18n("\"%1\" could not be sent to the server. It will be sent again later, and your later changes wait for it.\n"
+                 "If the server keeps refusing it, delete it.\n%2",
+                 changeName,
+                 errorMessage));
+    } else {
+        mRetryNotification->setText(
+            i18n("\"%1\" could not be sent to the server. It will be sent again later, and your later changes wait for it.\n%2", changeName, errorMessage));
+    }
+    if (isNew) {
+        mRetryNotification->sendEvent();
+    }
     deferTask();
     setTemporaryOffline(settings()->refreshInterval() <= 0 ? 300 : settings()->refreshInterval() * 60);
 }
