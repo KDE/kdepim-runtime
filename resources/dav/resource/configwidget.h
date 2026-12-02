@@ -6,8 +6,10 @@
 
 #pragma once
 
+#include "config-kdepim-runtime.h"
 #include "ui_configwidget.h"
 
+#include <Akonadi/AgentConfigurationBase>
 #include <KDAV/Enums>
 #include <QList>
 #include <QString>
@@ -16,6 +18,12 @@
 class KConfigDialogManager;
 class Settings;
 class QStandardItemModel;
+#if HAVE_ACTIVITY_SUPPORT
+namespace PimCommonActivities
+{
+class ConfigureActivitiesWidget;
+}
+#endif
 
 class ConfigWidget : public QWidget
 {
@@ -34,6 +42,11 @@ public:
 
     void loadSettings();
     void saveSettings() const;
+
+#if HAVE_ACTIVITY_SUPPORT
+    [[nodiscard]] Akonadi::AgentConfigurationBase::ActivitySettings activitiesSettings() const;
+    void setActivitiesSettings(const Akonadi::AgentConfigurationBase::ActivitySettings &activitiesSettings);
+#endif
 
 Q_SIGNALS:
     void okEnabled(bool enabled);
@@ -56,4 +69,7 @@ private:
     QList<std::pair<QString, KDAV::Protocol>> mAddedUrls;
     QList<std::pair<QString, KDAV::Protocol>> mRemovedUrls;
     QStandardItemModel *const mModel;
+#if HAVE_ACTIVITY_SUPPORT
+    PimCommonActivities::ConfigureActivitiesWidget *const mConfigureActivitiesWidget;
+#endif
 };

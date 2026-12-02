@@ -163,3 +163,6 @@ target_link_libraries(
         KPim6::AkonadiAgentBase
         qt6keychain
 )
+if(HAVE_ACTIVITY_SUPPORT)
+    target_link_libraries(davgroupwareconfig PUBLIC KPim6::PimCommonActivities)
+endif()

@@ -26,6 +26,11 @@
 #include <QStringList>
 #include <QUrl>
 #include <QVBoxLayout>
+#if HAVE_ACTIVITY_SUPPORT
+#include <PimCommonActivities/ActivitiesBaseManager>
+#include <PimCommonActivities/ConfigureActivitiesWidget>
+#include <QTabWidget>
+#endif
 
 constexpr auto ProtocolRole = Qt::UserRole + 1;
 
@@ -33,14 +38,26 @@ ConfigWidget::ConfigWidget(Settings &settings, QWidget *parent)
     : QWidget(parent)
     , mSettings(settings)
     , mModel(new QStandardItemModel(this))
+#if HAVE_ACTIVITY_SUPPORT
+    , mConfigureActivitiesWidget(new PimCommonActivities::ConfigureActivitiesWidget(this))
+#endif
 {
     setWindowIcon(QIcon::fromTheme(QStringLiteral("folder-remote")));
     setWindowTitle(i18nc("@title:window", "DAV Resource Configuration"));
     auto mainLayout = new QVBoxLayout(this);
     mainLayout->setContentsMargins({});
+#if HAVE_ACTIVITY_SUPPORT
+    auto tabWidget = new QTabWidget(this);
+    mainLayout->addWidget(tabWidget);
+    auto mainWidget = new QWidget(tabWidget);
+    mUi.setupUi(mainWidget);
+    tabWidget->addTab(mainWidget, i18n("General"));
+    tabWidget->addTab(mConfigureActivitiesWidget, i18n("Activities"));
+#else
     auto mainWidget = new QWidget(this);
     mainLayout->addWidget(mainWidget);
     mUi.setupUi(mainWidget);
+#endif
 
     const QStringList headers = {i18n("Protocol"), i18n("URL")};
     mModel->setHorizontalHeaderLabels(headers);
@@ -308,6 +325,22 @@ void ConfigWidget::saveSettings() const
     mSettings.setSettingsVersion(3);
     mSettings.save();
 }
+
+#if HAVE_ACTIVITY_SUPPORT
+Akonadi::AgentConfigurationBase::ActivitySettings ConfigWidget::activitiesSettings() const
+{
+    const PimCommonActivities::ActivitiesBaseManager::ActivitySettings settings = mConfigureActivitiesWidget->activitiesSettings();
+    return {settings.enabled, settings.activities};
+}
+
+void ConfigWidget::setActivitiesSettings(const Akonadi::AgentConfigurationBase::ActivitySettings &activitiesSettings)
+{
+    PimCommonActivities::ActivitiesBaseManager::ActivitySettings settings;
+    settings.enabled = activitiesSettings.enabled;
+    settings.activities = activitiesSettings.activities;
+    mConfigureActivitiesWidget->setActivitiesSettings(settings);
+}
+#endif
 
 void ConfigWidget::checkConfiguredUrlsButtonsState()
 {
