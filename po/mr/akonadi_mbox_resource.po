@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-02 01:08+0000\n"
 "PO-Revision-Date: 2013-03-20 15:41+0530\n"
 "Last-Translator: Chetan Khona <chetan@kompkin.com>\n"
 "Language-Team: Marathi <kde-i18n-doc@kde.org>\n"
@@ -187,6 +187,67 @@ msgstr ""
 #, kde-format
 msgid "Lock method"
 msgstr "कुलूपबंद पद्धत"
+
+#: mboxconfigquick.cpp:12
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "MBox File (*.mbox)"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:24
+#, kde-format
+msgctxt "@title:group"
+msgid "Compact frequency"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:31
+#, kde-format
+msgctxt "@option:check"
+msgid "Compact automatically"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:37
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Deleted messages before compaction:"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:47
+#, fuzzy, kde-format
+#| msgid "Lock method"
+msgctxt "@title:group"
+msgid "Lock method"
+msgstr "कुलूपबंद पद्धत"
+
+#: MBoxConfigurationPage.qml:56
+#, kde-format
+msgctxt "@option:radio"
+msgid "Procmail lockfile"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:64
+#, kde-format
+msgctxt "@option:radio"
+msgid "Mutt dotlock"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:72
+#, kde-format
+msgctxt "@option:radio"
+msgid "Mutt dotlock (privileged)"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:80
+#, kde-format
+msgctxt "@option:radio"
+msgid "None"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:87
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Lock file:"
+msgstr ""
 
 #: mboxresource.cpp:85 mboxresource.cpp:145 mboxresource.cpp:185
 #, kde-format

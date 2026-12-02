@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-02 01:08+0000\n"
 "PO-Revision-Date: 2024-08-17 10:18+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -24,6 +24,14 @@ msgstr ""
 #, kde-format
 msgctxt "Filedialog filter for *.vcf"
 msgid "vCard Address Book File"
+msgstr "vCard helbide-liburu fitxategia"
+
+#: vcardconfigquick.cpp:12
+#, fuzzy, kde-format
+#| msgctxt "Filedialog filter for *.vcf"
+#| msgid "vCard Address Book File"
+msgctxt "@item:inlistbox"
+msgid "vCard Address Book File (*.vcf)"
 msgstr "vCard helbide-liburu fitxategia"
 
 #: vcardresource.cpp:71

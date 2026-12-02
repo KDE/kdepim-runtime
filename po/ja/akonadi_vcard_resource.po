@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_vcard_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-02 01:08+0000\n"
 "PO-Revision-Date: 2010-03-09 22:30+0900\n"
 "Last-Translator: Yukiko Bando <ybando@k6.dion.ne.jp>\n"
 "Language-Team: Japanese <kde-jp@kde.org>\n"
@@ -20,6 +20,14 @@ msgstr ""
 #, kde-format
 msgctxt "Filedialog filter for *.vcf"
 msgid "vCard Address Book File"
+msgstr "vCard アドレス帳ファイル"
+
+#: vcardconfigquick.cpp:12
+#, fuzzy, kde-format
+#| msgctxt "Filedialog filter for *.vcf"
+#| msgid "vCard Address Book File"
+msgctxt "@item:inlistbox"
+msgid "vCard Address Book File (*.vcf)"
 msgstr "vCard アドレス帳ファイル"
 
 #: vcardresource.cpp:71

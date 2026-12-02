@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-02 01:08+0000\n"
 "PO-Revision-Date: 2024-12-25 19:37+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -18,6 +18,111 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n>2);\n"
 "X-Generator: Lokalize 24.08.2\n"
+
+#: ConfigurationPage.qml:25
+#, fuzzy, kde-format
+#| msgid "The resource not configured yet"
+msgctxt "@title:window"
+msgid "File Resource Configuration"
+msgstr "संसाधनम् अद्यापि न विन्यस्तम्"
+
+#: ConfigurationPage.qml:39
+#, fuzzy, kde-format
+#| msgid "File or URL:"
+msgctxt "@label:textbox"
+msgid "File or URL:"
+msgstr "सञ्चिका अथवा URL :"
+
+#: ConfigurationPage.qml:45
+#, kde-format
+msgctxt "@action:button"
+msgid "Select File"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, pathLabel)
+#: ConfigurationPage.qml:53 singlefileresourceconfigwidget_desktop.ui:66
+#, kde-format
+msgid ""
+"Select a local file or a remote URL to download a file from. A new local "
+"file will be created if it doesn't exist."
+msgstr ""
+"सञ्चिकां डाउनलोड् कर्तुं स्थानीयसञ्चिकां दूरस्थं URL वा चिनोतु । यदि नास्ति तर्हि नूतना "
+"स्थानीयसञ्चिका निर्मीयते ।"
+
+#: ConfigurationPage.qml:54
+#, kde-format
+msgid ""
+"To change the file location, delete this resource and create a new one with "
+"the updated path."
+msgstr ""
+
+#: ConfigurationPage.qml:58
+#, fuzzy, kde-format
+#| msgid "Display Name:"
+msgctxt "@label:textbox"
+msgid "Display Name:"
+msgstr "प्रदर्शननाम :"
+
+#: ConfigurationPage.qml:64
+#, fuzzy, kde-format
+#| msgid "Read only"
+msgctxt "@option:check"
+msgid "Read only"
+msgstr "केवलं पठन्तु"
+
+#: ConfigurationPage.qml:65
+#, fuzzy, kde-format
+#| msgid ""
+#| "If read-only mode is enabled, no changes will be written to the directory "
+#| "selected above."
+msgid ""
+"When read-only mode is enabled, no changes will be written. Remote files are "
+"always read-only."
+msgstr ""
+"यदि केवलं पठनीयविधिः सक्षमः अस्ति तर्हि उपरि चयनितनिर्देशिकायां कोऽपि परिवर्तनः न "
+"लिखितः भविष्यति ।"
+
+#: ConfigurationPage.qml:72
+#, fuzzy, kde-format
+#| msgid "Monitor for &changes"
+msgctxt "@option:check"
+msgid "Monitor for changes"
+msgstr "&परिवर्तनस्य निरीक्षणं कुर्वन्तु"
+
+#: ConfigurationPage.qml:73
+#, fuzzy, kde-format
+#| msgid ""
+#| "Periodically updates the file. Can be used when monitoring is not "
+#| "available (e.g. for remote calendars)."
+msgid ""
+"Reload the file when another application changes it. Monitoring is not "
+"available for remote URLs."
+msgstr ""
+"समये समये सञ्चिकां अद्यतनं करोति । यदा निरीक्षणं उपलब्धं नास्ति (उदा. दूरस्थपञ्चाङ्गानां कृते) "
+"तदा उपयोक्तुं शक्यते ।"
+
+#: ConfigurationPage.qml:80
+#, kde-format
+msgctxt "@option:check"
+msgid "Update automatically"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, periodicUpdateLabel)
+#: ConfigurationPage.qml:81 singlefileresourceconfigwidget_desktop.ui:193
+#, kde-format
+msgid ""
+"Periodically updates the file. Can be used when monitoring is not available "
+"(e.g. for remote calendars)."
+msgstr ""
+"समये समये सञ्चिकां अद्यतनं करोति । यदा निरीक्षणं उपलब्धं नास्ति (उदा. दूरस्थपञ्चाङ्गानां कृते) "
+"तदा उपयोक्तुं शक्यते ।"
+
+#: ConfigurationPage.qml:87
+#, fuzzy, kde-format
+#| msgid "Autosave interval time (in minutes)."
+msgctxt "@label:spinbox"
+msgid "Update interval (minutes):"
+msgstr "अन्तरालसमयं स्वतः रक्षन्तु (निमेषेषु)।"
 
 #. i18n: ectx: property (toolTip), widget (QTabWidget, tabWidget)
 #: settingsdialog.ui:29
@@ -219,6 +324,13 @@ msgstr "'%1' सञ्चिकां रक्षितुं न शक्य�
 msgid "Activities"
 msgstr "गतिविधयः"
 
+#: singlefileresourceconfigquickbase.cpp:253
+#: singlefileresourceconfigwidgetbase.cpp:143
+#, kde-format
+msgctxt "@info:status"
+msgid "Checking file information…"
+msgstr "सञ्चिकासूचनाः परीक्षन्ते…"
+
 #. i18n: ectx: attribute (title), widget (QWidget, tab)
 #: singlefileresourceconfigwidget_desktop.ui:39
 #, kde-format
@@ -230,16 +342,6 @@ msgstr "सञ्चिका"
 #, kde-format
 msgid "File or URL:"
 msgstr "सञ्चिका अथवा URL :"
-
-#. i18n: ectx: property (text), widget (QLabel, pathLabel)
-#: singlefileresourceconfigwidget_desktop.ui:66
-#, kde-format
-msgid ""
-"Select a local file or a remote URL to download a file from. A new local "
-"file will be created if it doesn't exist."
-msgstr ""
-"सञ्चिकां डाउनलोड् कर्तुं स्थानीयसञ्चिकां दूरस्थं URL वा चिनोतु । यदि नास्ति तर्हि नूतना "
-"स्थानीयसञ्चिका निर्मीयते ।"
 
 #. i18n: ectx: property (text), widget (QLabel, displayNameLabel)
 #: singlefileresourceconfigwidget_desktop.ui:79
@@ -289,16 +391,6 @@ msgstr "स्वतः &प्रत्येक अद्यतन करे�
 msgid " minutes"
 msgstr " पन्चनिमेषः"
 
-#. i18n: ectx: property (text), widget (QLabel, periodicUpdateLabel)
-#: singlefileresourceconfigwidget_desktop.ui:193
-#, kde-format
-msgid ""
-"Periodically updates the file. Can be used when monitoring is not available "
-"(e.g. for remote calendars)."
-msgstr ""
-"समये समये सञ्चिकां अद्यतनं करोति । यदा निरीक्षणं उपलब्धं नास्ति (उदा. दूरस्थपञ्चाङ्गानां कृते) "
-"तदा उपयोक्तुं शक्यते ।"
-
 #: singlefileresourceconfigwidgetbase.cpp:35
 #, kde-format
 msgctxt "@info:tooltip"
@@ -316,9 +408,3 @@ msgid ""
 "created. To change the location, delete this resource and then create a new "
 "one with the updated path.</note></para>"
 msgstr ""
-
-#: singlefileresourceconfigwidgetbase.cpp:143
-#, kde-format
-msgctxt "@info:status"
-msgid "Checking file information…"
-msgstr "सञ्चिकासूचनाः परीक्षन्ते…"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_mbox_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-02 01:08+0000\n"
 "PO-Revision-Date: 2024-07-17 21:10+0200\n"
 "Last-Translator: rasmus rosendahl-kaa <rasmus@rosendahl-kaa.name>\n"
 "Language-Team: Danish <kde-i18n-doc@kde.org>\n"
@@ -232,6 +232,73 @@ msgstr "Komprimeringsfrekvens"
 msgid "Lock method"
 msgstr "Låsemetode"
 
+#: mboxconfigquick.cpp:12
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "MBox File (*.mbox)"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:24
+#, fuzzy, kde-format
+#| msgid "Compact frequency"
+msgctxt "@title:group"
+msgid "Compact frequency"
+msgstr "Komprimeringsfrekvens"
+
+#: MBoxConfigurationPage.qml:31
+#, fuzzy, kde-format
+#| msgid "&Never compact automatically"
+msgctxt "@option:check"
+msgid "Compact automatically"
+msgstr "Komprimér &aldrig automatisk"
+
+#: MBoxConfigurationPage.qml:37
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Deleted messages before compaction:"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:47
+#, fuzzy, kde-format
+#| msgid "Lock method"
+msgctxt "@title:group"
+msgid "Lock method"
+msgstr "Låsemetode"
+
+#: MBoxConfigurationPage.qml:56
+#, fuzzy, kde-format
+#| msgid "Procmail loc&kfile"
+msgctxt "@option:radio"
+msgid "Procmail lockfile"
+msgstr "Procmail loc&k-fil"
+
+#: MBoxConfigurationPage.qml:64
+#, fuzzy, kde-format
+#| msgid "&Mutt dotlock"
+msgctxt "@option:radio"
+msgid "Mutt dotlock"
+msgstr "&Mutt dotlock"
+
+#: MBoxConfigurationPage.qml:72
+#, fuzzy, kde-format
+#| msgid "M&utt dotlock privileged"
+msgctxt "@option:radio"
+msgid "Mutt dotlock (privileged)"
+msgstr "M&utt dotlock-privilegeret"
+
+#: MBoxConfigurationPage.qml:80
+#, kde-format
+msgctxt "@option:radio"
+msgid "None"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:87
+#, fuzzy, kde-format
+#| msgid "Lock file:"
+msgctxt "@label:textbox"
+msgid "Lock file:"
+msgstr "Lock-fil:"
+
 #: mboxresource.cpp:85 mboxresource.cpp:145 mboxresource.cpp:185
 #, kde-format
 msgctxt "@info:status"
@@ -346,9 +413,6 @@ msgstr "Antal slettede beskeder før tømning startes."
 
 #~ msgid "&KDE lockfile"
 #~ msgstr "&KDE lock-fil"
-
-#~ msgid "Lock file:"
-#~ msgstr "Lock-fil:"
 
 #~ msgid "Error while opening mbox file %1: %2"
 #~ msgstr "Fejl under åbning af mbox-filen %1: %2"

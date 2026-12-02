@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-02 01:08+0000\n"
 "PO-Revision-Date: 2026-10-26 14:09+0200\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -23,6 +23,14 @@ msgstr ""
 #, kde-format
 msgctxt "Filedialog filter for *.vcf"
 msgid "vCard Address Book File"
+msgstr "Файл на адресник на vCard"
+
+#: vcardconfigquick.cpp:12
+#, fuzzy, kde-format
+#| msgctxt "Filedialog filter for *.vcf"
+#| msgid "vCard Address Book File"
+msgctxt "@item:inlistbox"
+msgid "vCard Address Book File (*.vcf)"
 msgstr "Файл на адресник на vCard"
 
 #: vcardresource.cpp:71

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_mbox_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-02 01:08+0000\n"
 "PO-Revision-Date: 2026-11-04 15:59+0100\n"
 "Last-Translator: Luigi Toscano <luigi.toscano@tiscali.it>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
@@ -234,6 +234,73 @@ msgstr "Frequenza di compattamento"
 msgid "Lock method"
 msgstr "Metodo di lock"
 
+#: mboxconfigquick.cpp:12
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "MBox File (*.mbox)"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:24
+#, fuzzy, kde-format
+#| msgid "Compact frequency"
+msgctxt "@title:group"
+msgid "Compact frequency"
+msgstr "Frequenza di compattamento"
+
+#: MBoxConfigurationPage.qml:31
+#, fuzzy, kde-format
+#| msgid "&Never compact automatically"
+msgctxt "@option:check"
+msgid "Compact automatically"
+msgstr "&Non compattare automaticamente"
+
+#: MBoxConfigurationPage.qml:37
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Deleted messages before compaction:"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:47
+#, fuzzy, kde-format
+#| msgid "Lock method"
+msgctxt "@title:group"
+msgid "Lock method"
+msgstr "Metodo di lock"
+
+#: MBoxConfigurationPage.qml:56
+#, fuzzy, kde-format
+#| msgid "Procmail loc&kfile"
+msgctxt "@option:radio"
+msgid "Procmail lockfile"
+msgstr "File di loc&k di procmail"
+
+#: MBoxConfigurationPage.qml:64
+#, fuzzy, kde-format
+#| msgid "&Mutt dotlock"
+msgctxt "@option:radio"
+msgid "Mutt dotlock"
+msgstr "Dotlock di &Mutt"
+
+#: MBoxConfigurationPage.qml:72
+#, fuzzy, kde-format
+#| msgid "M&utt dotlock privileged"
+msgctxt "@option:radio"
+msgid "Mutt dotlock (privileged)"
+msgstr "Dotlock privilegiato di M&utt"
+
+#: MBoxConfigurationPage.qml:80
+#, kde-format
+msgctxt "@option:radio"
+msgid "None"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:87
+#, fuzzy, kde-format
+#| msgid "Lock file:"
+msgctxt "@label:textbox"
+msgid "Lock file:"
+msgstr "File di lock:"
+
 #: mboxresource.cpp:85 mboxresource.cpp:145 mboxresource.cpp:185
 #, kde-format
 msgctxt "@info:status"
@@ -359,9 +426,6 @@ msgstr "Numero di messaggi eliminati prima che venga avviata la ripulitura"
 
 #~ msgid "&KDE lockfile"
 #~ msgstr "File di lock di &KDE"
-
-#~ msgid "Lock file:"
-#~ msgstr "File di lock:"
 
 #~ msgid "Error while opening mbox file %1: %2"
 #~ msgstr "Errore durante l'apertura del file mbox %1: %2"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_ical_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-02 01:08+0000\n"
 "PO-Revision-Date: 2024-08-21 21:53+0200\n"
 "Last-Translator: Johannes Obermayr <johannesobermayr@gmx.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -18,6 +18,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Lokalize 24.05.2\n"
+
+#: icalconfigquick.cpp:12
+#, fuzzy, kde-format
+#| msgctxt "Filedialog filter for *.ics *.ical"
+#| msgid "iCal Calendar File"
+msgctxt "@item:inlistbox"
+msgid "iCalendar File (*.ics)"
+msgstr "ICal-Kalenderdatei"
 
 #: icalresource.cpp:53 icalresource.cpp:130 icalresource.cpp:172
 #: icalresource.cpp:212
@@ -89,7 +97,3 @@ msgstr "Intervall für automatisches Aktualisieren in Minuten."
 
 #~ msgid "Select Calendar"
 #~ msgstr "Kalender auswählen"
-
-#~ msgctxt "Filedialog filter for *.ics *.ical"
-#~ msgid "iCal Calendar File"
-#~ msgstr "ICal-Kalenderdatei"

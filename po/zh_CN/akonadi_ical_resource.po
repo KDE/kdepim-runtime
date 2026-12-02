@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-02 01:08+0000\n"
 "PO-Revision-Date: 2024-04-22 15:58\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -17,6 +17,12 @@ msgstr ""
 "X-Crowdin-File: /kf6-trunk/messages/kdepim-runtime/akonadi_ical_resource."
 "pot\n"
 "X-Crowdin-File-ID: 45729\n"
+
+#: icalconfigquick.cpp:12
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "iCalendar File (*.ics)"
+msgstr ""
 
 #: icalresource.cpp:53 icalresource.cpp:130 icalresource.cpp:172
 #: icalresource.cpp:212

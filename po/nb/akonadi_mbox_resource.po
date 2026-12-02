@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-02 01:08+0000\n"
 "PO-Revision-Date: 2014-04-26 13:39+0200\n"
 "Last-Translator: Bjørn Steensrud <bjornst@skogkatt.homelinux.org>\n"
 "Language-Team: Norwegian Bokmål <l10n-no@nuug.no>\n"
@@ -193,6 +193,73 @@ msgstr "Hvor ofte det komprimeres"
 #, kde-format
 msgid "Lock method"
 msgstr "Låsemetode"
+
+#: mboxconfigquick.cpp:12
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "MBox File (*.mbox)"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:24
+#, fuzzy, kde-format
+#| msgid "Compact frequency"
+msgctxt "@title:group"
+msgid "Compact frequency"
+msgstr "Hvor ofte det komprimeres"
+
+#: MBoxConfigurationPage.qml:31
+#, fuzzy, kde-format
+#| msgid "&Never compact automatically"
+msgctxt "@option:check"
+msgid "Compact automatically"
+msgstr "Pakk &aldri sammen automatisk"
+
+#: MBoxConfigurationPage.qml:37
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Deleted messages before compaction:"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:47
+#, fuzzy, kde-format
+#| msgid "Lock method"
+msgctxt "@title:group"
+msgid "Lock method"
+msgstr "Låsemetode"
+
+#: MBoxConfigurationPage.qml:56
+#, fuzzy, kde-format
+#| msgid "Procmail loc&kfile"
+msgctxt "@option:radio"
+msgid "Procmail lockfile"
+msgstr "Procmail &låsefil"
+
+#: MBoxConfigurationPage.qml:64
+#, fuzzy, kde-format
+#| msgid "&Mutt dotlock"
+msgctxt "@option:radio"
+msgid "Mutt dotlock"
+msgstr "&Mutt dotlock"
+
+#: MBoxConfigurationPage.qml:72
+#, fuzzy, kde-format
+#| msgid "M&utt dotlock privileged"
+msgctxt "@option:radio"
+msgid "Mutt dotlock (privileged)"
+msgstr "M&utt dotlock privilegert"
+
+#: MBoxConfigurationPage.qml:80
+#, kde-format
+msgctxt "@option:radio"
+msgid "None"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:87
+#, fuzzy, kde-format
+#| msgid "Lockfile"
+msgctxt "@label:textbox"
+msgid "Lock file:"
+msgstr "Låsefil"
 
 #: mboxresource.cpp:85 mboxresource.cpp:145 mboxresource.cpp:185
 #, kde-format

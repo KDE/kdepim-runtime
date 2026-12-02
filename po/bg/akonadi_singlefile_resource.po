@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-02 01:08+0000\n"
 "PO-Revision-Date: 2025-04-23 22:04+0200\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -18,6 +18,111 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 25.07.70\n"
+
+#: ConfigurationPage.qml:25
+#, fuzzy, kde-format
+#| msgid "The resource not configured yet"
+msgctxt "@title:window"
+msgid "File Resource Configuration"
+msgstr "Ресурсът не  е конфигуриран."
+
+#: ConfigurationPage.qml:39
+#, fuzzy, kde-format
+#| msgid "File or URL:"
+msgctxt "@label:textbox"
+msgid "File or URL:"
+msgstr "Файл или адрес:"
+
+#: ConfigurationPage.qml:45
+#, kde-format
+msgctxt "@action:button"
+msgid "Select File"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, pathLabel)
+#: ConfigurationPage.qml:53 singlefileresourceconfigwidget_desktop.ui:66
+#, kde-format
+msgid ""
+"Select a local file or a remote URL to download a file from. A new local "
+"file will be created if it doesn't exist."
+msgstr ""
+"Изберете локален файл или отдалечен URL адрес, от който да изтеглите файл. "
+"Нов локален ще бъде създаден, ако той не съществува."
+
+#: ConfigurationPage.qml:54
+#, kde-format
+msgid ""
+"To change the file location, delete this resource and create a new one with "
+"the updated path."
+msgstr ""
+
+#: ConfigurationPage.qml:58
+#, fuzzy, kde-format
+#| msgid "Display Name:"
+msgctxt "@label:textbox"
+msgid "Display Name:"
+msgstr "Показвано име:"
+
+#: ConfigurationPage.qml:64
+#, fuzzy, kde-format
+#| msgid "Read only"
+msgctxt "@option:check"
+msgid "Read only"
+msgstr "Само за четене"
+
+#: ConfigurationPage.qml:65
+#, fuzzy, kde-format
+#| msgid ""
+#| "If read-only mode is enabled, no changes will be written to the directory "
+#| "selected above."
+msgid ""
+"When read-only mode is enabled, no changes will be written. Remote files are "
+"always read-only."
+msgstr ""
+"Ако е активиран режим само за четене, в директорията няма да се записват "
+"промени."
+
+#: ConfigurationPage.qml:72
+#, fuzzy, kde-format
+#| msgid "Monitor for &changes"
+msgctxt "@option:check"
+msgid "Monitor for changes"
+msgstr "Следене за &промени"
+
+#: ConfigurationPage.qml:73
+#, fuzzy, kde-format
+#| msgid ""
+#| "Periodically updates the file. Can be used when monitoring is not "
+#| "available (e.g. for remote calendars)."
+msgid ""
+"Reload the file when another application changes it. Monitoring is not "
+"available for remote URLs."
+msgstr ""
+"Периодично актуализира файла. Може да се използва, когато наблюдението не е "
+"налично (напр. за отдалечени календари)."
+
+#: ConfigurationPage.qml:80
+#, kde-format
+msgctxt "@option:check"
+msgid "Update automatically"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, periodicUpdateLabel)
+#: ConfigurationPage.qml:81 singlefileresourceconfigwidget_desktop.ui:193
+#, kde-format
+msgid ""
+"Periodically updates the file. Can be used when monitoring is not available "
+"(e.g. for remote calendars)."
+msgstr ""
+"Периодично актуализира файла. Може да се използва, когато наблюдението не е "
+"налично (напр. за отдалечени календари)."
+
+#: ConfigurationPage.qml:87
+#, fuzzy, kde-format
+#| msgid "Autosave interval time (in minutes)."
+msgctxt "@label:spinbox"
+msgid "Update interval (minutes):"
+msgstr "Интервал на автозапис (в минути)."
 
 #. i18n: ectx: property (toolTip), widget (QTabWidget, tabWidget)
 #: settingsdialog.ui:29
@@ -222,6 +327,13 @@ msgstr "Не може да се запази файл „%1“."
 msgid "Activities"
 msgstr "Дейности"
 
+#: singlefileresourceconfigquickbase.cpp:253
+#: singlefileresourceconfigwidgetbase.cpp:143
+#, kde-format
+msgctxt "@info:status"
+msgid "Checking file information…"
+msgstr "Проверка на файловата информация…"
+
 #. i18n: ectx: attribute (title), widget (QWidget, tab)
 #: singlefileresourceconfigwidget_desktop.ui:39
 #, kde-format
@@ -233,16 +345,6 @@ msgstr "Файл"
 #, kde-format
 msgid "File or URL:"
 msgstr "Файл или адрес:"
-
-#. i18n: ectx: property (text), widget (QLabel, pathLabel)
-#: singlefileresourceconfigwidget_desktop.ui:66
-#, kde-format
-msgid ""
-"Select a local file or a remote URL to download a file from. A new local "
-"file will be created if it doesn't exist."
-msgstr ""
-"Изберете локален файл или отдалечен URL адрес, от който да изтеглите файл. "
-"Нов локален ще бъде създаден, ако той не съществува."
 
 #. i18n: ectx: property (text), widget (QLabel, displayNameLabel)
 #: singlefileresourceconfigwidget_desktop.ui:79
@@ -293,16 +395,6 @@ msgstr "Автоматично &актуализиране на всеки"
 msgid " minutes"
 msgstr " минути"
 
-#. i18n: ectx: property (text), widget (QLabel, periodicUpdateLabel)
-#: singlefileresourceconfigwidget_desktop.ui:193
-#, kde-format
-msgid ""
-"Periodically updates the file. Can be used when monitoring is not available "
-"(e.g. for remote calendars)."
-msgstr ""
-"Периодично актуализира файла. Може да се използва, когато наблюдението не е "
-"налично (напр. за отдалечени календари)."
-
 #: singlefileresourceconfigwidgetbase.cpp:35
 #, kde-format
 msgctxt "@info:tooltip"
@@ -326,9 +418,3 @@ msgstr ""
 "календар. <para><note> За съжаление този път не може да бъде променен, след "
 "като ресурсът е създаден. За да промените местоположението, изтрийте този "
 "ресурс и след това създайте нов с актуализирания път.</note></para>"
-
-#: singlefileresourceconfigwidgetbase.cpp:143
-#, kde-format
-msgctxt "@info:status"
-msgid "Checking file information…"
-msgstr "Проверка на файловата информация…"

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-02 01:08+0000\n"
 "PO-Revision-Date: 2025-04-22 09:08+0200\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -22,6 +22,111 @@ msgstr ""
 "X-Generator: Lokalize 22.12.3\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Accelerator-Marker: &\n"
+
+#: ConfigurationPage.qml:25
+#, fuzzy, kde-format
+#| msgid "The resource not configured yet"
+msgctxt "@title:window"
+msgid "File Resource Configuration"
+msgstr "El recurs encara no està configurat"
+
+#: ConfigurationPage.qml:39
+#, fuzzy, kde-format
+#| msgid "File or URL:"
+msgctxt "@label:textbox"
+msgid "File or URL:"
+msgstr "Fitxer o URL:"
+
+#: ConfigurationPage.qml:45
+#, kde-format
+msgctxt "@action:button"
+msgid "Select File"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, pathLabel)
+#: ConfigurationPage.qml:53 singlefileresourceconfigwidget_desktop.ui:66
+#, kde-format
+msgid ""
+"Select a local file or a remote URL to download a file from. A new local "
+"file will be created if it doesn't exist."
+msgstr ""
+"Trieu un fitxer local o un URL remot des d'on descarregar un fitxer. Es "
+"crearà un fitxer local nou si no existix."
+
+#: ConfigurationPage.qml:54
+#, kde-format
+msgid ""
+"To change the file location, delete this resource and create a new one with "
+"the updated path."
+msgstr ""
+
+#: ConfigurationPage.qml:58
+#, fuzzy, kde-format
+#| msgid "Display Name:"
+msgctxt "@label:textbox"
+msgid "Display Name:"
+msgstr "Nom que s'ha de mostrar:"
+
+#: ConfigurationPage.qml:64
+#, fuzzy, kde-format
+#| msgid "Read only"
+msgctxt "@option:check"
+msgid "Read only"
+msgstr "Només de lectura"
+
+#: ConfigurationPage.qml:65
+#, fuzzy, kde-format
+#| msgid ""
+#| "If read-only mode is enabled, no changes will be written to the directory "
+#| "selected above."
+msgid ""
+"When read-only mode is enabled, no changes will be written. Remote files are "
+"always read-only."
+msgstr ""
+"Si el mode de només lectura està habilitat, els canvis no s'escriuran en el "
+"directori seleccionat anteriorment."
+
+#: ConfigurationPage.qml:72
+#, fuzzy, kde-format
+#| msgid "Monitor for &changes"
+msgctxt "@option:check"
+msgid "Monitor for changes"
+msgstr "Control de &canvis"
+
+#: ConfigurationPage.qml:73
+#, fuzzy, kde-format
+#| msgid ""
+#| "Periodically updates the file. Can be used when monitoring is not "
+#| "available (e.g. for remote calendars)."
+msgid ""
+"Reload the file when another application changes it. Monitoring is not "
+"available for remote URLs."
+msgstr ""
+"Actualitza periòdicament el fitxer. Es pot utilitzar quan no es trobe "
+"disponible el control de canvis (p. ex., per als calendaris remots)."
+
+#: ConfigurationPage.qml:80
+#, kde-format
+msgctxt "@option:check"
+msgid "Update automatically"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, periodicUpdateLabel)
+#: ConfigurationPage.qml:81 singlefileresourceconfigwidget_desktop.ui:193
+#, kde-format
+msgid ""
+"Periodically updates the file. Can be used when monitoring is not available "
+"(e.g. for remote calendars)."
+msgstr ""
+"Actualitza periòdicament el fitxer. Es pot utilitzar quan no es trobe "
+"disponible el control de canvis (p. ex., per als calendaris remots)."
+
+#: ConfigurationPage.qml:87
+#, fuzzy, kde-format
+#| msgid "Autosave interval time (in minutes)."
+msgctxt "@label:spinbox"
+msgid "Update interval (minutes):"
+msgstr "Interval de temps d'autoguardat (en minuts)."
 
 #. i18n: ectx: property (toolTip), widget (QTabWidget, tabWidget)
 #: settingsdialog.ui:29
@@ -227,6 +332,13 @@ msgstr "No s'ha pogut guardar el fitxer «%1»."
 msgid "Activities"
 msgstr "Activitats"
 
+#: singlefileresourceconfigquickbase.cpp:253
+#: singlefileresourceconfigwidgetbase.cpp:143
+#, kde-format
+msgctxt "@info:status"
+msgid "Checking file information…"
+msgstr "S'està comprovant la informació del fitxer…"
+
 #. i18n: ectx: attribute (title), widget (QWidget, tab)
 #: singlefileresourceconfigwidget_desktop.ui:39
 #, kde-format
@@ -238,16 +350,6 @@ msgstr "Fitxer"
 #, kde-format
 msgid "File or URL:"
 msgstr "Fitxer o URL:"
-
-#. i18n: ectx: property (text), widget (QLabel, pathLabel)
-#: singlefileresourceconfigwidget_desktop.ui:66
-#, kde-format
-msgid ""
-"Select a local file or a remote URL to download a file from. A new local "
-"file will be created if it doesn't exist."
-msgstr ""
-"Trieu un fitxer local o un URL remot des d'on descarregar un fitxer. Es "
-"crearà un fitxer local nou si no existix."
 
 #. i18n: ectx: property (text), widget (QLabel, displayNameLabel)
 #: singlefileresourceconfigwidget_desktop.ui:79
@@ -298,16 +400,6 @@ msgstr "Act&ualitza automàticament cada"
 msgid " minutes"
 msgstr " minuts"
 
-#. i18n: ectx: property (text), widget (QLabel, periodicUpdateLabel)
-#: singlefileresourceconfigwidget_desktop.ui:193
-#, kde-format
-msgid ""
-"Periodically updates the file. Can be used when monitoring is not available "
-"(e.g. for remote calendars)."
-msgstr ""
-"Actualitza periòdicament el fitxer. Es pot utilitzar quan no es trobe "
-"disponible el control de canvis (p. ex., per als calendaris remots)."
-
 #: singlefileresourceconfigwidgetbase.cpp:35
 #, kde-format
 msgctxt "@info:tooltip"
@@ -331,9 +423,3 @@ msgstr ""
 "calendari. <para><note> Desgraciadament, este camí no es pot canviar una "
 "vegada s'haja creat el recurs. Per a canviar la ubicació, suprimiu este "
 "recurs i creeu-ne un de nou amb el camí actualitzat.</note></para>"
-
-#: singlefileresourceconfigwidgetbase.cpp:143
-#, kde-format
-msgctxt "@info:status"
-msgid "Checking file information…"
-msgstr "S'està comprovant la informació del fitxer…"

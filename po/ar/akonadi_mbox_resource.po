@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-02 01:08+0000\n"
 "PO-Revision-Date: 2026-10-31 18:57+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -238,6 +238,73 @@ msgstr "تكرار الضّمّ"
 #, kde-format
 msgid "Lock method"
 msgstr "طريقة القفل"
+
+#: mboxconfigquick.cpp:12
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "MBox File (*.mbox)"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:24
+#, fuzzy, kde-format
+#| msgid "Compact frequency"
+msgctxt "@title:group"
+msgid "Compact frequency"
+msgstr "تكرار الضّمّ"
+
+#: MBoxConfigurationPage.qml:31
+#, fuzzy, kde-format
+#| msgid "&Never compact automatically"
+msgctxt "@option:check"
+msgid "Compact automatically"
+msgstr "لا &تضمّ آليًّا"
+
+#: MBoxConfigurationPage.qml:37
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Deleted messages before compaction:"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:47
+#, fuzzy, kde-format
+#| msgid "Lock method"
+msgctxt "@title:group"
+msgid "Lock method"
+msgstr "طريقة القفل"
+
+#: MBoxConfigurationPage.qml:56
+#, fuzzy, kde-format
+#| msgid "Procmail loc&kfile"
+msgctxt "@option:radio"
+msgid "Procmail lockfile"
+msgstr "ملفّ &قفل Procmail"
+
+#: MBoxConfigurationPage.qml:64
+#, fuzzy, kde-format
+#| msgid "&Mutt dotlock"
+msgctxt "@option:radio"
+msgid "Mutt dotlock"
+msgstr "”ن&قطة lock“ من Mutt"
+
+#: MBoxConfigurationPage.qml:72
+#, fuzzy, kde-format
+#| msgid "M&utt dotlock privileged"
+msgctxt "@option:radio"
+msgid "Mutt dotlock (privileged)"
+msgstr "”نق&طة lock“ من Mutt امتيازيّ"
+
+#: MBoxConfigurationPage.qml:80
+#, kde-format
+msgctxt "@option:radio"
+msgid "None"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:87
+#, fuzzy, kde-format
+#| msgid "Lockfile"
+msgctxt "@label:textbox"
+msgid "Lock file:"
+msgstr "ملفّ القفل"
 
 #: mboxresource.cpp:85 mboxresource.cpp:145 mboxresource.cpp:185
 #, kde-format

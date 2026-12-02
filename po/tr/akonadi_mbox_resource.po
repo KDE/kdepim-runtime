@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-02 01:08+0000\n"
 "PO-Revision-Date: 2026-11-23 17:58+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -237,6 +237,73 @@ msgstr "Sıkıştırma frekansı"
 #, kde-format
 msgid "Lock method"
 msgstr "Kilitleme yöntemi"
+
+#: mboxconfigquick.cpp:12
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "MBox File (*.mbox)"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:24
+#, fuzzy, kde-format
+#| msgid "Compact frequency"
+msgctxt "@title:group"
+msgid "Compact frequency"
+msgstr "Sıkıştırma frekansı"
+
+#: MBoxConfigurationPage.qml:31
+#, fuzzy, kde-format
+#| msgid "&Never compact automatically"
+msgctxt "@option:check"
+msgid "Compact automatically"
+msgstr "&Asla kendiliğinden sıkıştırma"
+
+#: MBoxConfigurationPage.qml:37
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Deleted messages before compaction:"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:47
+#, fuzzy, kde-format
+#| msgid "Lock method"
+msgctxt "@title:group"
+msgid "Lock method"
+msgstr "Kilitleme yöntemi"
+
+#: MBoxConfigurationPage.qml:56
+#, fuzzy, kde-format
+#| msgid "Procmail loc&kfile"
+msgctxt "@option:radio"
+msgid "Procmail lockfile"
+msgstr "Procmail &kilit dosyası"
+
+#: MBoxConfigurationPage.qml:64
+#, fuzzy, kde-format
+#| msgid "&Mutt dotlock"
+msgctxt "@option:radio"
+msgid "Mutt dotlock"
+msgstr "&Mutt dotlock"
+
+#: MBoxConfigurationPage.qml:72
+#, fuzzy, kde-format
+#| msgid "M&utt dotlock privileged"
+msgctxt "@option:radio"
+msgid "Mutt dotlock (privileged)"
+msgstr "M&utt dotlock ayrıcalıklı"
+
+#: MBoxConfigurationPage.qml:80
+#, kde-format
+msgctxt "@option:radio"
+msgid "None"
+msgstr ""
+
+#: MBoxConfigurationPage.qml:87
+#, fuzzy, kde-format
+#| msgid "Lockfile"
+msgctxt "@label:textbox"
+msgid "Lock file:"
+msgstr "Kilit dosyası"
 
 #: mboxresource.cpp:85 mboxresource.cpp:145 mboxresource.cpp:185
 #, kde-format
