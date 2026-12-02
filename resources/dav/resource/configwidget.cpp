@@ -37,6 +37,7 @@ ConfigWidget::ConfigWidget(Settings &settings, QWidget *parent)
     setWindowIcon(QIcon::fromTheme(QStringLiteral("folder-remote")));
     setWindowTitle(i18nc("@title:window", "DAV Resource Configuration"));
     auto mainLayout = new QVBoxLayout(this);
+    mainLayout->setContentsMargins({});
     auto mainWidget = new QWidget(this);
     mainLayout->addWidget(mainWidget);
     mUi.setupUi(mainWidget);
