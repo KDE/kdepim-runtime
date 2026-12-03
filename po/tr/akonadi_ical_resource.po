@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2026-11-03 21:52+0300\n"
+"PO-Revision-Date: 2026-12-02 19:05+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -18,13 +18,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.08.2\n"
 
 #: icalconfigquick.cpp:12
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "iCalendar File (*.ics)"
-msgstr ""
+msgstr "iCalendar dosyası (*.ics)"
 
 #: icalresource.cpp:53 icalresource.cpp:130 icalresource.cpp:172
 #: icalresource.cpp:212

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-22 01:06+0000\n"
+"POT-Creation-Date: 2026-12-03 01:02+0000\n"
 "PO-Revision-Date: 2026-09-27 09:18+0300\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: צוות התרגום של KDE ישראל\n"
@@ -18,38 +18,48 @@ msgstr ""
 "n % 10 == 0) ? 2 : 3));\n"
 "X-Generator: Lokalize 26.08.0\n"
 
-#: configwidget.cpp:38
+#: configwidget.cpp:46
 #, kde-format
 msgctxt "@title:window"
 msgid "DAV Resource Configuration"
 msgstr "הגדרות משאב DAV"
 
-#: configwidget.cpp:44
+#: configwidget.cpp:54
+#, kde-format
+msgid "General"
+msgstr ""
+
+#: configwidget.cpp:55
+#, kde-format
+msgid "Activities"
+msgstr ""
+
+#: configwidget.cpp:62
 #, kde-format
 msgid "Protocol"
 msgstr "פרוטוקול"
 
-#: configwidget.cpp:44 urlconfigurationdialog.cpp:268
+#: configwidget.cpp:62 urlconfigurationdialog.cpp:268
 #, kde-format
 msgid "URL"
 msgstr "כתובת"
 
-#: configwidget.cpp:57
+#: configwidget.cpp:75
 #, kde-format
 msgid "Days"
 msgstr "ימים"
 
-#: configwidget.cpp:58
+#: configwidget.cpp:76
 #, kde-format
 msgid "Months"
 msgstr "חודשים"
 
-#: configwidget.cpp:59
+#: configwidget.cpp:77
 #, kde-format
 msgid "Years"
 msgstr "שנים"
 
-#: configwidget.cpp:170
+#: configwidget.cpp:188
 #, kde-format
 msgid ""
 "Another configuration entry already uses the same URL/protocol couple.\n"

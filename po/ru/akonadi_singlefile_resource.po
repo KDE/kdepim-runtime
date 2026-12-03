@@ -12,8 +12,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2026-01-28 19:57+0200\n"
-"Last-Translator: Alexander Yavorskiy <kekcuha@gmail.com>\n"
+"PO-Revision-Date: 2026-12-02 07:47+0200\n"
+"Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -27,15 +27,13 @@ msgstr ""
 "X-Text-Markup: kde4\n"
 
 #: ConfigurationPage.qml:25
-#, fuzzy, kde-format
-#| msgid "The resource not configured yet"
+#, kde-format
 msgctxt "@title:window"
 msgid "File Resource Configuration"
-msgstr "Источник данных ещё не настроен."
+msgstr "Настройка источника данных из файла"
 
 #: ConfigurationPage.qml:39
-#, fuzzy, kde-format
-#| msgid "File or URL:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "File or URL:"
 msgstr "Файл или URL:"
@@ -44,7 +42,7 @@ msgstr "Файл или URL:"
 #, kde-format
 msgctxt "@action:button"
 msgid "Select File"
-msgstr ""
+msgstr "Выбрать файл"
 
 #. i18n: ectx: property (text), widget (QLabel, pathLabel)
 #: ConfigurationPage.qml:53 singlefileresourceconfigwidget_desktop.ui:66
@@ -62,57 +60,50 @@ msgid ""
 "To change the file location, delete this resource and create a new one with "
 "the updated path."
 msgstr ""
+"Чтобы изменить расположение файла, удалите этот источник данных и создайте "
+"новый с другим путём."
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Display Name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display Name:"
 msgstr "Отображаемое имя:"
 
 #: ConfigurationPage.qml:64
-#, fuzzy, kde-format
-#| msgid "Read only"
+#, kde-format
 msgctxt "@option:check"
 msgid "Read only"
 msgstr "Только для чтения"
 
 #: ConfigurationPage.qml:65
-#, fuzzy, kde-format
-#| msgid ""
-#| "If read-only mode is enabled, no changes will be written to the directory "
-#| "selected above."
+#, kde-format
 msgid ""
 "When read-only mode is enabled, no changes will be written. Remote files are "
 "always read-only."
 msgstr ""
-"Если включён режим только для чтения, изменения не будут записываться в "
-"папку, выбранную выше."
+"Если включён режим только для чтения, изменения не будут записываться. "
+"Удалённые файлы всегда доступны только для чтения."
 
 #: ConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "Monitor for &changes"
+#, kde-format
 msgctxt "@option:check"
 msgid "Monitor for changes"
-msgstr "Отслеживать &изменения"
+msgstr "Отслеживать изменения"
 
 #: ConfigurationPage.qml:73
-#, fuzzy, kde-format
-#| msgid ""
-#| "Periodically updates the file. Can be used when monitoring is not "
-#| "available (e.g. for remote calendars)."
+#, kde-format
 msgid ""
 "Reload the file when another application changes it. Monitoring is not "
 "available for remote URLs."
 msgstr ""
-"Интервал повторного чтения файла. Может использоваться в тех случаях, когда "
-"отслеживание изменений недоступно."
+"Перечитывать файл, когда его изменяет другое приложение. Для удалённых "
+"адресов URL отслеживание недоступно."
 
 #: ConfigurationPage.qml:80
 #, kde-format
 msgctxt "@option:check"
 msgid "Update automatically"
-msgstr ""
+msgstr "Обновлять автоматически"
 
 #. i18n: ectx: property (text), widget (QLabel, periodicUpdateLabel)
 #: ConfigurationPage.qml:81 singlefileresourceconfigwidget_desktop.ui:193
@@ -125,11 +116,10 @@ msgstr ""
 "отслеживание изменений недоступно."
 
 #: ConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "Autosave interval time (in minutes)."
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Update interval (minutes):"
-msgstr "Промежуток автосохранения (в минутах)"
+msgstr "Интервал обновления (в минутах):"
 
 #. i18n: ectx: property (toolTip), widget (QTabWidget, tabWidget)
 #: settingsdialog.ui:29

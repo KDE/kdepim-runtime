@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_davgroupware_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-22 01:06+0000\n"
+"POT-Creation-Date: 2026-12-03 01:02+0000\n"
 "PO-Revision-Date: 2026-09-24 09:18+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -20,38 +20,48 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 
-#: configwidget.cpp:38
+#: configwidget.cpp:46
 #, kde-format
 msgctxt "@title:window"
 msgid "DAV Resource Configuration"
 msgstr "Налаштовування ресурсів DAV"
 
-#: configwidget.cpp:44
+#: configwidget.cpp:54
+#, kde-format
+msgid "General"
+msgstr ""
+
+#: configwidget.cpp:55
+#, kde-format
+msgid "Activities"
+msgstr ""
+
+#: configwidget.cpp:62
 #, kde-format
 msgid "Protocol"
 msgstr "Протокол"
 
-#: configwidget.cpp:44 urlconfigurationdialog.cpp:268
+#: configwidget.cpp:62 urlconfigurationdialog.cpp:268
 #, kde-format
 msgid "URL"
 msgstr "Адреса"
 
-#: configwidget.cpp:57
+#: configwidget.cpp:75
 #, kde-format
 msgid "Days"
 msgstr "Дні"
 
-#: configwidget.cpp:58
+#: configwidget.cpp:76
 #, kde-format
 msgid "Months"
 msgstr "Місяці"
 
-#: configwidget.cpp:59
+#: configwidget.cpp:77
 #, kde-format
 msgid "Years"
 msgstr "Роки"
 
-#: configwidget.cpp:170
+#: configwidget.cpp:188
 #, kde-format
 msgid ""
 "Another configuration entry already uses the same URL/protocol couple.\n"

@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2026-10-26 06:47+0100\n"
+"PO-Revision-Date: 2026-12-02 10:43+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -24,7 +24,7 @@ msgstr ""
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "iCalendar File (*.ics)"
-msgstr ""
+msgstr "Datoteka iCalendar (*.ics)"
 
 #: icalresource.cpp:53 icalresource.cpp:130 icalresource.cpp:172
 #: icalresource.cpp:212

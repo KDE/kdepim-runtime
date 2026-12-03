@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2026-11-23 17:58+0300\n"
+"PO-Revision-Date: 2026-12-02 19:05+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -231,7 +231,7 @@ msgstr "MBox dosyası"
 #: mboxconfig.cpp:20
 #, kde-format
 msgid "Compact frequency"
-msgstr "Sıkıştırma frekansı"
+msgstr "Sıkıştırma sıklığı"
 
 #: mboxconfig.cpp:21
 #, kde-format
@@ -242,74 +242,67 @@ msgstr "Kilitleme yöntemi"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "MBox File (*.mbox)"
-msgstr ""
+msgstr "MBox dosyası (*.mbox)"
 
 #: MBoxConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Compact frequency"
+#, kde-format
 msgctxt "@title:group"
 msgid "Compact frequency"
-msgstr "Sıkıştırma frekansı"
+msgstr "Sıkıştırma Sıklığı"
 
 #: MBoxConfigurationPage.qml:31
-#, fuzzy, kde-format
-#| msgid "&Never compact automatically"
+#, kde-format
 msgctxt "@option:check"
 msgid "Compact automatically"
-msgstr "&Asla kendiliğinden sıkıştırma"
+msgstr "Kendiliğinden sıkıştır"
 
 #: MBoxConfigurationPage.qml:37
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Deleted messages before compaction:"
-msgstr ""
+msgstr "Sıkıştırma öncesi silinen iletiler:"
 
 #: MBoxConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Lock method"
+#, kde-format
 msgctxt "@title:group"
 msgid "Lock method"
-msgstr "Kilitleme yöntemi"
+msgstr "Kilitleme Yöntemi"
 
 #: MBoxConfigurationPage.qml:56
-#, fuzzy, kde-format
-#| msgid "Procmail loc&kfile"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Procmail lockfile"
-msgstr "Procmail &kilit dosyası"
+msgstr "Procmail kilit dosyası"
 
 #: MBoxConfigurationPage.qml:64
-#, fuzzy, kde-format
-#| msgid "&Mutt dotlock"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Mutt dotlock"
-msgstr "&Mutt dotlock"
+msgstr "Mutt dotlock"
 
 #: MBoxConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "M&utt dotlock privileged"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Mutt dotlock (privileged)"
-msgstr "M&utt dotlock ayrıcalıklı"
+msgstr "Mutt dotlock (ayrıcalıklı)"
 
 #: MBoxConfigurationPage.qml:80
 #, kde-format
 msgctxt "@option:radio"
 msgid "None"
-msgstr ""
+msgstr "Yok"
 
 #: MBoxConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "Lockfile"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Lock file:"
-msgstr "Kilit dosyası"
+msgstr "Kilit dosyası:"
 
 #: mboxresource.cpp:85 mboxresource.cpp:145 mboxresource.cpp:185
 #, kde-format
 msgctxt "@info:status"
 msgid "MBox not configured."
-msgstr "MBox yapılandırılmadı."
+msgstr "MBox yapılandırılmamış."
 
 #: mboxresource.cpp:141 mboxresource.cpp:181
 #, kde-format

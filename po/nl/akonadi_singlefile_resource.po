@@ -2,33 +2,31 @@
 # Copyright (C) YEAR This_file_is_part_of_KDE
 # This file is distributed under the same license as the PACKAGE package.
 #
-# SPDX-FileCopyrightText: 2009, 2023, 2024, 2025 Freek de Kruijf <freekdekruijf@kde.nl>
+# SPDX-FileCopyrightText: 2009, 2023-2026 Freek de Kruijf <freekdekruijf@kde.nl>
 # Freek de Kruijf <freekdekruijf@kde.nl>, 2010, 2011, 2012, 2014, 2016, 2017, 2018, 2021.
 msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_singlefile_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2025-04-22 12:36+0200\n"
+"PO-Revision-Date: 2026-12-02 12:41+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 25.04.0\n"
+"X-Generator: Lokalize 26.08.3\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: ConfigurationPage.qml:25
-#, fuzzy, kde-format
-#| msgid "The resource not configured yet"
+#, kde-format
 msgctxt "@title:window"
 msgid "File Resource Configuration"
-msgstr "De hulpbron is nog niet geconfigureerd"
+msgstr "Configuratie van hulpbron met bestanden"
 
 #: ConfigurationPage.qml:39
-#, fuzzy, kde-format
-#| msgid "File or URL:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "File or URL:"
 msgstr "Bestand of URL:"
@@ -37,7 +35,7 @@ msgstr "Bestand of URL:"
 #, kde-format
 msgctxt "@action:button"
 msgid "Select File"
-msgstr ""
+msgstr "Bestand selecteren"
 
 #. i18n: ectx: property (text), widget (QLabel, pathLabel)
 #: ConfigurationPage.qml:53 singlefileresourceconfigwidget_desktop.ui:66
@@ -56,57 +54,50 @@ msgid ""
 "To change the file location, delete this resource and create a new one with "
 "the updated path."
 msgstr ""
+"Om de bestandslocatie te wijzigen, verwijdert u deze hulpbron en maakt u een "
+"nieuwe aan met het bijgewerkte pad."
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Display Name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display Name:"
 msgstr "Schermnaam:"
 
 #: ConfigurationPage.qml:64
-#, fuzzy, kde-format
-#| msgid "Read only"
+#, kde-format
 msgctxt "@option:check"
 msgid "Read only"
 msgstr "Alleen-lezen"
 
 #: ConfigurationPage.qml:65
-#, fuzzy, kde-format
-#| msgid ""
-#| "If read-only mode is enabled, no changes will be written to the directory "
-#| "selected above."
+#, kde-format
 msgid ""
 "When read-only mode is enabled, no changes will be written. Remote files are "
 "always read-only."
 msgstr ""
-"Als alleen-lezen is ingeschakeld, zullen er geen wijzigingen weggeschreven "
-"worden naar de hierboven geselecteerde map."
+"Wanneer de alleen-lezen-modus is ingeschakeld, worden er geen wijzigingen "
+"doorgevoerd. Bestanden op afstand zijn altijd alleen-lezen."
 
 #: ConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "Monitor for &changes"
+#, kde-format
 msgctxt "@option:check"
 msgid "Monitor for changes"
-msgstr "Monitor voor &wijzigingen"
+msgstr "Monitor op wijzigingen"
 
 #: ConfigurationPage.qml:73
-#, fuzzy, kde-format
-#| msgid ""
-#| "Periodically updates the file. Can be used when monitoring is not "
-#| "available (e.g. for remote calendars)."
+#, kde-format
 msgid ""
 "Reload the file when another application changes it. Monitoring is not "
 "available for remote URLs."
 msgstr ""
-"Het bestand periodiek bijwerken. Kan gebruikt worden wanneer monitoren niet "
-"beschikbaar is (bijv. voor agenda's op afstand)."
+"Laad het bestand opnieuw wanneer een andere toepassing het wijzigt. "
+"Monitoring is niet beschikbaar voor externe URL's."
 
 #: ConfigurationPage.qml:80
 #, kde-format
 msgctxt "@option:check"
 msgid "Update automatically"
-msgstr ""
+msgstr "Automatisch bijwerken"
 
 #. i18n: ectx: property (text), widget (QLabel, periodicUpdateLabel)
 #: ConfigurationPage.qml:81 singlefileresourceconfigwidget_desktop.ui:193
@@ -119,11 +110,10 @@ msgstr ""
 "beschikbaar is (bijv. voor agenda's op afstand)."
 
 #: ConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "Autosave interval time (in minutes)."
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Update interval (minutes):"
-msgstr "Tijd tussen automatisch opslaan (in minuten)."
+msgstr "Tijd tussen automatisch bijwerken (in minuten):"
 
 #. i18n: ectx: property (toolTip), widget (QTabWidget, tabWidget)
 #: settingsdialog.ui:29

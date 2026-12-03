@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: akonadi_ical_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2026-10-26 18:25+0200\n"
+"PO-Revision-Date: 2026-12-02 21:01+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -21,12 +21,10 @@ msgstr ""
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 
 #: icalconfigquick.cpp:12
-#, fuzzy, kde-format
-#| msgctxt "Filedialog filter for *.ics *.ical"
-#| msgid "iCal Calendar File"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "iCalendar File (*.ics)"
-msgstr "Файл календаря iCal"
+msgstr "файл iCalendar (*.ics)"
 
 #: icalresource.cpp:53 icalresource.cpp:130 icalresource.cpp:172
 #: icalresource.cpp:212

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-22 01:06+0000\n"
+"POT-Creation-Date: 2026-12-03 01:02+0000\n"
 "PO-Revision-Date: 2014-09-19 22:47+0200\n"
 "Last-Translator: Bjørn Steensrud <bjornst@skogkatt.homelinux.org>\n"
 "Language-Team: Norwegian Bokmål <l10n-no@nuug.no>\n"
@@ -19,38 +19,48 @@ msgstr ""
 "X-Accelerator-Marker: &\n"
 "X-Text-Markup: kde4\n"
 
-#: configwidget.cpp:38
+#: configwidget.cpp:46
 #, kde-format
 msgctxt "@title:window"
 msgid "DAV Resource Configuration"
 msgstr ""
 
-#: configwidget.cpp:44
+#: configwidget.cpp:54
+#, kde-format
+msgid "General"
+msgstr ""
+
+#: configwidget.cpp:55
+#, kde-format
+msgid "Activities"
+msgstr ""
+
+#: configwidget.cpp:62
 #, kde-format
 msgid "Protocol"
 msgstr "Protokoll"
 
-#: configwidget.cpp:44 urlconfigurationdialog.cpp:268
+#: configwidget.cpp:62 urlconfigurationdialog.cpp:268
 #, kde-format
 msgid "URL"
 msgstr "Nettadresse"
 
-#: configwidget.cpp:57
+#: configwidget.cpp:75
 #, kde-format
 msgid "Days"
 msgstr "Dager"
 
-#: configwidget.cpp:58
+#: configwidget.cpp:76
 #, kde-format
 msgid "Months"
 msgstr "Måneder"
 
-#: configwidget.cpp:59
+#: configwidget.cpp:77
 #, kde-format
 msgid "Years"
 msgstr ""
 
-#: configwidget.cpp:170
+#: configwidget.cpp:188
 #, kde-format
 msgid ""
 "Another configuration entry already uses the same URL/protocol couple.\n"

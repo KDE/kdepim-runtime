@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: akonadi_vcard_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2026-10-26 07:46+0200\n"
+"PO-Revision-Date: 2026-12-02 07:47+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Basealt Translation Team\n"
 "Language: ru\n"
@@ -33,12 +33,10 @@ msgid "vCard Address Book File"
 msgstr "Файл адресной книги в формате vCard"
 
 #: vcardconfigquick.cpp:12
-#, fuzzy, kde-format
-#| msgctxt "Filedialog filter for *.vcf"
-#| msgid "vCard Address Book File"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "vCard Address Book File (*.vcf)"
-msgstr "Файл адресной книги в формате vCard"
+msgstr "Файл адресной книги vCard (*.vcf)"
 
 #: vcardresource.cpp:71
 #, kde-format

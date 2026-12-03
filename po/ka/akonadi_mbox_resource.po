@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2026-10-26 04:31+0100\n"
+"PO-Revision-Date: 2026-12-02 07:50+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -103,7 +103,7 @@ msgstr ""
 #: compactpage.ui:49
 #, kde-format
 msgid "&Compact now"
-msgstr "&ახლა შემცირება"
+msgstr "&ახლა შემჭიდროება"
 
 #. i18n: ectx: property (text), widget (QRadioButton, never)
 #: compactpage.ui:79
@@ -115,7 +115,7 @@ msgstr "&არასდროს დააპატარავო ავტო
 #: compactpage.ui:86
 #, kde-format
 msgid "C&ompact every"
-msgstr "&დაპატარავება ყოველ"
+msgstr "&შემჭიდროება ყოველ"
 
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_MessageCount)
 #: compactpage.ui:96
@@ -224,7 +224,7 @@ msgstr "MBox ფაილი"
 #: mboxconfig.cpp:20
 #, kde-format
 msgid "Compact frequency"
-msgstr "დაპატარავების სიხშირე"
+msgstr "შემჭიდროების სიხშირე"
 
 #: mboxconfig.cpp:21
 #, kde-format
@@ -235,68 +235,61 @@ msgstr "დაბლოკვის მეთოდი"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "MBox File (*.mbox)"
-msgstr ""
+msgstr "MBox ფაილი (*.mbox)"
 
 #: MBoxConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Compact frequency"
+#, kde-format
 msgctxt "@title:group"
 msgid "Compact frequency"
-msgstr "დაპატარავების სიხშირე"
+msgstr "შემჭიდროების სიხშირე"
 
 #: MBoxConfigurationPage.qml:31
-#, fuzzy, kde-format
-#| msgid "&Never compact automatically"
+#, kde-format
 msgctxt "@option:check"
 msgid "Compact automatically"
-msgstr "&არასდროს დააპატარავო ავტომატურად"
+msgstr "ავტომატური შემჭირდროება"
 
 #: MBoxConfigurationPage.qml:37
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Deleted messages before compaction:"
-msgstr ""
+msgstr "შემჭიდროებამდე წაშლილი შეტყობინებები:"
 
 #: MBoxConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Lock method"
+#, kde-format
 msgctxt "@title:group"
 msgid "Lock method"
 msgstr "დაბლოკვის მეთოდი"
 
 #: MBoxConfigurationPage.qml:56
-#, fuzzy, kde-format
-#| msgid "Procmail loc&kfile"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Procmail lockfile"
-msgstr "Procmail loc&kfile"
+msgstr "Procmail-ის ბლოკის ფაილი"
 
 #: MBoxConfigurationPage.qml:64
-#, fuzzy, kde-format
-#| msgid "&Mutt dotlock"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Mutt dotlock"
-msgstr "&Mutt-ის დაბლოკვა"
+msgstr "&Mutt-ის ბლოკის ფაილი"
 
 #: MBoxConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "M&utt dotlock privileged"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Mutt dotlock (privileged)"
-msgstr "&Mutt-ის პრივილეგირებული დაბლოკვა"
+msgstr "&Mutt-ის ბლოკის ფაილი (პრივილეგირებული)"
 
 #: MBoxConfigurationPage.qml:80
 #, kde-format
 msgctxt "@option:radio"
 msgid "None"
-msgstr ""
+msgstr "არცერთი"
 
 #: MBoxConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "Lockfile"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Lock file:"
-msgstr "ბლოკის ფაილი"
+msgstr "ბლოკის ფაილი:"
 
 #: mboxresource.cpp:85 mboxresource.cpp:145 mboxresource.cpp:185
 #, kde-format

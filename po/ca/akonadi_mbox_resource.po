@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2026-10-26 09:50+0100\n"
+"PO-Revision-Date: 2026-12-02 15:21+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -242,68 +242,61 @@ msgstr "Mètode de bloqueig"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "MBox File (*.mbox)"
-msgstr ""
+msgstr "Fitxer MBox (*.mbox)"
 
 #: MBoxConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Compact frequency"
+#, kde-format
 msgctxt "@title:group"
 msgid "Compact frequency"
 msgstr "Freqüència de compactació"
 
 #: MBoxConfigurationPage.qml:31
-#, fuzzy, kde-format
-#| msgid "&Never compact automatically"
+#, kde-format
 msgctxt "@option:check"
 msgid "Compact automatically"
-msgstr "&No compactis mai automàticament"
+msgstr "Compacta automàticament"
 
 #: MBoxConfigurationPage.qml:37
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Deleted messages before compaction:"
-msgstr ""
+msgstr "Missatges eliminats abans de la compactació:"
 
 #: MBoxConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Lock method"
+#, kde-format
 msgctxt "@title:group"
 msgid "Lock method"
 msgstr "Mètode de bloqueig"
 
 #: MBoxConfigurationPage.qml:56
-#, fuzzy, kde-format
-#| msgid "Procmail loc&kfile"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Procmail lockfile"
-msgstr "&Fitxer de bloqueig de Procmail"
+msgstr "Fitxer de bloqueig de Procmail"
 
 #: MBoxConfigurationPage.qml:64
-#, fuzzy, kde-format
-#| msgid "&Mutt dotlock"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Mutt dotlock"
-msgstr "Tanca de &Mutt"
+msgstr "Tanca de Mutt"
 
 #: MBoxConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "M&utt dotlock privileged"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Mutt dotlock (privileged)"
-msgstr "Tanca privilegiada de M&utt"
+msgstr "Tanca de Mutt (privilegiada)"
 
 #: MBoxConfigurationPage.qml:80
 #, kde-format
 msgctxt "@option:radio"
 msgid "None"
-msgstr ""
+msgstr "Sense"
 
 #: MBoxConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "Lockfile"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Lock file:"
-msgstr "Fitxer de bloqueig"
+msgstr "Fitxer de bloqueig:"
 
 #: mboxresource.cpp:85 mboxresource.cpp:145 mboxresource.cpp:185
 #, kde-format

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2026-10-26 04:35+0100\n"
+"PO-Revision-Date: 2026-12-02 07:57+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -25,12 +25,10 @@ msgid "vCard Address Book File"
 msgstr "მისამართების წიგნაკის vCard ფაილი"
 
 #: vcardconfigquick.cpp:12
-#, fuzzy, kde-format
-#| msgctxt "Filedialog filter for *.vcf"
-#| msgid "vCard Address Book File"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "vCard Address Book File (*.vcf)"
-msgstr "მისამართების წიგნაკის vCard ფაილი"
+msgstr "მისამართების წიგნაკის vCard ფაილი (*.vcf)"
 
 #: vcardresource.cpp:71
 #, kde-format

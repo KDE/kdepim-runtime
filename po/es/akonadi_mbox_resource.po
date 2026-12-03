@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: akonadi_mbox_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2026-10-26 23:49+0100\n"
+"PO-Revision-Date: 2026-12-02 11:27+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: compactpage.cpp:71
 #, kde-format
@@ -237,68 +237,61 @@ msgstr "Método de bloqueo"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "MBox File (*.mbox)"
-msgstr ""
+msgstr "Archivo MBox (*.mbox)"
 
 #: MBoxConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Compact frequency"
+#, kde-format
 msgctxt "@title:group"
 msgid "Compact frequency"
 msgstr "Frecuencia para comprimir"
 
 #: MBoxConfigurationPage.qml:31
-#, fuzzy, kde-format
-#| msgid "&Never compact automatically"
+#, kde-format
 msgctxt "@option:check"
 msgid "Compact automatically"
-msgstr "&Nunca comprimir automáticamente"
+msgstr "Comprimir automáticamente"
 
 #: MBoxConfigurationPage.qml:37
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Deleted messages before compaction:"
-msgstr ""
+msgstr "Mensajes borrados antes de comprimir:"
 
 #: MBoxConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Lock method"
+#, kde-format
 msgctxt "@title:group"
 msgid "Lock method"
 msgstr "Método de bloqueo"
 
 #: MBoxConfigurationPage.qml:56
-#, fuzzy, kde-format
-#| msgid "Procmail loc&kfile"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Procmail lockfile"
-msgstr "Cerrojo de pro&cmail"
+msgstr "Cerrojo de procmail"
 
 #: MBoxConfigurationPage.qml:64
-#, fuzzy, kde-format
-#| msgid "&Mutt dotlock"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Mutt dotlock"
-msgstr "Cerrojo &Mutt"
+msgstr "Cerrojo Mutt"
 
 #: MBoxConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "M&utt dotlock privileged"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Mutt dotlock (privileged)"
-msgstr "Cerrojo privilegiado m&utt"
+msgstr "Cerrojo Mutt (privilegiado)"
 
 #: MBoxConfigurationPage.qml:80
 #, kde-format
 msgctxt "@option:radio"
 msgid "None"
-msgstr ""
+msgstr "Ninguno"
 
 #: MBoxConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "Lockfile"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Lock file:"
-msgstr "Archivo de bloqueo"
+msgstr "Archivo de bloqueo:"
 
 #: mboxresource.cpp:85 mboxresource.cpp:145 mboxresource.cpp:185
 #, kde-format
@@ -405,10 +398,3 @@ msgstr "Archivo de bloqueo"
 #, kde-format
 msgid "Number of deleted messages before a purge is started."
 msgstr "Número de mensajes borrados antes de iniciar una purga."
-
-#~ msgid "Whether the activities support of the agent is enabled"
-#~ msgstr ""
-#~ "Indica si la compatibilidad con las actividades del agente está activada"
-
-#~ msgid "The activities of the agent"
-#~ msgstr "Las actividades del agente"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_davgroupware_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-22 01:06+0000\n"
+"POT-Creation-Date: 2026-12-03 01:02+0000\n"
 "PO-Revision-Date: 2026-09-23 06:56+0900\n"
 "Last-Translator: Abduqadir Abliz <sahranbay@gmail.com>\n"
 "Language-Team: Uyghur <kde-i18n-doc@kde.org>\n"
@@ -18,38 +18,48 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.9\n"
 
-#: configwidget.cpp:38
+#: configwidget.cpp:46
 #, kde-format
 msgctxt "@title:window"
 msgid "DAV Resource Configuration"
 msgstr "DAV مەنبە سەپلەش"
 
-#: configwidget.cpp:44
+#: configwidget.cpp:54
+#, kde-format
+msgid "General"
+msgstr ""
+
+#: configwidget.cpp:55
+#, kde-format
+msgid "Activities"
+msgstr ""
+
+#: configwidget.cpp:62
 #, kde-format
 msgid "Protocol"
 msgstr "كېلىشىم"
 
-#: configwidget.cpp:44 urlconfigurationdialog.cpp:268
+#: configwidget.cpp:62 urlconfigurationdialog.cpp:268
 #, kde-format
 msgid "URL"
 msgstr "تور ئادرېسى"
 
-#: configwidget.cpp:57
+#: configwidget.cpp:75
 #, kde-format
 msgid "Days"
 msgstr "كۈن"
 
-#: configwidget.cpp:58
+#: configwidget.cpp:76
 #, kde-format
 msgid "Months"
 msgstr "ئاي"
 
-#: configwidget.cpp:59
+#: configwidget.cpp:77
 #, kde-format
 msgid "Years"
 msgstr "يىل"
 
-#: configwidget.cpp:170
+#: configwidget.cpp:188
 #, kde-format
 msgid ""
 "Another configuration entry already uses the same URL/protocol couple.\n"

@@ -1,34 +1,32 @@
 # Spanish translations for akonadi_singlefile_resource.po package.
-# Copyright (C) 2009-2025 This_file_is_part_of_KDE
+# Copyright (C) 2009-2026 This file is copyright:
 # This file is distributed under the same license as the kdepim-runtime package.
 #
-# SPDX-FileCopyrightText: 2009, 2021, 2023, 2024, 2025 Eloy Cuadra <ecuadra@eloihr.net>
-# SPDX-FileCopyrightText: 2009, 2010, 2011, 2012, 2013, 2014, 2016, 2017, 2018 Javier Viñal <fjvinal@gmail.com>
+# SPDX-FileCopyrightText: 2009, 2021, 2023-2026 Eloy Cuadra <ecuadra@eloihr.net>
+# SPDX-FileCopyrightText: 2009-2014, 2016-2018 Javier Viñal <fjvinal@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_singlefile_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2025-04-23 00:53+0100\n"
+"PO-Revision-Date: 2026-12-02 11:30+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 25.04.0\n"
+"X-Generator: Lokalize 26.08.3\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: ConfigurationPage.qml:25
-#, fuzzy, kde-format
-#| msgid "The resource not configured yet"
+#, kde-format
 msgctxt "@title:window"
 msgid "File Resource Configuration"
-msgstr "El recurso no está configurado todavía"
+msgstr "Configuración de recursos de archivos"
 
 #: ConfigurationPage.qml:39
-#, fuzzy, kde-format
-#| msgid "File or URL:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "File or URL:"
 msgstr "Archivo o URL:"
@@ -37,7 +35,7 @@ msgstr "Archivo o URL:"
 #, kde-format
 msgctxt "@action:button"
 msgid "Select File"
-msgstr ""
+msgstr "Seleccionar archivo"
 
 #. i18n: ectx: property (text), widget (QLabel, pathLabel)
 #: ConfigurationPage.qml:53 singlefileresourceconfigwidget_desktop.ui:66
@@ -55,57 +53,50 @@ msgid ""
 "To change the file location, delete this resource and create a new one with "
 "the updated path."
 msgstr ""
+"Para cambiar la ubicación del archivo, borre este recurso y cree uno nuevo "
+"con la ruta actualizada."
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Display Name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display Name:"
-msgstr "Nombre a mostrar:"
+msgstr "Nombre visible:"
 
 #: ConfigurationPage.qml:64
-#, fuzzy, kde-format
-#| msgid "Read only"
+#, kde-format
 msgctxt "@option:check"
 msgid "Read only"
 msgstr "Solo lectura"
 
 #: ConfigurationPage.qml:65
-#, fuzzy, kde-format
-#| msgid ""
-#| "If read-only mode is enabled, no changes will be written to the directory "
-#| "selected above."
+#, kde-format
 msgid ""
 "When read-only mode is enabled, no changes will be written. Remote files are "
 "always read-only."
 msgstr ""
-"Si el modo de solo lectura está activado, no se escribirán cambios al "
-"directorio seleccionado arriba."
+"Cuando el modo de solo lectura está activado, no se escribirán cambios. Los "
+"archivos remotos son siempre de solo lectura."
 
 #: ConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "Monitor for &changes"
+#, kde-format
 msgctxt "@option:check"
 msgid "Monitor for changes"
-msgstr "Monitorear &cambios"
+msgstr "Detectar cambios"
 
 #: ConfigurationPage.qml:73
-#, fuzzy, kde-format
-#| msgid ""
-#| "Periodically updates the file. Can be used when monitoring is not "
-#| "available (e.g. for remote calendars)."
+#, kde-format
 msgid ""
 "Reload the file when another application changes it. Monitoring is not "
 "available for remote URLs."
 msgstr ""
-"Actualiza periódicamente el archivo. Se puede usar cuando no está disponible "
-"el monitoreo (por ejemplo, para calendarios remotos)."
+"Volver a cargar el archivo cuando otra aplicación lo cambia. La detección no "
+"está disponible para URL remotas."
 
 #: ConfigurationPage.qml:80
 #, kde-format
 msgctxt "@option:check"
 msgid "Update automatically"
-msgstr ""
+msgstr "Actualizar automáticamente"
 
 #. i18n: ectx: property (text), widget (QLabel, periodicUpdateLabel)
 #: ConfigurationPage.qml:81 singlefileresourceconfigwidget_desktop.ui:193
@@ -118,11 +109,10 @@ msgstr ""
 "el monitoreo (por ejemplo, para calendarios remotos)."
 
 #: ConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "Autosave interval time (in minutes)."
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Update interval (minutes):"
-msgstr "Intervalo de autoguardado (en minutos)."
+msgstr "Intervalo de actualización (en minutos):"
 
 #. i18n: ectx: property (toolTip), widget (QTabWidget, tabWidget)
 #: settingsdialog.ui:29

@@ -9,14 +9,14 @@ msgstr ""
 "Project-Id-Version: akonadi_vcard_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2026-10-26 23:50+0100\n"
+"PO-Revision-Date: 2026-12-02 11:31+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.08.3\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: vcardconfig.cpp:15
@@ -26,12 +26,10 @@ msgid "vCard Address Book File"
 msgstr "Archivo de libreta de direcciones vCard"
 
 #: vcardconfigquick.cpp:12
-#, fuzzy, kde-format
-#| msgctxt "Filedialog filter for *.vcf"
-#| msgid "vCard Address Book File"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "vCard Address Book File (*.vcf)"
-msgstr "Archivo de libreta de direcciones vCard"
+msgstr "Archivo de libreta de direcciones vCard (*.vcf)"
 
 #: vcardresource.cpp:71
 #, kde-format
@@ -78,13 +76,3 @@ msgstr "Actualizar el archivo periódicamente"
 #, kde-format
 msgid "Automatic update period in minutes."
 msgstr "Período para actualizar automáticamente (en minutos)."
-
-#~ msgid "Whether the activities support of the agent is enabled"
-#~ msgstr ""
-#~ "Indica si la compatibilidad con las actividades del agente está activada"
-
-#~ msgid "The activities of the agent"
-#~ msgstr "Las actividades del agente"
-
-#~ msgid "Activities"
-#~ msgstr "Actividades"

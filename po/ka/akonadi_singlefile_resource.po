@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2025-04-22 04:58+0200\n"
+"PO-Revision-Date: 2026-12-02 07:57+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -16,18 +16,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.5\n"
+"X-Generator: Poedit 3.10\n"
 
 #: ConfigurationPage.qml:25
-#, fuzzy, kde-format
-#| msgid "The resource not configured yet"
+#, kde-format
 msgctxt "@title:window"
 msgid "File Resource Configuration"
-msgstr "რესურსი ჯერ მორგებული არაა"
+msgstr "ფაილის რესურსის მორგება"
 
 #: ConfigurationPage.qml:39
-#, fuzzy, kde-format
-#| msgid "File or URL:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "File or URL:"
 msgstr "ფაილი ან URL:"
@@ -36,7 +34,7 @@ msgstr "ფაილი ან URL:"
 #, kde-format
 msgctxt "@action:button"
 msgid "Select File"
-msgstr ""
+msgstr "აირჩიეთ ფაილი"
 
 #. i18n: ectx: property (text), widget (QLabel, pathLabel)
 #: ConfigurationPage.qml:53 singlefileresourceconfigwidget_desktop.ui:66
@@ -54,57 +52,50 @@ msgid ""
 "To change the file location, delete this resource and create a new one with "
 "the updated path."
 msgstr ""
+"ფაილის მდებარეობის შესაცვლელად წაშალეთ ეს რესურსი და შექმენით ახალი "
+"განახლებული ბილიკით."
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Display Name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display Name:"
-msgstr "ნაჩვენები სახელი:"
+msgstr "საჩვენებელი სახელი:"
 
 #: ConfigurationPage.qml:64
-#, fuzzy, kde-format
-#| msgid "Read only"
+#, kde-format
 msgctxt "@option:check"
 msgid "Read only"
-msgstr "მხოლოდ წაკითხვა"
+msgstr "მხოლოდ-კითხვადი"
 
 #: ConfigurationPage.qml:65
-#, fuzzy, kde-format
-#| msgid ""
-#| "If read-only mode is enabled, no changes will be written to the directory "
-#| "selected above."
+#, kde-format
 msgid ""
 "When read-only mode is enabled, no changes will be written. Remote files are "
 "always read-only."
 msgstr ""
-"თუ ჩართულია მხოლოდ წაკითხვის რეჟიმი, ცვლილებები ზემოთ არჩეულ საქაღალდეში არ "
-"ჩაიწერება."
+"თუ ჩართულია მხოლოდ წაკითხვის რეჟიმი, ცვლილებები არ ჩაიწერება. დაშორებული "
+"ფაილები ყოველთვის, მხოლოდ, წაკითხვადია."
 
 #: ConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "Monitor for &changes"
+#, kde-format
 msgctxt "@option:check"
 msgid "Monitor for changes"
-msgstr "ცვლილებების &მონიტორინგი"
+msgstr "ცვლილებების მონიტორინგი"
 
 #: ConfigurationPage.qml:73
-#, fuzzy, kde-format
-#| msgid ""
-#| "Periodically updates the file. Can be used when monitoring is not "
-#| "available (e.g. for remote calendars)."
+#, kde-format
 msgid ""
 "Reload the file when another application changes it. Monitoring is not "
 "available for remote URLs."
 msgstr ""
-"პერიოდულად განაახლებს ფაილს. შეგიძლიათ, გამოიყენოთ, როცა მონიტორინგი "
-"ხელმისაწვდომი არაა (მაგ: დაშორებული კალენდრებისთვის)."
+"ფაილის თავიდან ჩატვირთვა, როცა მას სხვა აპლიკაცია შეცვლის. მონიტორინგი "
+"ხელმიუწვდომელია დაშორებული URL-ებსითვის."
 
 #: ConfigurationPage.qml:80
 #, kde-format
 msgctxt "@option:check"
 msgid "Update automatically"
-msgstr ""
+msgstr "ავტომატური განახლება"
 
 #. i18n: ectx: property (text), widget (QLabel, periodicUpdateLabel)
 #: ConfigurationPage.qml:81 singlefileresourceconfigwidget_desktop.ui:193
@@ -117,11 +108,10 @@ msgstr ""
 "ხელმისაწვდომი არაა (მაგ: დაშორებული კალენდრებისთვის)."
 
 #: ConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "Autosave interval time (in minutes)."
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Update interval (minutes):"
-msgstr "ავტომატური შენახვის ინტერვალი (წუთები)."
+msgstr "განახლების ინტერვალი (წთ):"
 
 #. i18n: ectx: property (toolTip), widget (QTabWidget, tabWidget)
 #: settingsdialog.ui:29
@@ -200,7 +190,7 @@ msgstr ""
 #: settingsdialog.ui:93 singlefileresourceconfigwidget_desktop.ui:92
 #, kde-format
 msgid "Read only"
-msgstr "მხოლოდ წაკითხვა"
+msgstr "მხოლოდ-კითხვადი"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab_2)
 #: settingsdialog.ui:127
@@ -349,7 +339,7 @@ msgstr "ფაილი ან URL:"
 #: singlefileresourceconfigwidget_desktop.ui:79
 #, kde-format
 msgid "Display Name:"
-msgstr "ნაჩვენები სახელი:"
+msgstr "საჩვენებელი სახელი:"
 
 #. i18n: ectx: property (text), widget (QLabel, readOnlyLabel)
 #: singlefileresourceconfigwidget_desktop.ui:108
