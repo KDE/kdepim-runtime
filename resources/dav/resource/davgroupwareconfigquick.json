@@ -1,0 +1,6 @@
+{
+    "X-Akonadi-PluginType": "AgentConfig",
+    "X-Akonadi-Library": "davgroupwareconfigquick",
+    "X-Akonadi-AgentConfig-Type": "akonadi_davgroupware_resource",
+    "X-Akonadi-ConfigUi": "Quick"
+}
