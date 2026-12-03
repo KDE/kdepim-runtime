@@ -74,9 +74,14 @@ target_sources(
 
 target_link_libraries(
     birthdaysconfig
-    KPim6::AkonadiCore
-    KF6::CalendarCore
-    KF6::Contacts
-    KPim6::AkonadiWidgets
-    KF6::I18n
+    PUBLIC
+        KPim6::AkonadiCore
+        KF6::CalendarCore
+        KF6::Contacts
+        KPim6::AkonadiWidgets
+        KF6::I18n
 )
+
+if(HAVE_ACTIVITY_SUPPORT)
+    target_link_libraries(birthdaysconfig PUBLIC KPim6::PimCommonActivities)
+endif()
