@@ -1,0 +1,6 @@
+{
+    "X-Akonadi-PluginType": "AgentConfig",
+    "X-Akonadi-Library": "imapconfigquick",
+    "X-Akonadi-AgentConfig-Type": "akonadi_imap_resource",
+    "X-Akonadi-ConfigUi": "Quick"
+}

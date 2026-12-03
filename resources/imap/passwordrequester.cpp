@@ -48,12 +48,17 @@ PasswordRequester::~PasswordRequester() = default;
 
 PasswordRequesterInterface *PasswordRequester::requesterImpl()
 {
-    const bool isXOAuth = mResource->settings()->authentication() == MailTransport::Transport::EnumAuthenticationType::XOAUTH2;
-    if (!mImpl || (isXOAuth && (qobject_cast<XOAuthPasswordRequester *>(mImpl) == nullptr))) {
+    const auto settings = mResource->settings();
+    const bool isXOAuth = settings->authentication() == MailTransport::Transport::EnumAuthenticationType::XOAUTH2;
+    const auto oauthServer = isXOAuth ? settings->imapServer() : QString();
+    if (!mImpl || isXOAuth != mIsXOAuth || oauthServer != mOAuthServer) {
         if (mImpl) {
             mImpl->disconnect(this);
+            mImpl->cancelPasswordRequests();
             mImpl->deleteLater();
         }
+        mIsXOAuth = isXOAuth;
+        mOAuthServer = oauthServer;
         if (isXOAuth) {
             mImpl = createXOAuthPasswordRequester(mResource, this);
         }
@@ -70,7 +75,9 @@ PasswordRequesterInterface *PasswordRequester::requesterImpl()
 
 void PasswordRequester::cancelPasswordRequests()
 {
-    requesterImpl()->cancelPasswordRequests();
+    if (mImpl) {
+        mImpl->cancelPasswordRequests();
+    }
 }
 
 void PasswordRequester::requestPassword(RequestType request, const QString &serverError)
