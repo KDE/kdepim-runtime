@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: akonadi_mbox_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2026-11-04 15:59+0100\n"
+"PO-Revision-Date: 2026-12-03 23:50+0100\n"
 "Last-Translator: Luigi Toscano <luigi.toscano@tiscali.it>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: compactpage.cpp:71
 #, kde-format
@@ -238,65 +238,58 @@ msgstr "Metodo di lock"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "MBox File (*.mbox)"
-msgstr ""
+msgstr "File MBox (*.mbox)"
 
 #: MBoxConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Compact frequency"
+#, kde-format
 msgctxt "@title:group"
 msgid "Compact frequency"
 msgstr "Frequenza di compattamento"
 
 #: MBoxConfigurationPage.qml:31
-#, fuzzy, kde-format
-#| msgid "&Never compact automatically"
+#, kde-format
 msgctxt "@option:check"
 msgid "Compact automatically"
-msgstr "&Non compattare automaticamente"
+msgstr "Compatta automaticamente"
 
 #: MBoxConfigurationPage.qml:37
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Deleted messages before compaction:"
-msgstr ""
+msgstr "Messaggi eliminati prima di compattare:"
 
 #: MBoxConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Lock method"
+#, kde-format
 msgctxt "@title:group"
 msgid "Lock method"
 msgstr "Metodo di lock"
 
 #: MBoxConfigurationPage.qml:56
-#, fuzzy, kde-format
-#| msgid "Procmail loc&kfile"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Procmail lockfile"
-msgstr "File di loc&k di procmail"
+msgstr "File di lock di procmail"
 
 #: MBoxConfigurationPage.qml:64
-#, fuzzy, kde-format
-#| msgid "&Mutt dotlock"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Mutt dotlock"
-msgstr "Dotlock di &Mutt"
+msgstr "Dotlock di Mutt"
 
 #: MBoxConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "M&utt dotlock privileged"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Mutt dotlock (privileged)"
-msgstr "Dotlock privilegiato di M&utt"
+msgstr "Dotlock di Mutt (privilegiato)"
 
 #: MBoxConfigurationPage.qml:80
 #, kde-format
 msgctxt "@option:radio"
 msgid "None"
-msgstr ""
+msgstr "Nessuno"
 
 #: MBoxConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "Lock file:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Lock file:"
 msgstr "File di lock:"

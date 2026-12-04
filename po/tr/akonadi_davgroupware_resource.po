@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:02+0000\n"
-"PO-Revision-Date: 2026-09-24 19:24+0300\n"
+"PO-Revision-Date: 2026-12-03 20:13+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.08.2\n"
 "X-POOTLE-MTIME: 1413102278.000000\n"
 
 #: configwidget.cpp:46
@@ -31,12 +31,12 @@ msgstr "DAV Özkaynak Yapılandırması"
 #: configwidget.cpp:54
 #, kde-format
 msgid "General"
-msgstr ""
+msgstr "Genel"
 
 #: configwidget.cpp:55
 #, kde-format
 msgid "Activities"
-msgstr ""
+msgstr "Etkinlikler"
 
 #: configwidget.cpp:62
 #, kde-format

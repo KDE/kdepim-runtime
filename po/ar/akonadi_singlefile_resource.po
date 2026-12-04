@@ -1,14 +1,14 @@
 # Copyright (C) YEAR This_file_is_part_of_KDE
 # This file is distributed under the same license as the PACKAGE package.
 # walid <01walid@gmail.com>, 2009.
-# SPDX-FileCopyrightText: 2009, 2022, 2024, 2025 Zayed Al-Saidi <zayed.alsaidi@gmail.com>
+# SPDX-FileCopyrightText: 2009, 2022, 2024-2026 Zayed Al-Saidi <zayed.alsaidi@gmail.com>
 # Safa Alfulaij <safa1996alfulaij@gmail.com>, 2018.
 msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_singlefile_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2025-08-14 09:24+0400\n"
+"PO-Revision-Date: 2026-12-03 11:46+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -17,18 +17,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
-"X-Generator: Lokalize 23.08.5\n"
+"X-Generator: Lokalize 26.08.1\n"
 
 #: ConfigurationPage.qml:25
-#, fuzzy, kde-format
-#| msgid "The resource not configured yet"
+#, kde-format
 msgctxt "@title:window"
 msgid "File Resource Configuration"
-msgstr "لم يُضبط المورد بعد"
+msgstr "ضبط موارد الملفات"
 
 #: ConfigurationPage.qml:39
-#, fuzzy, kde-format
-#| msgid "File or URL:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "File or URL:"
 msgstr "ملف أو عنوان:"
@@ -37,7 +35,7 @@ msgstr "ملف أو عنوان:"
 #, kde-format
 msgctxt "@action:button"
 msgid "Select File"
-msgstr ""
+msgstr "اختر ملفًا"
 
 #. i18n: ectx: property (text), widget (QLabel, pathLabel)
 #: ConfigurationPage.qml:53 singlefileresourceconfigwidget_desktop.ui:66
@@ -54,57 +52,49 @@ msgstr ""
 msgid ""
 "To change the file location, delete this resource and create a new one with "
 "the updated path."
-msgstr ""
+msgstr "لتغيير موقع الملف، احذف هذا المورد وأنشئ موردًا جديدًا بالمسار المحدث."
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Display Name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display Name:"
 msgstr "اسم العرض:"
 
 #: ConfigurationPage.qml:64
-#, fuzzy, kde-format
-#| msgid "Read only"
+#, kde-format
 msgctxt "@option:check"
 msgid "Read only"
 msgstr "للقراءة فقط"
 
 #: ConfigurationPage.qml:65
-#, fuzzy, kde-format
-#| msgid ""
-#| "If read-only mode is enabled, no changes will be written to the directory "
-#| "selected above."
+#, kde-format
 msgid ""
 "When read-only mode is enabled, no changes will be written. Remote files are "
 "always read-only."
 msgstr ""
-"إن كان وضع القراءة فقط ممكّنًا، فلن تُحفظ أيّة تغييرات إلى الدّليل المحدّد أعلاه."
+"عند تمكين وضع «القراءة فقط»، لن تُحفظ أي تغييرات. وتكون الملفات البعيدة دائمًا "
+"في وضع «القراءة فقط»."
 
 #: ConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "Monitor for &changes"
+#, kde-format
 msgctxt "@option:check"
 msgid "Monitor for changes"
-msgstr "&راقِب التغييرات"
+msgstr "راقِب التغييرات"
 
 #: ConfigurationPage.qml:73
-#, fuzzy, kde-format
-#| msgid ""
-#| "Periodically updates the file. Can be used when monitoring is not "
-#| "available (e.g. for remote calendars)."
+#, kde-format
 msgid ""
 "Reload the file when another application changes it. Monitoring is not "
 "available for remote URLs."
 msgstr ""
-"يحدث الملف بشكل دوري. يمكن استخدامها عندما لا تكون المراقبة متاحة(على سبيل "
-"المثال للتقويمات البعيدة)."
+"أعد تحميل الملف عندما يقوم تطبيق آخر بتعديله. لا تتوفر ميزة المراقبة "
+"للعناوين البعيدة."
 
 #: ConfigurationPage.qml:80
 #, kde-format
 msgctxt "@option:check"
 msgid "Update automatically"
-msgstr ""
+msgstr "حدّث آليّا"
 
 #. i18n: ectx: property (text), widget (QLabel, periodicUpdateLabel)
 #: ConfigurationPage.qml:81 singlefileresourceconfigwidget_desktop.ui:193
@@ -117,11 +107,10 @@ msgstr ""
 "المثال للتقويمات البعيدة)."
 
 #: ConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "Autosave interval time (in minutes)."
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Update interval (minutes):"
-msgstr "فترة الحفظ الآليّ (بالدّقيقة)."
+msgstr "فترة التحديث (بالدّقيقة):"
 
 #. i18n: ectx: property (toolTip), widget (QTabWidget, tabWidget)
 #: settingsdialog.ui:29
