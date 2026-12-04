@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-16 04:02+0000\n"
-"PO-Revision-Date: 2026-10-31 18:57+0400\n"
+"PO-Revision-Date: 2026-12-03 11:44+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -54,12 +54,12 @@ msgstr[5] "(يحذف %1 رسالة)"
 #: compactpage.cpp:107 compactpage.cpp:115
 #, kde-format
 msgid "Failed to compact the mbox file."
-msgstr "فشل ضمّ ملفّ MBox."
+msgstr "فشل ضغط ملفّ MBox."
 
 #: compactpage.cpp:117
 #, kde-format
 msgid "MBox file compacted."
-msgstr "ضُمَّ ملفّ MBox."
+msgstr "ضُغط ملفّ MBox."
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: compactpage.ui:23
@@ -112,19 +112,19 @@ msgstr ""
 #: compactpage.ui:49
 #, kde-format
 msgid "&Compact now"
-msgstr "&ضُمّ الآن"
+msgstr "اضغط الآن"
 
 #. i18n: ectx: property (text), widget (QRadioButton, never)
 #: compactpage.ui:79
 #, kde-format
 msgid "&Never compact automatically"
-msgstr "لا &تضمّ آليًّا"
+msgstr "لا &تضغط آليًّا"
 
 #. i18n: ectx: property (text), widget (QRadioButton, per_x_messages)
 #: compactpage.ui:86
 #, kde-format
 msgid "C&ompact every"
-msgstr "ضُمّ &كلّ"
+msgstr "ضغط &كلّ"
 
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_MessageCount)
 #: compactpage.ui:96
@@ -218,10 +218,10 @@ msgid ""
 "this is the case, the resource and the other programs must all use the same "
 "locking method."
 msgstr ""
-"يفترض أن يكون ”بلا“ (الضّبط المبدئيّ) آمنًا في أغلب الحالات. مع ذلك، إن لم تكن "
-"برامجك تستخدم «أكونادي» وهي تنفذ إلى ملفّ MBox المضبوط، فسيكون عليك اختيار "
-"طريقة قفل مناسبة. لاحظ أنّه في هذه الحالة يجب أن يستخدم المورد وبقيّة البرامج "
-"نفس طريقة القفل."
+"يفترض أن يكون ”لا شيء“ (الضّبط المبدئيّ) آمنًا في أغلب الحالات. مع ذلك، إن لم "
+"تكن برامجك تستخدم «أكونادي» وهي تنفذ إلى ملفّ MBox المضبوط، فسيكون عليك "
+"اختيار طريقة قفل مناسبة. لاحظ أنّه في هذه الحالة يجب أن يستخدم المورد وبقيّة "
+"البرامج نفس طريقة القفل."
 
 #: mboxconfig.cpp:19
 #, kde-format
@@ -232,7 +232,7 @@ msgstr "ملفّ MBox"
 #: mboxconfig.cpp:20
 #, kde-format
 msgid "Compact frequency"
-msgstr "تكرار الضّمّ"
+msgstr "تكرار الضغط"
 
 #: mboxconfig.cpp:21
 #, kde-format
