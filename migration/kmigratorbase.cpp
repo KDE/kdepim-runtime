@@ -21,6 +21,7 @@
 #include <QMetaEnum>
 #include <QStandardPaths>
 #include <QTimer>
+#include <kconfig_version.h>
 
 using namespace Akonadi;
 
@@ -96,7 +97,11 @@ void KMigratorBase::setMigrationState(const QString &identifier, MigrationState 
     const QString stateStr = QLatin1StringView(e.valueToKey(state));
     cfg.writeEntry("MigrationState", stateStr);
     cfg.writeEntry("ResourceIdentifier", resId);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    cfg.syncNow();
+#else
     cfg.sync();
+#endif
 
     cfg = KConfigGroup(KSharedConfig::openConfig(), QStringLiteral("Bridged"));
     QStringList bridgedResources = cfg.readEntry(type + QLatin1StringView("Resources"), QStringList());
@@ -108,7 +113,11 @@ void KMigratorBase::setMigrationState(const QString &identifier, MigrationState 
         bridgedResources.removeAll(identifier);
     }
     cfg.writeEntry(type + QLatin1StringView("Resources"), bridgedResources);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    cfg.syncNow();
+#else
     cfg.sync();
+#endif
 }
 
 KJob *KMigratorBase::createAgentInstance(const QString &typeId, QObject *receiver, const char *slot)

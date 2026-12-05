@@ -8,6 +8,7 @@
 
 #include <KDAV/DavCollectionModifyJob>
 #include <KDAV/DavCollectionsFetchJob>
+#include <kconfig_version.h>
 
 #include <KAuthorized>
 #include <KConfigGroup>
@@ -85,7 +86,11 @@ void UrlConfigurationDialog::writeConfig()
 {
     KConfigGroup grp(KSharedConfig::openStateConfig(), QStringLiteral("UrlConfigurationDialog"));
     KWindowConfig::saveWindowSize(windowHandle(), grp);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    grp.syncNow();
+#else
     grp.sync();
+#endif
 }
 
 KDAV::Protocol UrlConfigurationDialog::protocol() const

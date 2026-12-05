@@ -15,6 +15,7 @@
 #include <KIO/Job>
 #include <KLocalizedString>
 #include <QDebug>
+#include <kconfig_version.h>
 #include <kio/global.h>
 
 #include <KConfigGroup>
@@ -150,7 +151,11 @@ void SingleFileResourceBase::saveHash(const QByteArray &hash) const
     KSharedConfig::Ptr config = runtimeConfig();
     KConfigGroup generalGroup(config, QStringLiteral("General"));
     generalGroup.writeEntry("hash", hash.toHex());
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    config->syncNow();
+#else
     config->sync();
+#endif
 }
 
 void SingleFileResourceBase::setSupportedMimetypes(const QStringList &mimeTypes, const QString &icon)

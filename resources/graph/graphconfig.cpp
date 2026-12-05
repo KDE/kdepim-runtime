@@ -14,6 +14,7 @@
 
 #include <KConfigGroup>
 #include <KLocalizedString>
+#include <kconfig_version.h>
 
 #include <QFormLayout>
 #include <QLabel>
@@ -82,7 +83,11 @@ public:
         group.writeEntry("TenantId", tenant.isEmpty() ? QStringLiteral("common") : tenant);
         group.writeEntry("ClientId", mClientId->text().trimmed());
         group.writeEntry("PollInterval", mPollInterval->value());
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+        config()->syncNow();
+#else
         config()->sync();
+#endif
 
         const QString name = mName->text().trimmed();
         auto instance = Akonadi::AgentManager::self()->instance(identifier());

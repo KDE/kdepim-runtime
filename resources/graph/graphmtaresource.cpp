@@ -13,6 +13,7 @@
 #include <KMime/Message>
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
+#include <kconfig_version.h>
 
 using namespace Akonadi;
 
@@ -56,7 +57,11 @@ bool GraphMtaResource::connectToMasterResource()
         // Remember the choice so a second account added later cannot silently
         // re-route this transport to the wrong mailbox.
         group.writeEntry("MasterResource", service.mid(serviceBase.size()));
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+        group.syncNow();
+#else
         group.sync();
+#endif
     } else {
         qCWarning(GRAPH_LOG) << (candidates.isEmpty() ? "no Graph resource is running" : "several Graph resources are running")
                              << "and no MasterResource is configured in" << config()->name();

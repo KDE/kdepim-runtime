@@ -13,6 +13,7 @@
 #include "imapresource_debug.h"
 #include <KSharedConfig>
 #include <QLineEdit>
+#include <kconfig_version.h>
 
 #include <KLocalizedString>
 
@@ -125,7 +126,11 @@ void SubscriptionDialog::writeConfig()
 {
     KConfigGroup group(KSharedConfig::openStateConfig(), QStringLiteral("SubscriptionDialog"));
     KWindowConfig::saveWindowSize(windowHandle(), group);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    group.syncNow();
+#else
     group.sync();
+#endif
 }
 
 void SubscriptionDialog::setSubscriptionEnabled(bool enabled)

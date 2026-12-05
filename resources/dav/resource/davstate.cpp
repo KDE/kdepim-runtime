@@ -8,6 +8,7 @@
 
 #include <KConfigGroup>
 #include <QUrl>
+#include <kconfig_version.h>
 
 using namespace Qt::Literals;
 
@@ -31,14 +32,22 @@ void DavState::setToken(const QString &token)
 {
     auto state = KConfigGroup(mConfig, DAV_PUSH_GROUP);
     state.writeEntry(u"token"_s, token);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    state.syncNow();
+#else
     state.sync();
+#endif
 }
 
 void DavState::clearToken()
 {
     auto state = KConfigGroup(mConfig, DAV_PUSH_GROUP);
     state.deleteEntry(u"token"_s);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    state.syncNow();
+#else
     state.sync();
+#endif
 }
 
 QUrl DavState::getSubscriptionUrl() const
@@ -54,14 +63,22 @@ void DavState::setSubscriptionUrl(const QString &subscriptionUrl)
 {
     auto state = KConfigGroup(mConfig, DAV_PUSH_GROUP);
     state.writeEntry(u"subscriptionUrl"_s, subscriptionUrl);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    state.syncNow();
+#else
     state.sync();
+#endif
 }
 
 void DavState::clearSubscriptionUrl()
 {
     auto state = KConfigGroup(mConfig, DAV_PUSH_GROUP);
     state.deleteEntry(u"subscriptionUrl"_s);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    state.syncNow();
+#else
     state.sync();
+#endif
 }
 
 QByteArray DavState::getVapidPublicKey() const
@@ -77,14 +94,22 @@ void DavState::setVapidPublicKey(const QByteArray &vapidPublicKey)
 {
     auto state = KConfigGroup(mConfig, DAV_PUSH_GROUP);
     state.writeEntry(u"vapidPublicKey"_s, vapidPublicKey);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    state.syncNow();
+#else
     state.sync();
+#endif
 }
 
 void DavState::clearVapidPublicKey()
 {
     auto state = KConfigGroup(mConfig, DAV_PUSH_GROUP);
     state.deleteEntry(u"vapidPublicKey"_s);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    state.syncNow();
+#else
     state.sync();
+#endif
 }
 
 #include "moc_davstate.cpp"
