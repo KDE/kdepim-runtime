@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-02 01:08+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2025-04-22 08:05+0300\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: צוות התרגום של KDE ישראל\n"
@@ -242,7 +242,7 @@ msgid "The resource not configured yet"
 msgstr "המשאב לא מוגדר עדיין"
 
 #: singlefileresource.h:102 singlefileresource.h:131 singlefileresource.h:226
-#: singlefileresourcebase.cpp:280 singlefileresourcebase.cpp:298
+#: singlefileresourcebase.cpp:285 singlefileresourcebase.cpp:303
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
@@ -293,7 +293,7 @@ msgstr "הורדה עדיין מתבצעת ברקע."
 msgid "Uploading cached file to remote location."
 msgstr "הקובץ שנשמר בזיכרון המטמון נשלח למקום מרוחק."
 
-#: singlefileresourcebase.cpp:239
+#: singlefileresourcebase.cpp:244
 #, kde-format
 msgid ""
 "The file '%1' was changed on disk. As a precaution, a backup of its previous "
@@ -301,12 +301,12 @@ msgid ""
 msgstr ""
 "הקובץ ‚%1’ השתנה בכונן. כאמצעי זהירות, נוצר גיבוי מהתוכן הקודם שלו תחת ‚%2’."
 
-#: singlefileresourcebase.cpp:271
+#: singlefileresourcebase.cpp:276
 #, kde-format
 msgid "Could not load file '%1'."
 msgstr "לא ניתן לטעון את הקובץ ‚%1’."
 
-#: singlefileresourcebase.cpp:287
+#: singlefileresourcebase.cpp:292
 #, kde-format
 msgid "Could not save file '%1'."
 msgstr "לא ניתן לשמור את הקובץ ‚%1’."

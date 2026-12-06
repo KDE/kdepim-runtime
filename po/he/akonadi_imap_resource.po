@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2025-03-28 22:30+0300\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: צוות התרגום של KDE ישראל\n"
@@ -1152,25 +1152,25 @@ msgstr "פתחה:"
 msgid "Empty"
 msgstr "ריק"
 
-#: subscriptiondialog.cpp:51
+#: subscriptiondialog.cpp:52
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload &List"
 msgstr "ריענון &רשימה"
 
-#: subscriptiondialog.cpp:66
+#: subscriptiondialog.cpp:67
 #, kde-format
 msgctxt "@option:check"
 msgid "Enable server-side subscriptions"
 msgstr "הפעלת מינויים מצד השרת"
 
-#: subscriptiondialog.cpp:72
+#: subscriptiondialog.cpp:73
 #, kde-format
 msgctxt "@label search for a subscription"
 msgid "Search:"
 msgstr "חיפוש:"
 
-#: subscriptiondialog.cpp:81
+#: subscriptiondialog.cpp:82
 #, kde-format
 msgctxt "@option:check"
 msgid "Subscribed only"

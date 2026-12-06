@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:02+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2026-09-24 12:32+0200\n"
 "Last-Translator: Libor Filipek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -30,19 +30,19 @@ msgstr "Nastavení zdrojů DAV"
 #: configwidget.cpp:54
 #, kde-format
 msgid "General"
-msgstr ""
+msgstr "Obecné"
 
 #: configwidget.cpp:55
 #, kde-format
 msgid "Activities"
-msgstr ""
+msgstr "Aktivity"
 
 #: configwidget.cpp:62
 #, kde-format
 msgid "Protocol"
 msgstr "Protokol"
 
-#: configwidget.cpp:62 urlconfigurationdialog.cpp:268
+#: configwidget.cpp:62 urlconfigurationdialog.cpp:273
 #, kde-format
 msgid "URL"
 msgstr "URL"
@@ -567,7 +567,7 @@ msgstr "Vyskytla se chyba: %1"
 msgid "Connected successfully"
 msgstr "Připojení úspěšné"
 
-#: urlconfigurationdialog.cpp:268
+#: urlconfigurationdialog.cpp:273
 #, kde-format
 msgid "Display Name"
 msgstr "Zobrazované jméno"

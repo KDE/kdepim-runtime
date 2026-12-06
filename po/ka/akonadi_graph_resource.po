@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:01+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2026-10-07 04:09+0200\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -41,54 +41,54 @@ msgctxt ""
 msgid "%1 (HTTP %2, %3)"
 msgstr "%1 (HTTP %2, %3)"
 
-#: graphconfig.cpp:45
+#: graphconfig.cpp:46
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Account name:"
 msgstr "ანგარიშის სახელი:"
 
-#: graphconfig.cpp:48
+#: graphconfig.cpp:49
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Email / UPN:"
 msgstr "ელფოსტა / UPN:"
 
-#: graphconfig.cpp:51
+#: graphconfig.cpp:52
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Azure tenant:"
 msgstr "Azure tenant:"
 
-#: graphconfig.cpp:53
+#: graphconfig.cpp:54
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Application (client) ID:"
 msgstr "აპლიკაციის (კლიენტის) ID:"
 
-#: graphconfig.cpp:56
+#: graphconfig.cpp:57
 #, kde-format
 msgctxt "@item:valuesuffix minutes"
 msgid " min"
 msgstr " წთ"
 
-#: graphconfig.cpp:57
+#: graphconfig.cpp:58
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Check for new mail every:"
 msgstr "ახალი ელფოსტის შემოწმება ყოველ:"
 
-#: graphconfig.cpp:59
+#: graphconfig.cpp:60
 #, kde-format
 msgctxt "@info"
 msgid "Changing the tenant or client id requires signing in again."
 msgstr "tenant-ის, ან კლიენტის id-ის შეცვლას თავიდან შესვლა სჭირდება."
 
-#: graphmtaresource.cpp:79
+#: graphmtaresource.cpp:84
 #, kde-format
 msgid "Unable to connect to master Microsoft 365 (Graph) resource"
 msgstr "Microsoft 365-ის (Graph) მთავარ რესურსთან დაკავშირება შეუძლებელია"
 
-#: graphmtaresource.cpp:88
+#: graphmtaresource.cpp:93
 #, kde-format
 msgid "Message to be sent has no MIME payload"
 msgstr "გასაგზავნ შეტყობინებას MIME სასარგებლო დატვირთვა არ აქვს"

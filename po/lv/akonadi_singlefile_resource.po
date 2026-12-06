@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_singlefile_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-02 01:08+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2025-09-26 16:30+0300\n"
 "Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
@@ -253,7 +253,7 @@ msgid "The resource not configured yet"
 msgstr "Resurss vēl nav konfigurēts"
 
 #: singlefileresource.h:102 singlefileresource.h:131 singlefileresource.h:226
-#: singlefileresourcebase.cpp:280 singlefileresourcebase.cpp:298
+#: singlefileresourcebase.cpp:285 singlefileresourcebase.cpp:303
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
@@ -304,7 +304,7 @@ msgstr "Lejupielāde vēl nav pabeigta."
 msgid "Uploading cached file to remote location."
 msgstr "Augšupielādē kešatmiņas datni uz attālo vietu."
 
-#: singlefileresourcebase.cpp:239
+#: singlefileresourcebase.cpp:244
 #, kde-format
 msgid ""
 "The file '%1' was changed on disk. As a precaution, a backup of its previous "
@@ -313,12 +313,12 @@ msgstr ""
 "Datne „%1“ diskā ir mainīta. Piesardzības nolūkos ir izveidota iepriekšējā "
 "satura rezerves kopija „%2“."
 
-#: singlefileresourcebase.cpp:271
+#: singlefileresourcebase.cpp:276
 #, kde-format
 msgid "Could not load file '%1'."
 msgstr "Neizdevās ielādēt datni „%1“."
 
-#: singlefileresourcebase.cpp:287
+#: singlefileresourcebase.cpp:292
 #, kde-format
 msgid "Could not save file '%1'."
 msgstr "Neizdevās saglabāt datni „%1“."

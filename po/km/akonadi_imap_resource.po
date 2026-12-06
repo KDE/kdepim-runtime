@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2012-06-11 16:03+0700\n"
 "Last-Translator: sutha <sutha@khmeros.info>\n"
 "Language-Team: Khmer <support@khmeros>\n"
@@ -1194,28 +1194,28 @@ msgstr "ច្រក ៖"
 msgid "Empty"
 msgstr "ទទេ"
 
-#: subscriptiondialog.cpp:51
+#: subscriptiondialog.cpp:52
 #, fuzzy, kde-format
 #| msgid "Reload &List"
 msgctxt "@action:button"
 msgid "Reload &List"
 msgstr "ផ្ទុក​បញ្ជី​ឡើង​វិញ"
 
-#: subscriptiondialog.cpp:66
+#: subscriptiondialog.cpp:67
 #, fuzzy, kde-format
 #| msgid "Enable server-side subscriptions"
 msgctxt "@option:check"
 msgid "Enable server-side subscriptions"
 msgstr "បើក​ការ​ជាវ​ខាង​ម៉ាស៊ីនបម្រើ"
 
-#: subscriptiondialog.cpp:72
+#: subscriptiondialog.cpp:73
 #, fuzzy, kde-format
 #| msgid "Search:"
 msgctxt "@label search for a subscription"
 msgid "Search:"
 msgstr "ស្វែងរក ៖"
 
-#: subscriptiondialog.cpp:81
+#: subscriptiondialog.cpp:82
 #, fuzzy, kde-format
 #| msgid "Subscribed only"
 msgctxt "@option:check"

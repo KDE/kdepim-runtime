@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:01+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2026-10-07 18:53+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -40,55 +40,55 @@ msgctxt ""
 msgid "%1 (HTTP %2, %3)"
 msgstr "%1 (HTTP %2, %3)"
 
-#: graphconfig.cpp:45
+#: graphconfig.cpp:46
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Account name:"
 msgstr "Hesap adı:"
 
-#: graphconfig.cpp:48
+#: graphconfig.cpp:49
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Email / UPN:"
 msgstr "E-posta/UPN:"
 
-#: graphconfig.cpp:51
+#: graphconfig.cpp:52
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Azure tenant:"
 msgstr "Azure kirâcısı:"
 
-#: graphconfig.cpp:53
+#: graphconfig.cpp:54
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Application (client) ID:"
 msgstr "Uygulama (istemci) kimliği:"
 
-#: graphconfig.cpp:56
+#: graphconfig.cpp:57
 #, kde-format
 msgctxt "@item:valuesuffix minutes"
 msgid " min"
 msgstr " dak"
 
-#: graphconfig.cpp:57
+#: graphconfig.cpp:58
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Check for new mail every:"
 msgstr "Yeni posta denetleme sıklığı:"
 
-#: graphconfig.cpp:59
+#: graphconfig.cpp:60
 #, kde-format
 msgctxt "@info"
 msgid "Changing the tenant or client id requires signing in again."
 msgstr ""
 "Kirâcıyı veya istemci kimliğini değiştirmek için yeniden oturum açma gerekir."
 
-#: graphmtaresource.cpp:79
+#: graphmtaresource.cpp:84
 #, kde-format
 msgid "Unable to connect to master Microsoft 365 (Graph) resource"
 msgstr "Ana Microsoft 365 (Graph) özkaynağına bağlanılamıyor."
 
-#: graphmtaresource.cpp:88
+#: graphmtaresource.cpp:93
 #, kde-format
 msgid "Message to be sent has no MIME payload"
 msgstr "Gönderilecek iletide bir MIME yükü yok."

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2019-07-07 16:50+0200\n"
 "Last-Translator: Mindaugas Baranauskas <opensuse.lietuviu.kalba@gmail.com>\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
@@ -1191,25 +1191,25 @@ msgstr "Prievadas:"
 msgid "Empty"
 msgstr "Tuščias"
 
-#: subscriptiondialog.cpp:51
+#: subscriptiondialog.cpp:52
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload &List"
 msgstr "Iš naujo įkelti sąrašą"
 
-#: subscriptiondialog.cpp:66
+#: subscriptiondialog.cpp:67
 #, kde-format
 msgctxt "@option:check"
 msgid "Enable server-side subscriptions"
 msgstr "Įgalinti prenumeratą iš serverio pusės"
 
-#: subscriptiondialog.cpp:72
+#: subscriptiondialog.cpp:73
 #, kde-format
 msgctxt "@label search for a subscription"
 msgid "Search:"
 msgstr "Ieškoti:"
 
-#: subscriptiondialog.cpp:81
+#: subscriptiondialog.cpp:82
 #, kde-format
 msgctxt "@option:check"
 msgid "Subscribed only"

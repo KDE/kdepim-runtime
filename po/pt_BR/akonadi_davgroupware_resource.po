@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_davgroupware_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:02+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2026-12-03 09:29-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
@@ -45,7 +45,7 @@ msgstr "Atividades"
 msgid "Protocol"
 msgstr "Protocolo"
 
-#: configwidget.cpp:62 urlconfigurationdialog.cpp:268
+#: configwidget.cpp:62 urlconfigurationdialog.cpp:273
 #, kde-format
 msgid "URL"
 msgstr "URL"
@@ -570,7 +570,7 @@ msgstr "Ocorreu um erro: %1"
 msgid "Connected successfully"
 msgstr "Conectado com sucesso"
 
-#: urlconfigurationdialog.cpp:268
+#: urlconfigurationdialog.cpp:273
 #, kde-format
 msgid "Display Name"
 msgstr "Nome de exibição"

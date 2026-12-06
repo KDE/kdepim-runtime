@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_davgroupware_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:02+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2024-09-20 13:37+0300\n"
 "Last-Translator: Antonis Geralis <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -42,7 +42,7 @@ msgstr ""
 msgid "Protocol"
 msgstr "Πρωτόκολλο"
 
-#: configwidget.cpp:62 urlconfigurationdialog.cpp:268
+#: configwidget.cpp:62 urlconfigurationdialog.cpp:273
 #, kde-format
 msgid "URL"
 msgstr "URL"
@@ -578,7 +578,7 @@ msgstr "Παρουσιάστηκε σφάλμα: %1"
 msgid "Connected successfully"
 msgstr "Σύνδεση επιτυχής"
 
-#: urlconfigurationdialog.cpp:268
+#: urlconfigurationdialog.cpp:273
 #, kde-format
 msgid "Display Name"
 msgstr "Εμφάνιση ονόματος"

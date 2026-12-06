@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_singlefile_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-02 01:08+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2026-12-02 12:41+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
@@ -244,7 +244,7 @@ msgid "The resource not configured yet"
 msgstr "De hulpbron is nog niet geconfigureerd"
 
 #: singlefileresource.h:102 singlefileresource.h:131 singlefileresource.h:226
-#: singlefileresourcebase.cpp:280 singlefileresourcebase.cpp:298
+#: singlefileresourcebase.cpp:285 singlefileresourcebase.cpp:303
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
@@ -295,7 +295,7 @@ msgstr "Een download is nog bezig."
 msgid "Uploading cached file to remote location."
 msgstr "Bezig een bestand in de cache te uploaden naar een locatie op afstand."
 
-#: singlefileresourcebase.cpp:239
+#: singlefileresourcebase.cpp:244
 #, kde-format
 msgid ""
 "The file '%1' was changed on disk. As a precaution, a backup of its previous "
@@ -304,12 +304,12 @@ msgstr ""
 "Het bestand '%1' was op de schijf gewijzigd. Als voorzorg is er een "
 "reservekopie van de vorige inhoud gemaakt in '%2'."
 
-#: singlefileresourcebase.cpp:271
+#: singlefileresourcebase.cpp:276
 #, kde-format
 msgid "Could not load file '%1'."
 msgstr "Kan bestand '%1' niet laden."
 
-#: singlefileresourcebase.cpp:287
+#: singlefileresourcebase.cpp:292
 #, kde-format
 msgid "Could not save file '%1'."
 msgstr "Kan bestand '%1' niet opslaan."

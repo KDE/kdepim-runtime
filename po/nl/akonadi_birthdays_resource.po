@@ -3,31 +3,31 @@
 # This file is distributed under the same license as the PACKAGE package.
 #
 # SPDX-FileCopyrightText: 2009, 2024 Freek de Kruijf <f.de.kruijf@hetnet.nl>
-# Freek de Kruijf <freekdekruijf@kde.nl>, 2010, 2016.
+# SPDX-FileCopyrightText: 2010, 2016, 2026 Freek de Kruijf <freekdekruijf@kde.nl>
 msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_birthdays_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 01:02+0000\n"
-"PO-Revision-Date: 2024-08-17 11:51+0200\n"
-"Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
+"PO-Revision-Date: 2026-12-05 15:12+0100\n"
+"Last-Translator: freek <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 24.05.2\n"
+"X-Generator: Lokalize 26.04.1\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: birthdaysconfigagentwidget.cpp:36
 #, kde-format
 msgid "General"
-msgstr ""
+msgstr "Algemeen"
 
 #: birthdaysconfigagentwidget.cpp:37
 #, kde-format
 msgid "Activities"
-msgstr ""
+msgstr "Activiteiten"
 
 #: birthdaysconfigagentwidget.cpp:46
 #, kde-format

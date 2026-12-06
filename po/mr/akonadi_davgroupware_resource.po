@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:02+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2013-03-13 11:07+0530\n"
 "Last-Translator: Chetan Khona <chetan@kompkin.com>\n"
 "Language-Team: Marathi <kde-i18n-doc@kde.org>\n"
@@ -39,7 +39,7 @@ msgstr ""
 msgid "Protocol"
 msgstr "शिष्टाचार"
 
-#: configwidget.cpp:62 urlconfigurationdialog.cpp:268
+#: configwidget.cpp:62 urlconfigurationdialog.cpp:273
 #, kde-format
 msgid "URL"
 msgstr "URL"
@@ -555,7 +555,7 @@ msgstr ""
 msgid "Connected successfully"
 msgstr ""
 
-#: urlconfigurationdialog.cpp:268
+#: urlconfigurationdialog.cpp:273
 #, fuzzy, kde-format
 #| msgid "Display name"
 msgid "Display Name"

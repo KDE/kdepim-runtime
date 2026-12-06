@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2013-11-18 04:31+0600\n"
 "Last-Translator: Sairan Kikkarin <sairan@computer.org>\n"
 "Language-Team: Kazakh <kde-i18n-doc@kde.org>\n"
@@ -1201,25 +1201,25 @@ msgstr "Порты:"
 msgid "Empty"
 msgstr "Бос"
 
-#: subscriptiondialog.cpp:51
+#: subscriptiondialog.cpp:52
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload &List"
 msgstr "&Тізімді қайта жүктеу"
 
-#: subscriptiondialog.cpp:66
+#: subscriptiondialog.cpp:67
 #, kde-format
 msgctxt "@option:check"
 msgid "Enable server-side subscriptions"
 msgstr "Сервер жағынан жазылу рұқсат етілсін"
 
-#: subscriptiondialog.cpp:72
+#: subscriptiondialog.cpp:73
 #, kde-format
 msgctxt "@label search for a subscription"
 msgid "Search:"
 msgstr "Іздейтіні:"
 
-#: subscriptiondialog.cpp:81
+#: subscriptiondialog.cpp:82
 #, kde-format
 msgctxt "@option:check"
 msgid "Subscribed only"

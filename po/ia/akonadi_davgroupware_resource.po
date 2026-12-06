@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:02+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2026-10-09 12:26+0200\n"
 "Last-Translator: giovanni <g.sora@tiscali.it>\n"
 "Language-Team: Interlingua <kde-i18n-doc@kde.org>\n"
@@ -38,7 +38,7 @@ msgstr ""
 msgid "Protocol"
 msgstr "Protocollo"
 
-#: configwidget.cpp:62 urlconfigurationdialog.cpp:268
+#: configwidget.cpp:62 urlconfigurationdialog.cpp:273
 #, kde-format
 msgid "URL"
 msgstr "URL"
@@ -566,7 +566,7 @@ msgstr "Un error occurreva: %1"
 msgid "Connected successfully"
 msgstr "Connecteva con successo"
 
-#: urlconfigurationdialog.cpp:268
+#: urlconfigurationdialog.cpp:273
 #, kde-format
 msgid "Display Name"
 msgstr "Nomine de monstrar"

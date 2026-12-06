@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 01:05+0000\n"
-"PO-Revision-Date: 2026-11-26 18:14+0300\n"
+"PO-Revision-Date: 2026-12-05 21:30+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -597,11 +597,11 @@ msgid ""
 "advised that bypassing company policies may result in personal consequences."
 "</p></body></html>"
 msgstr ""
-"<html><head/><body><p>Bazı organizasyonlar, posta erişmini yalnızca "
+"<html><head/><body><p>Bazı organizasyonlar, posta erişimini yalnızca "
 "onaylanmış istemcilere sınırlarlar; örn. Microsoft Outlook. Sunucu "
-"tarafında, bu User-Agent dizisini çözümleyerek ve yalnızca onaylı bir "
+"tarafında, bu User-Agent dizgesini çözümleyerek ve yalnızca onaylı bir "
 "istemci listesine izin vererek yapılır.</p><p>Bu ayar, iyi bilinen bazı "
-"istemcilere öykünmeye ve özel bir User-Agent dizisi sağlayabilmeye olanak "
+"istemcilere öykünmeye ve özel bir User-Agent dizgesi sağlayabilmeye olanak "
 "verir.</p><p>Şirket politikalarını geçersiz kılmanın sizin için istenmeyecek "
 "sonuçları olabileceğini lütfen göz önünde bulundurun.</p></body></html>"
 
@@ -1215,7 +1215,7 @@ msgstr "NTLMv2 kimlik doğrulamayı etkinleştir"
 #: ewsresource.kcfg:62
 #, kde-format
 msgid "Forces a non-default User-Agent string"
-msgstr "Varsayılan olmayan bir User-Agent dizisi zorlar"
+msgstr "Varsayılan olmayan bir User-Agent dizgesini zorlar"
 
 #. i18n: ectx: label, entry (OAuth2AppId), group (General)
 #: ewsresource.kcfg:68

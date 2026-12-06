@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_singlefile_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-02 01:08+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2019-07-17 16:29+0200\n"
 "Last-Translator: Matej Mrenica <matejm98mthw@gmail.com>\n"
 "Language-Team: Slovak <kde-i18n-doc@kde.org>\n"
@@ -246,7 +246,7 @@ msgid "The resource not configured yet"
 msgstr "Zdroj ešte nie je nastavený"
 
 #: singlefileresource.h:102 singlefileresource.h:131 singlefileresource.h:226
-#: singlefileresourcebase.cpp:280 singlefileresourcebase.cpp:298
+#: singlefileresourcebase.cpp:285 singlefileresourcebase.cpp:303
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
@@ -297,7 +297,7 @@ msgstr "Sťahovanie stále prebieha."
 msgid "Uploading cached file to remote location."
 msgstr "Odosielanie cachovaného súboru na vzdialené umiestnenie."
 
-#: singlefileresourcebase.cpp:239
+#: singlefileresourcebase.cpp:244
 #, kde-format
 msgid ""
 "The file '%1' was changed on disk. As a precaution, a backup of its previous "
@@ -306,12 +306,12 @@ msgstr ""
 "Súbor '%1' bol zapísaný na disk. Kvôli prevencii bola vytvorená záloha jeho "
 "predošlého obsahu do '%2'."
 
-#: singlefileresourcebase.cpp:271
+#: singlefileresourcebase.cpp:276
 #, kde-format
 msgid "Could not load file '%1'."
 msgstr "Nedá sa nahrať súbor '%1'."
 
-#: singlefileresourcebase.cpp:287
+#: singlefileresourcebase.cpp:292
 #, kde-format
 msgid "Could not save file '%1'."
 msgstr "Nepodarilo sa uložiť súbor '%1'."

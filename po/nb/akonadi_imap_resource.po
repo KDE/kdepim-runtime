@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2014-09-19 22:53+0200\n"
 "Last-Translator: Bjørn Steensrud <bjornst@skogkatt.homelinux.org>\n"
 "Language-Team: Norwegian Bokmål <l10n-no@nuug.no>\n"
@@ -1143,25 +1143,25 @@ msgstr "Port:"
 msgid "Empty"
 msgstr "Tom"
 
-#: subscriptiondialog.cpp:51
+#: subscriptiondialog.cpp:52
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload &List"
 msgstr "&Last lista på nytt"
 
-#: subscriptiondialog.cpp:66
+#: subscriptiondialog.cpp:67
 #, kde-format
 msgctxt "@option:check"
 msgid "Enable server-side subscriptions"
 msgstr "Slå på abonnementer  på tjenersiden"
 
-#: subscriptiondialog.cpp:72
+#: subscriptiondialog.cpp:73
 #, kde-format
 msgctxt "@label search for a subscription"
 msgid "Search:"
 msgstr "Søk:"
 
-#: subscriptiondialog.cpp:81
+#: subscriptiondialog.cpp:82
 #, kde-format
 msgctxt "@option:check"
 msgid "Subscribed only"

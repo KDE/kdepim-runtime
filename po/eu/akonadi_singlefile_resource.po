@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-02 01:08+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2025-05-23 23:26+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -253,7 +253,7 @@ msgid "The resource not configured yet"
 msgstr "Baliabidea oraindik konfiguratu gabe"
 
 #: singlefileresource.h:102 singlefileresource.h:131 singlefileresource.h:226
-#: singlefileresourcebase.cpp:280 singlefileresourcebase.cpp:298
+#: singlefileresourcebase.cpp:285 singlefileresourcebase.cpp:303
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
@@ -304,7 +304,7 @@ msgstr "Zama-jaiste bat oraindik martxan dago."
 msgid "Uploading cached file to remote location."
 msgstr "Cacheratutako fitxategia urruneko kokalekura zama-igotzea."
 
-#: singlefileresourcebase.cpp:239
+#: singlefileresourcebase.cpp:244
 #, kde-format
 msgid ""
 "The file '%1' was changed on disk. As a precaution, a backup of its previous "
@@ -313,12 +313,12 @@ msgstr ""
 "'%1' fitxategia diskoan aldatu da. Badaezpada ere, bere aurreko edukiaren "
 "babes-kopia bat sortu da '%2'(e)an."
 
-#: singlefileresourcebase.cpp:271
+#: singlefileresourcebase.cpp:276
 #, kde-format
 msgid "Could not load file '%1'."
 msgstr "Ezin du fitxategia zamatu '%1'."
 
-#: singlefileresourcebase.cpp:287
+#: singlefileresourcebase.cpp:292
 #, kde-format
 msgid "Could not save file '%1'."
 msgstr "Ezin izan du '%1' fitxategia gorde."

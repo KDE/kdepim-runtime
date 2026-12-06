@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2026-10-27 16:17+0100\n"
 "Last-Translator: giovanni <g.sora@tiscali.it>\n"
 "Language-Team: Interlingua <kde-i18n-doc@kde.org>\n"
@@ -1186,25 +1186,25 @@ msgstr "Porto:"
 msgid "Empty"
 msgstr "Vacue"
 
-#: subscriptiondialog.cpp:51
+#: subscriptiondialog.cpp:52
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload &List"
 msgstr "Recarga &Lista"
 
-#: subscriptiondialog.cpp:66
+#: subscriptiondialog.cpp:67
 #, kde-format
 msgctxt "@option:check"
 msgid "Enable server-side subscriptions"
 msgstr "Habilita subscriptiones le latere servitor"
 
-#: subscriptiondialog.cpp:72
+#: subscriptiondialog.cpp:73
 #, kde-format
 msgctxt "@label search for a subscription"
 msgid "Search:"
 msgstr "Cerca:"
 
-#: subscriptiondialog.cpp:81
+#: subscriptiondialog.cpp:82
 #, kde-format
 msgctxt "@option:check"
 msgid "Subscribed only"

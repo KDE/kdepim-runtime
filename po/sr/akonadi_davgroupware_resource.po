@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_davgroupware_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:02+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2017-01-22 23:51+0100\n"
 "Last-Translator: Chusslove Illich <caslav.ilic@gmx.net>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -42,7 +42,7 @@ msgid "Protocol"
 msgstr "протокол"
 
 # >> @title:column
-#: configwidget.cpp:62 urlconfigurationdialog.cpp:268
+#: configwidget.cpp:62 urlconfigurationdialog.cpp:273
 #, kde-format
 msgid "URL"
 msgstr "УРЛ"
@@ -595,7 +595,7 @@ msgstr "Успешно повезивање"
 
 # ! Contexts.
 # >> @title:column
-#: urlconfigurationdialog.cpp:268
+#: urlconfigurationdialog.cpp:273
 #, fuzzy, kde-format
 #| msgid "Display name"
 msgid "Display Name"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:01+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2026-08-24 19:39\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -41,54 +41,54 @@ msgctxt ""
 msgid "%1 (HTTP %2, %3)"
 msgstr "%1 (HTTP %2，%3)"
 
-#: graphconfig.cpp:45
+#: graphconfig.cpp:46
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Account name:"
 msgstr "账户名称："
 
-#: graphconfig.cpp:48
+#: graphconfig.cpp:49
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Email / UPN:"
 msgstr "Email / UPN："
 
-#: graphconfig.cpp:51
+#: graphconfig.cpp:52
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Azure tenant:"
 msgstr "Azure 租户："
 
-#: graphconfig.cpp:53
+#: graphconfig.cpp:54
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Application (client) ID:"
 msgstr "应用程序 (客户端) ID："
 
-#: graphconfig.cpp:56
+#: graphconfig.cpp:57
 #, kde-format
 msgctxt "@item:valuesuffix minutes"
 msgid " min"
 msgstr " 分钟"
 
-#: graphconfig.cpp:57
+#: graphconfig.cpp:58
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Check for new mail every:"
 msgstr "检查新邮件间隔时间："
 
-#: graphconfig.cpp:59
+#: graphconfig.cpp:60
 #, kde-format
 msgctxt "@info"
 msgid "Changing the tenant or client id requires signing in again."
 msgstr "更改租户或客户端 ID 需要重新登录。"
 
-#: graphmtaresource.cpp:79
+#: graphmtaresource.cpp:84
 #, kde-format
 msgid "Unable to connect to master Microsoft 365 (Graph) resource"
 msgstr "无法连接到主 Microsoft 365 (Graph) 资源"
 
-#: graphmtaresource.cpp:88
+#: graphmtaresource.cpp:93
 #, kde-format
 msgid "Message to be sent has no MIME payload"
 msgstr "要发送的消息没有 MIME 有效负载"

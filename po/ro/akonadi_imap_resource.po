@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2020-09-08 19:21+0100\n"
 "Last-Translator: Sergiu Bivol <sergiu@cip.md>\n"
 "Language-Team: Romanian\n"
@@ -1204,28 +1204,28 @@ msgstr "Port:"
 msgid "Empty"
 msgstr "Gol"
 
-#: subscriptiondialog.cpp:51
+#: subscriptiondialog.cpp:52
 #, fuzzy, kde-format
 #| msgid "Reload &List"
 msgctxt "@action:button"
 msgid "Reload &List"
 msgstr "Reîncarcă &lista"
 
-#: subscriptiondialog.cpp:66
+#: subscriptiondialog.cpp:67
 #, fuzzy, kde-format
 #| msgid "Enable server-side subscriptions"
 msgctxt "@option:check"
 msgid "Enable server-side subscriptions"
 msgstr "Activează abonarea rezidentă pe server"
 
-#: subscriptiondialog.cpp:72
+#: subscriptiondialog.cpp:73
 #, fuzzy, kde-format
 #| msgid "Search:"
 msgctxt "@label search for a subscription"
 msgid "Search:"
 msgstr "Caută:"
 
-#: subscriptiondialog.cpp:81
+#: subscriptiondialog.cpp:82
 #, fuzzy, kde-format
 #| msgid "Subscribed only"
 msgctxt "@option:check"
