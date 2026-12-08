@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-06 01:07+0000\n"
-"PO-Revision-Date: 2026-12-02 19:04+0300\n"
+"PO-Revision-Date: 2026-12-07 17:37+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -70,7 +70,7 @@ msgstr "Görünen ad:"
 #, kde-format
 msgctxt "@option:check"
 msgid "Read only"
-msgstr "Saltokunur"
+msgstr "Salt okunur"
 
 #: ConfigurationPage.qml:65
 #, kde-format
@@ -78,8 +78,8 @@ msgid ""
 "When read-only mode is enabled, no changes will be written. Remote files are "
 "always read-only."
 msgstr ""
-"Saltokunur kip etkinse hiçbir bir değişiklik yazılmayacaktır. Uzak dosyalar "
-"her zaman saltokunur olarak kalır."
+"Salt okunur kip etkinse hiçbir bir değişiklik yazılmayacaktır. Uzak dosyalar "
+"her zaman salt okunur olarak kalır."
 
 #: ConfigurationPage.qml:72
 #, kde-format
@@ -173,7 +173,7 @@ msgid ""
 "If read-only mode is enabled, no changes will be written to the directory "
 "selected above."
 msgstr ""
-"Saltokunur kip etkinse yukarıda seçili dizinde hiçbir bir değişiklik "
+"Salt okunur kip etkinse yukarıda seçili dizinde hiçbir bir değişiklik "
 "yazılmayacaktır."
 
 #. i18n: ectx: property (whatsThis), widget (QCheckBox, kcfg_ReadOnly)
@@ -185,15 +185,15 @@ msgid ""
 "selected above. Read-only mode will be automatically enabled if you do not "
 "have write access to the directory."
 msgstr ""
-"Saltokunur kip etkinse yukarıda seçili dizinde hiçbir bir değişiklik "
-"yazılmayacaktır. Bu dizine yazma erişiminiz yoksa saltokunur kip "
+"Salt okunur kip etkinse yukarıda seçili dizinde hiçbir bir değişiklik "
+"yazılmayacaktır. Bu dizine yazma erişiminiz yoksa salt okunur kip "
 "kendiliğinden etkinleştirilecektir."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ReadOnly)
 #: settingsdialog.ui:93 singlefileresourceconfigwidget_desktop.ui:92
 #, kde-format
 msgid "Read only"
-msgstr "Saltokunur"
+msgstr "Salt okunur"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab_2)
 #: settingsdialog.ui:127
@@ -277,7 +277,7 @@ msgstr "Uzak dosya indiriliyor."
 #: singlefileresource.h:190
 #, kde-format
 msgid "Trying to write to a read-only file: '%1'."
-msgstr "Saltokunur bir dosyaya yazılmaya çalışılıyor: “%1”."
+msgstr "Salt okunur bir dosyaya yazılmaya çalışılıyor: “%1”."
 
 #: singlefileresource.h:202
 #, kde-format
@@ -351,9 +351,9 @@ msgid ""
 "is automatically enabled when the selected file does not support write "
 "access or when displaying a calendar from remote URL."
 msgstr ""
-"Saltokunur kip etkinse hiçbir değişiklik yazılmayacaktır. Seçilen dosya "
+"Salt okunur kip etkinse hiçbir değişiklik yazılmayacaktır. Seçilen dosya "
 "yazma erişimini desteklemediğinde veya uzak URL’den bir takvim "
-"görüntülenirken saltokunur kip kendiliğinden etkinleştirilir."
+"görüntülenirken salt okunur kip kendiliğinden etkinleştirilir."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_MonitorFile)
 #: singlefileresourceconfigwidget_desktop.ui:121

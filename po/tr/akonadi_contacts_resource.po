@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-16 01:07+0000\n"
-"PO-Revision-Date: 2026-11-03 21:53+0300\n"
+"PO-Revision-Date: 2026-12-07 17:38+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.08.2\n"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab_3)
 #: contactsagentsettingswidget.ui:27
@@ -62,7 +62,7 @@ msgstr "Erişim Hakları"
 #, kde-format
 msgctxt "if the access is limited to read-only"
 msgid "Read only"
-msgstr "Saltokunur"
+msgstr "Salt okunur"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: contactsagentsettingswidget.ui:82
@@ -72,9 +72,9 @@ msgid ""
 "selected above. Read-only mode will be automatically enabled if you do not "
 "have write access to the directory."
 msgstr ""
-"Saltokunur kipi etkinse yukarıda seçili dizinde hiçbir değişiklik "
-"yapılmayacak. Bu dizine yazma yetkiniz yoksa saltokunur kipi kendiliğinden "
-"etkinleştirilecek."
+"Salt okunur kip etkinse yukarıda seçili dizinde hiçbir değişiklik "
+"yapılmayacak. Bu dizine yazma yetkiniz yoksa salt okunur kip kendiliğinden "
+"etkinleştirilir."
 
 #: contactsresource.cpp:51
 #, kde-format
@@ -110,7 +110,7 @@ msgstr "“%1” dosyasında geçersiz bağlantı grubu bulundu: %2"
 #: contactsresource.cpp:420
 #, kde-format
 msgid "Trying to write to a read-only directory: '%1'"
-msgstr "Saltokunur bir dizine yazılmaya çalışılıyor: “%1”"
+msgstr "Salt okunur bir dizine yazılmaya çalışılıyor: “%1”"
 
 #: contactsresource.cpp:259 contactsresource.cpp:274 contactsresource.cpp:309
 #: contactsresource.cpp:321
@@ -121,7 +121,7 @@ msgstr "“%1” dosyasına yazılamıyor: %2"
 #: contactsresource.cpp:293 contactsresource.cpp:341
 #, kde-format
 msgid "Trying to write to a read-only file: '%1'"
-msgstr "Saltokunur bir dosyaya yazılmaya çalışılıyor: “%1”"
+msgstr "Salt okunur bir dosyaya yazılmaya çalışılıyor: “%1”"
 
 #: contactsresource.cpp:331
 #, kde-format
