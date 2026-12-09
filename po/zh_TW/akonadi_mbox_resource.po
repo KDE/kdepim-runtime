@@ -9,14 +9,14 @@ msgstr ""
 "Project-Id-Version: akonadi_mbox_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-16 04:02+0000\n"
-"PO-Revision-Date: 2026-11-03 22:08+0900\n"
+"PO-Revision-Date: 2026-12-09 00:02+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.11.70\n"
+"X-Generator: Lokalize 27.03.70\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: compactpage.cpp:71
@@ -230,12 +230,12 @@ msgstr "鎖定方式"
 #, kde-format
 msgctxt "@info:status"
 msgid "MBox not configured."
-msgstr "MBox 檔未設定。"
+msgstr "MBox 未設定。"
 
 #: mboxresource.cpp:143 mboxresource.cpp:183
 #, kde-format
 msgid "MBox not loaded."
-msgstr "MBox 檔未載入。"
+msgstr "MBox 未載入。"
 
 #: mboxresource.cpp:158
 #, kde-format
