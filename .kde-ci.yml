@@ -19,6 +19,7 @@ Dependencies:
     'frameworks/kmime': '@latest-kf6'
     'pim/libkgapi': '@same'
     'pim/kldap': '@same'
+    'pim/pimcommon': '@same'
     'frameworks/kconfig': '@latest-kf6'
     'frameworks/kconfigwidgets': '@latest-kf6'
     'frameworks/kio': '@latest-kf6'
