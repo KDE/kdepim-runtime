@@ -11,32 +11,90 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:07+0000\n"
-"PO-Revision-Date: 2026-10-01 02:47+0900\n"
+"POT-Creation-Date: 2026-12-09 01:07+0000\n"
+"PO-Revision-Date: 2026-12-09 00:01+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.11.70\n"
+"X-Generator: Lokalize 27.03.70\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: configwidget.cpp:46
+#: ConfigurationPage.qml:23 configwidget.cpp:46
 #, kde-format
 msgctxt "@title:window"
 msgid "DAV Resource Configuration"
 msgstr "DAV 資源設定"
 
+#: ConfigurationPage.qml:37
+#, fuzzy, kde-format
+#| msgid "Display name:"
+msgctxt "@label:textbox"
+msgid "Display name:"
+msgstr "顯示名稱："
+
+#: ConfigurationPage.qml:43
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Refresh interval (minutes):"
+msgstr ""
+
+#: ConfigurationPage.qml:51
+#, kde-format
+msgctxt "@option:check"
+msgid "Read only"
+msgstr ""
+
+#: ConfigurationPage.qml:58
+#, fuzzy, kde-format
+#| msgid "Credentials"
+msgctxt "@title:group"
+msgid "Credentials"
+msgstr "認證資訊"
+
+#: ConfigurationPage.qml:65 EndpointDialog.qml:113
+#, fuzzy, kde-format
+#| msgid "Username:"
+msgctxt "@label:textbox"
+msgid "Username:"
+msgstr "使用者名稱："
+
+#: ConfigurationPage.qml:66
+#, kde-format
+msgid ""
+"These credentials are used unless an endpoint specifies its own credentials."
+msgstr ""
+
+#: ConfigurationPage.qml:72 EndpointDialog.qml:124
+#, fuzzy, kde-format
+#| msgid "Password:"
+msgctxt "@label:textbox"
+msgid "Password:"
+msgstr "密碼："
+
+#: ConfigurationPage.qml:80
+#, kde-format
+msgctxt "@title:group"
+msgid "DAV Endpoints"
+msgstr ""
+
+#: ConfigurationPage.qml:119
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Endpoint"
+msgstr ""
+
 #: configwidget.cpp:54
 #, kde-format
 msgid "General"
-msgstr ""
+msgstr "一般"
 
 #: configwidget.cpp:55
 #, kde-format
 msgid "Activities"
-msgstr ""
+msgstr "活動"
 
 #: configwidget.cpp:62
 #, kde-format
@@ -180,6 +238,44 @@ msgstr "從伺服器傳來無效的回應"
 #, kde-format
 msgid "Unable to parse free-busy data received"
 msgstr "無法剖析接收到的行程資料"
+
+#: davgroupwareconfigquick.cpp:184
+#, fuzzy, kde-format
+#| msgid "Display name"
+msgctxt "@info"
+msgid "Enter a display name."
+msgstr "顯示名稱"
+
+#: davgroupwareconfigquick.cpp:186
+#, kde-format
+msgctxt "@info"
+msgid "Add at least one DAV endpoint."
+msgstr ""
+
+#: davgroupwareconfigquick.cpp:192
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Enter a valid HTTP or HTTPS endpoint URL without credentials or a fragment."
+msgstr ""
+
+#: davgroupwareconfigquick.cpp:196
+#, kde-format
+msgctxt "@info"
+msgid "Enter a valid endpoint username without '|'."
+msgstr ""
+
+#: davgroupwareconfigquick.cpp:200
+#, kde-format
+msgctxt "@info"
+msgid "Select a DAV protocol."
+msgstr ""
+
+#: davgroupwareconfigquick.cpp:205
+#, kde-format
+msgctxt "@info"
+msgid "Each endpoint URL can only be configured once per protocol."
+msgstr ""
 
 #: davgroupwareresource.cpp:295
 #, kde-format
@@ -336,6 +432,51 @@ msgstr "用於表達發現的收藏與設定的網址間對映關係用的字串
 #, kde-format
 msgid "Do not change the actual backend data."
 msgstr "不要變更實際的後端資料。"
+
+#: EndpointDialog.qml:24
+#, kde-format
+msgctxt "@title:window"
+msgid "Edit DAV Endpoint"
+msgstr ""
+
+#: EndpointDialog.qml:24
+#, kde-format
+msgctxt "@title:window"
+msgid "Add DAV Endpoint"
+msgstr ""
+
+#: EndpointDialog.qml:44
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove Endpoint"
+msgstr ""
+
+#: EndpointDialog.qml:78
+#, fuzzy, kde-format
+#| msgid "Protocol"
+msgctxt "@label:listbox"
+msgid "Protocol:"
+msgstr "協定"
+
+#: EndpointDialog.qml:93
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Endpoint URL:"
+msgstr ""
+
+#: EndpointDialog.qml:94
+#, kde-format
+msgid ""
+"Enter the DAV URL provided by your service, including the path to your "
+"calendars or address books."
+msgstr ""
+
+#: EndpointDialog.qml:103
+#, fuzzy, kde-format
+#| msgid "Use specific credentials"
+msgctxt "@option:check"
+msgid "Use resource credentials"
+msgstr "使用指定認證資訊"
 
 #: searchdialog.cpp:27
 #, kde-format

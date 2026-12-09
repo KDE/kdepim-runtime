@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:07+0000\n"
+"POT-Creation-Date: 2026-12-09 01:07+0000\n"
 "PO-Revision-Date: 2026-12-03 07:53+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -25,11 +25,69 @@ msgstr ""
 "X-Accelerator-Marker: &\n"
 "X-Text-Markup: kde4\n"
 
-#: configwidget.cpp:46
+#: ConfigurationPage.qml:23 configwidget.cpp:46
 #, kde-format
 msgctxt "@title:window"
 msgid "DAV Resource Configuration"
 msgstr "Настройка источника данных DAV"
+
+#: ConfigurationPage.qml:37
+#, fuzzy, kde-format
+#| msgid "Display name:"
+msgctxt "@label:textbox"
+msgid "Display name:"
+msgstr "Отображаемое имя:"
+
+#: ConfigurationPage.qml:43
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Refresh interval (minutes):"
+msgstr ""
+
+#: ConfigurationPage.qml:51
+#, kde-format
+msgctxt "@option:check"
+msgid "Read only"
+msgstr ""
+
+#: ConfigurationPage.qml:58
+#, fuzzy, kde-format
+#| msgid "Credentials"
+msgctxt "@title:group"
+msgid "Credentials"
+msgstr "Учётные данные"
+
+#: ConfigurationPage.qml:65 EndpointDialog.qml:113
+#, fuzzy, kde-format
+#| msgid "Username:"
+msgctxt "@label:textbox"
+msgid "Username:"
+msgstr "Имя пользователя:"
+
+#: ConfigurationPage.qml:66
+#, kde-format
+msgid ""
+"These credentials are used unless an endpoint specifies its own credentials."
+msgstr ""
+
+#: ConfigurationPage.qml:72 EndpointDialog.qml:124
+#, fuzzy, kde-format
+#| msgid "Password:"
+msgctxt "@label:textbox"
+msgid "Password:"
+msgstr "Пароль:"
+
+#: ConfigurationPage.qml:80
+#, kde-format
+msgctxt "@title:group"
+msgid "DAV Endpoints"
+msgstr ""
+
+#: ConfigurationPage.qml:119
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Endpoint"
+msgstr ""
 
 #: configwidget.cpp:54
 #, kde-format
@@ -188,6 +246,44 @@ msgstr "Неверный ответ сервера"
 #, kde-format
 msgid "Unable to parse free-busy data received"
 msgstr "Невозможно разобрать полученные данные о занятом времени"
+
+#: davgroupwareconfigquick.cpp:184
+#, fuzzy, kde-format
+#| msgid "Display name"
+msgctxt "@info"
+msgid "Enter a display name."
+msgstr "Отображаемое имя"
+
+#: davgroupwareconfigquick.cpp:186
+#, kde-format
+msgctxt "@info"
+msgid "Add at least one DAV endpoint."
+msgstr ""
+
+#: davgroupwareconfigquick.cpp:192
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Enter a valid HTTP or HTTPS endpoint URL without credentials or a fragment."
+msgstr ""
+
+#: davgroupwareconfigquick.cpp:196
+#, kde-format
+msgctxt "@info"
+msgid "Enter a valid endpoint username without '|'."
+msgstr ""
+
+#: davgroupwareconfigquick.cpp:200
+#, kde-format
+msgctxt "@info"
+msgid "Select a DAV protocol."
+msgstr ""
+
+#: davgroupwareconfigquick.cpp:205
+#, kde-format
+msgctxt "@info"
+msgid "Each endpoint URL can only be configured once per protocol."
+msgstr ""
 
 #: davgroupwareresource.cpp:295
 #, kde-format
@@ -348,6 +444,51 @@ msgstr ""
 #, kde-format
 msgid "Do not change the actual backend data."
 msgstr "Не изменять существующие данные."
+
+#: EndpointDialog.qml:24
+#, kde-format
+msgctxt "@title:window"
+msgid "Edit DAV Endpoint"
+msgstr ""
+
+#: EndpointDialog.qml:24
+#, kde-format
+msgctxt "@title:window"
+msgid "Add DAV Endpoint"
+msgstr ""
+
+#: EndpointDialog.qml:44
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove Endpoint"
+msgstr ""
+
+#: EndpointDialog.qml:78
+#, fuzzy, kde-format
+#| msgid "Protocol"
+msgctxt "@label:listbox"
+msgid "Protocol:"
+msgstr "Протокол"
+
+#: EndpointDialog.qml:93
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Endpoint URL:"
+msgstr ""
+
+#: EndpointDialog.qml:94
+#, kde-format
+msgid ""
+"Enter the DAV URL provided by your service, including the path to your "
+"calendars or address books."
+msgstr ""
+
+#: EndpointDialog.qml:103
+#, fuzzy, kde-format
+#| msgid "Use specific credentials"
+msgctxt "@option:check"
+msgid "Use resource credentials"
+msgstr "Использовать особые учётные данные"
 
 #: searchdialog.cpp:27
 #, kde-format

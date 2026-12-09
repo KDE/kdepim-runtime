@@ -1,0 +1,231 @@
+# Czech translations for kdepim-runtime package.
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the kdepim-runtime package.
+# SPDX-FileCopyrightText: 2026 Libor Filípek <libor.filipek@gmail.com>
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kdepim-runtime\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
+"PO-Revision-Date: 2026-12-08 22:21+0100\n"
+"Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
+"Language-Team: Czech <kde-i18n-doc@kde.org>\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Generator: Lokalize 26.08.3\n"
+
+#: graphclient/auth/graphoauth.cpp:137
+#, kde-format
+msgid "OAuth2: cannot listen on localhost (no free port?)"
+msgstr "OAuth2: nelze naslouchat na localhostu (není volný port?)"
+
+#: graphclient/auth/graphoauth.cpp:166
+#, kde-format
+msgid "OAuth2 request failed"
+msgstr "Požadavek OAuth2 selhal"
+
+#: graphclient/graphrequest.cpp:70
+#, kde-format
+msgid "Not authenticated with Microsoft 365 yet"
+msgstr "Ještě nejste ověřeni v Microsoft 365"
+
+#: graphclient/graphrequest.cpp:198
+#, kde-format
+msgctxt ""
+"%1 is the server error message, %2 the HTTP status code, %3 the server error "
+"code"
+msgid "%1 (HTTP %2, %3)"
+msgstr "%1 (HTTP %2, %3)"
+
+#: graphconfig.cpp:46
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Account name:"
+msgstr "Název účtu:"
+
+#: graphconfig.cpp:49
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Email / UPN:"
+msgstr "Email / UPN:"
+
+#: graphconfig.cpp:52
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Azure tenant:"
+msgstr "Azure tenant:"
+
+#: graphconfig.cpp:54
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Application (client) ID:"
+msgstr "ID aplikace (klienta):"
+
+#: graphconfig.cpp:57
+#, kde-format
+msgctxt "@item:valuesuffix minutes"
+msgid " min"
+msgstr " min"
+
+#: graphconfig.cpp:58
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Check for new mail every:"
+msgstr "Zkontrolovat nové e-maily každých:"
+
+#: graphconfig.cpp:60
+#, kde-format
+msgctxt "@info"
+msgid "Changing the tenant or client id requires signing in again."
+msgstr "Změna uživatele nebo ID klienta vyžaduje nové přihlášení."
+
+#: graphmtaresource.cpp:84
+#, kde-format
+msgid "Unable to connect to master Microsoft 365 (Graph) resource"
+msgstr "Nelze se připojit k hlavnímu zdroji Microsoft 365 (Graph)"
+
+#: graphmtaresource.cpp:93
+#, kde-format
+msgid "Message to be sent has no MIME payload"
+msgstr "Zpráva, která má být odeslána, nemá obsah ve formátu MIME"
+
+#: graphresource.cpp:171
+#, kde-format
+msgctxt "@info:status"
+msgid "Authenticating with Microsoft 365"
+msgstr "Ověřování v Microsoft 365"
+
+#: graphresource.cpp:185
+#, kde-format
+msgctxt "@info:status"
+msgid "Migrating item identifiers"
+msgstr "Migrace identifikátorů položek"
+
+#: graphresource.cpp:190
+#, kde-format
+msgctxt "@info:status"
+msgid "Failed to migrate item identifiers: %1"
+msgstr "Nepodařilo se provést migraci identifikátorů položek: %1"
+
+#: graphresource.cpp:208
+#, kde-format
+msgctxt "@info:status"
+msgid "Ready"
+msgstr "Připraveno"
+
+#: graphresource.cpp:226
+#, kde-format
+msgctxt "@info:status"
+msgid "Authentication failed: %1"
+msgstr "Ověření selhalo: %1"
+
+#: graphresource.cpp:298 graphresource.cpp:555
+#, kde-format
+msgid "Waiting for the item identifier migration to finish"
+msgstr "Čeká se na dokončení migrace identifikátorů položek"
+
+#: graphresource.cpp:384
+#, kde-format
+msgctxt "@item mail folder"
+msgid "Contacts"
+msgstr "Kontakty"
+
+#: graphresource.cpp:751 graphresource.cpp:778
+#, kde-format
+msgid "The requested items no longer exist"
+msgstr "Požadované položky již neexistují"
+
+#: graphresource.cpp:1050
+#, kde-format
+msgid "Cannot move task %1: no payload"
+msgstr "Nelze přesunout úkol %1: chybí obsah"
+
+#: graphresource.cpp:1058
+#, kde-format
+msgid "Cannot move event %1: no payload"
+msgstr "Nelze přesunout událost %1: chybí obsah"
+
+#: graphresource.cpp:1173
+#, kde-format
+msgid "Moving contacts between folders is not supported"
+msgstr "Přesouvání kontaktů mezi složkami není podporováno"
+
+#. i18n: ectx: label, entry (Email), group (General)
+#: graphresource.kcfg:10
+#, kde-format
+msgid "Primary email / UPN of the Microsoft 365 account."
+msgstr "Hlavní e-mailová adresa / UPN účtu Microsoft 365."
+
+#. i18n: ectx: label, entry (TenantId), group (General)
+#: graphresource.kcfg:13
+#, kde-format
+msgid ""
+"Azure AD tenant: \"common\", \"organizations\", \"consumers\" or a tenant "
+"GUID."
+msgstr ""
+"Azure AD tenant: \"common\", \"organizations\", \"consumers\" nebo tenant "
+"GUID."
+
+#. i18n: ectx: label, entry (ClientId), group (General)
+#: graphresource.kcfg:17
+#, kde-format
+msgid ""
+"Azure app registration Application (client) ID. Configure your own in the "
+"account dialog — see README.md / docs."
+msgstr ""
+"ID aplikace (klienta) v rámci registrace aplikace v Azure. Nastavte si "
+"vlastní v dialogovém okně účtu – viz README.md / dokumentace."
+
+#. i18n: ectx: label, entry (FolderDeltaLink), group (General)
+#: graphresource.kcfg:20
+#, kde-format
+msgid "Persisted top-level mailFolders @odata.deltaLink (sync state)."
+msgstr ""
+"Trvalé poštovní složky nejvyšší úrovně @odata.deltaLink (stav synchronizace)."
+
+#. i18n: ectx: label, entry (PollInterval), group (General)
+#: graphresource.kcfg:23
+#, kde-format
+msgid "Delta poll interval in minutes (no push on Graph for desktop)."
+msgstr ""
+"Interval aktualizace Delta v minutách (na grafu pro stolní počítače není k "
+"dispozici tlačítko)."
+
+#. i18n: ectx: label, entry (ImmutableIdsMigrated), group (General)
+#: graphresource.kcfg:27
+#, kde-format
+msgid "Whether stored remoteIds have been migrated to Graph immutable ids."
+msgstr ""
+"Zda byly uložené identifikátory remoteId převedeny na neměnné identifikátory "
+"Graph."
+
+#: jobs/graphbatchjob.cpp:138
+#, kde-format
+msgid "The server did not answer this request"
+msgstr "Server na tento požadavek neodpověděl"
+
+#: jobs/graphbatchjob.cpp:171
+#, kde-format
+msgid "HTTP %1"
+msgstr "HTTP %1"
+
+#: jobs/graphbatchjob.cpp:193
+#, kde-format
+msgctxt "%1 and %2 are counts, %3 the server error message"
+msgid "%1 of %2 requests failed, first error: %3"
+msgstr "%1 z %2 požadavků selhalo, první chyba: %3"
+
+#: jobs/graphfetchfoldersjob.cpp:48
+#, kde-format
+msgid "Could not resolve the mailbox root folder"
+msgstr "Nepodařilo se najít kořenovou složku poštovní schránky"
+
+#: jobs/graphfetchitempayloadjob.cpp:75
+#, kde-format
+msgid "Failed to fetch the content of message %1 (HTTP %2)"
+msgstr "Nepodařilo se načíst obsah zprávy %1 (HTTP %2)"

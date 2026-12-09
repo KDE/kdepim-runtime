@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_davgroupware_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:07+0000\n"
+"POT-Creation-Date: 2026-12-09 01:07+0000\n"
 "PO-Revision-Date: 2011-12-21 11:31+0700\n"
 "Last-Translator: Seng Sutha <sutha@khmeros.info>\n"
 "Language-Team: Khmer <supprot@khmeros.info>\n"
@@ -19,12 +19,70 @@ msgstr ""
 "X-Generator: WordForge 0.8 RC1\n"
 "X-Language: km-KH\n"
 
-#: configwidget.cpp:46
+#: ConfigurationPage.qml:23 configwidget.cpp:46
 #, fuzzy, kde-format
 #| msgid "DAV groupware configuration wizard"
 msgctxt "@title:window"
 msgid "DAV Resource Configuration"
 msgstr "អ្នក​ជំនួយ​ការ​កំណត់​រនាសម្ព័ន្ធ​​របស់ DAV groupware"
+
+#: ConfigurationPage.qml:37
+#, fuzzy, kde-format
+#| msgid "Display name"
+msgctxt "@label:textbox"
+msgid "Display name:"
+msgstr "ឈ្មោះ​បង្ហាញ"
+
+#: ConfigurationPage.qml:43
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Refresh interval (minutes):"
+msgstr ""
+
+#: ConfigurationPage.qml:51
+#, kde-format
+msgctxt "@option:check"
+msgid "Read only"
+msgstr ""
+
+#: ConfigurationPage.qml:58
+#, fuzzy, kde-format
+#| msgid "Credentials"
+msgctxt "@title:group"
+msgid "Credentials"
+msgstr "លិខិត​សម្គាល់"
+
+#: ConfigurationPage.qml:65 EndpointDialog.qml:113
+#, fuzzy, kde-format
+#| msgid "Username"
+msgctxt "@label:textbox"
+msgid "Username:"
+msgstr "ឈ្មោះ​អ្នក​ប្រើ"
+
+#: ConfigurationPage.qml:66
+#, kde-format
+msgid ""
+"These credentials are used unless an endpoint specifies its own credentials."
+msgstr ""
+
+#: ConfigurationPage.qml:72 EndpointDialog.qml:124
+#, fuzzy, kde-format
+#| msgid "Password: "
+msgctxt "@label:textbox"
+msgid "Password:"
+msgstr "ពាក្យ​សម្ងាត់ ៖"
+
+#: ConfigurationPage.qml:80
+#, kde-format
+msgctxt "@title:group"
+msgid "DAV Endpoints"
+msgstr ""
+
+#: ConfigurationPage.qml:119
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Endpoint"
+msgstr ""
 
 #: configwidget.cpp:54
 #, kde-format
@@ -183,6 +241,44 @@ msgstr "ការ​ឆ្លើយតប​មិន​ត្រឹមត្រ
 #, kde-format
 msgid "Unable to parse free-busy data received"
 msgstr "មិន​អាច​ញែក​ទិន្នន័យ​​ទំនេរ/​រវល់ ដែល​បាន​ទទួល​ឡើយ"
+
+#: davgroupwareconfigquick.cpp:184
+#, fuzzy, kde-format
+#| msgid "Display name"
+msgctxt "@info"
+msgid "Enter a display name."
+msgstr "ឈ្មោះ​បង្ហាញ"
+
+#: davgroupwareconfigquick.cpp:186
+#, kde-format
+msgctxt "@info"
+msgid "Add at least one DAV endpoint."
+msgstr ""
+
+#: davgroupwareconfigquick.cpp:192
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Enter a valid HTTP or HTTPS endpoint URL without credentials or a fragment."
+msgstr ""
+
+#: davgroupwareconfigquick.cpp:196
+#, kde-format
+msgctxt "@info"
+msgid "Enter a valid endpoint username without '|'."
+msgstr ""
+
+#: davgroupwareconfigquick.cpp:200
+#, kde-format
+msgctxt "@info"
+msgid "Select a DAV protocol."
+msgstr ""
+
+#: davgroupwareconfigquick.cpp:205
+#, kde-format
+msgctxt "@info"
+msgid "Each endpoint URL can only be configured once per protocol."
+msgstr ""
 
 #: davgroupwareresource.cpp:295
 #, kde-format
@@ -346,6 +442,51 @@ msgstr ""
 #, kde-format
 msgid "Do not change the actual backend data."
 msgstr "កុំ​ផ្លាស់ប្ដូរ​ទិន្នន័យ​កម្មវិធី​ផ្នែក​ខាង​ក្រោយ​ពិតប្រាកដ ។"
+
+#: EndpointDialog.qml:24
+#, kde-format
+msgctxt "@title:window"
+msgid "Edit DAV Endpoint"
+msgstr ""
+
+#: EndpointDialog.qml:24
+#, kde-format
+msgctxt "@title:window"
+msgid "Add DAV Endpoint"
+msgstr ""
+
+#: EndpointDialog.qml:44
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove Endpoint"
+msgstr ""
+
+#: EndpointDialog.qml:78
+#, fuzzy, kde-format
+#| msgid "Protocol"
+msgctxt "@label:listbox"
+msgid "Protocol:"
+msgstr "ពិធីការ"
+
+#: EndpointDialog.qml:93
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Endpoint URL:"
+msgstr ""
+
+#: EndpointDialog.qml:94
+#, kde-format
+msgid ""
+"Enter the DAV URL provided by your service, including the path to your "
+"calendars or address books."
+msgstr ""
+
+#: EndpointDialog.qml:103
+#, fuzzy, kde-format
+#| msgid "Use specific credentials"
+msgctxt "@option:check"
+msgid "Use resource credentials"
+msgstr "ប្រើ​លិខិត​សម្គាល់​ជាក់លាក់"
 
 #: searchdialog.cpp:27
 #, fuzzy, kde-format
