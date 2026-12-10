@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-10-27 01:00+0000\n"
-"PO-Revision-Date: 2026-09-28 17:26+0200\n"
+"PO-Revision-Date: 2026-12-09 15:58+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.1\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: configwidget.cpp:34
 #, kde-format
@@ -170,12 +170,12 @@ msgstr "Невалиден отговор от сървъра"
 #: davfreebusyhandler.cpp:216
 #, kde-format
 msgid "Unable to parse free-busy data received"
-msgstr "Невъзможно е да се анализират получените данни за free-busy"
+msgstr "Невъзможно е да се анализират получените данни за заетост"
 
 #: davgroupwareresource.cpp:299
 #, kde-format
 msgid "Unable to retrieve free-busy info while offline"
-msgstr "Невъзможност за извличане на информация за free-busy, докато е офлайн"
+msgstr "Невъзможност за извличане на информация за заетост, докато е офлайн"
 
 #: davgroupwareresource.cpp:386
 #, kde-format
