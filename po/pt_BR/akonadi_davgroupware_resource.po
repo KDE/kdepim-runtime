@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: akonadi_davgroupware_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:07+0000\n"
-"PO-Revision-Date: 2026-12-03 09:29-0300\n"
+"PO-Revision-Date: 2026-12-09 05:26-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -31,34 +31,31 @@ msgid "DAV Resource Configuration"
 msgstr "Configuração do recurso DAV"
 
 #: ConfigurationPage.qml:37
-#, fuzzy, kde-format
-#| msgid "Display name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display name:"
-msgstr "Nome exibido:"
+msgstr "Nome de exibição:"
 
 #: ConfigurationPage.qml:43
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr ""
+msgstr "Intervalo de atualização (minutos):"
 
 #: ConfigurationPage.qml:51
 #, kde-format
 msgctxt "@option:check"
 msgid "Read only"
-msgstr ""
+msgstr "Somente leitura"
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Credentials"
+#, kde-format
 msgctxt "@title:group"
 msgid "Credentials"
 msgstr "Credenciais"
 
 #: ConfigurationPage.qml:65 EndpointDialog.qml:113
-#, fuzzy, kde-format
-#| msgid "Username:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Username:"
 msgstr "Nome de usuário:"
@@ -68,10 +65,11 @@ msgstr "Nome de usuário:"
 msgid ""
 "These credentials are used unless an endpoint specifies its own credentials."
 msgstr ""
+"Estas credenciais são utilizadas, a menos que um endpoint especifique suas "
+"próprias credenciais."
 
 #: ConfigurationPage.qml:72 EndpointDialog.qml:124
-#, fuzzy, kde-format
-#| msgid "Password:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "Senha:"
@@ -80,13 +78,13 @@ msgstr "Senha:"
 #, kde-format
 msgctxt "@title:group"
 msgid "DAV Endpoints"
-msgstr ""
+msgstr "Endpoints DAV"
 
 #: ConfigurationPage.qml:119
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Endpoint"
-msgstr ""
+msgstr "Adicionar endpoint"
 
 #: configwidget.cpp:54
 #, kde-format
@@ -245,17 +243,16 @@ msgid "Unable to parse free-busy data received"
 msgstr "Não foi possível analisar os dados de livre-ocupado recebidos"
 
 #: davgroupwareconfigquick.cpp:184
-#, fuzzy, kde-format
-#| msgid "Display name"
+#, kde-format
 msgctxt "@info"
 msgid "Enter a display name."
-msgstr "Nome exibido"
+msgstr "Insira um nome de exibição."
 
 #: davgroupwareconfigquick.cpp:186
 #, kde-format
 msgctxt "@info"
 msgid "Add at least one DAV endpoint."
-msgstr ""
+msgstr "Adicione pelo menos um endpoint DAV."
 
 #: davgroupwareconfigquick.cpp:192
 #, kde-format
@@ -263,24 +260,26 @@ msgctxt "@info"
 msgid ""
 "Enter a valid HTTP or HTTPS endpoint URL without credentials or a fragment."
 msgstr ""
+"Insira uma URL de endpoint HTTP ou HTTPS válida, sem credenciais nem "
+"fragmento."
 
 #: davgroupwareconfigquick.cpp:196
 #, kde-format
 msgctxt "@info"
 msgid "Enter a valid endpoint username without '|'."
-msgstr ""
+msgstr "Insira um nome de usuário de endpoint válido, sem o caractere '|'."
 
 #: davgroupwareconfigquick.cpp:200
 #, kde-format
 msgctxt "@info"
 msgid "Select a DAV protocol."
-msgstr ""
+msgstr "Selecione um protocolo DAV."
 
 #: davgroupwareconfigquick.cpp:205
 #, kde-format
 msgctxt "@info"
 msgid "Each endpoint URL can only be configured once per protocol."
-msgstr ""
+msgstr "Cada URL de endpoint só pode ser configurada uma vez por protocolo."
 
 #: davgroupwareresource.cpp:295
 #, kde-format
@@ -446,32 +445,31 @@ msgstr "Não alterar os dados reais da infraestrutura."
 #, kde-format
 msgctxt "@title:window"
 msgid "Edit DAV Endpoint"
-msgstr ""
+msgstr "Editar endpoint DAV"
 
 #: EndpointDialog.qml:24
 #, kde-format
 msgctxt "@title:window"
 msgid "Add DAV Endpoint"
-msgstr ""
+msgstr "Adicionar endpoint DAV"
 
 #: EndpointDialog.qml:44
 #, kde-format
 msgctxt "@action:button"
 msgid "Remove Endpoint"
-msgstr ""
+msgstr "Remover endpoint"
 
 #: EndpointDialog.qml:78
-#, fuzzy, kde-format
-#| msgid "Protocol"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol:"
-msgstr "Protocolo"
+msgstr "Protocolo:"
 
 #: EndpointDialog.qml:93
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Endpoint URL:"
-msgstr ""
+msgstr "URL do endpoint:"
 
 #: EndpointDialog.qml:94
 #, kde-format
@@ -479,13 +477,14 @@ msgid ""
 "Enter the DAV URL provided by your service, including the path to your "
 "calendars or address books."
 msgstr ""
+"Insira a URL DAV fornecida pelo seu serviço, incluindo o caminho para seus "
+"calendários ou catálogos de endereços."
 
 #: EndpointDialog.qml:103
-#, fuzzy, kde-format
-#| msgid "Use specific credentials"
+#, kde-format
 msgctxt "@option:check"
 msgid "Use resource credentials"
-msgstr "Usar credenciais específicas"
+msgstr "Usar credenciais do recurso"
 
 #: searchdialog.cpp:27
 #, kde-format

@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:07+0000\n"
-"PO-Revision-Date: 2026-12-03 07:32+0100\n"
+"PO-Revision-Date: 2026-12-09 07:40+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -29,8 +29,7 @@ msgid "DAV Resource Configuration"
 msgstr "Nastavitev virov Dav"
 
 #: ConfigurationPage.qml:37
-#, fuzzy, kde-format
-#| msgid "Display name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display name:"
 msgstr "Ime za prikaz:"
@@ -39,24 +38,22 @@ msgstr "Ime za prikaz:"
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr ""
+msgstr "Interval osveževanja (minute):"
 
 #: ConfigurationPage.qml:51
 #, kde-format
 msgctxt "@option:check"
 msgid "Read only"
-msgstr ""
+msgstr "Samo za branje"
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Credentials"
+#, kde-format
 msgctxt "@title:group"
 msgid "Credentials"
 msgstr "Poverilnice"
 
 #: ConfigurationPage.qml:65 EndpointDialog.qml:113
-#, fuzzy, kde-format
-#| msgid "Username:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Username:"
 msgstr "Uporabniško ime:"
@@ -66,10 +63,11 @@ msgstr "Uporabniško ime:"
 msgid ""
 "These credentials are used unless an endpoint specifies its own credentials."
 msgstr ""
+"Ti poverilnice se uporabljajo, razen če končna točka določi lastne "
+"poverilnice."
 
 #: ConfigurationPage.qml:72 EndpointDialog.qml:124
-#, fuzzy, kde-format
-#| msgid "Password:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "Geslo:"
@@ -78,13 +76,13 @@ msgstr "Geslo:"
 #, kde-format
 msgctxt "@title:group"
 msgid "DAV Endpoints"
-msgstr ""
+msgstr "Končne točke DAV"
 
 #: ConfigurationPage.qml:119
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Endpoint"
-msgstr ""
+msgstr "Dodaj končno točko"
 
 #: configwidget.cpp:54
 #, kde-format
@@ -245,17 +243,16 @@ msgid "Unable to parse free-busy data received"
 msgstr "Prejetih podatkov o prostosti/zaposlenosti ni mogoče razčleniti"
 
 #: davgroupwareconfigquick.cpp:184
-#, fuzzy, kde-format
-#| msgid "Display name"
+#, kde-format
 msgctxt "@info"
 msgid "Enter a display name."
-msgstr "Ime za prikaz"
+msgstr "Vnesite ime za prikaz."
 
 #: davgroupwareconfigquick.cpp:186
 #, kde-format
 msgctxt "@info"
 msgid "Add at least one DAV endpoint."
-msgstr ""
+msgstr "Dodajte vsaj eno končno točko DAV."
 
 #: davgroupwareconfigquick.cpp:192
 #, kde-format
@@ -263,24 +260,28 @@ msgctxt "@info"
 msgid ""
 "Enter a valid HTTP or HTTPS endpoint URL without credentials or a fragment."
 msgstr ""
+"Vnesite veljaven URL končne točke HTTP ali HTTPS brez poverilnic ali "
+"fragmenta."
 
 #: davgroupwareconfigquick.cpp:196
 #, kde-format
 msgctxt "@info"
 msgid "Enter a valid endpoint username without '|'."
-msgstr ""
+msgstr "Vnesite veljavno uporabniško ime končne točke brez znaka '|'."
 
 #: davgroupwareconfigquick.cpp:200
 #, kde-format
 msgctxt "@info"
 msgid "Select a DAV protocol."
-msgstr ""
+msgstr "Izberite protokol DAV."
 
 #: davgroupwareconfigquick.cpp:205
 #, kde-format
 msgctxt "@info"
 msgid "Each endpoint URL can only be configured once per protocol."
 msgstr ""
+"Vsak URL končne točke je mogoče za posamezen protokol konfigurirati le "
+"enkrat."
 
 #: davgroupwareresource.cpp:295
 #, kde-format
@@ -447,32 +448,31 @@ msgstr "Ne spremeni dejanskih podatkov zaledja."
 #, kde-format
 msgctxt "@title:window"
 msgid "Edit DAV Endpoint"
-msgstr ""
+msgstr "Uredi končno točko DAV"
 
 #: EndpointDialog.qml:24
 #, kde-format
 msgctxt "@title:window"
 msgid "Add DAV Endpoint"
-msgstr ""
+msgstr "Dodaj končno točko DAV"
 
 #: EndpointDialog.qml:44
 #, kde-format
 msgctxt "@action:button"
 msgid "Remove Endpoint"
-msgstr ""
+msgstr "Odstrani končno točko"
 
 #: EndpointDialog.qml:78
-#, fuzzy, kde-format
-#| msgid "Protocol"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol:"
-msgstr "Protokol"
+msgstr "Protokol:"
 
 #: EndpointDialog.qml:93
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Endpoint URL:"
-msgstr ""
+msgstr "URL končne točke:"
 
 #: EndpointDialog.qml:94
 #, kde-format
@@ -480,13 +480,14 @@ msgid ""
 "Enter the DAV URL provided by your service, including the path to your "
 "calendars or address books."
 msgstr ""
+"Vnesite naslov URL za DAV, ki ga zagotavlja vaša storitev, vključno s potjo "
+"do vaših koledarjev ali adresarjev."
 
 #: EndpointDialog.qml:103
-#, fuzzy, kde-format
-#| msgid "Use specific credentials"
+#, kde-format
 msgctxt "@option:check"
 msgid "Use resource credentials"
-msgstr "Uporabi posebne poverilnice"
+msgstr "Uporabi poverilnice vira"
 
 #: searchdialog.cpp:27
 #, kde-format

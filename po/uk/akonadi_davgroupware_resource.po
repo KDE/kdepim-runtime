@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: akonadi_davgroupware_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:07+0000\n"
-"PO-Revision-Date: 2026-12-03 09:23+0200\n"
+"PO-Revision-Date: 2026-12-09 19:39+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -27,8 +27,7 @@ msgid "DAV Resource Configuration"
 msgstr "Налаштовування ресурсів DAV"
 
 #: ConfigurationPage.qml:37
-#, fuzzy, kde-format
-#| msgid "Display name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display name:"
 msgstr "Екранне ім'я:"
@@ -37,24 +36,22 @@ msgstr "Екранне ім'я:"
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr ""
+msgstr "Інтервал оновлення (у хвилинах):"
 
 #: ConfigurationPage.qml:51
 #, kde-format
 msgctxt "@option:check"
 msgid "Read only"
-msgstr ""
+msgstr "Лише для читання"
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Credentials"
+#, kde-format
 msgctxt "@title:group"
 msgid "Credentials"
 msgstr "Реєстраційні дані"
 
 #: ConfigurationPage.qml:65 EndpointDialog.qml:113
-#, fuzzy, kde-format
-#| msgid "Username:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Username:"
 msgstr "Користувач:"
@@ -64,10 +61,11 @@ msgstr "Користувач:"
 msgid ""
 "These credentials are used unless an endpoint specifies its own credentials."
 msgstr ""
+"Ці реєстраційні дані буде використано, якщо кінцева точка не визначає "
+"власних реєстраційних даних."
 
 #: ConfigurationPage.qml:72 EndpointDialog.qml:124
-#, fuzzy, kde-format
-#| msgid "Password:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "Пароль:"
@@ -76,13 +74,13 @@ msgstr "Пароль:"
 #, kde-format
 msgctxt "@title:group"
 msgid "DAV Endpoints"
-msgstr ""
+msgstr "Кінцеві точки DAV"
 
 #: ConfigurationPage.qml:119
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Endpoint"
-msgstr ""
+msgstr "Додати кінцеву точку"
 
 #: configwidget.cpp:54
 #, kde-format
@@ -243,17 +241,16 @@ msgid "Unable to parse free-busy data received"
 msgstr "Не вдалося обробити отримані дані щодо вільного/зайнятого часу"
 
 #: davgroupwareconfigquick.cpp:184
-#, fuzzy, kde-format
-#| msgid "Display name"
+#, kde-format
 msgctxt "@info"
 msgid "Enter a display name."
-msgstr "Показана назва"
+msgstr "Введіть показану назву."
 
 #: davgroupwareconfigquick.cpp:186
 #, kde-format
 msgctxt "@info"
 msgid "Add at least one DAV endpoint."
-msgstr ""
+msgstr "Додайте принаймні одну кінцеву точку DAV."
 
 #: davgroupwareconfigquick.cpp:192
 #, kde-format
@@ -261,24 +258,27 @@ msgctxt "@info"
 msgid ""
 "Enter a valid HTTP or HTTPS endpoint URL without credentials or a fragment."
 msgstr ""
+"Введіть коректну адресу HTTP або HTTPS кінцевої точки без реєстраційних "
+"даних або фрагмента."
 
 #: davgroupwareconfigquick.cpp:196
 #, kde-format
 msgctxt "@info"
 msgid "Enter a valid endpoint username without '|'."
-msgstr ""
+msgstr "Введіть коректне ім'я користувача кінцевої точки без «|»."
 
 #: davgroupwareconfigquick.cpp:200
 #, kde-format
 msgctxt "@info"
 msgid "Select a DAV protocol."
-msgstr ""
+msgstr "Вибрати протокол DAV."
 
 #: davgroupwareconfigquick.cpp:205
 #, kde-format
 msgctxt "@info"
 msgid "Each endpoint URL can only be configured once per protocol."
 msgstr ""
+"Кожну адресу кінцевої точки можна налаштувати лише один раз на протокол."
 
 #: davgroupwareresource.cpp:295
 #, kde-format
@@ -444,32 +444,31 @@ msgstr "Не змінювати справжні дані сервера."
 #, kde-format
 msgctxt "@title:window"
 msgid "Edit DAV Endpoint"
-msgstr ""
+msgstr "Редагування кінцевої точки DAV"
 
 #: EndpointDialog.qml:24
 #, kde-format
 msgctxt "@title:window"
 msgid "Add DAV Endpoint"
-msgstr ""
+msgstr "Додавання кінцевої точки DAV"
 
 #: EndpointDialog.qml:44
 #, kde-format
 msgctxt "@action:button"
 msgid "Remove Endpoint"
-msgstr ""
+msgstr "Вилучити кінцеву точку"
 
 #: EndpointDialog.qml:78
-#, fuzzy, kde-format
-#| msgid "Protocol"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol:"
-msgstr "Протокол"
+msgstr "Протокол:"
 
 #: EndpointDialog.qml:93
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Endpoint URL:"
-msgstr ""
+msgstr "Адреса кінцевої точки:"
 
 #: EndpointDialog.qml:94
 #, kde-format
@@ -477,13 +476,14 @@ msgid ""
 "Enter the DAV URL provided by your service, including the path to your "
 "calendars or address books."
 msgstr ""
+"Введіть адресу DAV, яку надано вашою службою, включно з шляхом до ваших "
+"календарів або адресних книг."
 
 #: EndpointDialog.qml:103
-#, fuzzy, kde-format
-#| msgid "Use specific credentials"
+#, kde-format
 msgctxt "@option:check"
 msgid "Use resource credentials"
-msgstr "Спеціальні реєстраційні дані"
+msgstr "Використати реєстраційні дані ресурсу"
 
 #: searchdialog.cpp:27
 #, kde-format

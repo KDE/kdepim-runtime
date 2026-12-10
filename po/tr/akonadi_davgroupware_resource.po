@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:07+0000\n"
-"PO-Revision-Date: 2026-12-05 21:24+0300\n"
+"PO-Revision-Date: 2026-12-09 21:25+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -29,8 +29,7 @@ msgid "DAV Resource Configuration"
 msgstr "DAV Özkaynak Yapılandırması"
 
 #: ConfigurationPage.qml:37
-#, fuzzy, kde-format
-#| msgid "Display name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display name:"
 msgstr "Görünen ad:"
@@ -39,24 +38,22 @@ msgstr "Görünen ad:"
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr ""
+msgstr "Yenileme aralığı (dakika):"
 
 #: ConfigurationPage.qml:51
 #, kde-format
 msgctxt "@option:check"
 msgid "Read only"
-msgstr ""
+msgstr "Salt okunur"
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Credentials"
+#, kde-format
 msgctxt "@title:group"
 msgid "Credentials"
 msgstr "Kimlik Bilgileri"
 
 #: ConfigurationPage.qml:65 EndpointDialog.qml:113
-#, fuzzy, kde-format
-#| msgid "Username:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Username:"
 msgstr "Kullanıcı adı:"
@@ -66,10 +63,11 @@ msgstr "Kullanıcı adı:"
 msgid ""
 "These credentials are used unless an endpoint specifies its own credentials."
 msgstr ""
+"Bitiş noktası kendi kimlik bilgilerini sağlamadığı sürece, bu kimlik "
+"bilgileri kullanılır."
 
 #: ConfigurationPage.qml:72 EndpointDialog.qml:124
-#, fuzzy, kde-format
-#| msgid "Password:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "Parola:"
@@ -78,13 +76,13 @@ msgstr "Parola:"
 #, kde-format
 msgctxt "@title:group"
 msgid "DAV Endpoints"
-msgstr ""
+msgstr "DAV Bitiş Noktaları"
 
 #: ConfigurationPage.qml:119
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Endpoint"
-msgstr ""
+msgstr "Bitiş Noktası Ekle"
 
 #: configwidget.cpp:54
 #, kde-format
@@ -242,17 +240,16 @@ msgid "Unable to parse free-busy data received"
 msgstr "Alınan uygun/meşgûl verisi ayrıştırılamıyor"
 
 #: davgroupwareconfigquick.cpp:184
-#, fuzzy, kde-format
-#| msgid "Display name"
+#, kde-format
 msgctxt "@info"
 msgid "Enter a display name."
-msgstr "Görünen ad"
+msgstr "Adı, görüneceği biçimde girin."
 
 #: davgroupwareconfigquick.cpp:186
 #, kde-format
 msgctxt "@info"
 msgid "Add at least one DAV endpoint."
-msgstr ""
+msgstr "En az 1 DAV bitiş noktası ekleyin."
 
 #: davgroupwareconfigquick.cpp:192
 #, kde-format
@@ -260,24 +257,27 @@ msgctxt "@info"
 msgid ""
 "Enter a valid HTTP or HTTPS endpoint URL without credentials or a fragment."
 msgstr ""
+"Kimlik bilgileri veya bir parçacık olmadan geçerli bir HTTP veya HTTPS bitiş "
+"noktası URL’si girin."
 
 #: davgroupwareconfigquick.cpp:196
 #, kde-format
 msgctxt "@info"
 msgid "Enter a valid endpoint username without '|'."
-msgstr ""
+msgstr "“|” olmadan geçerli bir bitiş noktası kullanıcı adı girin."
 
 #: davgroupwareconfigquick.cpp:200
 #, kde-format
 msgctxt "@info"
 msgid "Select a DAV protocol."
-msgstr ""
+msgstr "Bir DAV protokolü seçin."
 
 #: davgroupwareconfigquick.cpp:205
 #, kde-format
 msgctxt "@info"
 msgid "Each endpoint URL can only be configured once per protocol."
 msgstr ""
+"Her bir bitiş noktası URL’si yalnızca 1 protokol başına yapılandırılabilir."
 
 #: davgroupwareresource.cpp:295
 #, kde-format
@@ -441,32 +441,31 @@ msgstr "Güncel arka uç verilerini değiştirme."
 #, kde-format
 msgctxt "@title:window"
 msgid "Edit DAV Endpoint"
-msgstr ""
+msgstr "DAV Bitiş Noktasını Düzenle"
 
 #: EndpointDialog.qml:24
 #, kde-format
 msgctxt "@title:window"
 msgid "Add DAV Endpoint"
-msgstr ""
+msgstr "DAV Bitiş Noktası Ekle"
 
 #: EndpointDialog.qml:44
 #, kde-format
 msgctxt "@action:button"
 msgid "Remove Endpoint"
-msgstr ""
+msgstr "Bitiş Noktasını Kaldır"
 
 #: EndpointDialog.qml:78
-#, fuzzy, kde-format
-#| msgid "Protocol"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol:"
-msgstr "Protokol"
+msgstr "Protokol:"
 
 #: EndpointDialog.qml:93
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Endpoint URL:"
-msgstr ""
+msgstr "Bitiş noktası URL’si:"
 
 #: EndpointDialog.qml:94
 #, kde-format
@@ -474,13 +473,14 @@ msgid ""
 "Enter the DAV URL provided by your service, including the path to your "
 "calendars or address books."
 msgstr ""
+"Hizmetiniz tarafından sağlanan DAV URL’sini girin. Takvimleriniz veya adres "
+"defterleriniz için olan yolları da içerin."
 
 #: EndpointDialog.qml:103
-#, fuzzy, kde-format
-#| msgid "Use specific credentials"
+#, kde-format
 msgctxt "@option:check"
 msgid "Use resource credentials"
-msgstr "Özel kimlik kullan"
+msgstr "Özkaynak kimlik bilgilerini kullan"
 
 #: searchdialog.cpp:27
 #, kde-format

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:07+0000\n"
-"PO-Revision-Date: 2026-12-03 05:45+0100\n"
+"PO-Revision-Date: 2026-12-09 06:25+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -25,34 +25,31 @@ msgid "DAV Resource Configuration"
 msgstr "DAV რესურსების მართვა"
 
 #: ConfigurationPage.qml:37
-#, fuzzy, kde-format
-#| msgid "Display name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display name:"
-msgstr "ნაჩვენები სახელი:"
+msgstr "საჩვენებელი სახელი:"
 
 #: ConfigurationPage.qml:43
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr ""
+msgstr "განახლების ინტერვალი (წთ):"
 
 #: ConfigurationPage.qml:51
 #, kde-format
 msgctxt "@option:check"
 msgid "Read only"
-msgstr ""
+msgstr "მხოლოდ-კითხვადი"
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Credentials"
+#, kde-format
 msgctxt "@title:group"
 msgid "Credentials"
-msgstr "მომხმ/პაროლი"
+msgstr "ავტორიზაციის დეტალები"
 
 #: ConfigurationPage.qml:65 EndpointDialog.qml:113
-#, fuzzy, kde-format
-#| msgid "Username:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Username:"
 msgstr "მომხმარებელი:"
@@ -62,10 +59,11 @@ msgstr "მომხმარებელი:"
 msgid ""
 "These credentials are used unless an endpoint specifies its own credentials."
 msgstr ""
+"გამოყენებულია ეს ავტორიზაციის დეტალები, თუ ბოლოწერტილს საკუთარი ავტორიზაციის "
+"დეტალები არ აქვს."
 
 #: ConfigurationPage.qml:72 EndpointDialog.qml:124
-#, fuzzy, kde-format
-#| msgid "Password:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "პაროლი:"
@@ -74,13 +72,13 @@ msgstr "პაროლი:"
 #, kde-format
 msgctxt "@title:group"
 msgid "DAV Endpoints"
-msgstr ""
+msgstr "DAV-ის ბოლოწერტილები"
 
 #: ConfigurationPage.qml:119
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Endpoint"
-msgstr ""
+msgstr "ბოლოწერტილის დამატება"
 
 #: configwidget.cpp:54
 #, kde-format
@@ -95,7 +93,7 @@ msgstr "აქტივობები"
 #: configwidget.cpp:62
 #, kde-format
 msgid "Protocol"
-msgstr "ოქმი"
+msgstr "პროტოკოლი"
 
 #: configwidget.cpp:62 urlconfigurationdialog.cpp:273
 #, kde-format
@@ -240,17 +238,16 @@ msgid "Unable to parse free-busy data received"
 msgstr "დაკავებულობის სტატუსის მიღებული მონაცემების დამუშავების შეცდომა"
 
 #: davgroupwareconfigquick.cpp:184
-#, fuzzy, kde-format
-#| msgid "Display name"
+#, kde-format
 msgctxt "@info"
 msgid "Enter a display name."
-msgstr "ნაჩვენები სახელი"
+msgstr "შეიყვანეთ საჩვენებელი სახელი."
 
 #: davgroupwareconfigquick.cpp:186
 #, kde-format
 msgctxt "@info"
 msgid "Add at least one DAV endpoint."
-msgstr ""
+msgstr "დაამატეთ, სულ ცოტა, ერთი DAV-ის ბოლოწერტილი."
 
 #: davgroupwareconfigquick.cpp:192
 #, kde-format
@@ -258,24 +255,28 @@ msgctxt "@info"
 msgid ""
 "Enter a valid HTTP or HTTPS endpoint URL without credentials or a fragment."
 msgstr ""
+"შეიყვანეთ სწორი HTTP ან HTTPS ბოლოწერტილის URL ავტორიზაციის დეტალების ან "
+"ფრაგმენტის გარეშე."
 
 #: davgroupwareconfigquick.cpp:196
 #, kde-format
 msgctxt "@info"
 msgid "Enter a valid endpoint username without '|'."
-msgstr ""
+msgstr "შეიყვანეთ სწორი ბოლოწერტილის მომხმარებლის სახელი '|'-ის გარეშე."
 
 #: davgroupwareconfigquick.cpp:200
 #, kde-format
 msgctxt "@info"
 msgid "Select a DAV protocol."
-msgstr ""
+msgstr "DAV პროტოკოლის არჩევა."
 
 #: davgroupwareconfigquick.cpp:205
 #, kde-format
 msgctxt "@info"
 msgid "Each endpoint URL can only be configured once per protocol."
 msgstr ""
+"თითოეული ბოლოწერტილის URL-ის მორგება, მხოლოდ, ერთხელაა შესაძლებელი თითოეული "
+"პროტოკოლისთვის."
 
 #: davgroupwareresource.cpp:295
 #, kde-format
@@ -441,32 +442,31 @@ msgstr "უკანაბოლოს მონაცემების შე�
 #, kde-format
 msgctxt "@title:window"
 msgid "Edit DAV Endpoint"
-msgstr ""
+msgstr "DAV ბოლოწერტილის ჩასწორება"
 
 #: EndpointDialog.qml:24
 #, kde-format
 msgctxt "@title:window"
 msgid "Add DAV Endpoint"
-msgstr ""
+msgstr "DAV ბოლოწერტილის დამატება"
 
 #: EndpointDialog.qml:44
 #, kde-format
 msgctxt "@action:button"
 msgid "Remove Endpoint"
-msgstr ""
+msgstr "ბოლოწერტილის წაშლა"
 
 #: EndpointDialog.qml:78
-#, fuzzy, kde-format
-#| msgid "Protocol"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol:"
-msgstr "ოქმი"
+msgstr "პროტოკოლი:"
 
 #: EndpointDialog.qml:93
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Endpoint URL:"
-msgstr ""
+msgstr "ბოლოწერტილის URL:"
 
 #: EndpointDialog.qml:94
 #, kde-format
@@ -474,13 +474,14 @@ msgid ""
 "Enter the DAV URL provided by your service, including the path to your "
 "calendars or address books."
 msgstr ""
+"შეიყვანეთ თქვენი სერვისის მიერ მოწოდებული DAV URL ბილიკის ჩათვლით თქვენს "
+"კალენდრებამდე ან მისამართის წიგნებამდე."
 
 #: EndpointDialog.qml:103
-#, fuzzy, kde-format
-#| msgid "Use specific credentials"
+#, kde-format
 msgctxt "@option:check"
 msgid "Use resource credentials"
-msgstr "მითითებული მომხმ/პაროლის გამოყენება"
+msgstr "რესურსის ავტორიზაციის დეტალების გამოყენება"
 
 #: searchdialog.cpp:27
 #, kde-format
