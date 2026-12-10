@@ -48,7 +48,7 @@ QList<QVariantMap> PimDataProviderServer::getCalendars() const
 {
     QList<QVariantMap> result;
     result.reserve(mCalendars.size());
-    for (const auto calendar : mCalendars) {
+    for (const auto &calendar : mCalendars) {
         const QString path = QStringLiteral("/org/pim/dataprovider/Calendar/Servers/") + encodeForDBusPath(mServerId) + QStringLiteral("/Calendar/")
             + encodeForDBusPath(calendar->id());
         QVariantMap calendarMap;
