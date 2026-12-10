@@ -72,7 +72,6 @@ target_link_libraries(
     KF6::ConfigCore
     KF6::Contacts
     KF6::CalendarCore
-    KF6::KIOCore
     KF6::I18n
     KF6::Notifications
     qt6keychain
@@ -143,7 +142,5 @@ target_link_libraries(
         KF6::WidgetsAddons
         KF6::WindowSystem
         KPim6::AkonadiCore
-        KPim6::AkonadiWidgets
-        KPim6::AkonadiAgentWidgetBase
         qt6keychain
 )

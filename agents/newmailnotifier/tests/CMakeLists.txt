@@ -13,7 +13,6 @@ target_link_libraries(
     KF6::I18n
     KPim6::AkonadiCore
     KF6::Mime
-    KF6::Completion
     KPim6::AkonadiMime
     KF6::WidgetsAddons
 )

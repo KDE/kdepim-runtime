@@ -103,7 +103,6 @@ ki18n_wrap_ui(pop3config popsettings.ui)
 target_link_libraries(
     pop3config
     KPim6::AkonadiCore
-    KF6::Completion
     KF6::WidgetsAddons
     KF6::I18n
     KPim6::MailTransport

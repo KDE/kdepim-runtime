@@ -70,7 +70,6 @@ target_link_libraries(
     akonadi-filestore
     KPim6::AkonadiCore
     KPim6::AkonadiMime
-    KF6::KIOCore
     KPim6::Mbox
     KF6::Mime
     KPim6::AkonadiAgentBase

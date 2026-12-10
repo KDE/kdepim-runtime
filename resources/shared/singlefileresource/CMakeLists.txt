@@ -30,7 +30,6 @@ target_link_libraries(
     PRIVATE
         KPim6::AkonadiCore
         KF6::KIOCore
-        KPim6::IMAP
 )
 
 set_target_properties(
@@ -80,14 +79,12 @@ target_link_libraries(
     akonadi-singlefileresource-widget
     PUBLIC
         akonadi-singlefileresource
-        KF6::Completion
         KF6::KIOWidgets
         KF6::ConfigWidgets
         KF6::WidgetsAddons
     PRIVATE
         KPim6::AkonadiCore
         KF6::KIOCore
-        KPim6::IMAP
 )
 
 if(HAVE_ACTIVITY_SUPPORT)

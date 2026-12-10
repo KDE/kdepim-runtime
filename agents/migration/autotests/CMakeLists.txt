@@ -11,7 +11,6 @@ add_executable(
 target_link_libraries(
     schedulertest
     gidmigration
-    KPim6::AkonadiCore
     Qt::Test
 )
 add_test(NAME schedulertest COMMAND schedulertest)

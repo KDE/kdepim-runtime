@@ -28,7 +28,6 @@ target_link_libraries(
     gidmigrator
     gidmigration
     KPim6::AkonadiWidgets
-    KF6::Mime
 )
 install(
     TARGETS

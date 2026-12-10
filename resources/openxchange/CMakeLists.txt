@@ -138,7 +138,6 @@ target_link_libraries(
     openxchangeconfig
     KPim6::AkonadiCore
     KF6::I18n
-    KF6::Completion
     KF6::ConfigWidgets
     KF6::KIOCore
 )

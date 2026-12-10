@@ -16,9 +16,7 @@ target_link_libraries(
     KF6::KIOCore
     KPim6::AkonadiCore
     KF6::I18n
-    Qt::DBus
     Qt::Widgets
-    Qt::Network
 )
 set_target_properties(
     kio_akonadi

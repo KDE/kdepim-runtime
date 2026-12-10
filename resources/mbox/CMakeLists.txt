@@ -107,7 +107,6 @@ target_link_libraries(
     mboxconfig
     KPim6::AkonadiCore
     KF6::ConfigWidgets
-    KF6::KIOWidgets
     KF6::I18n
     KPim6::Mbox
     akonadi-singlefileresource-widget

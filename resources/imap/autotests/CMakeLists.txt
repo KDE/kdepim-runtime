@@ -44,7 +44,6 @@ macro(IMAP_RESOURCE_UNIT_TESTS)
             Qt::Gui
             Qt::Core
             Qt::Test
-            KF6::ConfigGui
             imapresource
             akonadi-singlefileresource
         )
