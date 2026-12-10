@@ -5,8 +5,8 @@
 */
 
 #include "calendarservermanager.h"
+#include "calendarserver.h"
 #include "managementadaptor.h"
-#include "pimdataproviderserver.h"
 
 #include <Akonadi/AgentManager>
 #include <Akonadi/ItemFetchScope>
@@ -205,9 +205,9 @@ void CalendarServerManager::slotEventMoved(const Item &item, const Collection &c
 void CalendarServerManager::insertServer(const AgentInstance &instance)
 {
     const QString serverId = extractDavUrl(instance);
-    auto server = std::make_shared<PimDataProviderServer>(serverId, instance.identifier());
+    auto server = std::make_shared<CalendarServer>(serverId, instance.identifier());
     mServers.insert(instance.identifier(), server);
-    connect(server.get(), &PimDataProviderServer::serverFinishedLoading, this, &CalendarServerManager::slotServerFinishedLoading);
+    connect(server.get(), &CalendarServer::serverFinishedLoading, this, &CalendarServerManager::slotServerFinishedLoading);
     mMonitor->setResourceMonitored(instance.identifier().toLatin1());
 }
 

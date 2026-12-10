@@ -4,7 +4,7 @@
     SPDX-License-Identifier: LGPL-2.0-or-later
 */
 
-#include "pimdataproviderserver.h"
+#include "calendarserver.h"
 #include "pimdataprovider_debug.h"
 #include "pimdataprovidercalendar.h"
 #include "serveradaptor.h"
@@ -20,7 +20,7 @@
 
 namespace Akonadi
 {
-PimDataProviderServer::PimDataProviderServer(const QString &serverId, const QString &ressourceId, QObject *parent)
+CalendarServer::CalendarServer(const QString &serverId, const QString &ressourceId, QObject *parent)
     : QObject(parent)
     , mServerId(serverId)
 {
@@ -30,21 +30,21 @@ PimDataProviderServer::PimDataProviderServer(const QString &serverId, const QStr
     auto fetchJob = new CollectionFetchJob(Collection::root(), CollectionFetchJob::Recursive, this);
     fetchJob->fetchScope().setResource(ressourceId);
     fetchJob->fetchScope().setContentMimeTypes({KCalendarCore::Event::eventMimeType()});
-    connect(fetchJob, &CollectionFetchJob::result, this, &PimDataProviderServer::slotInitialCalendarsFetched);
+    connect(fetchJob, &CollectionFetchJob::result, this, &CalendarServer::slotInitialCalendarsFetched);
 }
 
-PimDataProviderServer::~PimDataProviderServer()
+CalendarServer::~CalendarServer()
 {
     const QString path = QStringLiteral("/org/pim/dataprovider/Calendar/Servers/") + encodeForDBusPath(mServerId);
     QDBusConnection::sessionBus().unregisterObject(path);
 }
 
-QString PimDataProviderServer::id() const
+QString CalendarServer::id() const
 {
     return mServerId;
 }
 
-QList<QVariantMap> PimDataProviderServer::getCalendars() const
+QList<QVariantMap> CalendarServer::getCalendars() const
 {
     QList<QVariantMap> result;
     result.reserve(mCalendars.size());
@@ -61,7 +61,7 @@ QList<QVariantMap> PimDataProviderServer::getCalendars() const
     return result;
 }
 
-void PimDataProviderServer::addCalendar(const Collection &collection)
+void CalendarServer::addCalendar(const Collection &collection)
 {
     if (collection.contentMimeTypes().contains(KCalendarCore::Event::eventMimeType())) {
         return;
@@ -74,12 +74,12 @@ void PimDataProviderServer::addCalendar(const Collection &collection)
     const QString calendarId = collection.remoteId();
 
     QString name = collection.name();
-    auto displayNameAttribute = collection.attribute<Akonadi::EntityDisplayAttribute>();
+    auto displayNameAttribute = collection.attribute<EntityDisplayAttribute>();
     if (displayNameAttribute && !displayNameAttribute->displayName().isEmpty()) {
         name = displayNameAttribute->displayName();
     }
     QString color;
-    auto colorAttribute = collection.attribute<Akonadi::CollectionColorAttribute>();
+    auto colorAttribute = collection.attribute<CollectionColorAttribute>();
     if (colorAttribute && colorAttribute->color().isValid()) {
         color = colorAttribute->color().name(QColor::HexArgb);
     }
@@ -88,10 +88,10 @@ void PimDataProviderServer::addCalendar(const Collection &collection)
     calendar->setName(name);
     calendar->setColor(color);
     mCalendars.insert(calendarId, calendar);
-    connect(calendar.get(), &PimDataProviderCalendar::calendarFinishedLoading, this, &PimDataProviderServer::slotCalendarFinishedLoading);
+    connect(calendar.get(), &PimDataProviderCalendar::calendarFinishedLoading, this, &CalendarServer::slotCalendarFinishedLoading);
 }
 
-void PimDataProviderServer::updateCalendar(const Collection &collection)
+void CalendarServer::updateCalendar(const Collection &collection)
 {
     auto calendar = mCalendars.value(collection.remoteId());
     if (!calendar) {
@@ -99,12 +99,12 @@ void PimDataProviderServer::updateCalendar(const Collection &collection)
     }
 
     QString name = collection.name();
-    auto displayNameAttribute = collection.attribute<Akonadi::EntityDisplayAttribute>();
+    auto displayNameAttribute = collection.attribute<EntityDisplayAttribute>();
     if (displayNameAttribute && !displayNameAttribute->displayName().isEmpty()) {
         name = displayNameAttribute->displayName();
     }
     QString color;
-    auto colorAttribute = collection.attribute<Akonadi::CollectionColorAttribute>();
+    auto colorAttribute = collection.attribute<CollectionColorAttribute>();
     if (colorAttribute && colorAttribute->color().isValid()) {
         color = colorAttribute->color().name(QColor::HexArgb);
     }
@@ -128,34 +128,34 @@ void PimDataProviderServer::updateCalendar(const Collection &collection)
     Q_EMIT calendarChanged(item);
 }
 
-void PimDataProviderServer::removeCalendar(const Collection &collection)
+void CalendarServer::removeCalendar(const Collection &collection)
 {
     if (auto calendar = mCalendars.take(collection.remoteId())) {
         const QString calendarId = calendar->id();
         Q_EMIT calendarDeleted(mServerId, calendarId);
     }
 }
-void PimDataProviderServer::addEvent(const Item &item, const Collection &collection)
+void CalendarServer::addEvent(const Item &item, const Collection &collection)
 {
     if (auto const calendar = mCalendars.value(collection.remoteId())) {
         calendar->addEvent(item, collection);
     }
 }
 
-void PimDataProviderServer::updateEvent(const Item &item, const QSet<QByteArray> &partIdentifiers)
+void CalendarServer::updateEvent(const Item &item, const QSet<QByteArray> &partIdentifiers)
 {
     if (auto const calendar = mCalendars.value(item.parentCollection().remoteId())) {
         calendar->updateEvent(item, partIdentifiers);
     }
 }
 
-void PimDataProviderServer::removeEvent(const Item &item)
+void CalendarServer::removeEvent(const Item &item)
 {
     if (auto const calendar = mCalendars.value(item.parentCollection().remoteId())) {
         calendar->removeEvent(item);
     }
 }
-void PimDataProviderServer::moveEvent(const Item &item, const Collection &collectionSource, const Collection &collectionDestination)
+void CalendarServer::moveEvent(const Item &item, const Collection &collectionSource, const Collection &collectionDestination)
 {
     auto const sourceCalendar = mCalendars.value(collectionSource.remoteId());
     auto const destinationCalendar = mCalendars.value(collectionDestination.remoteId());
@@ -165,7 +165,7 @@ void PimDataProviderServer::moveEvent(const Item &item, const Collection &collec
     }
 }
 
-void PimDataProviderServer::slotInitialCalendarsFetched(KJob *job)
+void CalendarServer::slotInitialCalendarsFetched(KJob *job)
 {
     if (job->error()) {
         qCWarning(PIMDATAPROVIDER_LOG()) << "Error fetching initial calendars: " << job->errorString();
@@ -183,12 +183,12 @@ void PimDataProviderServer::slotInitialCalendarsFetched(KJob *job)
         const QString calendarId = collection.remoteId();
         if (collection.contentMimeTypes().contains(KCalendarCore::Event::eventMimeType())) {
             QString name = collection.name();
-            auto displayNameAttribute = collection.attribute<Akonadi::EntityDisplayAttribute>();
+            auto displayNameAttribute = collection.attribute<EntityDisplayAttribute>();
             if (displayNameAttribute && !displayNameAttribute->displayName().isEmpty()) {
                 name = displayNameAttribute->displayName();
             }
             QString color;
-            auto colorAttribute = collection.attribute<Akonadi::CollectionColorAttribute>();
+            auto colorAttribute = collection.attribute<CollectionColorAttribute>();
             if (colorAttribute && colorAttribute->color().isValid()) {
                 color = colorAttribute->color().name(QColor::HexArgb);
             }
@@ -197,7 +197,7 @@ void PimDataProviderServer::slotInitialCalendarsFetched(KJob *job)
             calendar->setName(name);
             calendar->setColor(color);
             mCalendars.insert(calendarId, calendar);
-            connect(calendar.get(), &PimDataProviderCalendar::calendarFinishedLoading, this, &PimDataProviderServer::slotCalendarFinishedLoading);
+            connect(calendar.get(), &PimDataProviderCalendar::calendarFinishedLoading, this, &CalendarServer::slotCalendarFinishedLoading);
         }
     }
     const QString path = QStringLiteral("/org/pim/dataprovider/Calendar/Servers/") + encodeForDBusPath(mServerId);
@@ -205,7 +205,7 @@ void PimDataProviderServer::slotInitialCalendarsFetched(KJob *job)
     Q_EMIT serverFinishedLoading(true, mServerId);
 }
 
-void PimDataProviderServer::slotCalendarFinishedLoading(bool loadSucceeded, const QVariantMap &calendarMap)
+void CalendarServer::slotCalendarFinishedLoading(bool loadSucceeded, const QVariantMap &calendarMap)
 {
     if (!loadSucceeded) {
         mCalendars.remove(calendarMap.value(QStringLiteral("id")).toString());
@@ -220,4 +220,4 @@ void PimDataProviderServer::slotCalendarFinishedLoading(bool loadSucceeded, cons
 
 } // namespace Akonadi
 
-#include "moc_pimdataproviderserver.cpp"
+#include "moc_calendarserver.cpp"

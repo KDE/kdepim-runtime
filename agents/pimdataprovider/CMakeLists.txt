@@ -26,8 +26,8 @@ qt_add_dbus_adaptor(pimdataprovideragent_SRCS
 
 qt_add_dbus_adaptor(pimdataprovideragent_SRCS
         interfaces/org.pim.dataprovider.Calendar.Server.xml
-        pimdataproviderserver.h
-        Akonadi::PimDataProviderServer
+        calendarserver.h
+        Akonadi::CalendarServer
 )
 
 qt_add_dbus_adaptor(pimdataprovideragent_SRCS
@@ -43,8 +43,8 @@ target_sources(
         pimdataprovideragent.h
         calendarservermanager.cpp
         calendarservermanager.h
-        pimdataproviderserver.cpp
-        pimdataproviderserver.h
+        calendarserver.cpp
+        calendarserver.h
         pimdataprovidercalendar.cpp
         pimdataprovidercalendar.h
         ${pimdataprovideragent_SRCS}

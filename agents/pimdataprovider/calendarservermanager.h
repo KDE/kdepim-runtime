@@ -6,8 +6,8 @@
 
 #pragma once
 
+#include "calendarserver.h"
 #include "pimdataprovider_types.h"
-#include "pimdataproviderserver.h"
 
 #include <Akonadi/AgentBase>
 #include <Akonadi/AgentInstance>
@@ -58,6 +58,6 @@ private:
     void insertServer(const AgentInstance &instance);
 
     Monitor *mMonitor = nullptr;
-    QMap<QString, std::shared_ptr<PimDataProviderServer>> mServers;
+    QMap<QString, std::shared_ptr<CalendarServer>> mServers;
 };
 }

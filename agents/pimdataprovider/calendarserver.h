@@ -14,25 +14,25 @@
 
 namespace Akonadi
 {
-class PimDataProviderServer : public QObject
+class CalendarServer : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(QString id READ id)
 
 public:
-    explicit PimDataProviderServer(const QString &serverId, const QString &resourceId, QObject *parent = nullptr);
-    ~PimDataProviderServer() override;
-    PimDataProviderServer(const PimDataProviderServer &) = delete;
-    PimDataProviderServer &operator=(const PimDataProviderServer &) = delete;
-    PimDataProviderServer(PimDataProviderServer &&) = delete;
-    PimDataProviderServer &operator=(PimDataProviderServer &&) = delete;
+    explicit CalendarServer(const QString &serverId, const QString &resourceId, QObject *parent = nullptr);
+    ~CalendarServer() override;
+    CalendarServer(const CalendarServer &) = delete;
+    CalendarServer &operator=(const CalendarServer &) = delete;
+    CalendarServer(CalendarServer &&) = delete;
+    CalendarServer &operator=(CalendarServer &&) = delete;
 
     [[nodiscard]] QString id() const;
     [[nodiscard]] QList<QVariantMap> getCalendars() const;
 
-    void addCalendar(const Akonadi::Collection &collection);
-    void updateCalendar(const Akonadi::Collection &collection);
-    void removeCalendar(const Akonadi::Collection &collection);
+    void addCalendar(const Collection &collection);
+    void updateCalendar(const Collection &collection);
+    void removeCalendar(const Collection &collection);
 
     void addEvent(const Item &item, const Collection &collection);
     void updateEvent(const Item &item, const QSet<QByteArray> &partIdentifiers);
