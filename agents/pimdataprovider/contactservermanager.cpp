@@ -62,6 +62,17 @@ ContactServerManager::ContactServerManager(const QString &id, QObject *parent)
     mMonitor->fetchCollection(true);
     mMonitor->itemFetchScope().fetchFullPayload(true);
 
+    /*
+    // TODO: following
+    connect(mMonitor, &Monitor::collectionAdded, this, &PimDataProviderAgent::slotCalendarAdded);
+    connect(mMonitor, qOverload<const Collection &>(&Monitor::collectionChanged), this, &PimDataProviderAgent::slotCalendarUpdated);
+    connect(mMonitor, &Monitor::collectionRemoved, this, &PimDataProviderAgent::slotCalendarRemoved);
+    connect(mMonitor, &Monitor::itemAdded, this, &PimDataProviderAgent::slotEventAdded);
+    connect(mMonitor, &Monitor::itemChanged, this, &PimDataProviderAgent::slotEventUpdated);
+    connect(mMonitor, &Monitor::itemRemoved, this, &PimDataProviderAgent::slotEventRemoved);
+    connect(mMonitor, &Monitor::itemMoved, this, &PimDataProviderAgent::slotEventMoved);
+    */
+
     // Get the list of already registered Dav servers
     const AgentInstance::List instances = AgentManager::self()->instances();
     for (const AgentInstance &instance : instances) {

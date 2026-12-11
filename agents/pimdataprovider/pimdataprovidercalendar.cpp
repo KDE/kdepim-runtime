@@ -6,41 +6,25 @@
 
 #include "pimdataprovidercalendar.h"
 #include "calendaradaptor.h"
-#include "pimdataprovider_debug.h"
 #include "pimdataprovider_types.h"
 
 #include <Akonadi/ItemFetchJob>
 #include <Akonadi/ItemFetchScope>
 #include <KCalendarCore/ICalFormat>
-#include <QDBusConnection>
 
 namespace Akonadi
 {
-PimDataProviderCalendar::PimDataProviderCalendar(const QString &serverId, const Collection &collection, QObject *parent)
-    : PimDataProviderCollection(collection, parent)
-    , mServerId(serverId)
+PimDataProviderCalendar::PimDataProviderCalendar(const QString &serverId, const QString &rootPath, const Collection &collection, QObject *parent)
+    : PimDataProviderCollection(serverId, collection, rootPath, parent)
     , mCalendar(KCalendarCore::MemoryCalendar::Ptr::create(QTimeZone::systemTimeZone()))
 {
     new CalendarAdaptor(this);
-
-    // Get the list of already registered events
-    auto job = new ItemFetchJob(collection, this);
-    job->fetchScope().fetchFullPayload(true);
-    connect(job, &KJob::result, this, &PimDataProviderCalendar::slotInitialEventsFetched);
 }
 
-PimDataProviderCalendar::~PimDataProviderCalendar()
+QVariantMap PimDataProviderCalendar::toQVariantMap() const
 {
-    const QString path =
-        QStringLiteral("/org/pim/dataprovider/Calendar/Servers/") + encodeForDBusPath(mServerId) + QStringLiteral("/Calendar/") + encodeForDBusPath(mId);
-    QDBusConnection::sessionBus().unregisterObject(path);
-}
-
-QVariantMap PimDataProviderCalendar::toQVariantMap(const QString &rootPath) const
-{
-    const QString path = rootPath + QStringLiteral("/Calendar/") + encodeForDBusPath(id());
     QVariantMap calendarMap;
-    calendarMap.insert(QStringLiteral("path"), path);
+    calendarMap.insert(QStringLiteral("path"), mRootPath);
     calendarMap.insert(QStringLiteral("id"), id());
     calendarMap.insert(QStringLiteral("name"), name());
     calendarMap.insert(QStringLiteral("color"), color());
@@ -180,27 +164,9 @@ void PimDataProviderCalendar::removeItem(const Item &item)
     }
 }
 
-void PimDataProviderCalendar::slotInitialEventsFetched(KJob *job)
+void PimDataProviderCalendar::initItems(const Item::List &items)
 {
-    const QString path =
-        QStringLiteral("/org/pim/dataprovider/Calendar/Servers/") + encodeForDBusPath(mServerId) + QStringLiteral("/Calendar/") + encodeForDBusPath(mId);
-    QVariantMap calendarMap;
-    calendarMap.insert(QStringLiteral("path"), path);
-    calendarMap.insert(QStringLiteral("id"), mId);
-    calendarMap.insert(QStringLiteral("name"), mName);
-    calendarMap.insert(QStringLiteral("color"), mColor);
-    if (job->error()) {
-        qCWarning(PIMDATAPROVIDER_LOG) << "Error fetching initial events: " << job->errorString();
-        Q_EMIT calendarFinishedLoading(false, calendarMap);
-        return;
-    }
-    const auto fetchJob = qobject_cast<ItemFetchJob *>(job);
-    if (!fetchJob) {
-        qCWarning(PIMDATAPROVIDER_LOG()) << "Error fetching initial events : could not get the result of the ItemFetchJob";
-        Q_EMIT calendarFinishedLoading(false, calendarMap);
-        return;
-    }
-    const Item::List items = fetchJob->items();
+    // TODO: this looks unused?
     const KCalendarCore::ICalFormat formatter;
 
     for (const Item &item : items) {
@@ -210,8 +176,6 @@ void PimDataProviderCalendar::slotInitialEventsFetched(KJob *job)
             mEventUIDs.insert(item.id(), {event->uid(), event->hasRecurrenceId() ? event->recurrenceId() : QDateTime()});
         }
     }
-    QDBusConnection::sessionBus().registerObject(path, this, QDBusConnection::ExportAdaptors);
-    Q_EMIT calendarFinishedLoading(true, calendarMap);
 }
 
 } // namespace Akonadi

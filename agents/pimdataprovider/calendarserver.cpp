@@ -18,7 +18,11 @@
 namespace Akonadi
 {
 CalendarServer::CalendarServer(const QString &serverId, const QString &resourceId, QObject *parent)
-    : ServerBase(serverId, QStringLiteral("/org/pim/dataprovider/Calendar/Servers/"), {KCalendarCore::Event::eventMimeType()}, resourceId, parent)
+    : ServerBase(serverId,
+                 QStringLiteral("/org/pim/dataprovider/Calendar/Servers/") + encodeForDBusPath(serverId),
+                 {KCalendarCore::Event::eventMimeType()},
+                 resourceId,
+                 parent)
 {
     new CalendarServerAdaptor(this);
 }
@@ -44,11 +48,13 @@ void CalendarServer::initItemsFromCollections(const Collection::List &collection
             color = colorAttribute->color().name(QColor::HexArgb);
         }
 
-        auto const calendar = std::make_shared<PimDataProviderCalendar>(mServerId, collection);
+        auto const calendar = std::make_shared<PimDataProviderCalendar>(mServerId,
+                                                                        mRootPath + QStringLiteral("/Calendar/") + encodeForDBusPath(collection.remoteId()),
+                                                                        collection);
         calendar->setName(name);
         calendar->setColor(color);
         mCollections.insert(collection.remoteId(), calendar);
-        connect(calendar.get(), &PimDataProviderCalendar::calendarFinishedLoading, this, &CalendarServer::slotCollectionFinishedLoading);
+        connect(calendar.get(), &PimDataProviderCalendar::collectionFinishedLoading, this, &CalendarServer::slotCollectionFinishedLoading);
     }
 }
 
@@ -65,7 +71,8 @@ std::shared_ptr<PimDataProviderCollection> CalendarServer::createServerCollectio
         color = colorAttribute->color().name(QColor::HexArgb);
     }
 
-    auto const calendar = std::make_shared<PimDataProviderCalendar>(mServerId, collection);
+    auto const calendar =
+        std::make_shared<PimDataProviderCalendar>(mServerId, mRootPath + QStringLiteral("/Calendar/") + encodeForDBusPath(collection.remoteId()), collection);
     calendar->setName(name);
     calendar->setColor(color);
 
@@ -89,7 +96,7 @@ QVariantMap CalendarServer::getCollectionUpdates(const Collection &collection, P
     calendar.setName(name);
     calendar.setColor(color);
 
-    return calendar.toQVariantMap(mRootPath + encodeForDBusPath(mServerId));
+    return calendar.toQVariantMap();
 }
 
 } // namespace Akonadi

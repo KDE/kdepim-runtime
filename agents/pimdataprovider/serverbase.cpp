@@ -26,8 +26,7 @@ ServerBase::ServerBase(const QString &serverId, const QString &rootPath, const Q
 
 ServerBase::~ServerBase()
 {
-    const QString path = mRootPath + encodeForDBusPath(mServerId);
-    QDBusConnection::sessionBus().unregisterObject(path);
+    QDBusConnection::sessionBus().unregisterObject(mRootPath);
 }
 
 QString ServerBase::id() const
@@ -39,7 +38,7 @@ QList<QVariantMap> ServerBase::getCollections() const
     QList<QVariantMap> result;
     result.reserve(mCollections.size());
     for (const auto &collection : mCollections) {
-        result.append(collection->toQVariantMap(mRootPath + encodeForDBusPath(mServerId)));
+        result.append(collection->toQVariantMap());
     }
     return result;
 }
@@ -60,7 +59,7 @@ void ServerBase::addCollection(const Collection &collection)
 
     const QString calendarId = collection.remoteId();
     mCollections.insert(calendarId, mappedCollection);
-    connect(mappedCollection.get(), &PimDataProviderCollection::calendarFinishedLoading, this, &ServerBase::slotCollectionFinishedLoading);
+    connect(mappedCollection.get(), &PimDataProviderCollection::collectionFinishedLoading, this, &ServerBase::slotCollectionFinishedLoading);
 }
 
 void ServerBase::updateCollection(const Collection &collection)
@@ -142,8 +141,7 @@ void ServerBase::slotInitialCollectionsFetched(KJob *job)
     const Collection::List collections = fetchJob->collections();
     initItemsFromCollections(collections);
 
-    const QString path = mRootPath + encodeForDBusPath(mServerId);
-    QDBusConnection::sessionBus().registerObject(path, this, QDBusConnection::ExportAdaptors);
+    QDBusConnection::sessionBus().registerObject(mRootPath, this, QDBusConnection::ExportAdaptors);
     Q_EMIT serverFinishedLoading(true, mServerId);
 }
 

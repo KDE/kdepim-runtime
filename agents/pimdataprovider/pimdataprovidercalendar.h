@@ -18,19 +18,19 @@ namespace Akonadi
 {
 class PimDataProviderCalendar : public PimDataProviderCollection
 {
+    Q_OBJECT
     Q_PROPERTY(QString name READ name)
     Q_PROPERTY(QString color READ color)
 
 public:
-    explicit PimDataProviderCalendar(const QString &serverId, const Collection &collection, QObject *parent = nullptr);
-    ~PimDataProviderCalendar() override;
+    explicit PimDataProviderCalendar(const QString &serverId, const QString &rootPath, const Collection &collection, QObject *parent = nullptr);
 
     PimDataProviderCalendar(const PimDataProviderCalendar &) = delete;
     PimDataProviderCalendar &operator=(const PimDataProviderCalendar &) = delete;
     PimDataProviderCalendar(PimDataProviderCalendar &&) = delete;
     PimDataProviderCalendar &operator=(PimDataProviderCalendar &&) = delete;
 
-    QVariantMap toQVariantMap(const QString &rootPath) const override;
+    QVariantMap toQVariantMap() const override;
 
     /**
      * Return the display name of the calendar
@@ -72,10 +72,10 @@ Q_SIGNALS:
     void eventDeleted(const QString &icalEvent);
     void eventChanged(const QString &icalEvent);
 
-private:
-    void slotInitialEventsFetched(KJob *job);
+protected:
+    void initItems(const Item::List &items) override;
 
-    QString mServerId;
+private:
     QString mName;
     QString mColor;
 
@@ -84,6 +84,6 @@ private:
      * Used to map the akonadi ID to the event UID
      * This is necessary because we don't get the payload, nor the remoteId of the item in the delete slot
      */
-    QMap<Akonadi::Item::Id, PimDataProviderEventId> mEventUIDs;
+    QMap<Item::Id, PimDataProviderEventId> mEventUIDs;
 };
 } // namespace Akonadi
