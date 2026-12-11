@@ -7,7 +7,6 @@
 #include "contactsresource.h"
 
 #include "contactsresourcesettingsadaptor.h"
-#include "settings.h"
 
 #include <QDir>
 #include <QFile>
@@ -32,11 +31,12 @@ using namespace Qt::StringLiterals;
 
 ContactsResource::ContactsResource(const QString &id)
     : ResourceBase(id)
+    , mSettings(KSharedConfig::openConfig())
 {
     // setup the resource
-    ContactsResourceSettings::instance(KSharedConfig::openConfig());
-    new ContactsResourceSettingsAdaptor(ContactsResourceSettings::self());
-    QDBusConnection::sessionBus().registerObject(QStringLiteral("/Settings"), ContactsResourceSettings::self(), QDBusConnection::ExportAdaptors);
+    mSettings.load();
+    new ContactsResourceSettingsAdaptor(&mSettings);
+    QDBusConnection::sessionBus().registerObject(QStringLiteral("/Settings"), &mSettings, QDBusConnection::ExportAdaptors);
 
     changeRecorder()->fetchCollection(true);
     changeRecorder()->itemFetchScope().fetchFullPayload(true);
@@ -52,18 +52,15 @@ ContactsResource::ContactsResource(const QString &id)
     }
 
     // Make sure we have a valid directory (XDG dirs want this very much).
-    initializeDirectory(ContactsResourceSettings::self()->path());
+    initializeDirectory(mSettings.path());
 
-    if (ContactsResourceSettings::self()->isConfigured()) {
+    if (mSettings.isConfigured()) {
         synchronize();
     }
     connect(this, &ContactsResource::reloadConfiguration, this, &ContactsResource::slotReloadConfig);
 }
 
-ContactsResource::~ContactsResource()
-{
-    delete ContactsResourceSettings::self();
-}
+ContactsResource::~ContactsResource() = default;
 
 void ContactsResource::aboutToQuit()
 {
@@ -71,9 +68,9 @@ void ContactsResource::aboutToQuit()
 
 void ContactsResource::slotReloadConfig()
 {
-    ContactsResourceSettings::self()->load();
-    ContactsResourceSettings::self()->setIsConfigured(true);
-    ContactsResourceSettings::self()->save();
+    mSettings.load();
+    mSettings.setIsConfigured(true);
+    mSettings.save();
 
     clearCache();
     initializeDirectory(baseDirectoryPath());
@@ -237,7 +234,7 @@ bool ContactsResource::doRetrieveItem(Akonadi::Item &item)
 
 void ContactsResource::itemAdded(const Akonadi::Item &item, const Akonadi::Collection &collection)
 {
-    if (ContactsResourceSettings::self()->readOnly()) {
+    if (mSettings.readOnly()) {
         cancelTask(i18n("Trying to write to a read-only directory: '%1'", collection.remoteId()));
         return;
     }
@@ -289,7 +286,7 @@ void ContactsResource::itemAdded(const Akonadi::Item &item, const Akonadi::Colle
 
 void ContactsResource::itemChanged(const Akonadi::Item &item, const QSet<QByteArray> &)
 {
-    if (ContactsResourceSettings::self()->readOnly()) {
+    if (mSettings.readOnly()) {
         cancelTask(i18n("Trying to write to a read-only file: '%1'", item.remoteId()));
         return;
     }
@@ -337,7 +334,7 @@ void ContactsResource::itemChanged(const Akonadi::Item &item, const QSet<QByteAr
 
 void ContactsResource::itemRemoved(const Akonadi::Item &item)
 {
-    if (ContactsResourceSettings::self()->readOnly()) {
+    if (mSettings.readOnly()) {
         cancelTask(i18n("Trying to write to a read-only file: '%1'", item.remoteId()));
         return;
     }
@@ -362,7 +359,7 @@ void ContactsResource::itemRemoved(const Akonadi::Item &item)
 
 void ContactsResource::collectionAdded(const Akonadi::Collection &collection, const Akonadi::Collection &parent)
 {
-    if (ContactsResourceSettings::self()->readOnly()) {
+    if (mSettings.readOnly()) {
         cancelTask(i18n("Trying to write to a read-only directory: '%1'", parent.remoteId()));
         return;
     }
@@ -383,7 +380,7 @@ void ContactsResource::collectionAdded(const Akonadi::Collection &collection, co
 
 void ContactsResource::collectionChanged(const Akonadi::Collection &collection)
 {
-    if (ContactsResourceSettings::self()->readOnly()) {
+    if (mSettings.readOnly()) {
         cancelTask(i18n("Trying to write to a read-only directory: '%1'", collection.remoteId()));
         return;
     }
@@ -416,7 +413,7 @@ void ContactsResource::collectionChanged(const Akonadi::Collection &collection)
 
 void ContactsResource::collectionRemoved(const Akonadi::Collection &collection)
 {
-    if (ContactsResourceSettings::self()->readOnly()) {
+    if (mSettings.readOnly()) {
         cancelTask(i18n("Trying to write to a read-only directory: '%1'", collection.remoteId()));
         return;
     }
@@ -462,7 +459,7 @@ void ContactsResource::collectionMoved(const Akonadi::Collection &collection,
 
 QString ContactsResource::baseDirectoryPath() const
 {
-    return ContactsResourceSettings::self()->path();
+    return mSettings.path();
 }
 
 void ContactsResource::initializeDirectory(const QString &path) const
@@ -488,7 +485,7 @@ Collection::Rights ContactsResource::supportedRights(bool isResourceCollection) 
 {
     Collection::Rights rights = Collection::ReadOnly;
 
-    if (!ContactsResourceSettings::self()->readOnly()) {
+    if (!mSettings.readOnly()) {
         rights |= Collection::CanChangeItem;
         rights |= Collection::CanCreateItem;
         rights |= Collection::CanDeleteItem;
