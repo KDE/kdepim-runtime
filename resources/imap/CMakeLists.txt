@@ -9,6 +9,7 @@ set(imap_common_SRCS
     settings.h
     imapaccount.cpp
     imapaccount.h
+    oauthprovider.h
 )
 
 ecm_qt_declare_logging_category(imap_common_SRCS
@@ -241,3 +242,41 @@ target_link_libraries(
 if(HAVE_ACTIVITY_SUPPORT)
     target_link_libraries(imapconfig PUBLIC KPim6::PimCommonActivities)
 endif()
+
+################################## Quick config plugin ########################
+kcoreaddons_add_plugin(imapconfigquick
+    INSTALL_NAMESPACE "pim6/akonadi/config"
+)
+
+target_sources(
+    imapconfigquick
+    PRIVATE
+        imapconfigquick.cpp
+        imapconfigquick.h
+        ${imap_common_SRCS}
+)
+
+qt_add_qml_module(imapconfigquick
+    URI org.kde.akonadi.imapconfig
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/kde/akonadi/imapconfig
+    RESOURCE_PREFIX /qt/qml
+    NO_PLUGIN
+    DEPENDENCIES org.kde.akonadi org.kde.ki18n
+    QML_FILES ConfigurationPage.qml
+)
+
+target_link_libraries(
+    imapconfigquick
+    PRIVATE
+        Qt6::DBus
+        Qt6::Qml
+        Qt6::Quick
+        KF6::ConfigGui
+        KF6::CoreAddons
+        KF6::I18n
+        KF6::Notifications
+        KPim6::AkonadiCore
+        KPim6::IMAP
+        KPim6::MailTransport
+        qt6keychain
+)

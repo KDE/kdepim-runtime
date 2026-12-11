@@ -209,10 +209,7 @@ void Settings::setPassword(const QString &password)
 
     m_password = password;
 
-    auto writePasswordJob = new WritePasswordJob{QStringLiteral("imap")};
-    writePasswordJob->setKey(config()->name());
-    writePasswordJob->setTextData(password);
-
+    auto writePasswordJob = createPasswordWriteJob(password);
     connect(writePasswordJob, &WritePasswordJob::finished, this, [this, writePasswordJob](auto) {
         if (writePasswordJob->error() != Error::NoError) {
             handleError(
@@ -221,6 +218,14 @@ void Settings::setPassword(const QString &password)
         }
     });
     writePasswordJob->start();
+}
+
+WritePasswordJob *Settings::createPasswordWriteJob(const QString &password, QObject *parent) const
+{
+    auto job = new WritePasswordJob(QStringLiteral("imap"), parent);
+    job->setKey(config()->name());
+    job->setTextData(password);
+    return job;
 }
 
 void Settings::loadAccount(ImapAccount *account) const

@@ -8,6 +8,8 @@
 
 #include "passwordrequesterinterface.h"
 
+#include <QString>
+
 class ImapResource;
 
 class PasswordRequester : public PasswordRequesterInterface
@@ -24,5 +26,7 @@ public:
 private:
     PasswordRequesterInterface *requesterImpl();
     PasswordRequesterInterface *mImpl = nullptr;
+    bool mIsXOAuth = false;
+    QString mOAuthServer;
     ImapResource *const mResource;
 };

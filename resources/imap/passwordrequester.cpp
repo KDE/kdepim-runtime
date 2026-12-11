@@ -10,6 +10,7 @@
 #include <config-imap.h>
 
 #include "gmailpasswordrequester.h"
+#include "oauthprovider.h"
 #include "outlookpasswordrequester.h"
 #include "settingspasswordrequester.h"
 
@@ -18,21 +19,14 @@ namespace
 
 XOAuthPasswordRequester *createXOAuthPasswordRequester(ImapResource *resource, QObject *parent)
 {
-    static const auto isGmail = [](QStringView server) {
-        return server.endsWith(u".gmail.com") || server.endsWith(u".googlemail.com");
-    };
-    static const auto isOutlook = [](QStringView server) {
-        return server.endsWith(u".outlook.com") || server.endsWith(u".office365.com") || server.endsWith(u".hotmail.com");
-    };
-
-    const auto imapServer = resource->settings()->imapServer();
-    if (isGmail(imapServer)) {
+    switch (imapOAuthProvider(resource->settings()->imapServer())) {
+    case ImapOAuthProvider::Gmail:
         return new GmailPasswordRequester(resource, parent);
-    }
-    if (isOutlook(imapServer)) {
+    case ImapOAuthProvider::Outlook:
         return new OutlookPasswordRequester(resource, parent);
+    case ImapOAuthProvider::None:
+        return nullptr;
     }
-
     return nullptr;
 }
 
@@ -48,12 +42,17 @@ PasswordRequester::~PasswordRequester() = default;
 
 PasswordRequesterInterface *PasswordRequester::requesterImpl()
 {
-    const bool isXOAuth = mResource->settings()->authentication() == MailTransport::Transport::EnumAuthenticationType::XOAUTH2;
-    if (!mImpl || (isXOAuth && (qobject_cast<XOAuthPasswordRequester *>(mImpl) == nullptr))) {
+    const auto settings = mResource->settings();
+    const bool isXOAuth = settings->authentication() == MailTransport::Transport::EnumAuthenticationType::XOAUTH2;
+    const auto oauthServer = isXOAuth ? settings->imapServer() : QString();
+    if (!mImpl || isXOAuth != mIsXOAuth || oauthServer != mOAuthServer) {
         if (mImpl) {
             mImpl->disconnect(this);
+            mImpl->cancelPasswordRequests();
             mImpl->deleteLater();
         }
+        mIsXOAuth = isXOAuth;
+        mOAuthServer = oauthServer;
         if (isXOAuth) {
             mImpl = createXOAuthPasswordRequester(mResource, this);
         }
@@ -70,7 +69,9 @@ PasswordRequesterInterface *PasswordRequester::requesterImpl()
 
 void PasswordRequester::cancelPasswordRequests()
 {
-    requesterImpl()->cancelPasswordRequests();
+    if (mImpl) {
+        mImpl->cancelPasswordRequests();
+    }
 }
 
 void PasswordRequester::requestPassword(RequestType request, const QString &serverError)
