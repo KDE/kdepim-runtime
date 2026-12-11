@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: akonadi_davgroupware_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:07+0000\n"
-"PO-Revision-Date: 2026-12-04 00:01+0100\n"
+"PO-Revision-Date: 2026-12-10 01:17+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -28,47 +28,45 @@ msgid "DAV Resource Configuration"
 msgstr "Configuración de recurso DAV"
 
 #: ConfigurationPage.qml:37
-#, fuzzy, kde-format
-#| msgid "Display name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display name:"
-msgstr "Nombre para mostrar:"
+msgstr "Nombre visible:"
 
 #: ConfigurationPage.qml:43
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr ""
+msgstr "Intervalo de refresco (minutos):"
 
 #: ConfigurationPage.qml:51
 #, kde-format
 msgctxt "@option:check"
 msgid "Read only"
-msgstr ""
+msgstr "Solo lectura"
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Credentials"
+#, kde-format
 msgctxt "@title:group"
 msgid "Credentials"
 msgstr "Credenciales"
 
 #: ConfigurationPage.qml:65 EndpointDialog.qml:113
-#, fuzzy, kde-format
-#| msgid "Username:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Username:"
-msgstr "Usuario:"
+msgstr "Nombre de usuario:"
 
 #: ConfigurationPage.qml:66
 #, kde-format
 msgid ""
 "These credentials are used unless an endpoint specifies its own credentials."
 msgstr ""
+"Se usan estas credenciales a menos que un extremo especifique sus propias "
+"credenciales."
 
 #: ConfigurationPage.qml:72 EndpointDialog.qml:124
-#, fuzzy, kde-format
-#| msgid "Password:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "Contraseña:"
@@ -460,11 +458,10 @@ msgid "Remove Endpoint"
 msgstr ""
 
 #: EndpointDialog.qml:78
-#, fuzzy, kde-format
-#| msgid "Protocol"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol:"
-msgstr "Protocolo"
+msgstr "Protocolo:"
 
 #: EndpointDialog.qml:93
 #, kde-format
@@ -480,11 +477,10 @@ msgid ""
 msgstr ""
 
 #: EndpointDialog.qml:103
-#, fuzzy, kde-format
-#| msgid "Use specific credentials"
+#, kde-format
 msgctxt "@option:check"
 msgid "Use resource credentials"
-msgstr "Usar credenciales específicas"
+msgstr "Usar credenciales del recurso"
 
 #: searchdialog.cpp:27
 #, kde-format
