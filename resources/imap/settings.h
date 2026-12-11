@@ -19,6 +19,7 @@ class KJob;
 namespace QKeychain
 {
 class ReadPasswordJob;
+class WritePasswordJob;
 }
 
 class Settings : public SettingsBase
@@ -51,6 +52,8 @@ public:
 
     /// Return the password if available.
     [[nodiscard]] QString password() const;
+
+    [[nodiscard]] QKeychain::WritePasswordJob *createPasswordWriteJob(const QString &password, QObject *parent = nullptr) const;
 
     /// Call this to decided whether you need to call requestSievePassword or
     /// sievePassword.
