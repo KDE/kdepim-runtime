@@ -88,3 +88,35 @@ target_link_libraries(
 if(HAVE_ACTIVITY_SUPPORT)
     target_link_libraries(contactsconfig KPim6::PimCommonActivities)
 endif()
+
+kcoreaddons_add_plugin(contactsconfigquick
+    INSTALL_NAMESPACE "pim6/akonadi/config"
+)
+
+target_sources(
+    contactsconfigquick
+    PRIVATE
+        contactsconfigquick.cpp
+        contactsconfigquick.h
+        ${contactsresource_common_SRCS}
+)
+
+qt_add_qml_module(contactsconfigquick
+    URI org.kde.akonadi.contactsconfig
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/kde/akonadi/contactsconfig
+    RESOURCE_PREFIX /qt/qml
+    NO_PLUGIN
+    DEPENDENCIES org.kde.akonadi org.kde.ki18n
+    QML_FILES ConfigurationPage.qml
+)
+
+target_link_libraries(
+    contactsconfigquick
+    PRIVATE
+        Qt6::Qml
+        Qt6::Quick
+        KF6::ConfigGui
+        KF6::CoreAddons
+        KF6::I18n
+        KPim6::AkonadiCore
+)
