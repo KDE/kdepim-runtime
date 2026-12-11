@@ -22,6 +22,8 @@
 #include "task/removeitemstask.h"
 #include "utils.h"
 
+#include "task/moveitemstask.h"
+#include "task/resourcestate.h"
 #include <KDAV/DavCollectionCreateJob>
 #include <KDAV/DavCollectionDeleteJob>
 #include <KDAV/DavCollectionModifyJob>
@@ -32,11 +34,7 @@
 #include <KDAV/DavItemModifyJob>
 #include <KDAV/DavItemsFetchJob>
 #include <KDAV/DavItemsListJob>
-#if KDAV_VERSION >= QT_VERSION_CHECK(6, 31, 0)
 #include <KDAV/DavItemsSyncJob>
-#endif
-#include "task/moveitemstask.h"
-#include "task/resourcestate.h"
 #include <KDAV/DavPrincipalHomesetsFetchJob>
 #include <KDAV/DavPushSupport>
 #include <KDAV/DavSslUiProxy>
@@ -1950,7 +1948,6 @@ void DavGroupwareResource::listItemsForCollection(const KDAV::DavUrl &davUrl, co
 
 void DavGroupwareResource::syncItemsForCollection(const KDAV::DavUrl &davUrl, const Akonadi::Collection &collection)
 {
-#if KDAV_VERSION >= QT_VERSION_CHECK(6, 31, 0)
     if (!collection.hasAttribute<SyncTokenAttribute>()) {
         Q_ASSERT("syncItemsForCollection requires a sync token !");
         qCCritical(DAVRESOURCE_LOG()) << "syncItemsForCollection requires a sync token, falling back to full sync!";
@@ -1991,10 +1988,6 @@ void DavGroupwareResource::syncItemsForCollection(const KDAV::DavUrl &davUrl, co
         onRetrieveItemsFinished(collection, changedItems, syncJob->deletedItems());
     });
     syncJob->start();
-#else
-    qCDebug(DAVRESOURCE_LOG()) << "syncItemsForCollection not supported, falling back to full sync!";
-    listItemsForCollection(davUrl, collection);
-#endif
 }
 
 // DavGroupwareResource::SyncMethod DavGroupwareResource::computeSyncMethod(const QString &remoteId, const QString &syncToken, const QString &CTag) const

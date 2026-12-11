@@ -142,13 +142,11 @@ Akonadi::Collection Utils::createAkonadiCollection(const KDAV::DavCollection &da
         remoteCTagAttr->setCTag(remoteCTag);
     }
 
-#if KDAV_VERSION >= QT_VERSION_CHECK(6, 31, 0)
     const auto remoteSyncToken = davCollection.syncToken();
     if (!remoteSyncToken.isEmpty()) {
         auto *remoteSyncTokenAttr = collection.attribute<RemoteSyncTokenAttribute>(Akonadi::Collection::AddIfMissing);
         remoteSyncTokenAttr->setSyncToken(remoteSyncToken);
     }
-#endif
 
     KDAV::Privileges privileges = davCollection.privileges();
     Akonadi::Collection::Rights rights;
