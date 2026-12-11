@@ -5,8 +5,9 @@
 */
 
 #include "calendarservermanager.h"
+#include "calendarmanagementadaptor.h"
 #include "calendarserver.h"
-#include "managementadaptor.h"
+#include "helpers.h"
 
 #include <Akonadi/AgentManager>
 #include <Akonadi/ItemFetchScope>
@@ -39,8 +40,7 @@ static QString extractDavUrl(const AgentInstance &instance)
 
 static bool supportsEvents(const AgentInstance &instance)
 {
-    const auto type = instance.type();
-    return type.capabilities().contains(QStringLiteral("Resource")) && type.mimeTypes().contains(KCalendarCore::Event::eventMimeType());
+    return Helpers::isResource(instance) && instance.type().mimeTypes().contains(KCalendarCore::Event::eventMimeType());
 }
 
 CalendarServerManager::CalendarServerManager(const QString &id, QObject *parent)
@@ -50,8 +50,7 @@ CalendarServerManager::CalendarServerManager(const QString &id, QObject *parent)
     const QString service = QStringLiteral("org.pim.dataprovider.Calendar1.") + id;
     QDBusConnection::sessionBus().registerService(service);
 
-    registerPimDataProviderDBusTypes();
-    new ManagementAdaptor(this);
+    new CalendarManagementAdaptor(this);
 
     connect(AgentManager::self(), &AgentManager::instanceAdded, this, &CalendarServerManager::slotServerAdded);
     connect(AgentManager::self(), &AgentManager::instanceRemoved, this, &CalendarServerManager::slotServerRemoved);
@@ -213,4 +212,4 @@ void CalendarServerManager::insertServer(const AgentInstance &instance)
 
 } // namespace Akonadi
 
-#include "moc_pimdataprovideragent.cpp"
+#include "moc_calendarservermanager.cpp"

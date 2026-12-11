@@ -7,6 +7,7 @@
 #pragma once
 
 #include "calendarservermanager.h"
+#include "contactservermanager.h"
 
 #include <Akonadi/AgentBase>
 
@@ -22,5 +23,6 @@ public:
 
 private:
     CalendarServerManager *m_calendarServerManager;
+    ContactServerManager *m_contactServerManager;
 };
 }

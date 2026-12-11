@@ -7,6 +7,7 @@
 #pragma once
 
 #include "pimdataprovider_types.h"
+#include "pimdataprovidercollection.h"
 
 #include <Akonadi/Monitor>
 #include <KCalendarCore/MemoryCalendar>
@@ -15,22 +16,22 @@
 
 namespace Akonadi
 {
-class PimDataProviderCalendar : public QObject
+class PimDataProviderCalendar : public PimDataProviderCollection
 {
-    Q_OBJECT
-    Q_PROPERTY(QString id READ id)
     Q_PROPERTY(QString name READ name)
     Q_PROPERTY(QString color READ color)
 
 public:
     explicit PimDataProviderCalendar(const QString &serverId, const Collection &collection, QObject *parent = nullptr);
     ~PimDataProviderCalendar() override;
+
     PimDataProviderCalendar(const PimDataProviderCalendar &) = delete;
     PimDataProviderCalendar &operator=(const PimDataProviderCalendar &) = delete;
     PimDataProviderCalendar(PimDataProviderCalendar &&) = delete;
     PimDataProviderCalendar &operator=(PimDataProviderCalendar &&) = delete;
 
-    [[nodiscard]] QString id() const;
+    QVariantMap toQVariantMap(const QString &rootPath) const override;
+
     /**
      * Return the display name of the calendar
      * This property is optional
@@ -62,22 +63,19 @@ public:
      */
     [[nodiscard]] QStringList getEventsRange(quint64 startTime, quint64 endTime) const;
 
-    void addEvent(const Item &item, [[maybe_unused]] const Collection &collection);
-    void updateEvent(const Item &item, [[maybe_unused]] const QSet<QByteArray> &partIdentifiers);
-    void removeEvent(const Item &item);
+    void addItem(const Item &item, [[maybe_unused]] const Collection &collection) override;
+    void updateItem(const Item &item, [[maybe_unused]] const QSet<QByteArray> &partIdentifiers) override;
+    void removeItem(const Item &item) override;
 
 Q_SIGNALS:
     void eventAdded(const QString &icalEvent);
     void eventDeleted(const QString &icalEvent);
     void eventChanged(const QString &icalEvent);
 
-    void calendarFinishedLoading(bool loadSucceeded, QVariantMap calendarMap);
-
 private:
     void slotInitialEventsFetched(KJob *job);
 
     QString mServerId;
-    QString mCalendarId;
     QString mName;
     QString mColor;
 

@@ -22,12 +22,32 @@ qt_add_dbus_adaptor(pimdataprovideragent_SRCS
         interfaces/org.pim.dataprovider.Calendar.Management.xml
         calendarservermanager.h
         Akonadi::CalendarServerManager
+        calendarmanagementadaptor
+        CalendarManagementAdaptor
+)
+
+qt_add_dbus_adaptor(pimdataprovideragent_SRCS
+        interfaces/org.pim.dataprovider.Contact.Management.xml
+        contactservermanager.h
+        Akonadi::ContactServerManager
+        contactmanagementadaptor
+        ContactManagementAdaptor
 )
 
 qt_add_dbus_adaptor(pimdataprovideragent_SRCS
         interfaces/org.pim.dataprovider.Calendar.Server.xml
         calendarserver.h
         Akonadi::CalendarServer
+        calendarserveradaptor
+        CalendarServerAdaptor
+)
+
+qt_add_dbus_adaptor(pimdataprovideragent_SRCS
+        interfaces/org.pim.dataprovider.Contact.Server.xml
+        contactserver.h
+        Akonadi::ContactServer
+        contactserveradaptor
+        ContactServerAdaptor
 )
 
 qt_add_dbus_adaptor(pimdataprovideragent_SRCS
@@ -39,12 +59,22 @@ qt_add_dbus_adaptor(pimdataprovideragent_SRCS
 target_sources(
     akonadi_pimdataprovider_agent
     PRIVATE
+        helpers.cpp
+        helpers.h
         pimdataprovideragent.cpp
         pimdataprovideragent.h
         calendarservermanager.cpp
         calendarservermanager.h
+        contactservermanager.cpp
+        contactservermanager.h
+        serverbase.cpp
+        serverbase.h
         calendarserver.cpp
         calendarserver.h
+        contactserver.cpp
+        contactserver.h
+        pimdataprovidercollection.cpp
+        pimdataprovidercollection.h
         pimdataprovidercalendar.cpp
         pimdataprovidercalendar.h
         ${pimdataprovideragent_SRCS}
@@ -56,6 +86,7 @@ target_link_libraries(
     KPim6::AkonadiAgentBase
     KPim6::AkonadiCore
     KF6::CalendarCore
+    KF6::Contacts
     KF6::ConfigCore
     Qt6::DBus
 )
