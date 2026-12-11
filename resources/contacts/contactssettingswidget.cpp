@@ -29,8 +29,6 @@ ContactsSettingsWidget::ContactsSettingsWidget(const KSharedConfigPtr &config, Q
     , mConfigureActivitiesWidget(new PimCommonActivities::ConfigureActivitiesWidget(parent))
 #endif
 {
-    ContactsResourceSettings::instance(config);
-
     auto mainWidget = new QWidget(parent);
 
     ui.setupUi(mainWidget);
@@ -42,7 +40,10 @@ ContactsSettingsWidget::ContactsSettingsWidget(const KSharedConfigPtr &config, Q
 
     ui.label_3->setMinimumSize(ui.label_3->sizeHint());
     ui.label_2->setMinimumSize(ui.label_2->sizeHint());
-    mManager = new KConfigDialogManager(mainWidget, ContactsResourceSettings::self());
+    mSettings = new ContactsResourceSettings(config);
+    mSettings->load();
+    mManager = new KConfigDialogManager(mainWidget, mSettings);
+    mSettings->setParent(mManager);
 
     connect(ui.kcfg_Path, &KUrlRequester::textChanged, this, &ContactsSettingsWidget::validate);
     connect(ui.kcfg_ReadOnly, &QCheckBox::toggled, this, &ContactsSettingsWidget::validate);
@@ -72,7 +73,7 @@ void ContactsSettingsWidget::load()
 {
     QTimer::singleShot(0, this, &ContactsSettingsWidget::validate);
 
-    ui.kcfg_Path->setUrl(QUrl::fromLocalFile(ContactsResourceSettings::self()->path()));
+    ui.kcfg_Path->setUrl(QUrl::fromLocalFile(mSettings->path()));
 #if HAVE_ACTIVITY_SUPPORT
     const ActivitySettings agentSettings = restoreActivitiesSettings();
     PimCommonActivities::ActivitiesBaseManager::ActivitySettings settings;
@@ -90,8 +91,8 @@ bool ContactsSettingsWidget::save() const
     const PimCommonActivities::ActivitiesBaseManager::ActivitySettings activitiesSettings = mConfigureActivitiesWidget->activitiesSettings();
     saveActivitiesSettings({activitiesSettings.enabled, activitiesSettings.activities});
 #endif
-    ContactsResourceSettings::self()->setPath(ui.kcfg_Path->url().toLocalFile());
-    ContactsResourceSettings::self()->save();
+    mSettings->setPath(ui.kcfg_Path->url().toLocalFile());
+    mSettings->save();
     return true;
 }
 

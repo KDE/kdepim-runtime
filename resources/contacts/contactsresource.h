@@ -6,6 +6,8 @@
 
 #pragma once
 
+#include "settings.h"
+
 #include <Akonadi/ResourceBase>
 
 class QDir;
@@ -57,5 +59,6 @@ private:
     [[nodiscard]] bool doRetrieveItem(Akonadi::Item &item);
 
 private:
+    ContactsResourceSettings mSettings;
     QStringList mSupportedMimeTypes;
 };

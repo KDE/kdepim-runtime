@@ -10,6 +10,7 @@
 #include "ui_contactsagentsettingswidget.h"
 #include <Akonadi/AgentConfigurationBase>
 
+class ContactsResourceSettings;
 class KConfigDialogManager;
 #if HAVE_ACTIVITY_SUPPORT
 namespace PimCommonActivities
@@ -31,6 +32,7 @@ public:
 private:
     void validate();
     Ui::ContactAgentSettingsWidget ui;
+    ContactsResourceSettings *mSettings = nullptr;
     KConfigDialogManager *mManager = nullptr;
 #if HAVE_ACTIVITY_SUPPORT
     PimCommonActivities::ConfigureActivitiesWidget *const mConfigureActivitiesWidget;
