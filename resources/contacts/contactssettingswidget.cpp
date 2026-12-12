@@ -18,10 +18,6 @@
 #include <PimCommonActivities/ActivitiesBaseManager>
 #include <PimCommonActivities/ConfigureActivitiesWidget>
 #endif
-namespace
-{
-const char myConfigGroupName[] = "ContactsSettingsDialog";
-}
 
 ContactsSettingsWidget::ContactsSettingsWidget(const KSharedConfigPtr &config, QWidget *parent, const QVariantList &args)
     : Akonadi::AgentConfigurationBase(config, parent, args)

@@ -22,12 +22,11 @@
 #include <QVBoxLayout>
 #include <QWindow>
 
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myServerInfoDialogConfigGroupName[] = "ServerInfoDialog";
+constexpr auto myServerInfoDialogConfigGroupName = "ServerInfoDialog"_L1;
 }
-
-using namespace Qt::Literals::StringLiterals;
 
 ServerInfoDialog::ServerInfoDialog(const QString &identifier, QWidget *parent)
     : QDialog(parent)
@@ -71,7 +70,7 @@ ServerInfoDialog::~ServerInfoDialog()
 
 void ServerInfoDialog::writeConfig()
 {
-    KConfigGroup group(KSharedConfig::openStateConfig(), QLatin1StringView(myServerInfoDialogConfigGroupName));
+    KConfigGroup group(KSharedConfig::openStateConfig(), myServerInfoDialogConfigGroupName);
     KWindowConfig::saveWindowSize(windowHandle(), group);
 }
 
@@ -79,7 +78,7 @@ void ServerInfoDialog::readConfig()
 {
     create(); // ensure a window is created
     windowHandle()->resize(QSize(500, 300));
-    KConfigGroup group(KSharedConfig::openStateConfig(), QLatin1StringView(myServerInfoDialogConfigGroupName));
+    KConfigGroup group(KSharedConfig::openStateConfig(), myServerInfoDialogConfigGroupName);
     KWindowConfig::restoreWindowSize(windowHandle(), group);
     resize(windowHandle()->size()); // workaround for QTBUG-40584
 }
