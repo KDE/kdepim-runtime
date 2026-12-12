@@ -18,7 +18,7 @@ using namespace Qt::Literals::StringLiterals;
 
 namespace
 {
-const char myConfigNewMailHistoryNotificationDialogGroupName[] = "NewMailHistoryNotificationDialog";
+constexpr auto myConfigNewMailHistoryNotificationDialogGroupName = "NewMailHistoryNotificationDialog"_L1;
 }
 NewMailNotificationHistoryDialog::NewMailNotificationHistoryDialog(QWidget *parent)
     : QDialog(parent)
@@ -50,14 +50,14 @@ void NewMailNotificationHistoryDialog::readConfig()
 {
     create(); // ensure a window is created
     windowHandle()->resize(QSize(800, 300));
-    KConfigGroup group(KSharedConfig::openStateConfig(), QLatin1StringView(myConfigNewMailHistoryNotificationDialogGroupName));
+    KConfigGroup group(KSharedConfig::openStateConfig(), myConfigNewMailHistoryNotificationDialogGroupName);
     KWindowConfig::restoreWindowSize(windowHandle(), group);
     resize(windowHandle()->size()); // workaround for QTBUG-40584
 }
 
 void NewMailNotificationHistoryDialog::writeConfig()
 {
-    KConfigGroup group(KSharedConfig::openStateConfig(), QLatin1StringView(myConfigNewMailHistoryNotificationDialogGroupName));
+    KConfigGroup group(KSharedConfig::openStateConfig(), myConfigNewMailHistoryNotificationDialogGroupName);
     KWindowConfig::saveWindowSize(windowHandle(), group);
 }
 
