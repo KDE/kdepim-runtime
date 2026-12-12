@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 01:07+0000\n"
+"POT-Creation-Date: 2026-12-12 01:04+0000\n"
 "PO-Revision-Date: 2026-12-09 21:25+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -279,32 +279,32 @@ msgid "Each endpoint URL can only be configured once per protocol."
 msgstr ""
 "Her bir bitiş noktası URL’si yalnızca 1 protokol başına yapılandırılabilir."
 
-#: davgroupwareresource.cpp:295
+#: davgroupwareresource.cpp:294
 #, kde-format
 msgid "Unable to retrieve free-busy info while offline"
 msgstr "Çevrim dışıyken uygun/meşgûl bilgisi alınamıyor"
 
-#: davgroupwareresource.cpp:382
+#: davgroupwareresource.cpp:381
 #, kde-format
 msgid "Fetching collections"
 msgstr "Koleksiyonlar alınıyor"
 
-#: davgroupwareresource.cpp:442
+#: davgroupwareresource.cpp:441
 #, kde-format
 msgid "Asked to retrieve items for an unknown collection: %1"
 msgstr "Bilinmeyen bir koleksiyon için ögelerin alınması istendi: %1"
 
-#: davgroupwareresource.cpp:516
+#: davgroupwareresource.cpp:515
 #, kde-format
 msgid "Invalid collection for item %1."
 msgstr "%1 ögesi için geçersiz koleksiyon."
 
-#: davgroupwareresource.cpp:900
+#: davgroupwareresource.cpp:899
 #, kde-format
 msgid "Unable to modify items: %1"
 msgstr "Ögeler değiştirilemiyor: %1"
 
-#: davgroupwareresource.cpp:973
+#: davgroupwareresource.cpp:972
 #, kde-format
 msgid "Unable to modify collection: %1"
 msgstr "Koleksiyon değiştirilemiyor: %1"
@@ -334,8 +334,8 @@ msgstr "Koleksiyon alınamadı: %1"
 msgid "Unable to retrieve collections: %1"
 msgstr "Koleksiyonlar alınamıyor: %1"
 
-#: davgroupwareresource.cpp:1373 davgroupwareresource.cpp:1913
-#: davgroupwareresource.cpp:1943
+#: davgroupwareresource.cpp:1373 davgroupwareresource.cpp:1937
+#: davgroupwareresource.cpp:1966
 #, kde-format
 msgid "Unable to retrieve items: %1"
 msgstr "Ögeler alınamıyor: %1"
@@ -352,26 +352,52 @@ msgid ""
 "already."
 msgstr "Öge alınamıyor: Öge verisi ayrıştırılamadı. Silinmiş olabilir."
 
-#: davgroupwareresource.cpp:1584
+#: davgroupwareresource.cpp:1585
 #, kde-format
 msgid "Unable to add item: %1"
 msgstr "Öge eklenemiyor: %1"
 
-#: davgroupwareresource.cpp:1629 davgroupwareresource.cpp:1740
-#: davgroupwareresource.cpp:1752
+#: davgroupwareresource.cpp:1632 davgroupwareresource.cpp:1744
+#: davgroupwareresource.cpp:1756
 #, kde-format
 msgid "Unable to change item: %1"
 msgstr "Öge değiştirilemiyor: %1"
 
-#: davgroupwareresource.cpp:1771
+#: davgroupwareresource.cpp:1775
 #, kde-format
 msgid "Unable to remove item: %1"
 msgstr "Öge kaldırılamıyor: %1"
 
-#: davgroupwareresource.cpp:1858 davgroupwareresource.cpp:1859
+#: davgroupwareresource.cpp:1862 davgroupwareresource.cpp:1863
 #, kde-format
 msgid "The resource is not configured yet"
 msgstr "Kaynak henüz yapılandırılmamış"
+
+#: davgroupwareresource.cpp:1904
+#, kde-format
+msgid "A change could not be sent to the server, it will be sent again later."
+msgstr ""
+
+#: davgroupwareresource.cpp:1905
+#, kde-format
+msgid "\"%1\" could not be sent to the server, it will be sent again later."
+msgstr ""
+
+#: davgroupwareresource.cpp:1907
+#, kde-format
+msgid "The server refused a change, it is only stored on this computer."
+msgstr ""
+
+#: davgroupwareresource.cpp:1908
+#, kde-format
+msgid "The server refused \"%1\", this change is only stored on this computer."
+msgstr ""
+
+#: davgroupwareresource.cpp:1914
+#, kde-format
+msgctxt "@title"
+msgid "%1: changes not sent"
+msgstr ""
 
 #. i18n: ectx: label, entry (settingsVersion), group (General)
 #: davgroupwareresource.kcfg:10

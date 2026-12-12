@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-26 01:05+0000\n"
+"POT-Creation-Date: 2026-12-12 01:04+0000\n"
 "PO-Revision-Date: 2024-04-22 15:58\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -1216,43 +1216,43 @@ msgid ""
 "payload by earlier versions"
 msgstr ""
 
-#: ewssubscriptionwidget.cpp:178
+#: ewssubscriptionwidget.cpp:172
 #, kde-format
 msgctxt "@info"
 msgid "Exchange server not configured."
 msgstr "Exchange 服务器未配置。"
 
-#: ewssubscriptionwidget.cpp:187 ewssubscriptionwidget.cpp:208
+#: ewssubscriptionwidget.cpp:181 ewssubscriptionwidget.cpp:202
 #, kde-format
 msgctxt "@info"
 msgid "Failed to retrieve folder list."
 msgstr "无法检索文件夹列表。"
 
-#: ewssubscriptionwidget.cpp:293
+#: ewssubscriptionwidget.cpp:287
 #, kde-format
 msgctxt "@option:check"
 msgid "Enable server-side subscriptions"
 msgstr "启用服务器端订阅"
 
-#: ewssubscriptionwidget.cpp:301
+#: ewssubscriptionwidget.cpp:295
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Filter folders"
 msgstr "过滤文件夹"
 
-#: ewssubscriptionwidget.cpp:321
+#: ewssubscriptionwidget.cpp:315
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload &List"
 msgstr "刷新列表(&L)"
 
-#: ewssubscriptionwidget.cpp:324
+#: ewssubscriptionwidget.cpp:318
 #, kde-format
 msgctxt "@action:button"
 msgid "&Reset"
 msgstr "重置(&R)"
 
-#: ewssubscriptionwidget.cpp:333
+#: ewssubscriptionwidget.cpp:327
 #, kde-format
 msgctxt "@option:check"
 msgid "Subscribed only"

@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_davgroupware_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 01:07+0000\n"
+"POT-Creation-Date: 2026-12-12 01:04+0000\n"
 "PO-Revision-Date: 2026-10-15 21:25+0200\n"
 "Last-Translator: Frank Steinmetzger <dev-kde@felsenfleischer.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -284,33 +284,33 @@ msgctxt "@info"
 msgid "Each endpoint URL can only be configured once per protocol."
 msgstr ""
 
-#: davgroupwareresource.cpp:295
+#: davgroupwareresource.cpp:294
 #, kde-format
 msgid "Unable to retrieve free-busy info while offline"
 msgstr ""
 "Im Offline-Modus können die Frei/Belegt-Informationen nicht abgerufen werden"
 
-#: davgroupwareresource.cpp:382
+#: davgroupwareresource.cpp:381
 #, kde-format
 msgid "Fetching collections"
 msgstr "Sammlungen abrufen"
 
-#: davgroupwareresource.cpp:442
+#: davgroupwareresource.cpp:441
 #, kde-format
 msgid "Asked to retrieve items for an unknown collection: %1"
 msgstr "Anfrage zum Abrufen von Einträgen für eine unbekannte der Sammlung: %1"
 
-#: davgroupwareresource.cpp:516
+#: davgroupwareresource.cpp:515
 #, kde-format
 msgid "Invalid collection for item %1."
 msgstr "Ungültige Sammlung für Eintrag %1."
 
-#: davgroupwareresource.cpp:900
+#: davgroupwareresource.cpp:899
 #, kde-format
 msgid "Unable to modify items: %1"
 msgstr "Die Elemente können nicht geändert werden: %1"
 
-#: davgroupwareresource.cpp:973
+#: davgroupwareresource.cpp:972
 #, kde-format
 msgid "Unable to modify collection: %1"
 msgstr "Sammlung kann nicht geändert werden: %1"
@@ -340,8 +340,8 @@ msgstr "Problem beim Abrufen der Sammlung: %1"
 msgid "Unable to retrieve collections: %1"
 msgstr "Problem beim Abrufen der Sammlungen: %1"
 
-#: davgroupwareresource.cpp:1373 davgroupwareresource.cpp:1913
-#: davgroupwareresource.cpp:1943
+#: davgroupwareresource.cpp:1373 davgroupwareresource.cpp:1937
+#: davgroupwareresource.cpp:1966
 #, kde-format
 msgid "Unable to retrieve items: %1"
 msgstr "Die Elemente können nicht empfangen werden: %1"
@@ -360,26 +360,52 @@ msgstr ""
 "Eintrag kann nicht abgerufen werden: Die Eintragsdaten konnten nicht "
 "analysiert werden. Vielleicht wurde der Eintrag bereits gelöscht."
 
-#: davgroupwareresource.cpp:1584
+#: davgroupwareresource.cpp:1585
 #, kde-format
 msgid "Unable to add item: %1"
 msgstr "Das Element kann nicht hinzugefügt werden: %1"
 
-#: davgroupwareresource.cpp:1629 davgroupwareresource.cpp:1740
-#: davgroupwareresource.cpp:1752
+#: davgroupwareresource.cpp:1632 davgroupwareresource.cpp:1744
+#: davgroupwareresource.cpp:1756
 #, kde-format
 msgid "Unable to change item: %1"
 msgstr "Das Element kann nicht geändert werden: %1"
 
-#: davgroupwareresource.cpp:1771
+#: davgroupwareresource.cpp:1775
 #, kde-format
 msgid "Unable to remove item: %1"
 msgstr "Das Element kann nicht gelöscht werden: %1"
 
-#: davgroupwareresource.cpp:1858 davgroupwareresource.cpp:1859
+#: davgroupwareresource.cpp:1862 davgroupwareresource.cpp:1863
 #, kde-format
 msgid "The resource is not configured yet"
 msgstr "Die Ressource ist noch nicht eingerichtet"
+
+#: davgroupwareresource.cpp:1904
+#, kde-format
+msgid "A change could not be sent to the server, it will be sent again later."
+msgstr ""
+
+#: davgroupwareresource.cpp:1905
+#, kde-format
+msgid "\"%1\" could not be sent to the server, it will be sent again later."
+msgstr ""
+
+#: davgroupwareresource.cpp:1907
+#, kde-format
+msgid "The server refused a change, it is only stored on this computer."
+msgstr ""
+
+#: davgroupwareresource.cpp:1908
+#, kde-format
+msgid "The server refused \"%1\", this change is only stored on this computer."
+msgstr ""
+
+#: davgroupwareresource.cpp:1914
+#, kde-format
+msgctxt "@title"
+msgid "%1: changes not sent"
+msgstr ""
 
 #. i18n: ectx: label, entry (settingsVersion), group (General)
 #: davgroupwareresource.kcfg:10

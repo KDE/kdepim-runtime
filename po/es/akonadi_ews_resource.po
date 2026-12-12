@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_ews_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-26 01:05+0000\n"
+"POT-Creation-Date: 2026-12-12 01:04+0000\n"
 "PO-Revision-Date: 2026-11-26 23:51+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
@@ -1292,43 +1292,43 @@ msgstr ""
 "Las carpetas de calendario se sincronizan una vez por completo para "
 "recuperar elementos almacenados sin contenido por versiones anteriores."
 
-#: ewssubscriptionwidget.cpp:178
+#: ewssubscriptionwidget.cpp:172
 #, kde-format
 msgctxt "@info"
 msgid "Exchange server not configured."
 msgstr "Servidor Exchange no configurado."
 
-#: ewssubscriptionwidget.cpp:187 ewssubscriptionwidget.cpp:208
+#: ewssubscriptionwidget.cpp:181 ewssubscriptionwidget.cpp:202
 #, kde-format
 msgctxt "@info"
 msgid "Failed to retrieve folder list."
 msgstr "Ha fallado la recuperación de la lista de carpetas."
 
-#: ewssubscriptionwidget.cpp:293
+#: ewssubscriptionwidget.cpp:287
 #, kde-format
 msgctxt "@option:check"
 msgid "Enable server-side subscriptions"
 msgstr "Activar suscripciones del lado del servidor"
 
-#: ewssubscriptionwidget.cpp:301
+#: ewssubscriptionwidget.cpp:295
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Filter folders"
 msgstr "Filtrar carpetas"
 
-#: ewssubscriptionwidget.cpp:321
+#: ewssubscriptionwidget.cpp:315
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload &List"
 msgstr "Recargar &lista"
 
-#: ewssubscriptionwidget.cpp:324
+#: ewssubscriptionwidget.cpp:318
 #, kde-format
 msgctxt "@action:button"
 msgid "&Reset"
 msgstr "&Reiniciar"
 
-#: ewssubscriptionwidget.cpp:333
+#: ewssubscriptionwidget.cpp:327
 #, kde-format
 msgctxt "@option:check"
 msgid "Subscribed only"

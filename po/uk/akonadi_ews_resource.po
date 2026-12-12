@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_ews_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-26 01:05+0000\n"
+"POT-Creation-Date: 2026-12-12 01:04+0000\n"
 "PO-Revision-Date: 2026-11-25 12:41+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -1284,43 +1284,43 @@ msgstr ""
 "Теки календаря одноразово синхронізовано повністю для отримання збережених "
 "записів без вмісту від попередніх версій"
 
-#: ewssubscriptionwidget.cpp:178
+#: ewssubscriptionwidget.cpp:172
 #, kde-format
 msgctxt "@info"
 msgid "Exchange server not configured."
 msgstr "Сервер Exchange не налаштовано."
 
-#: ewssubscriptionwidget.cpp:187 ewssubscriptionwidget.cpp:208
+#: ewssubscriptionwidget.cpp:181 ewssubscriptionwidget.cpp:202
 #, kde-format
 msgctxt "@info"
 msgid "Failed to retrieve folder list."
 msgstr "Не вдалося отримати список тек."
 
-#: ewssubscriptionwidget.cpp:293
+#: ewssubscriptionwidget.cpp:287
 #, kde-format
 msgctxt "@option:check"
 msgid "Enable server-side subscriptions"
 msgstr "Увімкнути підписки на сервері"
 
-#: ewssubscriptionwidget.cpp:301
+#: ewssubscriptionwidget.cpp:295
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Filter folders"
 msgstr "Фільтр тек"
 
-#: ewssubscriptionwidget.cpp:321
+#: ewssubscriptionwidget.cpp:315
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload &List"
 msgstr "&Перезавантажити список"
 
-#: ewssubscriptionwidget.cpp:324
+#: ewssubscriptionwidget.cpp:318
 #, kde-format
 msgctxt "@action:button"
 msgid "&Reset"
 msgstr "С&кинути"
 
-#: ewssubscriptionwidget.cpp:333
+#: ewssubscriptionwidget.cpp:327
 #, kde-format
 msgctxt "@option:check"
 msgid "Subscribed only"

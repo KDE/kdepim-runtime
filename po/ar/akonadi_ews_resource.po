@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-26 01:05+0000\n"
+"POT-Creation-Date: 2026-12-12 01:04+0000\n"
 "PO-Revision-Date: 2026-12-03 11:40+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -1241,43 +1241,43 @@ msgstr ""
 "ملفات التقويم مزامنة بالكامل مرة واحدة لاسترداد العناصر المخزنة دون بيانات "
 "من قبل الإصدارات السابقة"
 
-#: ewssubscriptionwidget.cpp:178
+#: ewssubscriptionwidget.cpp:172
 #, kde-format
 msgctxt "@info"
 msgid "Exchange server not configured."
 msgstr "لم يُضبط خادم «إكسچينج»."
 
-#: ewssubscriptionwidget.cpp:187 ewssubscriptionwidget.cpp:208
+#: ewssubscriptionwidget.cpp:181 ewssubscriptionwidget.cpp:202
 #, kde-format
 msgctxt "@info"
 msgid "Failed to retrieve folder list."
 msgstr "فشل جلب قائمة المجلّدات."
 
-#: ewssubscriptionwidget.cpp:293
+#: ewssubscriptionwidget.cpp:287
 #, kde-format
 msgctxt "@option:check"
 msgid "Enable server-side subscriptions"
 msgstr "مكّن الاشتراكات من جانب الخادم"
 
-#: ewssubscriptionwidget.cpp:301
+#: ewssubscriptionwidget.cpp:295
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Filter folders"
 msgstr "رشّح المجلّدات"
 
-#: ewssubscriptionwidget.cpp:321
+#: ewssubscriptionwidget.cpp:315
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload &List"
 msgstr "أ&عِد تحميل القائمة"
 
-#: ewssubscriptionwidget.cpp:324
+#: ewssubscriptionwidget.cpp:318
 #, kde-format
 msgctxt "@action:button"
 msgid "&Reset"
 msgstr "&صفّر"
 
-#: ewssubscriptionwidget.cpp:333
+#: ewssubscriptionwidget.cpp:327
 #, kde-format
 msgctxt "@option:check"
 msgid "Subscribed only"

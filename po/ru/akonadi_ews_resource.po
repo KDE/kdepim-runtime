@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-26 01:05+0000\n"
+"POT-Creation-Date: 2026-12-12 01:04+0000\n"
 "PO-Revision-Date: 2026-11-27 07:57+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -1284,43 +1284,43 @@ msgstr ""
 "Папки календаря, однократно синхронизированные целиком, чтобы получить "
 "элементы, сохранённые без содержимого прежними версиями"
 
-#: ewssubscriptionwidget.cpp:178
+#: ewssubscriptionwidget.cpp:172
 #, kde-format
 msgctxt "@info"
 msgid "Exchange server not configured."
 msgstr "Сервер Exchange не настроен."
 
-#: ewssubscriptionwidget.cpp:187 ewssubscriptionwidget.cpp:208
+#: ewssubscriptionwidget.cpp:181 ewssubscriptionwidget.cpp:202
 #, kde-format
 msgctxt "@info"
 msgid "Failed to retrieve folder list."
 msgstr "Не удалось получить список папок."
 
-#: ewssubscriptionwidget.cpp:293
+#: ewssubscriptionwidget.cpp:287
 #, kde-format
 msgctxt "@option:check"
 msgid "Enable server-side subscriptions"
 msgstr "Включить подписку на сервере"
 
-#: ewssubscriptionwidget.cpp:301
+#: ewssubscriptionwidget.cpp:295
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Filter folders"
 msgstr "Фильтрация папок"
 
-#: ewssubscriptionwidget.cpp:321
+#: ewssubscriptionwidget.cpp:315
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload &List"
 msgstr "&Обновить список"
 
-#: ewssubscriptionwidget.cpp:324
+#: ewssubscriptionwidget.cpp:318
 #, kde-format
 msgctxt "@action:button"
 msgid "&Reset"
 msgstr "Сб&росить"
 
-#: ewssubscriptionwidget.cpp:333
+#: ewssubscriptionwidget.cpp:327
 #, kde-format
 msgctxt "@option:check"
 msgid "Subscribed only"
