@@ -4,6 +4,42 @@
 [Global]
 IconName=folder-remote
 Name=DAV Groupware
+Name[ar]=DAV Groupware
+Name[bg]=DAV Groupware
+Name[ca]=Treball en grup DAV
+Name[ca@valencia]=Treball en grup DAV
+Name[cs]=DAV Groupware
+Name[da]= DAV Groupware
+Name[de]=DAV Groupware
+Name[en_GB]=DAV Groupware
+Name[eo]=DAV Groupware
+Name[es]=Software colaborativo DAV
+Name[eu]=DAV talde-lanerako aplikazioak
+Name[fi]=DAV-työryhmäohjelmisto
+Name[fr]=Logiciel de collaboration « DAV »
+Name[gl]=Traballo en grupo DAV
+Name[he]=DAV Groupware
+Name[hu]=DAV csoportmunka
+Name[ia]=DAV Groupware
+Name[it]=Groupware DAV
+Name[ka]=DAV Groupware
+Name[ko]=DAV 그룹웨어
+Name[lt]=DAV grupinio darbo programinė įranga
+Name[lv]=DAV grupprogrammatūra
+Name[nl]=DAV-groupware
+Name[pl]=Praca grupowa DAV
+Name[pt]=DAV Groupware
+Name[pt_BR]=Groupware DAV
+Name[ru]=Совместная работа в DAV
+Name[sa]=डीएवी ग्रुपवेयर
+Name[sk]=eGroupware
+Name[sl]=DAV Groupware
+Name[sv]=DAV grupprogram
+Name[tr]=DAV Groupware
+Name[uk]=Групова робота у DAV
+Name[uz]=DAV Groupware
+Name[zh_CN]=DAV 群件
+Name[zh_TW]=DAV 群組軟體
 Comment=Access your CalDAV and CardDAV calendars, contacts and tasks
 
 [Event/changeFailed]
