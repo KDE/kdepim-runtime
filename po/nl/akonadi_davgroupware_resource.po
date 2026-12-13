@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: akonadi_davcalendar_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 01:04+0000\n"
-"PO-Revision-Date: 2026-12-10 17:01+0100\n"
+"PO-Revision-Date: 2026-12-12 18:37+0100\n"
 "Last-Translator: freek <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -379,27 +379,35 @@ msgstr "De bron is nog niet geconfigureerd"
 #, kde-format
 msgid "A change could not be sent to the server, it will be sent again later."
 msgstr ""
+"Een wijziging kon niet verzonden worden naar de server, deze zal later "
+"opnieuw verzonden worden."
 
 #: davgroupwareresource.cpp:1905
 #, kde-format
 msgid "\"%1\" could not be sent to the server, it will be sent again later."
 msgstr ""
+"\"%1\" kon niet verzonden worden naar de server, deze zal later opnieuw "
+"verzonden worden."
 
 #: davgroupwareresource.cpp:1907
 #, kde-format
 msgid "The server refused a change, it is only stored on this computer."
 msgstr ""
+"De server heeft een wijziging geweigerd; deze is alleen op deze computer "
+"opgeslagen."
 
 #: davgroupwareresource.cpp:1908
 #, kde-format
 msgid "The server refused \"%1\", this change is only stored on this computer."
 msgstr ""
+"De server heeft \"%1\" geweigerd; deze wijziging is alleen op deze computer "
+"opgeslagen."
 
 #: davgroupwareresource.cpp:1914
 #, kde-format
 msgctxt "@title"
 msgid "%1: changes not sent"
-msgstr ""
+msgstr "%1: wijzigingen niet verzonden"
 
 #. i18n: ectx: label, entry (settingsVersion), group (General)
 #: davgroupwareresource.kcfg:10

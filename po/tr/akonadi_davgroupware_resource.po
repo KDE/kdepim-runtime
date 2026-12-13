@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 01:04+0000\n"
-"PO-Revision-Date: 2026-12-09 21:25+0300\n"
+"PO-Revision-Date: 2026-12-12 17:46+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -376,28 +376,30 @@ msgstr "Kaynak henüz yapılandırılmamış"
 #: davgroupwareresource.cpp:1904
 #, kde-format
 msgid "A change could not be sent to the server, it will be sent again later."
-msgstr ""
+msgstr "Sunucuya bir değişiklik gönderilemedi; daha sonra gönderilecek."
 
 #: davgroupwareresource.cpp:1905
 #, kde-format
 msgid "\"%1\" could not be sent to the server, it will be sent again later."
-msgstr ""
+msgstr "“%1”, sunucuya gönderilemedi; daha sonra gönderilecek."
 
 #: davgroupwareresource.cpp:1907
 #, kde-format
 msgid "The server refused a change, it is only stored on this computer."
-msgstr ""
+msgstr "Sunucu değişikliği reddetti; yalnızca bu bilgisayarda depolanıyor."
 
 #: davgroupwareresource.cpp:1908
 #, kde-format
 msgid "The server refused \"%1\", this change is only stored on this computer."
 msgstr ""
+"Sunucu, “%1” ögesini reddetti; bu değişiklik yalnızca bilgisayarda "
+"depolanıyor."
 
 #: davgroupwareresource.cpp:1914
 #, kde-format
 msgctxt "@title"
 msgid "%1: changes not sent"
-msgstr ""
+msgstr "%1: Değişiklikler Gönderilmedi"
 
 #. i18n: ectx: label, entry (settingsVersion), group (General)
 #: davgroupwareresource.kcfg:10

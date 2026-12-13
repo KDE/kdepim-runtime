@@ -1255,6 +1255,8 @@ msgid ""
 "Calendar folders synchronized once in full to fetch items stored without "
 "payload by earlier versions"
 msgstr ""
+"Priečinky kalendára jedenkrát úplne synchronizované na získanie položiek, "
+"ktoré staršie verzie uložili bez obsahu"
 
 #: ewssubscriptionwidget.cpp:172
 #, kde-format

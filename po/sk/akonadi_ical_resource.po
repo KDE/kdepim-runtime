@@ -19,7 +19,7 @@ msgstr ""
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "iCalendar File (*.ics)"
-msgstr ""
+msgstr "Súbor iCalendar (*.ics)"
 
 #: icalresource.cpp:53 icalresource.cpp:130 icalresource.cpp:172
 #: icalresource.cpp:212

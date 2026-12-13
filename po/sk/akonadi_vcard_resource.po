@@ -23,12 +23,10 @@ msgid "vCard Address Book File"
 msgstr "Súbor adresára vCard"
 
 #: vcardconfigquick.cpp:12
-#, fuzzy, kde-format
-#| msgctxt "Filedialog filter for *.vcf"
-#| msgid "vCard Address Book File"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "vCard Address Book File (*.vcf)"
-msgstr "Súbor adresára vCard"
+msgstr "Súbor adresára vCard (*.vcf)"
 
 #: vcardresource.cpp:71
 #, kde-format

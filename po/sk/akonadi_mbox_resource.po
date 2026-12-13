@@ -235,68 +235,61 @@ msgstr "Metóda zamknutia"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "MBox File (*.mbox)"
-msgstr ""
+msgstr "Súbor MBox (*.mbox)"
 
 #: MBoxConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Compact frequency"
+#, kde-format
 msgctxt "@title:group"
 msgid "Compact frequency"
 msgstr "Frekvencia komprimácie"
 
 #: MBoxConfigurationPage.qml:31
-#, fuzzy, kde-format
-#| msgid "&Never compact automatically"
+#, kde-format
 msgctxt "@option:check"
 msgid "Compact automatically"
-msgstr "Nikdy nekomprimovať automaticky"
+msgstr "Komprimovať automaticky"
 
 #: MBoxConfigurationPage.qml:37
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Deleted messages before compaction:"
-msgstr ""
+msgstr "Odstránené správy pred komprimáciou:"
 
 #: MBoxConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Lock method"
+#, kde-format
 msgctxt "@title:group"
 msgid "Lock method"
 msgstr "Metóda zamknutia"
 
 #: MBoxConfigurationPage.qml:56
-#, fuzzy, kde-format
-#| msgid "Procmail loc&kfile"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Procmail lockfile"
 msgstr "Súbor zámku Procmail"
 
 #: MBoxConfigurationPage.qml:64
-#, fuzzy, kde-format
-#| msgid "&Mutt dotlock"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Mutt dotlock"
-msgstr "&Mutt dotlock"
+msgstr "Mutt dotlock"
 
 #: MBoxConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "M&utt dotlock privileged"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Mutt dotlock (privileged)"
-msgstr "M&utt dotlock privilegované"
+msgstr "Mutt dotlock (privilegované)"
 
 #: MBoxConfigurationPage.qml:80
 #, kde-format
 msgctxt "@option:radio"
 msgid "None"
-msgstr ""
+msgstr "Žiadne"
 
 #: MBoxConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "Lockfile"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Lock file:"
-msgstr "Súbor zámku"
+msgstr "Súbor zámku:"
 
 #: mboxresource.cpp:85 mboxresource.cpp:145 mboxresource.cpp:185
 #, kde-format

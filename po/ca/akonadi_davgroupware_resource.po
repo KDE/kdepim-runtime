@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 01:04+0000\n"
-"PO-Revision-Date: 2026-12-09 11:01+0100\n"
+"PO-Revision-Date: 2026-12-12 11:24+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -383,28 +383,32 @@ msgstr "El recurs encara no està configurat"
 #: davgroupwareresource.cpp:1904
 #, kde-format
 msgid "A change could not be sent to the server, it will be sent again later."
-msgstr ""
+msgstr "No s'ha pogut enviar un canvi al servidor, s'enviarà de nou més tard."
 
 #: davgroupwareresource.cpp:1905
 #, kde-format
 msgid "\"%1\" could not be sent to the server, it will be sent again later."
-msgstr ""
+msgstr "No s'ha pogut enviar «%1» al servidor, s'enviarà de nou més tard."
 
 #: davgroupwareresource.cpp:1907
 #, kde-format
 msgid "The server refused a change, it is only stored on this computer."
 msgstr ""
+"El servidor ha rebutjat un canvi, només està emmagatzemat en aquest "
+"ordinador."
 
 #: davgroupwareresource.cpp:1908
 #, kde-format
 msgid "The server refused \"%1\", this change is only stored on this computer."
 msgstr ""
+"El servidor ha rebutjat «%1», aquest canvi només està emmagatzemat en aquest "
+"ordinador."
 
 #: davgroupwareresource.cpp:1914
 #, kde-format
 msgctxt "@title"
 msgid "%1: changes not sent"
-msgstr ""
+msgstr "%1: no s'han enviat els canvis"
 
 #. i18n: ectx: label, entry (settingsVersion), group (General)
 #: davgroupwareresource.kcfg:10

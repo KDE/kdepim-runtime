@@ -24,8 +24,7 @@ msgid "DAV Resource Configuration"
 msgstr "Sprievodca nastavením DAV groupware"
 
 #: ConfigurationPage.qml:37
-#, fuzzy, kde-format
-#| msgid "Display name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display name:"
 msgstr "Zobrazené meno:"
@@ -34,24 +33,22 @@ msgstr "Zobrazené meno:"
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr ""
+msgstr "Interval obnovenia (minúty):"
 
 #: ConfigurationPage.qml:51
 #, kde-format
 msgctxt "@option:check"
 msgid "Read only"
-msgstr ""
+msgstr "Len na čítanie"
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Credentials"
+#, kde-format
 msgctxt "@title:group"
 msgid "Credentials"
 msgstr "Prihlasovacie údaje"
 
 #: ConfigurationPage.qml:65 EndpointDialog.qml:113
-#, fuzzy, kde-format
-#| msgid "Username:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Username:"
 msgstr "Užívateľské meno:"
@@ -60,11 +57,10 @@ msgstr "Užívateľské meno:"
 #, kde-format
 msgid ""
 "These credentials are used unless an endpoint specifies its own credentials."
-msgstr ""
+msgstr "Tieto prihlasovacie údaje sa použijú, ak koncový bod neurčuje vlastné."
 
 #: ConfigurationPage.qml:72 EndpointDialog.qml:124
-#, fuzzy, kde-format
-#| msgid "Password:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "Heslo:"
@@ -73,23 +69,23 @@ msgstr "Heslo:"
 #, kde-format
 msgctxt "@title:group"
 msgid "DAV Endpoints"
-msgstr ""
+msgstr "Koncové body DAV"
 
 #: ConfigurationPage.qml:119
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Endpoint"
-msgstr ""
+msgstr "Pridať koncový bod"
 
 #: configwidget.cpp:54
 #, kde-format
 msgid "General"
-msgstr ""
+msgstr "Všeobecné"
 
 #: configwidget.cpp:55
 #, kde-format
 msgid "Activities"
-msgstr ""
+msgstr "Aktivity"
 
 #: configwidget.cpp:62
 #, kde-format
@@ -238,17 +234,16 @@ msgid "Unable to parse free-busy data received"
 msgstr "Nemôžem spracovať získané dáta voľný-zaneprázdnený"
 
 #: davgroupwareconfigquick.cpp:184
-#, fuzzy, kde-format
-#| msgid "Display name"
+#, kde-format
 msgctxt "@info"
 msgid "Enter a display name."
-msgstr "Zobraziť meno"
+msgstr "Zadajte zobrazovaný názov."
 
 #: davgroupwareconfigquick.cpp:186
 #, kde-format
 msgctxt "@info"
 msgid "Add at least one DAV endpoint."
-msgstr ""
+msgstr "Pridajte aspoň jeden koncový bod DAV."
 
 #: davgroupwareconfigquick.cpp:192
 #, kde-format
@@ -256,24 +251,26 @@ msgctxt "@info"
 msgid ""
 "Enter a valid HTTP or HTTPS endpoint URL without credentials or a fragment."
 msgstr ""
+"Zadajte platnú URL koncového bodu HTTP alebo HTTPS bez prihlasovacích údajov "
+"a fragmentu."
 
 #: davgroupwareconfigquick.cpp:196
 #, kde-format
 msgctxt "@info"
 msgid "Enter a valid endpoint username without '|'."
-msgstr ""
+msgstr "Zadajte platné používateľské meno koncového bodu bez „|“."
 
 #: davgroupwareconfigquick.cpp:200
 #, kde-format
 msgctxt "@info"
 msgid "Select a DAV protocol."
-msgstr ""
+msgstr "Vyberte protokol DAV."
 
 #: davgroupwareconfigquick.cpp:205
 #, kde-format
 msgctxt "@info"
 msgid "Each endpoint URL can only be configured once per protocol."
-msgstr ""
+msgstr "Každú URL koncového bodu možno pre každý protokol nastaviť len raz."
 
 #: davgroupwareresource.cpp:294
 #, kde-format
@@ -374,28 +371,28 @@ msgstr "Zdroj ešte nie je nastavený"
 #: davgroupwareresource.cpp:1904
 #, kde-format
 msgid "A change could not be sent to the server, it will be sent again later."
-msgstr ""
+msgstr "Zmenu sa nepodarilo odoslať na server, odošle sa znova neskôr."
 
 #: davgroupwareresource.cpp:1905
 #, kde-format
 msgid "\"%1\" could not be sent to the server, it will be sent again later."
-msgstr ""
+msgstr "„%1“ sa nepodarilo odoslať na server, odošle sa znova neskôr."
 
 #: davgroupwareresource.cpp:1907
 #, kde-format
 msgid "The server refused a change, it is only stored on this computer."
-msgstr ""
+msgstr "Server zmenu odmietol, je uložená len na tomto počítači."
 
 #: davgroupwareresource.cpp:1908
 #, kde-format
 msgid "The server refused \"%1\", this change is only stored on this computer."
-msgstr ""
+msgstr "Server odmietol „%1“, táto zmena je uložená len na tomto počítači."
 
 #: davgroupwareresource.cpp:1914
 #, kde-format
 msgctxt "@title"
 msgid "%1: changes not sent"
-msgstr ""
+msgstr "%1: zmeny neodoslané"
 
 #. i18n: ectx: label, entry (settingsVersion), group (General)
 #: davgroupwareresource.kcfg:10
@@ -464,32 +461,31 @@ msgstr "Nezmeniť aktuálne backend dáta."
 #, kde-format
 msgctxt "@title:window"
 msgid "Edit DAV Endpoint"
-msgstr ""
+msgstr "Upraviť koncový bod DAV"
 
 #: EndpointDialog.qml:24
 #, kde-format
 msgctxt "@title:window"
 msgid "Add DAV Endpoint"
-msgstr ""
+msgstr "Pridať koncový bod DAV"
 
 #: EndpointDialog.qml:44
 #, kde-format
 msgctxt "@action:button"
 msgid "Remove Endpoint"
-msgstr ""
+msgstr "Odstrániť koncový bod"
 
 #: EndpointDialog.qml:78
-#, fuzzy, kde-format
-#| msgid "Protocol"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol:"
-msgstr "Protokol"
+msgstr "Protokol:"
 
 #: EndpointDialog.qml:93
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Endpoint URL:"
-msgstr ""
+msgstr "URL koncového bodu:"
 
 #: EndpointDialog.qml:94
 #, kde-format
@@ -497,13 +493,14 @@ msgid ""
 "Enter the DAV URL provided by your service, including the path to your "
 "calendars or address books."
 msgstr ""
+"Zadajte URL DAV od vášho poskytovateľa služby vrátane cesty k vašim "
+"kalendárom alebo adresárom."
 
 #: EndpointDialog.qml:103
-#, fuzzy, kde-format
-#| msgid "Use specific credentials"
+#, kde-format
 msgctxt "@option:check"
 msgid "Use resource credentials"
-msgstr "Použiť špecifické prihlasovacie údaje"
+msgstr "Použiť prihlasovacie údaje prostriedku"
 
 #: searchdialog.cpp:27
 #, kde-format

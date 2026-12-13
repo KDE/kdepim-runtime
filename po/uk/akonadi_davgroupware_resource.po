@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: akonadi_davgroupware_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 01:04+0000\n"
-"PO-Revision-Date: 2026-12-09 19:39+0200\n"
+"PO-Revision-Date: 2026-12-12 13:45+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -380,28 +380,31 @@ msgstr "Ресурс ще не налаштовано"
 #: davgroupwareresource.cpp:1904
 #, kde-format
 msgid "A change could not be sent to the server, it will be sent again later."
-msgstr ""
+msgstr "Не вдалося надіслати зміни на сервер, їх буде надіслано знову пізніше."
 
 #: davgroupwareresource.cpp:1905
 #, kde-format
 msgid "\"%1\" could not be sent to the server, it will be sent again later."
 msgstr ""
+"Не вдалося надіслати «%1» на сервер, його буде надіслано знову пізніше."
 
 #: davgroupwareresource.cpp:1907
 #, kde-format
 msgid "The server refused a change, it is only stored on this computer."
 msgstr ""
+"Сервером відмовлено у зміні, зміну буде збережено лише на цьому комп'ютері."
 
 #: davgroupwareresource.cpp:1908
 #, kde-format
 msgid "The server refused \"%1\", this change is only stored on this computer."
 msgstr ""
+"Сервером відмовлено у «%1», цю зміну буде збережено лише на цьому комп'ютері."
 
 #: davgroupwareresource.cpp:1914
 #, kde-format
 msgctxt "@title"
 msgid "%1: changes not sent"
-msgstr ""
+msgstr "%1: зміни не надіслано"
 
 #. i18n: ectx: label, entry (settingsVersion), group (General)
 #: davgroupwareresource.kcfg:10

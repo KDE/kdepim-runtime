@@ -25,11 +25,10 @@ msgid "DAV Resource Configuration"
 msgstr "DAV 资源配置"
 
 #: ConfigurationPage.qml:37
-#, fuzzy, kde-format
-#| msgid "Display name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display name:"
-msgstr "显示名："
+msgstr ""
 
 #: ConfigurationPage.qml:43
 #, kde-format
@@ -44,18 +43,16 @@ msgid "Read only"
 msgstr ""
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Credentials"
+#, kde-format
 msgctxt "@title:group"
 msgid "Credentials"
-msgstr "身份"
+msgstr ""
 
 #: ConfigurationPage.qml:65 EndpointDialog.qml:113
-#, fuzzy, kde-format
-#| msgid "Username:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Username:"
-msgstr "用户名："
+msgstr ""
 
 #: ConfigurationPage.qml:66
 #, kde-format
@@ -64,11 +61,10 @@ msgid ""
 msgstr ""
 
 #: ConfigurationPage.qml:72 EndpointDialog.qml:124
-#, fuzzy, kde-format
-#| msgid "Password:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Password:"
-msgstr "密码："
+msgstr ""
 
 #: ConfigurationPage.qml:80
 #, kde-format
@@ -236,11 +232,10 @@ msgid "Unable to parse free-busy data received"
 msgstr "无法解析收到的忙/闲数据"
 
 #: davgroupwareconfigquick.cpp:184
-#, fuzzy, kde-format
-#| msgid "Display name"
+#, kde-format
 msgctxt "@info"
 msgid "Enter a display name."
-msgstr "显示名"
+msgstr ""
 
 #: davgroupwareconfigquick.cpp:186
 #, kde-format
@@ -474,11 +469,10 @@ msgid "Remove Endpoint"
 msgstr ""
 
 #: EndpointDialog.qml:78
-#, fuzzy, kde-format
-#| msgid "Protocol"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol:"
-msgstr "协议"
+msgstr ""
 
 #: EndpointDialog.qml:93
 #, kde-format
@@ -494,11 +488,10 @@ msgid ""
 msgstr ""
 
 #: EndpointDialog.qml:103
-#, fuzzy, kde-format
-#| msgid "Use specific credentials"
+#, kde-format
 msgctxt "@option:check"
 msgid "Use resource credentials"
-msgstr "使用特定身份"
+msgstr ""
 
 #: searchdialog.cpp:27
 #, kde-format

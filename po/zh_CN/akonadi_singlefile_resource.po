@@ -19,18 +19,16 @@ msgstr ""
 "X-Crowdin-File-ID: 45219\n"
 
 #: ConfigurationPage.qml:25
-#, fuzzy, kde-format
-#| msgid "The resource not configured yet"
+#, kde-format
 msgctxt "@title:window"
 msgid "File Resource Configuration"
-msgstr "资源尚未配置"
+msgstr ""
 
 #: ConfigurationPage.qml:39
-#, fuzzy, kde-format
-#| msgid "File or URL:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "File or URL:"
-msgstr "文件或 URL ："
+msgstr ""
 
 #: ConfigurationPage.qml:45
 #, kde-format
@@ -56,45 +54,36 @@ msgid ""
 msgstr ""
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Display Name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display Name:"
-msgstr "显示名："
+msgstr ""
 
 #: ConfigurationPage.qml:64
-#, fuzzy, kde-format
-#| msgid "Read only"
+#, kde-format
 msgctxt "@option:check"
 msgid "Read only"
-msgstr "只读"
+msgstr ""
 
 #: ConfigurationPage.qml:65
-#, fuzzy, kde-format
-#| msgid ""
-#| "If read-only mode is enabled, no changes will be written to the directory "
-#| "selected above."
+#, kde-format
 msgid ""
 "When read-only mode is enabled, no changes will be written. Remote files are "
 "always read-only."
-msgstr "如果启用只读模式，任何修改都不会写入至上面选择的文件夹中。"
+msgstr ""
 
 #: ConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "Monitor for &changes"
+#, kde-format
 msgctxt "@option:check"
 msgid "Monitor for changes"
-msgstr "监视文件改动(&C)"
+msgstr ""
 
 #: ConfigurationPage.qml:73
-#, fuzzy, kde-format
-#| msgid ""
-#| "Periodically updates the file. Can be used when monitoring is not "
-#| "available (e.g. for remote calendars)."
+#, kde-format
 msgid ""
 "Reload the file when another application changes it. Monitoring is not "
 "available for remote URLs."
-msgstr "定期更新文件。当无法进行监控时 (例如针对远程日历) ，可使用此功能。 "
+msgstr ""
 
 #: ConfigurationPage.qml:80
 #, kde-format
@@ -111,11 +100,10 @@ msgid ""
 msgstr "定期更新文件。当无法进行监控时 (例如针对远程日历) ，可使用此功能。 "
 
 #: ConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "Autosave interval time (in minutes)."
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Update interval (minutes):"
-msgstr "自动保存的间隔(按分钟计)。"
+msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QTabWidget, tabWidget)
 #: settingsdialog.ui:29
