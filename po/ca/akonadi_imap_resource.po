@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:07+0000\n"
+"POT-Creation-Date: 2026-12-14 01:08+0000\n"
 "PO-Revision-Date: 2025-12-06 14:49+0100\n"
 "Last-Translator: Antoni Bella Pérez <antonibella5@yahoo.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -509,20 +509,20 @@ msgstr "No s'ha recuperat cap missatge, la resposta del servidor està buida."
 msgid "Invalid search"
 msgstr "Cerca no vàlida"
 
-#: serverinfodialog.cpp:36
+#: serverinfodialog.cpp:35
 #, kde-format
 msgctxt ""
 "@title:window Dialog title for dialog showing information about a server"
 msgid "Server Info"
 msgstr "Informació del servidor"
 
-#: serverinfodialog.cpp:52
+#: serverinfodialog.cpp:51
 #, kde-format
 msgctxt "@info:status"
 msgid "Error while getting server capabilities: %1"
 msgstr "Error en obtenir les capacitats del servidor: %1"
 
-#: serverinfodialog.cpp:108
+#: serverinfodialog.cpp:107
 #, kde-format
 msgid "Resource not synchronized yet."
 msgstr "El recurs encara no s'ha sincronitzat."

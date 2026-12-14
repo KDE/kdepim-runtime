@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:07+0000\n"
+"POT-Creation-Date: 2026-12-14 01:08+0000\n"
 "PO-Revision-Date: 2010-04-20 21:54+0200\n"
 "Last-Translator: Eirik U. Birkeland <eirbir@gmail.com>\n"
 "Language-Team: Norwegian Nynorsk <l10n-no@nuug.no>\n"
@@ -479,20 +479,20 @@ msgstr "Ingen meldingar vart henta. Svaret frå tenaren var tomt."
 msgid "Invalid search"
 msgstr ""
 
-#: serverinfodialog.cpp:36
+#: serverinfodialog.cpp:35
 #, kde-format
 msgctxt ""
 "@title:window Dialog title for dialog showing information about a server"
 msgid "Server Info"
 msgstr ""
 
-#: serverinfodialog.cpp:52
+#: serverinfodialog.cpp:51
 #, kde-format
 msgctxt "@info:status"
 msgid "Error while getting server capabilities: %1"
 msgstr ""
 
-#: serverinfodialog.cpp:108
+#: serverinfodialog.cpp:107
 #, kde-format
 msgid "Resource not synchronized yet."
 msgstr ""

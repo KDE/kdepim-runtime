@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:07+0000\n"
+"POT-Creation-Date: 2026-12-14 01:08+0000\n"
 "PO-Revision-Date: 2019-12-18 18:36+0200\n"
 "Last-Translator: Marek Laane <qiilaq69@gmail.com>\n"
 "Language-Team: Estonian <kde-et@lists.linux.ee>\n"
@@ -492,20 +492,20 @@ msgstr "Kirju ei saadud, serveri vastus oli tühi."
 msgid "Invalid search"
 msgstr "Vigane otsing"
 
-#: serverinfodialog.cpp:36
+#: serverinfodialog.cpp:35
 #, kde-format
 msgctxt ""
 "@title:window Dialog title for dialog showing information about a server"
 msgid "Server Info"
 msgstr "Serveri teave"
 
-#: serverinfodialog.cpp:52
+#: serverinfodialog.cpp:51
 #, kde-format
 msgctxt "@info:status"
 msgid "Error while getting server capabilities: %1"
 msgstr ""
 
-#: serverinfodialog.cpp:108
+#: serverinfodialog.cpp:107
 #, kde-format
 msgid "Resource not synchronized yet."
 msgstr "Ressurss ei ole veel sünkroonitud"

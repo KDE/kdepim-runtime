@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:07+0000\n"
+"POT-Creation-Date: 2026-12-14 01:08+0000\n"
 "PO-Revision-Date: 2025-08-09 21:08+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -479,20 +479,20 @@ msgstr "لم تُجلب الرّسالة، كان ردّ الخادم فارغً
 msgid "Invalid search"
 msgstr "بحث غير صالح"
 
-#: serverinfodialog.cpp:36
+#: serverinfodialog.cpp:35
 #, kde-format
 msgctxt ""
 "@title:window Dialog title for dialog showing information about a server"
 msgid "Server Info"
 msgstr "معلومات الخادم"
 
-#: serverinfodialog.cpp:52
+#: serverinfodialog.cpp:51
 #, kde-format
 msgctxt "@info:status"
 msgid "Error while getting server capabilities: %1"
 msgstr "حدث خطأ أثناء الحصول على إمكانيات الخادم: %1"
 
-#: serverinfodialog.cpp:108
+#: serverinfodialog.cpp:107
 #, kde-format
 msgid "Resource not synchronized yet."
 msgstr "لم يُزامن المورد بعد."

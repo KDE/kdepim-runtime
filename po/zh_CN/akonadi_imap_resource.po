@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:07+0000\n"
+"POT-Creation-Date: 2026-12-14 01:08+0000\n"
 "PO-Revision-Date: 2024-04-23 19:24\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -474,20 +474,20 @@ msgstr "未收到消息，服务器的响应为空。"
 msgid "Invalid search"
 msgstr "无效的搜索"
 
-#: serverinfodialog.cpp:36
+#: serverinfodialog.cpp:35
 #, kde-format
 msgctxt ""
 "@title:window Dialog title for dialog showing information about a server"
 msgid "Server Info"
 msgstr "服务器信息"
 
-#: serverinfodialog.cpp:52
+#: serverinfodialog.cpp:51
 #, kde-format
 msgctxt "@info:status"
 msgid "Error while getting server capabilities: %1"
 msgstr "获取服务器兼容性时出错： %1"
 
-#: serverinfodialog.cpp:108
+#: serverinfodialog.cpp:107
 #, kde-format
 msgid "Resource not synchronized yet."
 msgstr "资源尚未同步好。"

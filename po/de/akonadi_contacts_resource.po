@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_contacts_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-14 01:08+0000\n"
 "PO-Revision-Date: 2024-08-25 21:33+0200\n"
 "Last-Translator: Johannes Obermayr <johannesobermayr@gmx.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -174,7 +174,7 @@ msgstr "Pfad zum Kontakte-Ordner"
 msgid "Do not change the actual backend data."
 msgstr "Die eigentlichen Daten des Backends nicht ändern."
 
-#: contactssettingswidget.cpp:40
+#: contactssettingswidget.cpp:36
 #, kde-format
 msgid "Activities"
 msgstr "Aktivitäten"

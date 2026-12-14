@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_contacts_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-14 01:08+0000\n"
 "PO-Revision-Date: 2026-01-23 16:52+0200\n"
 "Last-Translator: Moo\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
@@ -172,7 +172,7 @@ msgstr "Kelias iki adresatų katalogo"
 msgid "Do not change the actual backend data."
 msgstr "Nekeisti dabartinių vidinės pusės duomenų."
 
-#: contactssettingswidget.cpp:40
+#: contactssettingswidget.cpp:36
 #, kde-format
 msgid "Activities"
 msgstr "Veiklos"

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-14 01:08+0000\n"
 "PO-Revision-Date: 2026-11-03 22:07+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -169,7 +169,7 @@ msgstr "聯絡人目錄的路徑"
 msgid "Do not change the actual backend data."
 msgstr "不要變更實際的後端資料。"
 
-#: contactssettingswidget.cpp:40
+#: contactssettingswidget.cpp:36
 #, kde-format
 msgid "Activities"
 msgstr "活動"
