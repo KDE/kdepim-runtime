@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:08+0000\n"
+"POT-Creation-Date: 2026-12-16 01:04+0000\n"
 "PO-Revision-Date: 2024-09-20 13:46+0300\n"
 "Last-Translator: Antonis Geralis <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -94,6 +94,124 @@ msgstr ""
 #, kde-format
 msgid "Failed to write some ACLs for '%1' on the IMAP server. %2"
 msgstr "Αποτυχία εγγραφής κάποιων ACL για το '%1' στον εξυπηρετητή IMAP. %2"
+
+#: ConfigurationPage.qml:25
+#, fuzzy, kde-format
+#| msgid "Account Information"
+msgctxt "@title:window"
+msgid "IMAP Account Configuration"
+msgstr "Πληροφορίες λογαριασμού"
+
+#: ConfigurationPage.qml:57
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "IMAP Account Settings"
+msgctxt "@title:dialog"
+msgid "Confirm IMAP Account Changes"
+msgstr "Ρυθμίσεις λογαριασμού IMAP"
+
+#: ConfigurationPage.qml:58
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have changed the user name. Even if this is a user name for the same "
+#| "account as before we will have to re-download all your emails from this "
+#| "account again. Are you sure you want to proceed?"
+msgctxt "@info"
+msgid ""
+"Changing the server address or username will clear the local mail cache and "
+"download all mail for this account again. Do you want to continue?"
+msgstr ""
+"Έχετε αλλάξει το όνομα χρήστη. Ακόμη και αν αυτό είναι ένα όνομα χρήστη για "
+"τον ίδιο λογαριασμό όπως πριν, θα χρειαστεί να επαναληφθεί η λήψη όλων των "
+"μηνυμάτων σας από αυτόν τον λογαριασμό. Είστε βέβαιοι ότι θέλετε να "
+"συνεχίσετε;"
+
+#: ConfigurationPage.qml:72
+#, fuzzy, kde-format
+#| msgid "IMAP server:"
+msgctxt "@label:textbox"
+msgid "IMAP server:"
+msgstr "Εξυπηρετητής IMAP:"
+
+#: ConfigurationPage.qml:81
+#, fuzzy, kde-format
+#| msgid "Encryption:"
+msgctxt "@label:listbox"
+msgid "Encryption:"
+msgstr "Κρυπτογράφηση:"
+
+#: ConfigurationPage.qml:85
+#, fuzzy, kde-format
+#| msgid "SSL/TLS"
+msgctxt "@item:inlistbox"
+msgid "SSL/TLS"
+msgstr "SSL/TLS"
+
+#: ConfigurationPage.qml:86
+#, fuzzy, kde-format
+#| msgid "STARTTLS"
+msgctxt "@item:inlistbox"
+msgid "STARTTLS"
+msgstr "STARTTLS"
+
+#: ConfigurationPage.qml:87
+#, fuzzy, kde-format
+#| msgid "None"
+msgctxt "@item:inlistbox"
+msgid "None"
+msgstr "Καμία"
+
+#: ConfigurationPage.qml:94
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label:textbox"
+msgid "Port:"
+msgstr "Θύρα:"
+
+#: ConfigurationPage.qml:102
+#, fuzzy, kde-format
+#| msgid "Username:"
+msgctxt "@label:textbox"
+msgid "Username:"
+msgstr "Όνομα χρήστη:"
+
+#: ConfigurationPage.qml:110
+#, kde-format
+msgctxt "@option:check"
+msgid "Use OAuth2"
+msgstr ""
+
+#: ConfigurationPage.qml:111
+#, kde-format
+msgctxt "@info"
+msgid "Turn this off to use a Google app password."
+msgstr ""
+
+#: ConfigurationPage.qml:117
+#, fuzzy, kde-format
+#| msgid "Password:"
+msgctxt "@label:textbox"
+msgid "Password:"
+msgstr "Κωδικός πρόσβασης:"
+
+#: ConfigurationPage.qml:118
+#, kde-format
+msgid "Leave blank to keep the saved password."
+msgstr ""
+
+#: imapconfigquick.cpp:53
+#, kde-format
+msgctxt "@info"
+msgid "Could not save the IMAP password in the system keychain: %1"
+msgstr ""
+
+#: imapconfigquick.cpp:79
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "IMAP Account Settings"
+msgctxt "@info"
+msgid "Could not save the IMAP account settings."
+msgstr "Ρυθμίσεις λογαριασμού IMAP"
 
 #: imapresource.cpp:227
 #, kde-format
@@ -671,7 +789,7 @@ msgid ""
 "\"%1\""
 msgstr ""
 
-#: settings.cpp:219
+#: settings.cpp:216
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -679,7 +797,7 @@ msgid ""
 "\"%1\""
 msgstr ""
 
-#: settings.cpp:306
+#: settings.cpp:311
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"
@@ -1252,10 +1370,6 @@ msgstr "Με εγγραφή μόνο"
 #~ msgid "Fetching missing mail bodies in %3: %1/%2"
 #~ msgstr "Προσκόμιση κειμένων μηνυμάτων που λείπουν στο %3: %1/%2"
 
-#~ msgctxt "@title:window"
-#~ msgid "IMAP Account Settings"
-#~ msgstr "Ρυθμίσεις λογαριασμού IMAP"
-
 #, fuzzy
 #~| msgid "Could Not Authenticate"
 #~ msgctxt "@title:window"
@@ -1363,9 +1477,6 @@ msgstr "Με εγγραφή μόνο"
 
 #~ msgid "Folder Archive"
 #~ msgstr "Φάκελος αρχειοθέτησης"
-
-#~ msgid "IMAP server:"
-#~ msgstr "Εξυπηρετητής IMAP:"
 
 #~ msgid ""
 #~ "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/"

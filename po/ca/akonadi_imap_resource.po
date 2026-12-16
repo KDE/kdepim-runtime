@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:08+0000\n"
+"POT-Creation-Date: 2026-12-16 01:04+0000\n"
 "PO-Revision-Date: 2025-12-06 14:49+0100\n"
 "Last-Translator: Antoni Bella Pérez <antonibella5@yahoo.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -90,6 +90,128 @@ msgstr ""
 #, kde-format
 msgid "Failed to write some ACLs for '%1' on the IMAP server. %2"
 msgstr "Ha fallat en escriure algunes ACL per a «%1» en el servidor IMAP, %2"
+
+#: ConfigurationPage.qml:25
+#, fuzzy, kde-format
+#| msgid "Account Information"
+msgctxt "@title:window"
+msgid "IMAP Account Configuration"
+msgstr "Informació del compte"
+
+#: ConfigurationPage.qml:57
+#, fuzzy, kde-format
+#| msgid "IMAP Account"
+msgctxt "@title:dialog"
+msgid "Confirm IMAP Account Changes"
+msgstr "Compte IMAP"
+
+#: ConfigurationPage.qml:58
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have changed the user name. Even if this is a user name for the same "
+#| "account as before we will have to re-download all your emails from this "
+#| "account again. Are you sure you want to proceed?"
+msgctxt "@info"
+msgid ""
+"Changing the server address or username will clear the local mail cache and "
+"download all mail for this account again. Do you want to continue?"
+msgstr ""
+"Heu canviat el nom d'usuari. Encara que sigui un nom d'usuari per al mateix "
+"compte que abans, cal tornar a baixar tots els vostres correus des d'aquest "
+"compte. Esteu segur que voleu continuar?"
+
+#: ConfigurationPage.qml:72
+#, fuzzy, kde-format
+#| msgid "IMAP server"
+msgctxt "@label:textbox"
+msgid "IMAP server:"
+msgstr "Servidor IMAP"
+
+#: ConfigurationPage.qml:81
+#, fuzzy, kde-format
+#| msgid "Encryption:"
+msgctxt "@label:listbox"
+msgid "Encryption:"
+msgstr "Encriptatge:"
+
+#: ConfigurationPage.qml:85
+#, fuzzy, kde-format
+#| msgid "SSL/TLS"
+msgctxt "@item:inlistbox"
+msgid "SSL/TLS"
+msgstr "SSL/TLS"
+
+#: ConfigurationPage.qml:86
+#, fuzzy, kde-format
+#| msgid "STARTTLS"
+msgctxt "@item:inlistbox"
+msgid "STARTTLS"
+msgstr "STARTTLS"
+
+#: ConfigurationPage.qml:87
+#, fuzzy, kde-format
+#| msgid "None"
+msgctxt "@item:inlistbox"
+msgid "None"
+msgstr "Cap"
+
+#: ConfigurationPage.qml:94
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label:textbox"
+msgid "Port:"
+msgstr "Port:"
+
+#: ConfigurationPage.qml:102
+#, fuzzy, kde-format
+#| msgid "Username:"
+msgctxt "@label:textbox"
+msgid "Username:"
+msgstr "Nom de l'usuari:"
+
+#: ConfigurationPage.qml:110
+#, fuzzy, kde-format
+#| msgctxt "Authentication method"
+#| msgid "XOAuth"
+msgctxt "@option:check"
+msgid "Use OAuth2"
+msgstr "XOAuth"
+
+#: ConfigurationPage.qml:111
+#, kde-format
+msgctxt "@info"
+msgid "Turn this off to use a Google app password."
+msgstr ""
+
+#: ConfigurationPage.qml:117
+#, fuzzy, kde-format
+#| msgid "Password:"
+msgctxt "@label:textbox"
+msgid "Password:"
+msgstr "Contrasenya:"
+
+#: ConfigurationPage.qml:118
+#, kde-format
+msgid "Leave blank to keep the saved password."
+msgstr ""
+
+#: imapconfigquick.cpp:53
+#, fuzzy, kde-format
+#| msgctxt "@info:status"
+#| msgid ""
+#| "An error occurred when saving the IMAP password in the system keychain: "
+#| "\"%1\""
+msgctxt "@info"
+msgid "Could not save the IMAP password in the system keychain: %1"
+msgstr ""
+"S'ha produït un error en desar la contrasenya IMAP al clauer del sistema: "
+"«%1»"
+
+#: imapconfigquick.cpp:79
+#, kde-format
+msgctxt "@info"
+msgid "Could not save the IMAP account settings."
+msgstr ""
 
 #: imapresource.cpp:227
 #, kde-format
@@ -661,7 +783,7 @@ msgstr ""
 "S'ha produït un error en desar la contrasenya Sieve al clauer del sistema: "
 "«%1»"
 
-#: settings.cpp:219
+#: settings.cpp:216
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -671,7 +793,7 @@ msgstr ""
 "S'ha produït un error en desar la contrasenya IMAP al clauer del sistema: "
 "«%1»"
 
-#: settings.cpp:306
+#: settings.cpp:311
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"

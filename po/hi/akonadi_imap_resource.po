@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:08+0000\n"
+"POT-Creation-Date: 2026-12-16 01:04+0000\n"
 "PO-Revision-Date: 2024-12-15 15:57+0530\n"
 "Last-Translator: Kali <EMAIL@ADDRESS>\n"
 "Language-Team: Hindi <fedora-trans-hi@redhat.com>\n"
@@ -72,6 +72,103 @@ msgstr ""
 #: changecollectiontask.cpp:267
 #, kde-format
 msgid "Failed to write some ACLs for '%1' on the IMAP server. %2"
+msgstr ""
+
+#: ConfigurationPage.qml:25
+#, kde-format
+msgctxt "@title:window"
+msgid "IMAP Account Configuration"
+msgstr ""
+
+#: ConfigurationPage.qml:57
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Confirm IMAP Account Changes"
+msgstr ""
+
+#: ConfigurationPage.qml:58
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Changing the server address or username will clear the local mail cache and "
+"download all mail for this account again. Do you want to continue?"
+msgstr ""
+
+#: ConfigurationPage.qml:72
+#, kde-format
+msgctxt "@label:textbox"
+msgid "IMAP server:"
+msgstr ""
+
+#: ConfigurationPage.qml:81
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Encryption:"
+msgstr ""
+
+#: ConfigurationPage.qml:85
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "SSL/TLS"
+msgstr ""
+
+#: ConfigurationPage.qml:86
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "STARTTLS"
+msgstr ""
+
+#: ConfigurationPage.qml:87
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "None"
+msgstr ""
+
+#: ConfigurationPage.qml:94
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Port:"
+msgstr ""
+
+#: ConfigurationPage.qml:102
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Username:"
+msgstr ""
+
+#: ConfigurationPage.qml:110
+#, kde-format
+msgctxt "@option:check"
+msgid "Use OAuth2"
+msgstr ""
+
+#: ConfigurationPage.qml:111
+#, kde-format
+msgctxt "@info"
+msgid "Turn this off to use a Google app password."
+msgstr ""
+
+#: ConfigurationPage.qml:117
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Password:"
+msgstr ""
+
+#: ConfigurationPage.qml:118
+#, kde-format
+msgid "Leave blank to keep the saved password."
+msgstr ""
+
+#: imapconfigquick.cpp:53
+#, kde-format
+msgctxt "@info"
+msgid "Could not save the IMAP password in the system keychain: %1"
+msgstr ""
+
+#: imapconfigquick.cpp:79
+#, kde-format
+msgctxt "@info"
+msgid "Could not save the IMAP account settings."
 msgstr ""
 
 #: imapresource.cpp:227
@@ -594,7 +691,7 @@ msgid ""
 "\"%1\""
 msgstr ""
 
-#: settings.cpp:219
+#: settings.cpp:216
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -602,7 +699,7 @@ msgid ""
 "\"%1\""
 msgstr ""
 
-#: settings.cpp:306
+#: settings.cpp:311
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"

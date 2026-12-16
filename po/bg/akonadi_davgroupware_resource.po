@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 01:04+0000\n"
-"PO-Revision-Date: 2026-12-09 15:59+0100\n"
+"PO-Revision-Date: 2026-12-15 14:10+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -379,27 +379,32 @@ msgstr "Ресурсът все още не е конфигуриран"
 #, kde-format
 msgid "A change could not be sent to the server, it will be sent again later."
 msgstr ""
+"Промяната не можа да бъде изпратена до сървъра, ще бъде изпратена отново по-"
+"късно."
 
 #: davgroupwareresource.cpp:1905
 #, kde-format
 msgid "\"%1\" could not be sent to the server, it will be sent again later."
 msgstr ""
+"„%1“ не можа да бъде изпратено до сървъра, ще бъде изпратено отново по-късно."
 
 #: davgroupwareresource.cpp:1907
 #, kde-format
 msgid "The server refused a change, it is only stored on this computer."
 msgstr ""
+"Сървърът отхвърли  промяната, данните са запазени само на този компютър. "
 
 #: davgroupwareresource.cpp:1908
 #, kde-format
 msgid "The server refused \"%1\", this change is only stored on this computer."
 msgstr ""
+"Сървърът отхвърли „%1“, тази промяна се съхранява само на този компютър. "
 
 #: davgroupwareresource.cpp:1914
 #, kde-format
 msgctxt "@title"
 msgid "%1: changes not sent"
-msgstr ""
+msgstr "%1: промени не са изпратени"
 
 #. i18n: ectx: label, entry (settingsVersion), group (General)
 #: davgroupwareresource.kcfg:10

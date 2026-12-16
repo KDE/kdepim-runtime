@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:08+0000\n"
+"POT-Creation-Date: 2026-12-16 01:04+0000\n"
 "PO-Revision-Date: 2024-08-22 22:54+0200\n"
 "Last-Translator: Oliver Kellogg <olivermkellogg@gmail.com>\n"
 "Language-Team: esperanto <kde-i18n-eo@kde.org>\n"
@@ -82,6 +82,125 @@ msgstr ""
 #, kde-format
 msgid "Failed to write some ACLs for '%1' on the IMAP server. %2"
 msgstr "Malsukcesis verki kelkajn ACL-ojn por '%1' sur la IMAP-servilo. %2"
+
+#: ConfigurationPage.qml:25
+#, fuzzy, kde-format
+#| msgid "Account Information"
+msgctxt "@title:window"
+msgid "IMAP Account Configuration"
+msgstr "Informoj pri Konto"
+
+#: ConfigurationPage.qml:57
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "IMAP Account Settings"
+msgctxt "@title:dialog"
+msgid "Confirm IMAP Account Changes"
+msgstr "Agordoj de IMAP-Konto"
+
+#: ConfigurationPage.qml:58
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have changed the user name. Even if this is a user name for the same "
+#| "account as before we will have to re-download all your emails from this "
+#| "account again. Are you sure you want to proceed?"
+msgctxt "@info"
+msgid ""
+"Changing the server address or username will clear the local mail cache and "
+"download all mail for this account again. Do you want to continue?"
+msgstr ""
+"Vi ŝanĝis la uzantnomon. Eĉ se ĉi tio estas uzantnomo por la sama konto kiel "
+"antaŭe, ni devos reelŝuti ĉiujn viajn retpoŝtojn de ĉi tiu konto denove. Ĉu "
+"vi certas, ke vi volas daŭrigi?"
+
+#: ConfigurationPage.qml:72
+#, fuzzy, kde-format
+#| msgid "IMAP server"
+msgctxt "@label:textbox"
+msgid "IMAP server:"
+msgstr "IMAP-servilo"
+
+#: ConfigurationPage.qml:81
+#, fuzzy, kde-format
+#| msgid "Encryption:"
+msgctxt "@label:listbox"
+msgid "Encryption:"
+msgstr "Ĉifrado:"
+
+#: ConfigurationPage.qml:85
+#, fuzzy, kde-format
+#| msgid "SSL/TLS"
+msgctxt "@item:inlistbox"
+msgid "SSL/TLS"
+msgstr "SSL/TLS"
+
+#: ConfigurationPage.qml:86
+#, fuzzy, kde-format
+#| msgid "STARTTLS"
+msgctxt "@item:inlistbox"
+msgid "STARTTLS"
+msgstr "STARTTLS"
+
+#: ConfigurationPage.qml:87
+#, fuzzy, kde-format
+#| msgid "None"
+msgctxt "@item:inlistbox"
+msgid "None"
+msgstr "Neniu"
+
+#: ConfigurationPage.qml:94
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label:textbox"
+msgid "Port:"
+msgstr "Pordo:"
+
+#: ConfigurationPage.qml:102
+#, fuzzy, kde-format
+#| msgid "Username:"
+msgctxt "@label:textbox"
+msgid "Username:"
+msgstr "Uzantnomo:"
+
+#: ConfigurationPage.qml:110
+#, fuzzy, kde-format
+#| msgctxt "Authentication method"
+#| msgid "XOAuth"
+msgctxt "@option:check"
+msgid "Use OAuth2"
+msgstr "XOAuth"
+
+#: ConfigurationPage.qml:111
+#, kde-format
+msgctxt "@info"
+msgid "Turn this off to use a Google app password."
+msgstr ""
+
+#: ConfigurationPage.qml:117
+#, fuzzy, kde-format
+#| msgid "Password:"
+msgctxt "@label:textbox"
+msgid "Password:"
+msgstr "Pasvorto:"
+
+#: ConfigurationPage.qml:118
+#, kde-format
+msgid "Leave blank to keep the saved password."
+msgstr ""
+
+#: imapconfigquick.cpp:53
+#, kde-format
+msgctxt "@info"
+msgid "Could not save the IMAP password in the system keychain: %1"
+msgstr ""
+
+#: imapconfigquick.cpp:79
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "IMAP Account Settings"
+msgctxt "@info"
+msgid "Could not save the IMAP account settings."
+msgstr "Agordoj de IMAP-Konto"
 
 #: imapresource.cpp:227
 #, kde-format
@@ -631,7 +750,7 @@ msgid ""
 "\"%1\""
 msgstr ""
 
-#: settings.cpp:219
+#: settings.cpp:216
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -639,7 +758,7 @@ msgid ""
 "\"%1\""
 msgstr ""
 
-#: settings.cpp:306
+#: settings.cpp:311
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"
@@ -1189,10 +1308,6 @@ msgstr "Nur abonita"
 #~ msgctxt "@info:status"
 #~ msgid "Fetching missing mail bodies in %3: %1/%2"
 #~ msgstr "Prenante mankantajn poŝtkorpojn en %3: %1/%2"
-
-#~ msgctxt "@title:window"
-#~ msgid "IMAP Account Settings"
-#~ msgstr "Agordoj de IMAP-Konto"
 
 #~ msgctxt "@info:status"
 #~ msgid ""

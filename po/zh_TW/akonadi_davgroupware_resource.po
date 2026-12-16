@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 01:04+0000\n"
-"PO-Revision-Date: 2026-12-09 00:01+0900\n"
+"PO-Revision-Date: 2026-12-15 20:13+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
@@ -29,8 +29,7 @@ msgid "DAV Resource Configuration"
 msgstr "DAV 資源設定"
 
 #: ConfigurationPage.qml:37
-#, fuzzy, kde-format
-#| msgid "Display name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display name:"
 msgstr "顯示名稱："
@@ -39,24 +38,22 @@ msgstr "顯示名稱："
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr ""
+msgstr "重新整理間隔（分鐘）："
 
 #: ConfigurationPage.qml:51
 #, kde-format
 msgctxt "@option:check"
 msgid "Read only"
-msgstr ""
+msgstr "唯讀"
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Credentials"
+#, kde-format
 msgctxt "@title:group"
 msgid "Credentials"
 msgstr "認證資訊"
 
 #: ConfigurationPage.qml:65 EndpointDialog.qml:113
-#, fuzzy, kde-format
-#| msgid "Username:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Username:"
 msgstr "使用者名稱："
@@ -65,11 +62,10 @@ msgstr "使用者名稱："
 #, kde-format
 msgid ""
 "These credentials are used unless an endpoint specifies its own credentials."
-msgstr ""
+msgstr "除非端點指定它自己的認證資訊，否則會使用這裡的認證資訊。"
 
 #: ConfigurationPage.qml:72 EndpointDialog.qml:124
-#, fuzzy, kde-format
-#| msgid "Password:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "密碼："
@@ -78,13 +74,13 @@ msgstr "密碼："
 #, kde-format
 msgctxt "@title:group"
 msgid "DAV Endpoints"
-msgstr ""
+msgstr "DAV 端點"
 
 #: ConfigurationPage.qml:119
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Endpoint"
-msgstr ""
+msgstr "新增端點"
 
 #: configwidget.cpp:54
 #, kde-format
@@ -240,42 +236,41 @@ msgid "Unable to parse free-busy data received"
 msgstr "無法剖析接收到的行程資料"
 
 #: davgroupwareconfigquick.cpp:184
-#, fuzzy, kde-format
-#| msgid "Display name"
+#, kde-format
 msgctxt "@info"
 msgid "Enter a display name."
-msgstr "顯示名稱"
+msgstr "輸入顯示名稱。"
 
 #: davgroupwareconfigquick.cpp:186
 #, kde-format
 msgctxt "@info"
 msgid "Add at least one DAV endpoint."
-msgstr ""
+msgstr "請至少新增一個 DAV 端點。"
 
 #: davgroupwareconfigquick.cpp:192
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Enter a valid HTTP or HTTPS endpoint URL without credentials or a fragment."
-msgstr ""
+msgstr "請輸入有效的 HTTP 或 HTTPS 端點網址，並且不應包含認證資訊或 URL 片段。"
 
 #: davgroupwareconfigquick.cpp:196
 #, kde-format
 msgctxt "@info"
 msgid "Enter a valid endpoint username without '|'."
-msgstr ""
+msgstr "請輸入有效的端點使用者名稱，不應包含 '|'。"
 
 #: davgroupwareconfigquick.cpp:200
 #, kde-format
 msgctxt "@info"
 msgid "Select a DAV protocol."
-msgstr ""
+msgstr "請選取 DAV 協定。"
 
 #: davgroupwareconfigquick.cpp:205
 #, kde-format
 msgctxt "@info"
 msgid "Each endpoint URL can only be configured once per protocol."
-msgstr ""
+msgstr "每個端點網址一個協定只能設定一次。"
 
 #: davgroupwareresource.cpp:294
 #, kde-format
@@ -463,46 +458,44 @@ msgstr "不要變更實際的後端資料。"
 #, kde-format
 msgctxt "@title:window"
 msgid "Edit DAV Endpoint"
-msgstr ""
+msgstr "編輯 DAV 端點"
 
 #: EndpointDialog.qml:24
 #, kde-format
 msgctxt "@title:window"
 msgid "Add DAV Endpoint"
-msgstr ""
+msgstr "新增 DAV 端點"
 
 #: EndpointDialog.qml:44
 #, kde-format
 msgctxt "@action:button"
 msgid "Remove Endpoint"
-msgstr ""
+msgstr "移除端點"
 
 #: EndpointDialog.qml:78
-#, fuzzy, kde-format
-#| msgid "Protocol"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol:"
-msgstr "協定"
+msgstr "協定："
 
 #: EndpointDialog.qml:93
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Endpoint URL:"
-msgstr ""
+msgstr "端點網址："
 
 #: EndpointDialog.qml:94
 #, kde-format
 msgid ""
 "Enter the DAV URL provided by your service, including the path to your "
 "calendars or address books."
-msgstr ""
+msgstr "請輸入您的服務所提供的 DAV 網址，包含您的行事曆或通訊錄的路徑。"
 
 #: EndpointDialog.qml:103
-#, fuzzy, kde-format
-#| msgid "Use specific credentials"
+#, kde-format
 msgctxt "@option:check"
 msgid "Use resource credentials"
-msgstr "使用指定認證資訊"
+msgstr "使用資源的認證資訊"
 
 #: searchdialog.cpp:27
 #, kde-format

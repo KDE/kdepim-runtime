@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:08+0000\n"
+"POT-Creation-Date: 2026-12-16 01:04+0000\n"
 "PO-Revision-Date: 2025-08-09 21:08+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -79,6 +79,128 @@ msgstr ""
 #, kde-format
 msgid "Failed to write some ACLs for '%1' on the IMAP server. %2"
 msgstr "فشلت كتابة بعض قوائم ACL على ’%1‘ في خادم IMAP. ‏%2"
+
+#: ConfigurationPage.qml:25
+#, fuzzy, kde-format
+#| msgid "Account Information"
+msgctxt "@title:window"
+msgid "IMAP Account Configuration"
+msgstr "معلومات الحساب"
+
+#: ConfigurationPage.qml:57
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "IMAP Account Settings"
+msgctxt "@title:dialog"
+msgid "Confirm IMAP Account Changes"
+msgstr "إعدادات حساب IMAP"
+
+#: ConfigurationPage.qml:58
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have changed the user name. Even if this is a user name for the same "
+#| "account as before we will have to re-download all your emails from this "
+#| "account again. Are you sure you want to proceed?"
+msgctxt "@info"
+msgid ""
+"Changing the server address or username will clear the local mail cache and "
+"download all mail for this account again. Do you want to continue?"
+msgstr ""
+"لقد غيّرت اسم المستخدم. حتّى لو كان هذا اسم مستخدم لنفس الخادم السّابق سيكون "
+"عليك إعادة تنزيل كلّ رسائل البريد لهذا الحساب ثانيةً. أمتأكّد من المتابعة؟"
+
+#: ConfigurationPage.qml:72
+#, fuzzy, kde-format
+#| msgid "IMAP server"
+msgctxt "@label:textbox"
+msgid "IMAP server:"
+msgstr "خادم IMAP"
+
+#: ConfigurationPage.qml:81
+#, fuzzy, kde-format
+#| msgid "Encryption:"
+msgctxt "@label:listbox"
+msgid "Encryption:"
+msgstr "التّعمية:"
+
+#: ConfigurationPage.qml:85
+#, fuzzy, kde-format
+#| msgid "SSL/TLS"
+msgctxt "@item:inlistbox"
+msgid "SSL/TLS"
+msgstr "SSL/TLS"
+
+#: ConfigurationPage.qml:86
+#, fuzzy, kde-format
+#| msgid "STARTTLS"
+msgctxt "@item:inlistbox"
+msgid "STARTTLS"
+msgstr "STARTTLS"
+
+#: ConfigurationPage.qml:87
+#, fuzzy, kde-format
+#| msgid "None"
+msgctxt "@item:inlistbox"
+msgid "None"
+msgstr "بلا"
+
+#: ConfigurationPage.qml:94
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label:textbox"
+msgid "Port:"
+msgstr "المنفذ:"
+
+#: ConfigurationPage.qml:102
+#, fuzzy, kde-format
+#| msgid "Username:"
+msgctxt "@label:textbox"
+msgid "Username:"
+msgstr "اسم المستخدم:"
+
+#: ConfigurationPage.qml:110
+#, fuzzy, kde-format
+#| msgctxt "Authentication method"
+#| msgid "XOAuth"
+msgctxt "@option:check"
+msgid "Use OAuth2"
+msgstr "XOAuth"
+
+#: ConfigurationPage.qml:111
+#, kde-format
+msgctxt "@info"
+msgid "Turn this off to use a Google app password."
+msgstr ""
+
+#: ConfigurationPage.qml:117
+#, fuzzy, kde-format
+#| msgid "Password:"
+msgctxt "@label:textbox"
+msgid "Password:"
+msgstr "كلمة السر:"
+
+#: ConfigurationPage.qml:118
+#, kde-format
+msgid "Leave blank to keep the saved password."
+msgstr ""
+
+#: imapconfigquick.cpp:53
+#, fuzzy, kde-format
+#| msgctxt "@info:status"
+#| msgid ""
+#| "An error occurred when saving the IMAP password in the system keychain: "
+#| "\"%1\""
+msgctxt "@info"
+msgid "Could not save the IMAP password in the system keychain: %1"
+msgstr "حدث خطأ عند حفظ كلمة سر IMAP في سلسلة مفاتيح النظام: \"%1\""
+
+#: imapconfigquick.cpp:79
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "IMAP Account Settings"
+msgctxt "@info"
+msgid "Could not save the IMAP account settings."
+msgstr "إعدادات حساب IMAP"
 
 #: imapresource.cpp:227
 #, kde-format
@@ -621,7 +743,7 @@ msgid ""
 "\"%1\""
 msgstr "حدث خطأ عند حفظ كلمة سر الغربال في سلسلة مفاتيح النظام: \"%1\""
 
-#: settings.cpp:219
+#: settings.cpp:216
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -629,7 +751,7 @@ msgid ""
 "\"%1\""
 msgstr "حدث خطأ عند حفظ كلمة سر IMAP في سلسلة مفاتيح النظام: \"%1\""
 
-#: settings.cpp:306
+#: settings.cpp:311
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"
@@ -1165,10 +1287,6 @@ msgstr "المشترك فيها فقط"
 #~ msgctxt "@info:status"
 #~ msgid "Fetching missing mail bodies in %3: %1/%2"
 #~ msgstr "يجلب متون البريد النّاقصة في %3: ‏%1/‏%2"
-
-#~ msgctxt "@title:window"
-#~ msgid "IMAP Account Settings"
-#~ msgstr "إعدادات حساب IMAP"
 
 #~ msgctxt "@info:status"
 #~ msgid ""

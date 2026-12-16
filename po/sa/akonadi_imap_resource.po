@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:08+0000\n"
+"POT-Creation-Date: 2026-12-16 01:04+0000\n"
 "PO-Revision-Date: 2024-12-24 20:39+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -80,6 +80,129 @@ msgstr ""
 #, kde-format
 msgid "Failed to write some ACLs for '%1' on the IMAP server. %2"
 msgstr "IMAP सर्वरे '%1' कृते केचन ACL लिखितुं असफलम् । %2"
+
+#: ConfigurationPage.qml:25
+#, fuzzy, kde-format
+#| msgid "Account Information"
+msgctxt "@title:window"
+msgid "IMAP Account Configuration"
+msgstr "खाता सूचना"
+
+#: ConfigurationPage.qml:57
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "IMAP Account Settings"
+msgctxt "@title:dialog"
+msgid "Confirm IMAP Account Changes"
+msgstr "IMAP खाता सेटिंग्स्"
+
+#: ConfigurationPage.qml:58
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have changed the user name. Even if this is a user name for the same "
+#| "account as before we will have to re-download all your emails from this "
+#| "account again. Are you sure you want to proceed?"
+msgctxt "@info"
+msgid ""
+"Changing the server address or username will clear the local mail cache and "
+"download all mail for this account again. Do you want to continue?"
+msgstr ""
+"भवता उपयोक्तृनाम परिवर्तितम्। यदि पूर्ववत् एव खातेः उपयोक्तृनाम अस्ति चेदपि अस्माभिः पुनः "
+"अस्मात् खातेः भवतः सर्वाणि ईमेलपत्राणि पुनः अवतरणं कर्तव्यं भविष्यति । किं भवन्तः निश्चयेन "
+"अग्रे गन्तुम् इच्छन्ति ?"
+
+#: ConfigurationPage.qml:72
+#, fuzzy, kde-format
+#| msgid "IMAP server"
+msgctxt "@label:textbox"
+msgid "IMAP server:"
+msgstr "IMAP सर्वरः"
+
+#: ConfigurationPage.qml:81
+#, fuzzy, kde-format
+#| msgid "Encryption:"
+msgctxt "@label:listbox"
+msgid "Encryption:"
+msgstr "एन्क्रिप्शन :"
+
+#: ConfigurationPage.qml:85
+#, fuzzy, kde-format
+#| msgid "SSL/TLS"
+msgctxt "@item:inlistbox"
+msgid "SSL/TLS"
+msgstr "SSL/TLS इति"
+
+#: ConfigurationPage.qml:86
+#, fuzzy, kde-format
+#| msgid "STARTTLS"
+msgctxt "@item:inlistbox"
+msgid "STARTTLS"
+msgstr "STARTTLS इति"
+
+#: ConfigurationPage.qml:87
+#, fuzzy, kde-format
+#| msgid "None"
+msgctxt "@item:inlistbox"
+msgid "None"
+msgstr "न कश्चित्"
+
+#: ConfigurationPage.qml:94
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label:textbox"
+msgid "Port:"
+msgstr "पोताश्रय:"
+
+#: ConfigurationPage.qml:102
+#, fuzzy, kde-format
+#| msgid "Username:"
+msgctxt "@label:textbox"
+msgid "Username:"
+msgstr "उपयोक्तृनाम :"
+
+#: ConfigurationPage.qml:110
+#, fuzzy, kde-format
+#| msgctxt "Authentication method"
+#| msgid "XOAuth"
+msgctxt "@option:check"
+msgid "Use OAuth2"
+msgstr "XOAuth"
+
+#: ConfigurationPage.qml:111
+#, kde-format
+msgctxt "@info"
+msgid "Turn this off to use a Google app password."
+msgstr ""
+
+#: ConfigurationPage.qml:117
+#, fuzzy, kde-format
+#| msgid "Password:"
+msgctxt "@label:textbox"
+msgid "Password:"
+msgstr "समाभाष्:"
+
+#: ConfigurationPage.qml:118
+#, kde-format
+msgid "Leave blank to keep the saved password."
+msgstr ""
+
+#: imapconfigquick.cpp:53
+#, fuzzy, kde-format
+#| msgctxt "@info:status"
+#| msgid ""
+#| "An error occured when saving the IMAP password in the system keychain: "
+#| "\"%1\""
+msgctxt "@info"
+msgid "Could not save the IMAP password in the system keychain: %1"
+msgstr "सिस्टम् कीचेन् मध्ये IMAP गुप्तशब्दं रक्षन्ते सति त्रुटिः अभवत्: \"%1\"."
+
+#: imapconfigquick.cpp:79
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "IMAP Account Settings"
+msgctxt "@info"
+msgid "Could not save the IMAP account settings."
+msgstr "IMAP खाता सेटिंग्स्"
 
 #: imapresource.cpp:227
 #, kde-format
@@ -635,7 +758,7 @@ msgid ""
 "\"%1\""
 msgstr "सिस्टम् कीलचेन् मध्ये चलनीगुप्तशब्दं रक्षन्ते सति त्रुटिः अभवत्: \"%1\"."
 
-#: settings.cpp:219
+#: settings.cpp:216
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid ""
@@ -647,7 +770,7 @@ msgid ""
 "\"%1\""
 msgstr "सिस्टम् कीचेन् मध्ये IMAP गुप्तशब्दं रक्षन्ते सति त्रुटिः अभवत्: \"%1\"."
 
-#: settings.cpp:306
+#: settings.cpp:311
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"
@@ -1191,7 +1314,3 @@ msgstr "सदस्यता प्राप्त ही"
 #~ msgctxt "@info:status"
 #~ msgid "Fetching missing mail bodies in %3: %1/%2"
 #~ msgstr "%3: %1/%2 मध्ये लुप्तमेलशरीराणि आनयन्"
-
-#~ msgctxt "@title:window"
-#~ msgid "IMAP Account Settings"
-#~ msgstr "IMAP खाता सेटिंग्स्"
