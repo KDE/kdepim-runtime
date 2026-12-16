@@ -25,6 +25,22 @@ CalendarServer::CalendarServer(const QString &serverId, const QString &resourceI
                  parent)
 {
     new CalendarServerAdaptor(this);
+
+    // re-route base class' signals to signals with proper name according to xml
+    connect(this, &ServerBase::collectionCreated, this, [this](const PimDataProviderItem &collection) {
+        Q_EMIT calendarCreated(collection);
+    });
+    connect(this, &ServerBase::collectionChanged, this, [this](const PimDataProviderItem &collection) {
+        Q_EMIT calendarChanged(collection);
+    });
+    connect(this, &ServerBase::collectionDeleted, this, [this](const QString &serverId, const QString &calendarId) {
+        Q_EMIT calendarDeleted(serverId, calendarId);
+    });
+}
+
+QList<QVariantMap> CalendarServer::getCalendars() const
+{
+    return getCollections();
 }
 
 void CalendarServer::initItemsFromCollections(const Collection::List &collections)

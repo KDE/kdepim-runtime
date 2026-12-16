@@ -33,6 +33,7 @@ QString ServerBase::id() const
 {
     return mServerId;
 }
+
 QList<QVariantMap> ServerBase::getCollections() const
 {
     QList<QVariantMap> result;
