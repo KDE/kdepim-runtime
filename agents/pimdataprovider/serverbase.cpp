@@ -46,10 +46,7 @@ QList<QVariantMap> ServerBase::getCollections() const
 
 void ServerBase::addCollection(const Collection &collection)
 {
-    const QStringList contentMimeTypes = collection.contentMimeTypes();
-    if (!std::ranges::any_of(mSupportedMimeTypes, [&contentMimeTypes](const QString &mime) {
-            return contentMimeTypes.contains(mime);
-        })) {
+    if (!collectionSupported(collection)) {
         return;
     }
     if (mCollections.contains(collection.remoteId())) {
@@ -58,23 +55,26 @@ void ServerBase::addCollection(const Collection &collection)
 
     const auto &mappedCollection = createServerCollection(collection);
 
-    const QString calendarId = collection.remoteId();
-    mCollections.insert(calendarId, mappedCollection);
+    mCollections.insert(collection.remoteId(), mappedCollection);
     connect(mappedCollection.get(), &PimDataProviderCollection::collectionFinishedLoading, this, &ServerBase::slotCollectionFinishedLoading);
 }
 
 void ServerBase::updateCollection(const Collection &collection)
 {
+    if (!collectionSupported(collection)) {
+        return;
+    }
     const auto actualCollection = mCollections.value(collection.remoteId());
     if (!actualCollection) {
         return;
     }
 
-    const auto mappedCollection = getCollectionUpdates(collection, *actualCollection);
+    const auto mappedCollection = createServerCollection(collection);
+    mCollections.insert(collection.remoteId(), mappedCollection);
 
     PimDataProviderItem item;
     item.id = mServerId;
-    item.data = mappedCollection;
+    item.data = mappedCollection->toQVariantMap();
 
     Q_EMIT collectionChanged(item);
 }
@@ -139,11 +139,26 @@ void ServerBase::slotInitialCollectionsFetched(KJob *job)
         return;
     }
 
-    const Collection::List collections = fetchJob->collections();
-    initItemsFromCollections(collections);
+    for (const Collection &fetchedCollection : fetchJob->collections()) {
+        if (!collectionSupported(fetchedCollection)) {
+            continue;
+        }
+
+        const auto collection = createServerCollection(fetchedCollection);
+        mCollections.insert(fetchedCollection.remoteId(), collection);
+        connect(collection.get(), &PimDataProviderCollection::collectionFinishedLoading, this, &ServerBase::slotCollectionFinishedLoading);
+    }
 
     QDBusConnection::sessionBus().registerObject(mRootPath, this, QDBusConnection::ExportAdaptors);
-    Q_EMIT serverFinishedLoading(true, mServerId);
+    Q_EMIT serverFinishedLoading(true, mServerId); // TODO: this might emit before all calendars
+}
+
+bool ServerBase::collectionSupported(const Collection &collection) const
+{
+    const QStringList contentMimeTypes = collection.contentMimeTypes();
+    return std::ranges::any_of(mSupportedMimeTypes, [&contentMimeTypes](const QString &mime) {
+        return contentMimeTypes.contains(mime);
+    });
 }
 
 void ServerBase::slotCollectionFinishedLoading(bool loadSucceeded, const QVariantMap &collectionMap)

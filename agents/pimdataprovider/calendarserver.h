@@ -14,6 +14,8 @@ namespace Akonadi
 {
 class CalendarServer : public ServerBase
 {
+    Q_OBJECT
+
 public:
     explicit CalendarServer(const QString &serverId, const QString &resourceId, QObject *parent = nullptr);
 
@@ -30,8 +32,6 @@ Q_SIGNALS:
     void calendarDeleted(const QString &serverId, const QString &calendarId);
 
 protected:
-    void initItemsFromCollections(const Collection::List &collections) override;
     std::shared_ptr<PimDataProviderCollection> createServerCollection(const Collection &collection) override;
-    QVariantMap getCollectionUpdates(const Collection &collection, PimDataProviderCollection &targetCollection) override;
 };
 } // namespace Akonadi

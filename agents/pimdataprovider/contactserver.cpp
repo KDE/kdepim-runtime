@@ -6,57 +6,48 @@
 
 #include "contactserver.h"
 #include "contactserveradaptor.h"
-#include "pimdataprovider_debug.h"
+#include "pimdataprovidercontact.h"
+#include "serverbase.h"
 
-#include <Akonadi/CollectionColorAttribute>
 #include <Akonadi/CollectionFetchJob>
-#include <Akonadi/CollectionFetchScope>
-#include <Akonadi/EntityDisplayAttribute>
 
-#include <QColor>
-#include <QDBusConnection>
+#include <KContacts/Addressee>
+#include <KContacts/ContactGroup>
 
 namespace Akonadi
 {
 ContactServer::ContactServer(const QString &serverId, const QString &resourceId, QObject *parent)
-    : QObject(parent)
-    , mServerId(serverId)
+    : ServerBase(serverId,
+                 QStringLiteral("/org/pim/dataprovider/Contact/Servers/") + encodeForDBusPath(serverId),
+                 {KContacts::Addressee::mimeType(), KContacts::ContactGroup::mimeType()},
+                 resourceId,
+                 parent)
 {
-    Q_UNUSED(resourceId);
     new ContactServerAdaptor(this);
-    //
-    // // Get the list of already registered Contacts
-    // auto fetchJob = new CollectionFetchJob(Collection::root(), CollectionFetchJob::Recursive, this);
-    // fetchJob->fetchScope().setResource(ressourceId);
-    // fetchJob->fetchScope().setContentMimeTypes({KContactCore::Event::eventMimeType()}); // TODO
-    // connect(fetchJob, &CollectionFetchJob::result, this, &ContactServer::slotInitialContactsFetched);
-}
 
-ContactServer::~ContactServer()
-{
-    // const QString path = QStringLiteral("/org/pim/dataprovider/Contact/Servers/") + encodeForDBusPath(mServerId);
-    // QDBusConnection::sessionBus().unregisterObject(path);
-}
-
-QString ContactServer::id() const
-{
-    return mServerId;
+    // re-route base class' signals to signals with proper name according to xml
+    connect(this, &ServerBase::collectionCreated, this, [this](const PimDataProviderItem &collection) {
+        Q_EMIT contactCreated(collection);
+    });
+    connect(this, &ServerBase::collectionChanged, this, [this](const PimDataProviderItem &collection) {
+        Q_EMIT contactChanged(collection);
+    });
+    connect(this, &ServerBase::collectionDeleted, this, [this](const QString &serverId, const QString &contactId) {
+        Q_EMIT contactDeleted(serverId, contactId);
+    });
 }
 
 QList<QVariantMap> ContactServer::getContacts() const
 {
-    return {};
+    return getCollections();
 }
 
-void ContactServer::slotInitialContactsFetched(KJob *job)
+std::shared_ptr<PimDataProviderCollection> ContactServer::createServerCollection(const Collection &collection)
 {
-    Q_UNUSED(job);
-}
-
-void ContactServer::slotContactFinishedLoading(bool loadSucceeded, const QVariantMap &contactMap)
-{
-    Q_UNUSED(loadSucceeded);
-    Q_UNUSED(contactMap);
+    return std::make_shared<PimDataProviderContact>(mServerId,
+                                                    mRootPath + QStringLiteral("/Contact/") + encodeForDBusPath(collection.remoteId()),
+                                                    collection,
+                                                    this);
 }
 
 } // namespace Akonadi

@@ -10,6 +10,7 @@
 #include "pimdataprovider_types.h"
 
 #include <Akonadi/AgentInstance>
+#include <Akonadi/Monitor>
 #include <QMap>
 
 namespace Akonadi
@@ -46,16 +47,14 @@ private:
 
     void slotServerFinishedLoading(bool loadSucceeded, const QString &serverId);
 
-    /*
-    void slotContactAdded(const Collection &collection);
-    void slotContactUpdated(const Collection &collection);
-    void slotContactRemoved(const Collection &collection);
+    void slotCollectionAdded(const Collection &collection);
+    void slotCollectionUpdated(const Collection &collection);
+    void slotCollectionRemoved(const Collection &collection);
 
-    void slotEventAdded(const Item &item, const Collection &collection);
-    void slotEventUpdated(const Item &item, const QSet<QByteArray> &partIdentifiers);
-    void slotEventRemoved(const Item &item);
-    void slotEventMoved(const Item &item, const Collection &collectionSource, const Collection &collectionDestination);
-    */
+    void slotContactAdded(const Item &item, const Collection &collection);
+    void slotContactUpdated(const Item &item, const QSet<QByteArray> &partIdentifiers);
+    void slotContactRemoved(const Item &item);
+    void slotContactMoved(const Item &item, const Collection &collectionSource, const Collection &collectionDestination);
 
     void insertServer(const AgentInstance &instance);
 

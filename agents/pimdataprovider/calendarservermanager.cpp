@@ -145,7 +145,7 @@ void CalendarServerManager::slotServerFinishedLoading(bool loadSucceeded, const 
 
 void CalendarServerManager::slotCalendarAdded(const Collection &collection)
 {
-    // TODO: move to a to-be-created base class
+    // TODO: move to a
     auto const resourceId = collection.resource();
 
     if (auto const server = mServers.value(resourceId)) {
@@ -170,6 +170,7 @@ void CalendarServerManager::slotCalendarRemoved(const Collection &collection)
         server->removeCollection(collection);
     }
 }
+
 void CalendarServerManager::slotEventAdded(const Item &item, const Collection &collection)
 {
     auto const resourceId = collection.resource();
@@ -177,6 +178,7 @@ void CalendarServerManager::slotEventAdded(const Item &item, const Collection &c
         server->addItem(item, collection);
     }
 }
+
 void CalendarServerManager::slotEventUpdated(const Item &item, const QSet<QByteArray> &partIdentifiers)
 {
     auto const resourceId = item.parentCollection().resource();
@@ -185,6 +187,7 @@ void CalendarServerManager::slotEventUpdated(const Item &item, const QSet<QByteA
         server->updateItem(item, partIdentifiers);
     }
 }
+
 void CalendarServerManager::slotEventRemoved(const Item &item)
 {
     auto const resourceId = item.parentCollection().resource();
@@ -193,6 +196,7 @@ void CalendarServerManager::slotEventRemoved(const Item &item)
         server->removeItem(item);
     }
 }
+
 void CalendarServerManager::slotEventMoved(const Item &item, const Collection &collectionSource, const Collection &collectionDestination)
 {
     auto const resourceId = item.parentCollection().resource();

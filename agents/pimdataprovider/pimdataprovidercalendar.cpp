@@ -21,36 +21,6 @@ PimDataProviderCalendar::PimDataProviderCalendar(const QString &serverId, const 
     new CalendarAdaptor(this);
 }
 
-QVariantMap PimDataProviderCalendar::toQVariantMap() const
-{
-    QVariantMap calendarMap;
-    calendarMap.insert(QStringLiteral("path"), mRootPath);
-    calendarMap.insert(QStringLiteral("id"), id());
-    calendarMap.insert(QStringLiteral("name"), name());
-    calendarMap.insert(QStringLiteral("color"), color());
-    return calendarMap;
-}
-
-QString PimDataProviderCalendar::name() const
-{
-    return mName;
-}
-
-QString PimDataProviderCalendar::color() const
-{
-    return mColor;
-}
-
-void PimDataProviderCalendar::setName(const QString &name)
-{
-    mName = name;
-}
-
-void PimDataProviderCalendar::setColor(const QString &color)
-{
-    mColor = color;
-}
-
 QStringList PimDataProviderCalendar::getEvent(const QString &itemId) const
 {
     QStringList result;

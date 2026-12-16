@@ -19,8 +19,6 @@ namespace Akonadi
 class PimDataProviderCalendar : public PimDataProviderCollection
 {
     Q_OBJECT
-    Q_PROPERTY(QString name READ name)
-    Q_PROPERTY(QString color READ color)
 
 public:
     explicit PimDataProviderCalendar(const QString &serverId, const QString &rootPath, const Collection &collection, QObject *parent = nullptr);
@@ -29,23 +27,6 @@ public:
     PimDataProviderCalendar &operator=(const PimDataProviderCalendar &) = delete;
     PimDataProviderCalendar(PimDataProviderCalendar &&) = delete;
     PimDataProviderCalendar &operator=(PimDataProviderCalendar &&) = delete;
-
-    QVariantMap toQVariantMap() const override;
-
-    /**
-     * Return the display name of the calendar
-     * This property is optional
-     */
-    [[nodiscard]] QString name() const;
-    /**
-     * Return the color of the calendar
-     * The color is in the format HexArgb
-     * This property is optional
-     */
-    [[nodiscard]] QString color() const;
-
-    void setName(const QString &name);
-    void setColor(const QString &color);
 
     /**
      * Return the event with the given id (with its exceptions)
@@ -76,9 +57,6 @@ protected:
     void initItems(const Item::List &items) override;
 
 private:
-    QString mName;
-    QString mColor;
-
     KCalendarCore::MemoryCalendar::Ptr mCalendar;
     /**
      * Used to map the akonadi ID to the event UID

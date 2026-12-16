@@ -40,7 +40,7 @@ static QString extractDavUrl(const AgentInstance &instance)
     return davUrl.isEmpty() ? instance.identifier() : davUrl;
 }
 
-static bool supportsPeople(const AgentInstance &instance)
+static bool supportsContact(const AgentInstance &instance)
 {
     return Helpers::isResource(instance)
         && (instance.type().mimeTypes().contains(KContacts::Addressee::mimeType())
@@ -62,21 +62,19 @@ ContactServerManager::ContactServerManager(const QString &id, QObject *parent)
     mMonitor->fetchCollection(true);
     mMonitor->itemFetchScope().fetchFullPayload(true);
 
-    /*
     // TODO: following
-    connect(mMonitor, &Monitor::collectionAdded, this, &PimDataProviderAgent::slotCalendarAdded);
-    connect(mMonitor, qOverload<const Collection &>(&Monitor::collectionChanged), this, &PimDataProviderAgent::slotCalendarUpdated);
-    connect(mMonitor, &Monitor::collectionRemoved, this, &PimDataProviderAgent::slotCalendarRemoved);
-    connect(mMonitor, &Monitor::itemAdded, this, &PimDataProviderAgent::slotEventAdded);
-    connect(mMonitor, &Monitor::itemChanged, this, &PimDataProviderAgent::slotEventUpdated);
-    connect(mMonitor, &Monitor::itemRemoved, this, &PimDataProviderAgent::slotEventRemoved);
-    connect(mMonitor, &Monitor::itemMoved, this, &PimDataProviderAgent::slotEventMoved);
-    */
+    connect(mMonitor, &Monitor::collectionAdded, this, &ContactServerManager::slotCollectionAdded);
+    connect(mMonitor, qOverload<const Collection &>(&Monitor::collectionChanged), this, &ContactServerManager::slotCollectionUpdated);
+    connect(mMonitor, &Monitor::collectionRemoved, this, &ContactServerManager::slotCollectionRemoved);
+    connect(mMonitor, &Monitor::itemAdded, this, &ContactServerManager::slotContactAdded);
+    connect(mMonitor, &Monitor::itemChanged, this, &ContactServerManager::slotContactUpdated);
+    connect(mMonitor, &Monitor::itemRemoved, this, &ContactServerManager::slotContactRemoved);
+    connect(mMonitor, &Monitor::itemMoved, this, &ContactServerManager::slotContactMoved);
 
     // Get the list of already registered Dav servers
     const AgentInstance::List instances = AgentManager::self()->instances();
     for (const AgentInstance &instance : instances) {
-        if (supportsPeople(instance)) {
+        if (supportsContact(instance)) {
             insertServer(instance);
         }
     }
@@ -116,7 +114,7 @@ PimDataProviderItemList ContactServerManager::getContacts() const
 
 void ContactServerManager::slotServerAdded(const AgentInstance &instance)
 {
-    if (!supportsPeople(instance)) {
+    if (!supportsContact(instance)) {
         return;
     }
     if (mServers.contains(instance.identifier())) {
@@ -128,7 +126,7 @@ void ContactServerManager::slotServerAdded(const AgentInstance &instance)
 void ContactServerManager::slotServerRemoved(const AgentInstance &instance)
 {
     if (auto server = mServers.take(instance.identifier())) {
-        // Q_EMIT serverDeleted(extractDavUrl(instance));
+        Q_EMIT serverDeleted(extractDavUrl(instance));
     }
 }
 
@@ -157,6 +155,55 @@ void ContactServerManager::insertServer(const AgentInstance &instance)
     mServers.insert(instance.identifier(), server);
     connect(server.get(), &ContactServer::serverFinishedLoading, this, &ContactServerManager::slotServerFinishedLoading);
     mMonitor->setResourceMonitored(instance.identifier().toLatin1());
+}
+
+void ContactServerManager::slotCollectionAdded(const Collection &collection)
+{
+    if (const auto server = mServers.value(collection.resource())) {
+        server->addCollection(collection);
+    }
+}
+
+void ContactServerManager::slotCollectionUpdated(const Collection &collection)
+{
+    if (auto const server = mServers.value(collection.resource())) {
+        server->updateCollection(collection);
+    }
+}
+
+void ContactServerManager::slotCollectionRemoved(const Collection &collection)
+{
+    if (auto const server = mServers.value(collection.resource())) {
+        server->removeCollection(collection);
+    }
+}
+
+void ContactServerManager::slotContactAdded(const Item &item, const Collection &collection)
+{
+    if (auto const server = mServers.value(collection.resource())) {
+        server->addItem(item, collection);
+    }
+}
+
+void ContactServerManager::slotContactUpdated(const Item &item, const QSet<QByteArray> &partIdentifiers)
+{
+    if (auto const server = mServers.value(item.parentCollection().resource())) {
+        server->updateItem(item, partIdentifiers);
+    }
+}
+
+void ContactServerManager::slotContactRemoved(const Item &item)
+{
+    if (auto const server = mServers.value(item.parentCollection().resource())) {
+        server->removeItem(item);
+    }
+}
+
+void ContactServerManager::slotContactMoved(const Item &item, const Collection &collectionSource, const Collection &collectionDestination)
+{
+    if (auto const server = mServers.value(item.parentCollection().resource())) {
+        server->moveItem(item, collectionSource, collectionDestination);
+    }
 }
 
 } // namespace Akonadi

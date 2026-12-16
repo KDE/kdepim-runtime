@@ -56,15 +56,9 @@ Q_SIGNALS:
 protected:
     void slotCollectionFinishedLoading(bool loadSucceeded, const QVariantMap &collectionMap);
 
-    virtual void initItemsFromCollections(
-        const Collection::List &collections) = 0; // callback to allow mapping collections to the server's internal state of calendars/contacts
-
-    virtual std::shared_ptr<PimDataProviderCollection>
-    createServerCollection(const Collection &collection) = 0; // extracts attributes to create a PimDataProviderCalendar or PimDataProviderContact
-    virtual QVariantMap
-    getCollectionUpdates(const Collection &collection,
-                         PimDataProviderCollection &targetCollection) = 0; // returns a map with the new fields from the servercollection to put inside the
-                                                                           // collectionMap to emit collectionChanged // TODO: rename
+    // extracts attributes to create a PimDataProviderCalendar or PimDataProviderContact
+    // TODO: rename to something WAY better than this
+    virtual std::shared_ptr<PimDataProviderCollection> createServerCollection(const Collection &collection) = 0;
 
     QString mServerId;
     QMap<QString, std::shared_ptr<PimDataProviderCollection>> mCollections;
@@ -76,5 +70,7 @@ private:
     void fetchInitialCollections(const QString &resourceId);
 
     void slotInitialCollectionsFetched(KJob *job);
+
+    bool collectionSupported(const Collection &collection) const;
 };
 }

@@ -43,76 +43,12 @@ QList<QVariantMap> CalendarServer::getCalendars() const
     return getCollections();
 }
 
-void CalendarServer::initItemsFromCollections(const Collection::List &collections)
-{
-    for (const Collection &collection : collections) {
-        const QStringList contentMimeTypes = collection.contentMimeTypes();
-        if (!std::ranges::any_of(mSupportedMimeTypes, [&contentMimeTypes](const QString &mime) {
-                return contentMimeTypes.contains(mime);
-            })) {
-            continue;
-        }
-
-        QString name = collection.name();
-        auto displayNameAttribute = collection.attribute<EntityDisplayAttribute>();
-        if (displayNameAttribute && !displayNameAttribute->displayName().isEmpty()) {
-            name = displayNameAttribute->displayName();
-        }
-        QString color;
-        auto colorAttribute = collection.attribute<CollectionColorAttribute>();
-        if (colorAttribute && colorAttribute->color().isValid()) {
-            color = colorAttribute->color().name(QColor::HexArgb);
-        }
-
-        auto const calendar = std::make_shared<PimDataProviderCalendar>(mServerId,
-                                                                        mRootPath + QStringLiteral("/Calendar/") + encodeForDBusPath(collection.remoteId()),
-                                                                        collection);
-        calendar->setName(name);
-        calendar->setColor(color);
-        mCollections.insert(collection.remoteId(), calendar);
-        connect(calendar.get(), &PimDataProviderCalendar::collectionFinishedLoading, this, &CalendarServer::slotCollectionFinishedLoading);
-    }
-}
-
 std::shared_ptr<PimDataProviderCollection> CalendarServer::createServerCollection(const Collection &collection)
 {
-    QString name = collection.name();
-    const auto displayNameAttribute = collection.attribute<EntityDisplayAttribute>();
-    if (displayNameAttribute && !displayNameAttribute->displayName().isEmpty()) {
-        name = displayNameAttribute->displayName();
-    }
-    QString color;
-    const auto colorAttribute = collection.attribute<CollectionColorAttribute>();
-    if (colorAttribute && colorAttribute->color().isValid()) {
-        color = colorAttribute->color().name(QColor::HexArgb);
-    }
-
-    auto const calendar =
-        std::make_shared<PimDataProviderCalendar>(mServerId, mRootPath + QStringLiteral("/Calendar/") + encodeForDBusPath(collection.remoteId()), collection);
-    calendar->setName(name);
-    calendar->setColor(color);
-
-    return calendar;
-}
-
-QVariantMap CalendarServer::getCollectionUpdates(const Collection &collection, PimDataProviderCollection &targetCollection)
-{
-    QString name = collection.name();
-    auto displayNameAttribute = collection.attribute<EntityDisplayAttribute>();
-    if (displayNameAttribute && !displayNameAttribute->displayName().isEmpty()) {
-        name = displayNameAttribute->displayName();
-    }
-    QString color;
-    auto colorAttribute = collection.attribute<CollectionColorAttribute>();
-    if (colorAttribute && colorAttribute->color().isValid()) {
-        color = colorAttribute->color().name(QColor::HexArgb);
-    }
-
-    auto &calendar = dynamic_cast<PimDataProviderCalendar &>(targetCollection);
-    calendar.setName(name);
-    calendar.setColor(color);
-
-    return calendar.toQVariantMap();
+    return std::make_shared<PimDataProviderCalendar>(mServerId,
+                                                     mRootPath + QStringLiteral("/Calendar/") + encodeForDBusPath(collection.remoteId()),
+                                                     collection,
+                                                     this);
 }
 
 } // namespace Akonadi

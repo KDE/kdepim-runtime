@@ -9,6 +9,8 @@
 #include "pimdataprovider_debug.h"
 #include "pimdataprovidercalendar.h"
 
+#include <Akonadi/CollectionColorAttribute>
+#include <Akonadi/EntityDisplayAttribute>
 #include <Akonadi/ItemFetchJob>
 #include <Akonadi/ItemFetchScope>
 #include <QDBusConnection>
@@ -16,9 +18,34 @@
 
 namespace Akonadi
 {
+namespace
+{
+QString getCollectionName(const Collection &collection)
+{
+    auto name = collection.name();
+    const auto displayNameAttribute = collection.attribute<EntityDisplayAttribute>();
+    if (displayNameAttribute && !displayNameAttribute->displayName().isEmpty()) {
+        name = displayNameAttribute->displayName();
+    }
+    return name;
+}
+
+QString getCollectionColor(const Collection &collection)
+{
+    QString color;
+    const auto colorAttribute = collection.attribute<CollectionColorAttribute>();
+    if (colorAttribute && colorAttribute->color().isValid()) {
+        color = colorAttribute->color().name(QColor::HexArgb);
+    }
+    return color;
+}
+}
+
 PimDataProviderCollection::PimDataProviderCollection(const QString &serverId, const Collection &collection, const QString &rootPath, QObject *parent)
     : QObject(parent)
     , mId(collection.remoteId())
+    , mName(getCollectionName(collection))
+    , mColor(getCollectionColor(collection))
     , mServerId(serverId)
     , mRootPath(rootPath)
 {
@@ -33,6 +60,36 @@ PimDataProviderCollection::~PimDataProviderCollection()
 QString PimDataProviderCollection::id() const
 {
     return mId;
+}
+
+QString PimDataProviderCollection::name() const
+{
+    return mName;
+}
+
+QString PimDataProviderCollection::color() const
+{
+    return mColor;
+}
+
+void PimDataProviderCollection::setName(const QString &name)
+{
+    mName = name;
+}
+
+void PimDataProviderCollection::setColor(const QString &color)
+{
+    mColor = color;
+}
+
+QVariantMap PimDataProviderCollection::toQVariantMap() const
+{
+    QVariantMap map;
+    map.insert(QStringLiteral("path"), mRootPath);
+    map.insert(QStringLiteral("id"), id());
+    map.insert(QStringLiteral("name"), name());
+    map.insert(QStringLiteral("color"), color());
+    return map;
 }
 
 void PimDataProviderCollection::fetchInitialItems(const Collection &collection)

@@ -1,0 +1,32 @@
+<!--
+SPDX-FileCopyrightText: 2026 Noham Devillers <noham.devillers@enioka.com>
+SPDX-License-Identifier: LGPL-2.0-or-later
+-->
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+        "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<node>
+    <interface name="org.pim.dataprovider.Contact.Server.Contact">
+        <property name="id" type="s" access="read"/>
+<!--
+            <method name="getContact">
+                <arg name="itemId" type="s" direction="in"/>
+                <arg name="contact" type="as" direction="out"/>
+            </method>
+-->
+        <method name="getContacts">
+            <arg name="contacts" type="as" direction="out"/>
+        </method>
+        <method name="getContactGroups">
+            <arg name="contactGroups" type="as" direction="out"/>
+        </method>
+        <signal name="contactAdded">
+            <arg name="contact" type="s" direction="out"/>
+        </signal>
+        <signal name="contactDeleted">
+            <arg name="contact" type="s" direction="out"/>
+        </signal>
+        <signal name="contactChanged">
+            <arg name="contact" type="s" direction="out"/>
+        </signal>
+    </interface>
+</node>
