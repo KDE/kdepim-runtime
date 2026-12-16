@@ -73,6 +73,8 @@ target_sources(
         helpers.h
         pimdataprovideragent.cpp
         pimdataprovideragent.h
+        managerbase.cpp
+        managerbase.h
         calendarservermanager.cpp
         calendarservermanager.h
         contactservermanager.cpp

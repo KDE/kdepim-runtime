@@ -11,7 +11,7 @@
 #include <Akonadi/CollectionFetchJob>
 #include <Akonadi/CollectionFetchScope>
 #include <QDBusConnection>
-#include <qloggingcategory.h>
+#include <QLoggingCategory>
 
 namespace Akonadi
 {
@@ -128,13 +128,13 @@ void ServerBase::fetchInitialCollections(const QString &resourceId)
 void ServerBase::slotInitialCollectionsFetched(KJob *job)
 {
     if (job->error()) {
-        qCWarning(PIMDATAPROVIDER_LOG()) << "Error fetching initial calendars: " << job->errorString();
+        qCWarning(PIMDATAPROVIDER_LOG) << "Error fetching initial calendars: " << job->errorString();
         Q_EMIT serverFinishedLoading(false, mServerId);
         return;
     }
     const auto fetchJob = qobject_cast<CollectionFetchJob *>(job);
     if (!fetchJob) {
-        qCWarning(PIMDATAPROVIDER_LOG()) << "Error fetching initial calendars : could not get the result of the CollectionFetchJob";
+        qCWarning(PIMDATAPROVIDER_LOG) << "Error fetching initial calendars : could not get the result of the CollectionFetchJob";
         Q_EMIT serverFinishedLoading(false, mServerId);
         return;
     }
