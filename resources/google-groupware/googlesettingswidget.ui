@@ -29,6 +29,9 @@
      <property name="text">
       <string>&lt;b&gt;Not configured&lt;/b&gt;</string>
      </property>
+     <property name="textFormat">
+      <enum>Qt::RichText</enum>
+     </property>
     </widget>
    </item>
    <item row="1" column="1">

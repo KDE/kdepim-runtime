@@ -114,6 +114,7 @@ NewMailNotifierSettingsWidget::NewMailNotifierSettingsWidget(const KSharedConfig
     vbox->addWidget(mTextToSpeak);
 
     auto howIsItWork = new QLabel(i18nc("@label:textbox", "<a href=\"whatsthis\">How does this work?</a>"), parent);
+    howIsItWork->setTextFormat(Qt::RichText);
     howIsItWork->setObjectName("howIsItWork"_L1);
     howIsItWork->setTextInteractionFlags(Qt::LinksAccessibleByMouse);
     howIsItWork->setContextMenuPolicy(Qt::NoContextMenu);

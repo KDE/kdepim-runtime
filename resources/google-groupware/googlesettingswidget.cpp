@@ -106,7 +106,7 @@ void GoogleSettingsWidget::accountChanged()
         taskListsList->clear();
         return;
     }
-    accountLabel->setText(QStringLiteral("<b>%1</b>").arg(m_account->accountName()));
+    accountLabel->setText(QStringLiteral("<b>%1</b>").arg(m_account->accountName().toHtmlEscaped()));
     slotReloadCalendars();
     slotReloadTaskLists();
 }
