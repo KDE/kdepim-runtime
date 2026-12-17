@@ -8,77 +8,183 @@
 #include "managementadaptor.h"
 #include "pimdataproviderserver.h"
 
+#include <Akonadi/AgentManager>
+#include <Akonadi/ItemFetchScope>
+
 #include <QDBusConnection>
+
+using namespace Qt::Literals::StringLiterals;
 
 namespace Akonadi
 {
+
+static bool supportsEvents(const Akonadi::AgentInstance &instance)
+{
+    const auto type = instance.type();
+    return type.capabilities().contains(QStringLiteral("Resource")) && type.mimeTypes().contains(KCalendarCore::Event::eventMimeType());
+}
+
 PimDataProviderAgent::PimDataProviderAgent(const QString &id)
     : AgentBase(id)
+    , mMonitor(new Monitor(this))
 {
-    registerPimDataProviderDBusTypes();
-
-    new ManagementAdaptor(this);
-
-    QDBusConnection::sessionBus().registerObject(QStringLiteral("/org/kde/pim/calendar1/Management"), this, QDBusConnection::ExportAdaptors);
-
     const QString service = QStringLiteral("org.kde.pim.calendar1.") + id;
     QDBusConnection::sessionBus().registerService(service);
+
+    registerPimDataProviderDBusTypes();
+    new ManagementAdaptor(this);
+
+    connect(AgentManager::self(), &AgentManager::instanceAdded, this, &PimDataProviderAgent::slotServerAdded);
+    connect(AgentManager::self(), &AgentManager::instanceRemoved, this, &PimDataProviderAgent::slotServerRemoved);
+
+    mMonitor->fetchCollection(true);
+    mMonitor->itemFetchScope().fetchFullPayload(true);
+
+    connect(mMonitor, &Monitor::collectionAdded, this, &PimDataProviderAgent::slotCalendarAdded);
+    connect(mMonitor, qOverload<const Collection &>(&Monitor::collectionChanged), this, &PimDataProviderAgent::slotCalendarUpdated);
+    connect(mMonitor, &Monitor::collectionRemoved, this, &PimDataProviderAgent::slotCalendarRemoved);
+    connect(mMonitor, &Monitor::itemAdded, this, &PimDataProviderAgent::slotEventAdded);
+    connect(mMonitor, &Monitor::itemChanged, this, &PimDataProviderAgent::slotEventUpdated);
+    connect(mMonitor, &Monitor::itemRemoved, this, &PimDataProviderAgent::slotEventRemoved);
+    connect(mMonitor, &Monitor::itemMoved, this, &PimDataProviderAgent::slotEventMoved);
+
+    // Get the list of already registered Dav servers
+    const AgentInstance::List instances = AgentManager::self()->instances();
+    for (const AgentInstance &instance : instances) {
+        if (supportsEvents(instance)) {
+            insertServer(instance);
+        }
+    }
+    QDBusConnection::sessionBus().registerObject(QStringLiteral("/org/kde/pim/calendar1/Management"), this, QDBusConnection::ExportAdaptors);
 }
 
 QList<QVariantMap> PimDataProviderAgent::getServers() const
 {
-    return {};
+    QList<QVariantMap> result;
+    result.reserve(mServers.size());
+    for (const auto &server : mServers) {
+        const QString path = QStringLiteral("/org/kde/pim/calendar1/Servers/") + encodeForDBusPath(server->id());
+        result.emplaceBack(QVariantMap{
+            {QStringLiteral("path"), path},
+            {QStringLiteral("id"), server->id()},
+        });
+    }
+    return result;
 }
 
 PimDataProviderItemList PimDataProviderAgent::getCalendars() const
 {
-    return {};
+    PimDataProviderItemList result;
+    for (const auto &server : mServers) {
+        const auto calendarMaps = server->getCalendars();
+        for (const auto &map : calendarMaps) {
+            result.emplace_back(server->id(), map);
+        }
+    }
+    return result;
 }
 
-void PimDataProviderAgent::slotServerAdded(const Akonadi::AgentInstance &instance)
+void PimDataProviderAgent::slotServerAdded(const AgentInstance &instance)
 {
+    if (!supportsEvents(instance)) {
+        return;
+    }
+    if (mServers.contains(instance.identifier())) {
+        return;
+    }
+    insertServer(instance);
 }
 
-void PimDataProviderAgent::slotServerRemoved(const Akonadi::AgentInstance &instance)
+void PimDataProviderAgent::slotServerRemoved(const AgentInstance &instance)
 {
+    if (auto server = mServers.take(instance.identifier())) {
+        Q_EMIT serverDeleted(server->id());
+    }
 }
 
 void PimDataProviderAgent::slotServerFinishedLoading(bool loadSucceeded, const QString &serverId, const QString &path)
 {
+    if (!loadSucceeded) {
+        mServers.remove(serverId);
+        return;
+    }
+    const QVariantMap serverMap = {
+        {u"path"_s, path},
+        {u"id"_s, serverId},
+    };
+
+    PimDataProviderItem item;
+    item.id = serverId;
+    item.data = serverMap;
+    Q_EMIT serverCreated(item);
 }
 
-void PimDataProviderAgent::slotCalendarAdded(const Akonadi::Collection &collection)
+void PimDataProviderAgent::slotCalendarAdded(const Collection &collection)
 {
+    auto const resourceId = collection.resource();
+
+    if (auto const server = mServers.value(resourceId)) {
+        server->addCalendar(collection);
+    }
 }
 
-void PimDataProviderAgent::slotCalendarUpdated(const Akonadi::Collection &collection)
+void PimDataProviderAgent::slotCalendarUpdated(const Collection &collection)
 {
+    auto const resourceId = collection.resource();
+
+    if (auto const server = mServers.value(resourceId)) {
+        server->updateCalendar(collection);
+    }
 }
 
-void PimDataProviderAgent::slotCalendarRemoved(const Akonadi::Collection &collection)
+void PimDataProviderAgent::slotCalendarRemoved(const Collection &collection)
 {
-}
+    auto const resourceId = collection.resource();
 
+    if (auto const server = mServers.value(resourceId)) {
+        server->removeCalendar(collection);
+    }
+}
 void PimDataProviderAgent::slotEventAdded(const Item &item, const Collection &collection)
 {
+    auto const resourceId = collection.resource();
+    if (auto const server = mServers.value(resourceId)) {
+        server->addEvent(item, collection);
+    }
 }
-
 void PimDataProviderAgent::slotEventUpdated(const Item &item, const QSet<QByteArray> &partIdentifiers)
 {
-}
+    auto const resourceId = item.parentCollection().resource();
 
+    if (auto const server = mServers.value(resourceId)) {
+        server->updateEvent(item, partIdentifiers);
+    }
+}
 void PimDataProviderAgent::slotEventRemoved(const Item &item)
 {
-}
+    auto const resourceId = item.parentCollection().resource();
 
+    if (auto const server = mServers.value(resourceId)) {
+        server->removeEvent(item);
+    }
+}
 void PimDataProviderAgent::slotEventMoved(const Akonadi::Item &item,
                                           const Akonadi::Collection &collectionSource,
                                           const Akonadi::Collection &collectionDestination)
 {
+    auto const resourceId = item.parentCollection().resource();
+
+    if (auto const server = mServers.value(resourceId)) {
+        server->moveEvent(item, collectionSource, collectionDestination);
+    }
 }
 
 void PimDataProviderAgent::insertServer(const AgentInstance &instance)
 {
+    auto server = std::make_shared<PimDataProviderServer>(instance.identifier());
+    mServers.insert(instance.identifier(), server);
+    connect(server.get(), &PimDataProviderServer::serverFinishedLoading, this, &PimDataProviderAgent::slotServerFinishedLoading);
+    mMonitor->setResourceMonitored(instance.identifier().toLatin1());
 }
 
 } // namespace Akonadi
