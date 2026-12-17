@@ -11,18 +11,11 @@
 
 namespace Akonadi
 {
-PimDataProviderCalendar::PimDataProviderCalendar(const QString &serverId, const QString &calendarId, QObject *parent)
+PimDataProviderCalendar::PimDataProviderCalendar(const QString &serverPath, const Collection &collection, QObject *parent)
     : QObject(parent)
-    , mServerId(serverId)
-    , mCalendarId(calendarId)
 {
     new CalendarAdaptor(this);
-
-    const QString path = QStringLiteral("/org/kde/pim/calendar1/Servers/") + serverId + QLatin1Char('/') + calendarId;
-    QDBusConnection::sessionBus().registerObject(path, this, QDBusConnection::ExportAdaptors);
 }
-
-PimDataProviderCalendar::~PimDataProviderCalendar() = default;
 
 QString PimDataProviderCalendar::id() const
 {
@@ -39,6 +32,21 @@ QString PimDataProviderCalendar::color() const
     return mColor;
 }
 
+QString PimDataProviderCalendar::path() const
+{
+    return mPath;
+}
+
+void PimDataProviderCalendar::setName(const QString &name)
+{
+    mName = name;
+}
+
+void PimDataProviderCalendar::setColor(const QString &color)
+{
+    mColor = color;
+}
+
 QStringList PimDataProviderCalendar::getEvent(const QString &itemId) const
 {
     return {};
@@ -52,6 +60,22 @@ QStringList PimDataProviderCalendar::getEvents() const
 QStringList PimDataProviderCalendar::getEventsRange(quint64 startTime, quint64 endTime) const
 {
     return {};
+}
+
+void PimDataProviderCalendar::addEvent(const Item &item, const Collection &collection)
+{
+}
+
+void PimDataProviderCalendar::updateEvent(const Item &item, const QSet<QByteArray> &partIdentifiers)
+{
+}
+
+void PimDataProviderCalendar::removeEvent(const Item &item)
+{
+}
+
+void PimDataProviderCalendar::slotInitialEventsFetched(KJob *job)
+{
 }
 
 } // namespace Akonadi
