@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 01:04+0000\n"
-"PO-Revision-Date: 2025-03-28 02:58+0100\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"PO-Revision-Date: 2026-12-16 17:03+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.5\n"
+"X-Generator: Poedit 3.10\n"
 
 #: addcollectiontask.cpp:31
 #, kde-format
@@ -84,101 +84,84 @@ msgid "Failed to write some ACLs for '%1' on the IMAP server. %2"
 msgstr "IMAP სერვერზე %1-სთვის ACL-ების დაწერის შეცდომა. %2"
 
 #: ConfigurationPage.qml:25
-#, fuzzy, kde-format
-#| msgid "Account Information"
+#, kde-format
 msgctxt "@title:window"
 msgid "IMAP Account Configuration"
-msgstr "ანგარიშის ინფორმაცია"
+msgstr "IMAP ანგარიშის ინფორმაცია"
 
 #: ConfigurationPage.qml:57
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "IMAP Account Settings"
+#, kde-format
 msgctxt "@title:dialog"
 msgid "Confirm IMAP Account Changes"
-msgstr "IMAP ანგარიშის მორგება"
+msgstr "დაადასტურეთ IMAP ანგარიშის ცვლილებები"
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid ""
-#| "You have changed the user name. Even if this is a user name for the same "
-#| "account as before we will have to re-download all your emails from this "
-#| "account again. Are you sure you want to proceed?"
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Changing the server address or username will clear the local mail cache and "
 "download all mail for this account again. Do you want to continue?"
 msgstr ""
-"შეცვალეთ მომხმარებლის სახელი. მაშინაც კი, თუ ეს მომხმარებლის სახელი იგივე "
-"ანგარიშისაა, ყველა თქვენი ელფოსტა სერვერიდან თავიდან უნდა გადმოვწეროთ. "
-"მართლა გნებავთ ამის გაკეთება?"
+"სერვერის მისამართის ან მომხმარებლის სახელის შეცვლა გაასუფთავებს ფოსტის "
+"ლოკალურ კეშს და თავიდან გადმოწერს ყველა ელფოსტას ამ ანგარიშისთვის. "
+"გააგრძელებთ?"
 
 #: ConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "IMAP server"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "IMAP server:"
-msgstr "IMAP სერვერი"
+msgstr "IMAP სერვერი:"
 
 #: ConfigurationPage.qml:81
-#, fuzzy, kde-format
-#| msgid "Encryption:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Encryption:"
-msgstr "შიფრაცია:"
+msgstr "დაშიფვრა:"
 
 #: ConfigurationPage.qml:85
-#, fuzzy, kde-format
-#| msgid "SSL/TLS"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "SSL/TLS"
 msgstr "SSL/TLS"
 
 #: ConfigurationPage.qml:86
-#, fuzzy, kde-format
-#| msgid "STARTTLS"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "STARTTLS"
 msgstr "STARTTLS"
 
 #: ConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "None"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "None"
-msgstr "არაფერი"
+msgstr "არცერთი"
 
 #: ConfigurationPage.qml:94
-#, fuzzy, kde-format
-#| msgid "Port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Port:"
 msgstr "პორტი:"
 
 #: ConfigurationPage.qml:102
-#, fuzzy, kde-format
-#| msgid "Username:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Username:"
 msgstr "მომხმარებლის სახელი:"
 
 #: ConfigurationPage.qml:110
-#, fuzzy, kde-format
-#| msgctxt "Authentication method"
-#| msgid "XOAuth"
+#, kde-format
 msgctxt "@option:check"
 msgid "Use OAuth2"
-msgstr "XOAuth"
+msgstr "OAuth2-ის გამოყენება"
 
 #: ConfigurationPage.qml:111
 #, kde-format
 msgctxt "@info"
 msgid "Turn this off to use a Google app password."
-msgstr ""
+msgstr "Google-ის აპის პაროლის გამოსაყენებლად გამორთეთ ეს."
 
 #: ConfigurationPage.qml:117
-#, fuzzy, kde-format
-#| msgid "Password:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "პაროლი:"
@@ -186,25 +169,19 @@ msgstr "პაროლი:"
 #: ConfigurationPage.qml:118
 #, kde-format
 msgid "Leave blank to keep the saved password."
-msgstr ""
+msgstr "დატოვეთ ცარიელი შენახული პაროლის შესანარჩუნებლად."
 
 #: imapconfigquick.cpp:53
-#, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid ""
-#| "An error occurred when saving the IMAP password in the system keychain: "
-#| "\"%1\""
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the IMAP password in the system keychain: %1"
-msgstr "შეცდომა IMAP პაროლის შენახვისას სისტემურ ბრელოკში: \"%1\""
+msgstr "შეცდომა IMAP პაროლის შენახვისას სისტემურ ბრელოკში: %1"
 
 #: imapconfigquick.cpp:79
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "IMAP Account Settings"
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the IMAP account settings."
-msgstr "IMAP ანგარიშის მორგება"
+msgstr "IMAP ანგარიშის პარამეტრების შენახვა შეუძლებელია."
 
 #: imapresource.cpp:227
 #, kde-format
@@ -338,11 +315,11 @@ msgstr "ავთენტიკაციის სასურველი ტ�
 #: imapresource.kcfg:35
 #, kde-format
 msgid "Defines if the server side subscription is enabled"
-msgstr "ჩართულია სერვერის მხაეს გამოწერა თუ არა"
+msgstr "ჩართულია სერვერის მხარეს გამოწერა თუ არა"
 
 #. i18n: ectx: property (text), widget (QCheckBox, useProxyCheck)
 #. i18n: ectx: label, entry (UseProxy), group (network)
-#: imapresource.kcfg:42 setupserverview_desktop.ui:560
+#: imapresource.kcfg:42 setupserverview_desktop.ui:563
 #, kde-format
 msgid "Connect using the system proxy settings"
 msgstr "პროქსის სისტემური პარამეტრებით შეერთება"
@@ -821,7 +798,7 @@ msgstr "პარამეტრების გახსნა"
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationAlternateCombo)
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationCombo)
 #: setupserver.cpp:80 setupserverview_desktop.ui:294
-#: setupserverview_desktop.ui:517
+#: setupserverview_desktop.ui:520
 #, kde-format
 msgctxt "Authentication method"
 msgid "Clear text"
@@ -830,7 +807,7 @@ msgstr "სუფთა ტექსტი"
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationAlternateCombo)
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationCombo)
 #: setupserver.cpp:82 setupserverview_desktop.ui:329
-#: setupserverview_desktop.ui:552
+#: setupserverview_desktop.ui:555
 #, kde-format
 msgctxt "Authentication method"
 msgid "Anonymous"
@@ -1098,14 +1075,14 @@ msgstr "მომხმარებლის სახელი:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_15)
 #. i18n: ectx: property (text), widget (QLabel, label_10)
-#: setupserverview_desktop.ui:286 setupserverview_desktop.ui:509
+#: setupserverview_desktop.ui:286 setupserverview_desktop.ui:512
 #, kde-format
 msgid "Authentication:"
 msgstr "ავთენტიფიკაცია:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationAlternateCombo)
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationCombo)
-#: setupserverview_desktop.ui:299 setupserverview_desktop.ui:522
+#: setupserverview_desktop.ui:299 setupserverview_desktop.ui:525
 #, kde-format
 msgctxt "Authentication method"
 msgid "LOGIN"
@@ -1113,7 +1090,7 @@ msgstr "შესვლა"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationAlternateCombo)
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationCombo)
-#: setupserverview_desktop.ui:304 setupserverview_desktop.ui:527
+#: setupserverview_desktop.ui:304 setupserverview_desktop.ui:530
 #, kde-format
 msgctxt "Authentication method"
 msgid "PLAIN"
@@ -1121,7 +1098,7 @@ msgstr "PLAIN"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationAlternateCombo)
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationCombo)
-#: setupserverview_desktop.ui:309 setupserverview_desktop.ui:532
+#: setupserverview_desktop.ui:309 setupserverview_desktop.ui:535
 #, kde-format
 msgctxt "Authentication method"
 msgid "CRAM-MD5"
@@ -1129,7 +1106,7 @@ msgstr "CRAM-MD5"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationAlternateCombo)
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationCombo)
-#: setupserverview_desktop.ui:314 setupserverview_desktop.ui:537
+#: setupserverview_desktop.ui:314 setupserverview_desktop.ui:540
 #, kde-format
 msgctxt "Authentication method"
 msgid "DIGEST-MD5"
@@ -1137,7 +1114,7 @@ msgstr "DIGEST-MD5"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationAlternateCombo)
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationCombo)
-#: setupserverview_desktop.ui:319 setupserverview_desktop.ui:542
+#: setupserverview_desktop.ui:319 setupserverview_desktop.ui:545
 #, kde-format
 msgctxt "Authentication method"
 msgid "NTLM"
@@ -1145,7 +1122,7 @@ msgstr "NTLM"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationAlternateCombo)
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationCombo)
-#: setupserverview_desktop.ui:324 setupserverview_desktop.ui:547
+#: setupserverview_desktop.ui:324 setupserverview_desktop.ui:550
 #, kde-format
 msgctxt "Authentication method"
 msgid "GSSAPI"
@@ -1209,7 +1186,7 @@ msgstr "სერვერის ინფორმაცია"
 #: setupserverview_desktop.ui:432
 #, kde-format
 msgid "Encryption:"
-msgstr "შიფრაცია:"
+msgstr "დაშიფვრა:"
 
 #. i18n: ectx: property (text), widget (QRadioButton, tlsRadio)
 #: setupserverview_desktop.ui:441
@@ -1278,13 +1255,13 @@ msgstr ""
 "(რეკომენდებული არაა).</span></p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
-#: setupserverview_desktop.ui:489
+#: setupserverview_desktop.ui:492
 #, kde-format
 msgid "Port:"
 msgstr "პორტი:"
 
 #. i18n: ectx: property (text), widget (QLabel, testInfo)
-#: setupserverview_desktop.ui:573
+#: setupserverview_desktop.ui:576
 #, kde-format
 msgid "Empty"
 msgstr "ცარიელი"

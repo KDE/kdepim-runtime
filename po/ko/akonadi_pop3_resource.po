@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2026-11-21 23:58+0100\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -810,19 +810,19 @@ msgstr ""
 "다. 이 설정은 추천하지 않습니다.</span></p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, label_13)
-#: popsettings.ui:472
+#: popsettings.ui:475
 #, kde-format
 msgid "Port:"
 msgstr "포트:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_12)
-#: popsettings.ui:492
+#: popsettings.ui:495
 #, kde-format
 msgid "Authentication:"
 msgstr "인증:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, proxyCheck)
-#: popsettings.ui:502
+#: popsettings.ui:505
 #, kde-format
 msgid ""
 "If checked, the system proxy settings will be used to connect to the mail "
@@ -830,7 +830,7 @@ msgid ""
 msgstr "선택하면 메일 서버에 연결할 때 시스템 프록시 설정을 사용합니다."
 
 #. i18n: ectx: property (text), widget (QCheckBox, proxyCheck)
-#: popsettings.ui:505
+#: popsettings.ui:508
 #, kde-format
 msgid "Connect using the system proxy settings"
 msgstr "시스템 프록시 설정을 사용하여 연결"

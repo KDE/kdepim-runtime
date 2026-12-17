@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_pop3_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2010-11-21 15:56-0800\n"
 "Last-Translator: Fumiaki Okushi <okushi@kde.gr.jp>\n"
 "Language-Team: Japanese <kde-jp@kde.org>\n"
@@ -799,19 +799,19 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, label_13)
-#: popsettings.ui:472
+#: popsettings.ui:475
 #, kde-format
 msgid "Port:"
 msgstr "ポート:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_12)
-#: popsettings.ui:492
+#: popsettings.ui:495
 #, kde-format
 msgid "Authentication:"
 msgstr "認証:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, proxyCheck)
-#: popsettings.ui:502
+#: popsettings.ui:505
 #, fuzzy, kde-format
 #| msgid "If checked the message is not deleted from the mail server"
 msgid ""
@@ -820,7 +820,7 @@ msgid ""
 msgstr "これをチェックするとメッセージはメールサーバから削除されません"
 
 #. i18n: ectx: property (text), widget (QCheckBox, proxyCheck)
-#: popsettings.ui:505
+#: popsettings.ui:508
 #, kde-format
 msgid "Connect using the system proxy settings"
 msgstr ""

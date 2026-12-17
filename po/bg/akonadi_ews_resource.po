@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 01:04+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2026-11-28 09:48+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -246,7 +246,7 @@ msgstr "Адресът на електронната поща на този ак
 
 #. i18n: ectx: property (title), widget (QGroupBox, authenticationGroupBox)
 #. i18n: ectx: property (title), widget (QGroupBox, advAuthenticationGroupBox)
-#: ewsconfigdialog.ui:88 ewsconfigdialog.ui:496
+#: ewsconfigdialog.ui:88 ewsconfigdialog.ui:499
 #, kde-format
 msgid "Authentication"
 msgstr "Идентификация"
@@ -363,7 +363,7 @@ msgstr ""
 "когато Kerberos е правилно конфигуриран във вашата система.</p></body></html>"
 
 #. i18n: ectx: property (whatsThis), widget (QRadioButton, authOAuth2RadioButton)
-#: ewsconfigdialog.ui:222
+#: ewsconfigdialog.ui:225
 #, kde-format
 msgid ""
 "<html><head/><body><p>Enables more modern and stronger authentication based "
@@ -382,13 +382,13 @@ msgstr ""
 "</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QRadioButton, authOAuth2RadioButton)
-#: ewsconfigdialog.ui:225
+#: ewsconfigdialog.ui:228
 #, kde-format
 msgid "OAuth&2 (Office 365)"
 msgstr "OAuth&2 (Office 365)"
 
 #. i18n: ectx: property (whatsThis), widget (QRadioButton, authInTuneRadioButton)
-#: ewsconfigdialog.ui:232
+#: ewsconfigdialog.ui:235
 #, kde-format
 msgid ""
 "<html><head/><body><p>Enables authentication using Microsoft InTune MDM "
@@ -404,25 +404,25 @@ msgstr ""
 "управлявана с помощта на InTune.</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QRadioButton, authInTuneRadioButton)
-#: ewsconfigdialog.ui:235
+#: ewsconfigdialog.ui:238
 #, kde-format
 msgid "&Microsoft InTune"
 msgstr "&Microsoft InTune"
 
 #. i18n: ectx: property (title), widget (QGroupBox, ewsSettingsGroupBox)
-#: ewsconfigdialog.ui:245
+#: ewsconfigdialog.ui:248
 #, kde-format
 msgid "EWS Settings"
 msgstr "Настройки на EWS"
 
 #. i18n: ectx: property (text), widget (QLabel, serverUrlLabel)
-#: ewsconfigdialog.ui:260
+#: ewsconfigdialog.ui:263
 #, kde-format
 msgid "EWS URL:"
 msgstr "URL адрес на EWS:"
 
 #. i18n: ectx: property (whatsThis), widget (QLineEdit, kcfg_BaseUrl)
-#: ewsconfigdialog.ui:273
+#: ewsconfigdialog.ui:276
 #, kde-format
 msgid "The Microsoft Exchange server URL used to send EWS requests."
 msgstr ""
@@ -430,7 +430,7 @@ msgstr ""
 "заявки."
 
 #. i18n: ectx: property (whatsThis), widget (QCheckBox, kcfg_AutoDiscovery)
-#: ewsconfigdialog.ui:295
+#: ewsconfigdialog.ui:298
 #, kde-format
 msgid ""
 "<html><head/><body><p>Attempts to find out the Microsoft Exchange server "
@@ -441,25 +441,25 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AutoDiscovery)
 #. i18n: ectx: label, entry (AutoDiscovery), group (General)
-#: ewsconfigdialog.ui:298 ewsresource.kcfg:35
+#: ewsconfigdialog.ui:301 ewsresource.kcfg:35
 #, kde-format
 msgid "Server Autodiscovery"
 msgstr "Автоматично откриване на сървър"
 
 #. i18n: ectx: property (text), widget (QPushButton, autodiscoverButton)
-#: ewsconfigdialog.ui:308
+#: ewsconfigdialog.ui:311
 #, kde-format
 msgid "Perform"
 msgstr "Извършване"
 
 #. i18n: ectx: property (text), widget (QPushButton, tryConnectButton)
-#: ewsconfigdialog.ui:318
+#: ewsconfigdialog.ui:321
 #, kde-format
 msgid "Try connect"
 msgstr "Опит за свързване"
 
 #. i18n: ectx: property (whatsThis), widget (QGroupBox, pkeyAuthGroupBox)
-#: ewsconfigdialog.ui:334
+#: ewsconfigdialog.ui:337
 #, kde-format
 msgid ""
 "<html><head/><body><p>Private Key (PKey) Authentication is used as an "
@@ -484,37 +484,37 @@ msgstr ""
 "въвеждане на MFA код.</p></body></html>"
 
 #. i18n: ectx: property (title), widget (QGroupBox, pkeyAuthGroupBox)
-#: ewsconfigdialog.ui:337
+#: ewsconfigdialog.ui:340
 #, kde-format
 msgid "Private Key (PKey) Authentication (Office 365)"
 msgstr "Идентификация с първичен ключ (PKey) (Office 365)"
 
 #. i18n: ectx: property (text), widget (QLabel, pkeyAuthCertLabel)
-#: ewsconfigdialog.ui:349
+#: ewsconfigdialog.ui:352
 #, kde-format
 msgid "Certificate:"
 msgstr "Сертификат:"
 
 #. i18n: ectx: property (text), widget (QLabel, pkeyAuthKeyLabel)
-#: ewsconfigdialog.ui:363
+#: ewsconfigdialog.ui:366
 #, kde-format
 msgid "Private key:"
 msgstr "Частен ключ:"
 
 #. i18n: ectx: property (text), widget (QLabel, pkeyAuthPasswordLabel)
-#: ewsconfigdialog.ui:374
+#: ewsconfigdialog.ui:377
 #, kde-format
 msgid "Key password:"
 msgstr "Парола за частен ключ:"
 
 #. i18n: ectx: attribute (title), widget (QWidget, subscriptionTab)
-#: ewsconfigdialog.ui:405
+#: ewsconfigdialog.ui:408
 #, kde-format
 msgid "Subscriptions"
 msgstr "Абонаменти"
 
 #. i18n: ectx: attribute (title), widget (QWidget, advancedTab)
-#: ewsconfigdialog.ui:411
+#: ewsconfigdialog.ui:414
 #, kde-format
 msgctxt "Advanced settings tab"
 msgid "Advanced"
@@ -522,13 +522,13 @@ msgstr "Разширени"
 
 #. i18n: ectx: property (title), widget (QGroupBox, retrievalMethodGroupBox)
 #. i18n: ectx: label, entry (RetrievalMethod), group (General)
-#: ewsconfigdialog.ui:417 ewsresource.kcfg:46
+#: ewsconfigdialog.ui:420 ewsresource.kcfg:46
 #, kde-format
 msgid "Retrieval"
 msgstr "Извличане"
 
 #. i18n: ectx: property (whatsThis), widget (QRadioButton, pollRadioButton)
-#: ewsconfigdialog.ui:423
+#: ewsconfigdialog.ui:426
 #, kde-format
 msgid ""
 "<html><head/><body><p>Periodically asks for new item change events.</p></"
@@ -538,25 +538,25 @@ msgstr ""
 "</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QRadioButton, pollRadioButton)
-#: ewsconfigdialog.ui:426
+#: ewsconfigdialog.ui:429
 #, kde-format
 msgid "Po&ll for new messages"
 msgstr "Анкетиране за нови съобщения"
 
 #. i18n: ectx: property (suffix), widget (QDoubleSpinBox, kcfg_PollInterval)
-#: ewsconfigdialog.ui:451
+#: ewsconfigdialog.ui:454
 #, kde-format
 msgid " minutes"
 msgstr " минути"
 
 #. i18n: ectx: property (text), widget (QLabel, pollIntervalLabel)
-#: ewsconfigdialog.ui:470
+#: ewsconfigdialog.ui:473
 #, kde-format
 msgid "Interval"
 msgstr "Интервал"
 
 #. i18n: ectx: property (whatsThis), widget (QRadioButton, streamingRadioButton)
-#: ewsconfigdialog.ui:480
+#: ewsconfigdialog.ui:483
 #, kde-format
 msgid ""
 "<html><head/><body><p>Streaming notifications behave similarly to push mode "
@@ -570,13 +570,13 @@ msgstr ""
 "Exchange Server версия 2010 SP1 или по-нова.</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QRadioButton, streamingRadioButton)
-#: ewsconfigdialog.ui:483
+#: ewsconfigdialog.ui:486
 #, kde-format
 msgid "&Use streaming notifications"
 msgstr "&Използване на известия за поточно предаване"
 
 #. i18n: ectx: property (whatsThis), widget (QCheckBox, kcfg_EnableNTLMv2)
-#: ewsconfigdialog.ui:502
+#: ewsconfigdialog.ui:505
 #, kde-format
 msgid ""
 "<html><head/><body><p>By default KDE uses the less secure NTLMv1 "
@@ -593,13 +593,13 @@ msgstr ""
 "html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableNTLMv2)
-#: ewsconfigdialog.ui:505
+#: ewsconfigdialog.ui:508
 #, kde-format
 msgid "Enable NTLMv2"
 msgstr "Активиране на NTLMv2"
 
 #. i18n: ectx: property (whatsThis), widget (QGroupBox, userAgentGroupBox)
-#: ewsconfigdialog.ui:515
+#: ewsconfigdialog.ui:518
 #, kde-format
 msgid ""
 "<html><head/><body><p>Some organizations restrict access to mail only to "
@@ -620,19 +620,19 @@ msgstr ""
 "p></body></html>"
 
 #. i18n: ectx: property (title), widget (QGroupBox, userAgentGroupBox)
-#: ewsconfigdialog.ui:518
+#: ewsconfigdialog.ui:521
 #, kde-format
 msgid "Use custo&m User Agent"
 msgstr "Използване на модифициран потребителски агент"
 
 #. i18n: ectx: property (title), widget (QGroupBox, clearSyncStateGroupBox)
-#: ewsconfigdialog.ui:543
+#: ewsconfigdialog.ui:546
 #, kde-format
 msgid "Clear Synchronization State"
 msgstr "Изчистване на състоянието на синхронизация"
 
 #. i18n: ectx: property (text), widget (QLabel, clearSyncStateLabel)
-#: ewsconfigdialog.ui:549
+#: ewsconfigdialog.ui:552
 #, kde-format
 msgid ""
 "Resets synchronization state between Exchange and Akonadi. Use in case some "
@@ -643,57 +643,57 @@ msgstr ""
 "Exchange."
 
 #. i18n: ectx: property (text), widget (QPushButton, clearFolderTreeSyncStateButton)
-#: ewsconfigdialog.ui:574
+#: ewsconfigdialog.ui:577
 #, kde-format
 msgid "Clear Folder Tree State"
 msgstr "Изчистване на състоянието на дървото на папката"
 
 #. i18n: ectx: property (text), widget (QPushButton, clearFolderItemSyncStateButton)
-#: ewsconfigdialog.ui:581
+#: ewsconfigdialog.ui:584
 #, kde-format
 msgid "Clear Folder Item State"
 msgstr "Изчистване на състоянието на елемента в папката"
 
 #. i18n: ectx: attribute (title), widget (QWidget, statusTab)
-#: ewsconfigdialog.ui:608
+#: ewsconfigdialog.ui:611
 #, kde-format
 msgid "Status"
 msgstr "Състояние"
 
 #. i18n: ectx: property (title), widget (QGroupBox, serverStatusGroupBox)
-#: ewsconfigdialog.ui:614
+#: ewsconfigdialog.ui:617
 #, kde-format
 msgid "Server Status"
 msgstr "Състояние на сървър"
 
 #. i18n: ectx: property (text), widget (QLabel, serverStatusLabel)
-#: ewsconfigdialog.ui:620
+#: ewsconfigdialog.ui:623
 #, kde-format
 msgid "Status:"
 msgstr "Състояние:"
 
 #. i18n: ectx: property (text), widget (QLabel, serverStatusText)
-#: ewsconfigdialog.ui:627
+#: ewsconfigdialog.ui:630
 #, kde-format
 msgctxt "Unknown server status"
 msgid "Unknown"
 msgstr "Неизвестно"
 
 #. i18n: ectx: property (text), widget (QLabel, serverVersionLabel)
-#: ewsconfigdialog.ui:637
+#: ewsconfigdialog.ui:640
 #, kde-format
 msgid "Version:"
 msgstr "Версия:"
 
 #. i18n: ectx: property (text), widget (QLabel, serverVersionText)
-#: ewsconfigdialog.ui:644
+#: ewsconfigdialog.ui:647
 #, kde-format
 msgctxt "Unknown server version"
 msgid "Unknown"
 msgstr "Неизвестно"
 
 #. i18n: ectx: attribute (title), widget (QWidget, aboutTab)
-#: ewsconfigdialog.ui:668
+#: ewsconfigdialog.ui:671
 #, kde-format
 msgid "About"
 msgstr "Относно"

@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 01:04+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2026-11-23 18:14+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -344,7 +344,7 @@ msgstr "Sunucu taraflı aboneliğin etkin olup olmadığını belirler"
 
 #. i18n: ectx: property (text), widget (QCheckBox, useProxyCheck)
 #. i18n: ectx: label, entry (UseProxy), group (network)
-#: imapresource.kcfg:42 setupserverview_desktop.ui:560
+#: imapresource.kcfg:42 setupserverview_desktop.ui:563
 #, kde-format
 msgid "Connect using the system proxy settings"
 msgstr "Sistem vekil ayarlarını kullanarak bağlan"
@@ -821,7 +821,7 @@ msgstr "Bağlantı Ayarları"
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationAlternateCombo)
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationCombo)
 #: setupserver.cpp:80 setupserverview_desktop.ui:294
-#: setupserverview_desktop.ui:517
+#: setupserverview_desktop.ui:520
 #, kde-format
 msgctxt "Authentication method"
 msgid "Clear text"
@@ -830,7 +830,7 @@ msgstr "Düz metin"
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationAlternateCombo)
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationCombo)
 #: setupserver.cpp:82 setupserverview_desktop.ui:329
-#: setupserverview_desktop.ui:552
+#: setupserverview_desktop.ui:555
 #, kde-format
 msgctxt "Authentication method"
 msgid "Anonymous"
@@ -1098,14 +1098,14 @@ msgstr "Kullanıcı adı:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_15)
 #. i18n: ectx: property (text), widget (QLabel, label_10)
-#: setupserverview_desktop.ui:286 setupserverview_desktop.ui:509
+#: setupserverview_desktop.ui:286 setupserverview_desktop.ui:512
 #, kde-format
 msgid "Authentication:"
 msgstr "Kimlik doğrulaması:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationAlternateCombo)
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationCombo)
-#: setupserverview_desktop.ui:299 setupserverview_desktop.ui:522
+#: setupserverview_desktop.ui:299 setupserverview_desktop.ui:525
 #, kde-format
 msgctxt "Authentication method"
 msgid "LOGIN"
@@ -1113,7 +1113,7 @@ msgstr "LOGIN"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationAlternateCombo)
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationCombo)
-#: setupserverview_desktop.ui:304 setupserverview_desktop.ui:527
+#: setupserverview_desktop.ui:304 setupserverview_desktop.ui:530
 #, kde-format
 msgctxt "Authentication method"
 msgid "PLAIN"
@@ -1121,7 +1121,7 @@ msgstr "DÜZ"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationAlternateCombo)
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationCombo)
-#: setupserverview_desktop.ui:309 setupserverview_desktop.ui:532
+#: setupserverview_desktop.ui:309 setupserverview_desktop.ui:535
 #, kde-format
 msgctxt "Authentication method"
 msgid "CRAM-MD5"
@@ -1129,7 +1129,7 @@ msgstr "CRAM-MD5"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationAlternateCombo)
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationCombo)
-#: setupserverview_desktop.ui:314 setupserverview_desktop.ui:537
+#: setupserverview_desktop.ui:314 setupserverview_desktop.ui:540
 #, kde-format
 msgctxt "Authentication method"
 msgid "DIGEST-MD5"
@@ -1137,7 +1137,7 @@ msgstr "DIGEST-MD5"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationAlternateCombo)
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationCombo)
-#: setupserverview_desktop.ui:319 setupserverview_desktop.ui:542
+#: setupserverview_desktop.ui:319 setupserverview_desktop.ui:545
 #, kde-format
 msgctxt "Authentication method"
 msgid "NTLM"
@@ -1145,7 +1145,7 @@ msgstr "NTLM"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationAlternateCombo)
 #. i18n: ectx: property (text), item, widget (QComboBox, authenticationCombo)
-#: setupserverview_desktop.ui:324 setupserverview_desktop.ui:547
+#: setupserverview_desktop.ui:324 setupserverview_desktop.ui:550
 #, kde-format
 msgctxt "Authentication method"
 msgid "GSSAPI"
@@ -1279,13 +1279,13 @@ msgstr ""
 "p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
-#: setupserverview_desktop.ui:489
+#: setupserverview_desktop.ui:492
 #, kde-format
 msgid "Port:"
 msgstr "Kapı:"
 
 #. i18n: ectx: property (text), widget (QLabel, testInfo)
-#: setupserverview_desktop.ui:573
+#: setupserverview_desktop.ui:576
 #, kde-format
 msgid "Empty"
 msgstr "Boş"

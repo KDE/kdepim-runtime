@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_pop3_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2026-10-27 12:45+0100\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -894,19 +894,19 @@ msgstr ""
 "body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, label_13)
-#: popsettings.ui:472
+#: popsettings.ui:475
 #, kde-format
 msgid "Port:"
 msgstr "Port :"
 
 #. i18n: ectx: property (text), widget (QLabel, label_12)
-#: popsettings.ui:492
+#: popsettings.ui:495
 #, kde-format
 msgid "Authentication:"
 msgstr "Authentification :"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, proxyCheck)
-#: popsettings.ui:502
+#: popsettings.ui:505
 #, kde-format
 msgid ""
 "If checked, the system proxy settings will be used to connect to the mail "
@@ -916,7 +916,7 @@ msgstr ""
 "seront utilisés pour se connecter au serveur de courriel."
 
 #. i18n: ectx: property (text), widget (QCheckBox, proxyCheck)
-#: popsettings.ui:505
+#: popsettings.ui:508
 #, kde-format
 msgid "Connect using the system proxy settings"
 msgstr "Utiliser les paramètres de serveur mandataire du système"

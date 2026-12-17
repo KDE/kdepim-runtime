@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_mbox_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-02 01:08+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2014-11-13 20:01+0200\n"
 "Last-Translator: Dimitris Kardarakos <dimkard@gmail.com>\n"
 "Language-Team: American English <kde-i18n-el@kde.org>\n"
@@ -126,25 +126,25 @@ msgstr ""
 "επανεμφανιστούν.</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QPushButton, compactButton)
-#: compactpage.ui:49
+#: compactpage.ui:52
 #, kde-format
 msgid "&Compact now"
 msgstr "Ε&ξάλειψη τώρα"
 
 #. i18n: ectx: property (text), widget (QRadioButton, never)
-#: compactpage.ui:79
+#: compactpage.ui:82
 #, kde-format
 msgid "&Never compact automatically"
 msgstr "Να μην γίνεται &ποτέ αυτόματη εξάλειψη"
 
 #. i18n: ectx: property (text), widget (QRadioButton, per_x_messages)
-#: compactpage.ui:86
+#: compactpage.ui:89
 #, kde-format
 msgid "C&ompact every"
 msgstr "Ε&ξάλειψη κάθε"
 
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_MessageCount)
-#: compactpage.ui:96
+#: compactpage.ui:99
 #, kde-format
 msgid "msg"
 msgstr "msg"
@@ -216,37 +216,37 @@ msgstr ""
 "html>"
 
 #. i18n: ectx: property (text), widget (QRadioButton, procmail)
-#: lockfilepage.ui:43
+#: lockfilepage.ui:46
 #, kde-format
 msgid "Procmail loc&kfile"
 msgstr "Αρχείο &κλειδώματος Procmail"
 
 #. i18n: ectx: property (text), widget (QRadioButton, mutt_dotlock)
-#: lockfilepage.ui:53
+#: lockfilepage.ui:56
 #, kde-format
 msgid "&Mutt dotlock"
 msgstr "&Mutt dotlock"
 
 #. i18n: ectx: property (text), widget (QRadioButton, mutt_dotlock_privileged)
-#: lockfilepage.ui:60
+#: lockfilepage.ui:63
 #, kde-format
 msgid "M&utt dotlock privileged"
 msgstr "Προνομιούχο M&utt dotlock"
 
 #. i18n: ectx: property (text), widget (QRadioButton, none)
-#: lockfilepage.ui:67
+#: lockfilepage.ui:70
 #, kde-format
 msgid "Non&e"
 msgstr "Κ&αμία"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_Lockfile)
-#: lockfilepage.ui:84
+#: lockfilepage.ui:87
 #, kde-format
 msgid ".lock"
 msgstr ".lock"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
-#: lockfilepage.ui:92
+#: lockfilepage.ui:95
 #, kde-format
 msgid ""
 "None, the default configuration, should be safe in most cases.  However, if "

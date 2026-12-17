@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2026-10-26 04:35+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -832,19 +832,19 @@ msgstr ""
 "მიერთებაზე. ეს პარამეტრი რეკომენდებული არაა.</span></p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, label_13)
-#: popsettings.ui:472
+#: popsettings.ui:475
 #, kde-format
 msgid "Port:"
 msgstr "პორტი:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_12)
-#: popsettings.ui:492
+#: popsettings.ui:495
 #, kde-format
 msgid "Authentication:"
 msgstr "ავთენტიფიკაცია:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, proxyCheck)
-#: popsettings.ui:502
+#: popsettings.ui:505
 #, kde-format
 msgid ""
 "If checked, the system proxy settings will be used to connect to the mail "
@@ -854,7 +854,7 @@ msgstr ""
 "იქნება გამოყენებული."
 
 #. i18n: ectx: property (text), widget (QCheckBox, proxyCheck)
-#: popsettings.ui:505
+#: popsettings.ui:508
 #, kde-format
 msgid "Connect using the system proxy settings"
 msgstr "პროქსის სისტემური პარამეტრებით შეერთება"

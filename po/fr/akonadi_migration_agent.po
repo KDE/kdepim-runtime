@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-09-26 00:46+0000\n"
+"POT-Creation-Date: 2026-12-16 07:01+0000\n"
 "PO-Revision-Date: 2026-09-28 08:50+0200\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -86,7 +86,7 @@ msgstr "Abandonner"
 msgid "Logfile"
 msgstr "Fichier journal"
 
-#: migrationstatuswidget.cpp:106
+#: migrationstatuswidget.cpp:107
 #, kde-format
 msgctxt "Title of the window displaying the log of a single migration job."
 msgid "Migration Info"

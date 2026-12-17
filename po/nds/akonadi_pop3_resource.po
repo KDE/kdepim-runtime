@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_pop3_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:07+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2014-03-12 22:41+0100\n"
 "Last-Translator: Sönke Dibbern <s_dibbern@web.de>\n"
 "Language-Team: Low Saxon <kde-i18n-nds@kde.org>\n"
@@ -853,19 +853,19 @@ msgstr ""
 "Verbinnen. Disse Optschoon is nich anraadt.</span></p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, label_13)
-#: popsettings.ui:472
+#: popsettings.ui:475
 #, kde-format
 msgid "Port:"
 msgstr "Port:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_12)
-#: popsettings.ui:492
+#: popsettings.ui:495
 #, kde-format
 msgid "Authentication:"
 msgstr "Identiteetprööv:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, proxyCheck)
-#: popsettings.ui:502
+#: popsettings.ui:505
 #, fuzzy, kde-format
 #| msgid "If checked the message is not deleted from the mail server"
 msgid ""
@@ -874,7 +874,7 @@ msgid ""
 msgstr "Wenn anmaakt, warrt de Naricht op den Nettpostserver nich wegdaan."
 
 #. i18n: ectx: property (text), widget (QCheckBox, proxyCheck)
-#: popsettings.ui:505
+#: popsettings.ui:508
 #, fuzzy, kde-format
 #| msgid "Wallet disabled in system settings"
 msgid "Connect using the system proxy settings"

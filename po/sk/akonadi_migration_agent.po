@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_migration_agent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-09-26 00:46+0000\n"
+"POT-Creation-Date: 2026-12-16 07:01+0000\n"
 "PO-Revision-Date: 2013-11-18 21:27+0100\n"
 "Last-Translator: Roman Paholík <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <kde-sk@linux.sk>\n"
@@ -78,7 +78,7 @@ msgstr "Prerušiť"
 msgid "Logfile"
 msgstr "Súbor záznamu"
 
-#: migrationstatuswidget.cpp:106
+#: migrationstatuswidget.cpp:107
 #, kde-format
 msgctxt "Title of the window displaying the log of a single migration job."
 msgid "Migration Info"

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-10 00:58+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2025-06-30 00:18+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -227,44 +227,44 @@ msgid "Account:"
 msgstr "Kontua:"
 
 #. i18n: ectx: property (text), widget (QPushButton, configureBtn)
-#: googlesettingswidget.ui:42
+#: googlesettingswidget.ui:45
 #, kde-format
 msgid "Configure…"
 msgstr "Konfiguratu..."
 
 #. i18n: ectx: property (text), widget (QCheckBox, enableRefresh)
-#: googlesettingswidget.ui:49
+#: googlesettingswidget.ui:52
 #, kde-format
 msgid "Enable interval refresh"
 msgstr "Gaitu freskatzeko bitartea"
 
 #. i18n: ectx: property (text), widget (QLabel, refreshLabel)
-#: googlesettingswidget.ui:56
+#: googlesettingswidget.ui:59
 #, kde-format
 msgid "Refresh interval:"
 msgstr "Freskatzeko bitartea:"
 
 #. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
-#: googlesettingswidget.ui:79
+#: googlesettingswidget.ui:82
 #, kde-format
 msgid "Fetch only events since:"
 msgstr "Ekarri hemendik aurrerako ekitaldiak bakarrik:"
 
 #. i18n: ectx: property (text), widget (QLabel, calendarsLabel)
-#: googlesettingswidget.ui:92
+#: googlesettingswidget.ui:95
 #, kde-format
 msgid "Enabled Calendars:"
 msgstr "Gaitutako egutegiak:"
 
 #. i18n: ectx: property (text), widget (QPushButton, reloadCalendarsBtn)
 #. i18n: ectx: property (text), widget (QPushButton, reloadTaskListsBtn)
-#: googlesettingswidget.ui:123 googlesettingswidget.ui:166
+#: googlesettingswidget.ui:126 googlesettingswidget.ui:169
 #, kde-format
 msgid "Reload"
 msgstr "Birzamatu"
 
 #. i18n: ectx: property (text), widget (QLabel, taskListsLabel)
-#: googlesettingswidget.ui:135
+#: googlesettingswidget.ui:138
 #, kde-format
 msgid "Enabled Tasklists:"
 msgstr "Gaitutako zeregin-zerrendak:"

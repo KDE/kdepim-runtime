@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-10 00:58+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2025-06-27 10:03+0300\n"
 "Last-Translator: Emir SARI <emir_sari@îcloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -228,44 +228,44 @@ msgid "Account:"
 msgstr "Hesap:"
 
 #. i18n: ectx: property (text), widget (QPushButton, configureBtn)
-#: googlesettingswidget.ui:42
+#: googlesettingswidget.ui:45
 #, kde-format
 msgid "Configure…"
 msgstr "Yapılandır…"
 
 #. i18n: ectx: property (text), widget (QCheckBox, enableRefresh)
-#: googlesettingswidget.ui:49
+#: googlesettingswidget.ui:52
 #, kde-format
 msgid "Enable interval refresh"
 msgstr "Yenileme aralığını etkinleştir"
 
 #. i18n: ectx: property (text), widget (QLabel, refreshLabel)
-#: googlesettingswidget.ui:56
+#: googlesettingswidget.ui:59
 #, kde-format
 msgid "Refresh interval:"
 msgstr "Yenileme aralığı:"
 
 #. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
-#: googlesettingswidget.ui:79
+#: googlesettingswidget.ui:82
 #, kde-format
 msgid "Fetch only events since:"
 msgstr "Yalnızca şundan beri olan etkinlikleri getir:"
 
 #. i18n: ectx: property (text), widget (QLabel, calendarsLabel)
-#: googlesettingswidget.ui:92
+#: googlesettingswidget.ui:95
 #, kde-format
 msgid "Enabled Calendars:"
 msgstr "Etkin Takvimler:"
 
 #. i18n: ectx: property (text), widget (QPushButton, reloadCalendarsBtn)
 #. i18n: ectx: property (text), widget (QPushButton, reloadTaskListsBtn)
-#: googlesettingswidget.ui:123 googlesettingswidget.ui:166
+#: googlesettingswidget.ui:126 googlesettingswidget.ui:169
 #, kde-format
 msgid "Reload"
 msgstr "Yeniden Yükle"
 
 #. i18n: ectx: property (text), widget (QLabel, taskListsLabel)
-#: googlesettingswidget.ui:135
+#: googlesettingswidget.ui:138
 #, kde-format
 msgid "Enabled Tasklists:"
 msgstr "Etkin Görev Listeleri:"

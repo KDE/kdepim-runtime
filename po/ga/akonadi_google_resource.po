@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_google_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-10 00:58+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2012-05-14 16:25-0500\n"
 "Last-Translator: Kevin Scannell <kscanne@gmail.com>\n"
 "Language-Team: Irish <gaeilge-gnulinux@lists.sourceforge.net>\n"
@@ -230,31 +230,31 @@ msgid "Account:"
 msgstr "Cuntais"
 
 #. i18n: ectx: property (text), widget (QPushButton, configureBtn)
-#: googlesettingswidget.ui:42
+#: googlesettingswidget.ui:45
 #, kde-format
 msgid "Configure…"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, enableRefresh)
-#: googlesettingswidget.ui:49
+#: googlesettingswidget.ui:52
 #, kde-format
 msgid "Enable interval refresh"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, refreshLabel)
-#: googlesettingswidget.ui:56
+#: googlesettingswidget.ui:59
 #, kde-format
 msgid "Refresh interval:"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
-#: googlesettingswidget.ui:79
+#: googlesettingswidget.ui:82
 #, kde-format
 msgid "Fetch only events since:"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, calendarsLabel)
-#: googlesettingswidget.ui:92
+#: googlesettingswidget.ui:95
 #, fuzzy, kde-format
 #| msgid "Calendars"
 msgid "Enabled Calendars:"
@@ -262,13 +262,13 @@ msgstr "Féilirí"
 
 #. i18n: ectx: property (text), widget (QPushButton, reloadCalendarsBtn)
 #. i18n: ectx: property (text), widget (QPushButton, reloadTaskListsBtn)
-#: googlesettingswidget.ui:123 googlesettingswidget.ui:166
+#: googlesettingswidget.ui:126 googlesettingswidget.ui:169
 #, kde-format
 msgid "Reload"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, taskListsLabel)
-#: googlesettingswidget.ui:135
+#: googlesettingswidget.ui:138
 #, kde-format
 msgid "Enabled Tasklists:"
 msgstr ""

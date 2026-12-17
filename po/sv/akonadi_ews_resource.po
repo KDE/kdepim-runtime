@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 01:04+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2025-05-31 10:47+0200\n"
 "Last-Translator: Stefan Asserhäll <stefan.asserhall@gmail.com>\n"
 "Language-Team: Swedish <kde-i18n-doc@kde.org>\n"
@@ -240,7 +240,7 @@ msgstr "Kontots e-postadress"
 
 #. i18n: ectx: property (title), widget (QGroupBox, authenticationGroupBox)
 #. i18n: ectx: property (title), widget (QGroupBox, advAuthenticationGroupBox)
-#: ewsconfigdialog.ui:88 ewsconfigdialog.ui:496
+#: ewsconfigdialog.ui:88 ewsconfigdialog.ui:499
 #, kde-format
 msgid "Authentication"
 msgstr "Behörighetskontroll"
@@ -357,7 +357,7 @@ msgstr ""
 "riktigt inställt på systemet.</p></body></html>"
 
 #. i18n: ectx: property (whatsThis), widget (QRadioButton, authOAuth2RadioButton)
-#: ewsconfigdialog.ui:222
+#: ewsconfigdialog.ui:225
 #, kde-format
 msgid ""
 "<html><head/><body><p>Enables more modern and stronger authentication based "
@@ -375,13 +375,13 @@ msgstr ""
 "används oftast för instanser av Office 365 på värddatorer.</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QRadioButton, authOAuth2RadioButton)
-#: ewsconfigdialog.ui:225
+#: ewsconfigdialog.ui:228
 #, kde-format
 msgid "OAuth&2 (Office 365)"
 msgstr "OAuth&2 (Office 365)"
 
 #. i18n: ectx: property (whatsThis), widget (QRadioButton, authInTuneRadioButton)
-#: ewsconfigdialog.ui:232
+#: ewsconfigdialog.ui:235
 #, kde-format
 msgid ""
 "<html><head/><body><p>Enables authentication using Microsoft InTune MDM "
@@ -397,32 +397,32 @@ msgstr ""
 "body></html>"
 
 #. i18n: ectx: property (text), widget (QRadioButton, authInTuneRadioButton)
-#: ewsconfigdialog.ui:235
+#: ewsconfigdialog.ui:238
 #, kde-format
 msgid "&Microsoft InTune"
 msgstr "&Microsoft InTune"
 
 #. i18n: ectx: property (title), widget (QGroupBox, ewsSettingsGroupBox)
-#: ewsconfigdialog.ui:245
+#: ewsconfigdialog.ui:248
 #, kde-format
 msgid "EWS Settings"
 msgstr "EWS-inställningar"
 
 #. i18n: ectx: property (text), widget (QLabel, serverUrlLabel)
-#: ewsconfigdialog.ui:260
+#: ewsconfigdialog.ui:263
 #, kde-format
 msgid "EWS URL:"
 msgstr "EWS-webbadress:"
 
 #. i18n: ectx: property (whatsThis), widget (QLineEdit, kcfg_BaseUrl)
-#: ewsconfigdialog.ui:273
+#: ewsconfigdialog.ui:276
 #, kde-format
 msgid "The Microsoft Exchange server URL used to send EWS requests."
 msgstr ""
 "Microsoft Exchange-serverns webbadress använd för att skicka EWS-begäran."
 
 #. i18n: ectx: property (whatsThis), widget (QCheckBox, kcfg_AutoDiscovery)
-#: ewsconfigdialog.ui:295
+#: ewsconfigdialog.ui:298
 #, kde-format
 msgid ""
 "<html><head/><body><p>Attempts to find out the Microsoft Exchange server "
@@ -433,25 +433,25 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AutoDiscovery)
 #. i18n: ectx: label, entry (AutoDiscovery), group (General)
-#: ewsconfigdialog.ui:298 ewsresource.kcfg:35
+#: ewsconfigdialog.ui:301 ewsresource.kcfg:35
 #, kde-format
 msgid "Server Autodiscovery"
 msgstr "Automatisk upptäckt av server"
 
 #. i18n: ectx: property (text), widget (QPushButton, autodiscoverButton)
-#: ewsconfigdialog.ui:308
+#: ewsconfigdialog.ui:311
 #, kde-format
 msgid "Perform"
 msgstr "Utför"
 
 #. i18n: ectx: property (text), widget (QPushButton, tryConnectButton)
-#: ewsconfigdialog.ui:318
+#: ewsconfigdialog.ui:321
 #, kde-format
 msgid "Try connect"
 msgstr "Försök ansluta"
 
 #. i18n: ectx: property (whatsThis), widget (QGroupBox, pkeyAuthGroupBox)
-#: ewsconfigdialog.ui:334
+#: ewsconfigdialog.ui:337
 #, kde-format
 msgid ""
 "<html><head/><body><p>Private Key (PKey) Authentication is used as an "
@@ -476,37 +476,37 @@ msgstr ""
 "inte krävs att MFA-koden matas in.</p></body></html>"
 
 #. i18n: ectx: property (title), widget (QGroupBox, pkeyAuthGroupBox)
-#: ewsconfigdialog.ui:337
+#: ewsconfigdialog.ui:340
 #, kde-format
 msgid "Private Key (PKey) Authentication (Office 365)"
 msgstr "Behörighetskontroll med privat nyckel (Office 365)"
 
 #. i18n: ectx: property (text), widget (QLabel, pkeyAuthCertLabel)
-#: ewsconfigdialog.ui:349
+#: ewsconfigdialog.ui:352
 #, kde-format
 msgid "Certificate:"
 msgstr "Certifikat:"
 
 #. i18n: ectx: property (text), widget (QLabel, pkeyAuthKeyLabel)
-#: ewsconfigdialog.ui:363
+#: ewsconfigdialog.ui:366
 #, kde-format
 msgid "Private key:"
 msgstr "Privat nyckel:"
 
 #. i18n: ectx: property (text), widget (QLabel, pkeyAuthPasswordLabel)
-#: ewsconfigdialog.ui:374
+#: ewsconfigdialog.ui:377
 #, kde-format
 msgid "Key password:"
 msgstr "Nyckellösenord:"
 
 #. i18n: ectx: attribute (title), widget (QWidget, subscriptionTab)
-#: ewsconfigdialog.ui:405
+#: ewsconfigdialog.ui:408
 #, kde-format
 msgid "Subscriptions"
 msgstr "Prenumerationer"
 
 #. i18n: ectx: attribute (title), widget (QWidget, advancedTab)
-#: ewsconfigdialog.ui:411
+#: ewsconfigdialog.ui:414
 #, kde-format
 msgctxt "Advanced settings tab"
 msgid "Advanced"
@@ -514,13 +514,13 @@ msgstr "Avancerat"
 
 #. i18n: ectx: property (title), widget (QGroupBox, retrievalMethodGroupBox)
 #. i18n: ectx: label, entry (RetrievalMethod), group (General)
-#: ewsconfigdialog.ui:417 ewsresource.kcfg:46
+#: ewsconfigdialog.ui:420 ewsresource.kcfg:46
 #, kde-format
 msgid "Retrieval"
 msgstr "Hämtning"
 
 #. i18n: ectx: property (whatsThis), widget (QRadioButton, pollRadioButton)
-#: ewsconfigdialog.ui:423
+#: ewsconfigdialog.ui:426
 #, kde-format
 msgid ""
 "<html><head/><body><p>Periodically asks for new item change events.</p></"
@@ -530,25 +530,25 @@ msgstr ""
 "objekt.</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QRadioButton, pollRadioButton)
-#: ewsconfigdialog.ui:426
+#: ewsconfigdialog.ui:429
 #, kde-format
 msgid "Po&ll for new messages"
 msgstr "Titta e&fter nya brev"
 
 #. i18n: ectx: property (suffix), widget (QDoubleSpinBox, kcfg_PollInterval)
-#: ewsconfigdialog.ui:451
+#: ewsconfigdialog.ui:454
 #, kde-format
 msgid " minutes"
 msgstr " minuter"
 
 #. i18n: ectx: property (text), widget (QLabel, pollIntervalLabel)
-#: ewsconfigdialog.ui:470
+#: ewsconfigdialog.ui:473
 #, kde-format
 msgid "Interval"
 msgstr "Intervall"
 
 #. i18n: ectx: property (whatsThis), widget (QRadioButton, streamingRadioButton)
-#: ewsconfigdialog.ui:480
+#: ewsconfigdialog.ui:483
 #, kde-format
 msgid ""
 "<html><head/><body><p>Streaming notifications behave similarly to push mode "
@@ -562,13 +562,13 @@ msgstr ""
 "Exchange-serverversion 2010 SP1 eller senare.</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QRadioButton, streamingRadioButton)
-#: ewsconfigdialog.ui:483
+#: ewsconfigdialog.ui:486
 #, kde-format
 msgid "&Use streaming notifications"
 msgstr "Använd strömmande &underrättelser"
 
 #. i18n: ectx: property (whatsThis), widget (QCheckBox, kcfg_EnableNTLMv2)
-#: ewsconfigdialog.ui:502
+#: ewsconfigdialog.ui:505
 #, kde-format
 msgid ""
 "<html><head/><body><p>By default KDE uses the less secure NTLMv1 "
@@ -585,13 +585,13 @@ msgstr ""
 "body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableNTLMv2)
-#: ewsconfigdialog.ui:505
+#: ewsconfigdialog.ui:508
 #, kde-format
 msgid "Enable NTLMv2"
 msgstr "Aktivera NTLMv2"
 
 #. i18n: ectx: property (whatsThis), widget (QGroupBox, userAgentGroupBox)
-#: ewsconfigdialog.ui:515
+#: ewsconfigdialog.ui:518
 #, kde-format
 msgid ""
 "<html><head/><body><p>Some organizations restrict access to mail only to "
@@ -611,19 +611,19 @@ msgstr ""
 "konsekvenser.</p></body></html>"
 
 #. i18n: ectx: property (title), widget (QGroupBox, userAgentGroupBox)
-#: ewsconfigdialog.ui:518
+#: ewsconfigdialog.ui:521
 #, kde-format
 msgid "Use custo&m User Agent"
 msgstr "Använd e&gen användaragent"
 
 #. i18n: ectx: property (title), widget (QGroupBox, clearSyncStateGroupBox)
-#: ewsconfigdialog.ui:543
+#: ewsconfigdialog.ui:546
 #, kde-format
 msgid "Clear Synchronization State"
 msgstr "Rensa synkroniseringstillstånd"
 
 #. i18n: ectx: property (text), widget (QLabel, clearSyncStateLabel)
-#: ewsconfigdialog.ui:549
+#: ewsconfigdialog.ui:552
 #, kde-format
 msgid ""
 "Resets synchronization state between Exchange and Akonadi. Use in case some "
@@ -633,57 +633,57 @@ msgstr ""
 "om vissa objekt eller korgar inte visas trots att de finns i Exchange."
 
 #. i18n: ectx: property (text), widget (QPushButton, clearFolderTreeSyncStateButton)
-#: ewsconfigdialog.ui:574
+#: ewsconfigdialog.ui:577
 #, kde-format
 msgid "Clear Folder Tree State"
 msgstr "Rensa korgträdets status"
 
 #. i18n: ectx: property (text), widget (QPushButton, clearFolderItemSyncStateButton)
-#: ewsconfigdialog.ui:581
+#: ewsconfigdialog.ui:584
 #, kde-format
 msgid "Clear Folder Item State"
 msgstr "Rensa korgobjekts status"
 
 #. i18n: ectx: attribute (title), widget (QWidget, statusTab)
-#: ewsconfigdialog.ui:608
+#: ewsconfigdialog.ui:611
 #, kde-format
 msgid "Status"
 msgstr "Status"
 
 #. i18n: ectx: property (title), widget (QGroupBox, serverStatusGroupBox)
-#: ewsconfigdialog.ui:614
+#: ewsconfigdialog.ui:617
 #, kde-format
 msgid "Server Status"
 msgstr "Serverstatus"
 
 #. i18n: ectx: property (text), widget (QLabel, serverStatusLabel)
-#: ewsconfigdialog.ui:620
+#: ewsconfigdialog.ui:623
 #, kde-format
 msgid "Status:"
 msgstr "Status:"
 
 #. i18n: ectx: property (text), widget (QLabel, serverStatusText)
-#: ewsconfigdialog.ui:627
+#: ewsconfigdialog.ui:630
 #, kde-format
 msgctxt "Unknown server status"
 msgid "Unknown"
 msgstr "Okänd"
 
 #. i18n: ectx: property (text), widget (QLabel, serverVersionLabel)
-#: ewsconfigdialog.ui:637
+#: ewsconfigdialog.ui:640
 #, kde-format
 msgid "Version:"
 msgstr "Version:"
 
 #. i18n: ectx: property (text), widget (QLabel, serverVersionText)
-#: ewsconfigdialog.ui:644
+#: ewsconfigdialog.ui:647
 #, kde-format
 msgctxt "Unknown server version"
 msgid "Unknown"
 msgstr "Okänd"
 
 #. i18n: ectx: attribute (title), widget (QWidget, aboutTab)
-#: ewsconfigdialog.ui:668
+#: ewsconfigdialog.ui:671
 #, kde-format
 msgid "About"
 msgstr "Om"

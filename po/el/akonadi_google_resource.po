@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_google_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-10 00:58+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2017-04-20 16:16+0200\n"
 "Last-Translator: Stelios <sstavra@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -239,26 +239,26 @@ msgid "Account:"
 msgstr "Λογαριασμοί"
 
 #. i18n: ectx: property (text), widget (QPushButton, configureBtn)
-#: googlesettingswidget.ui:42
+#: googlesettingswidget.ui:45
 #, fuzzy, kde-format
 #| msgid "not configured"
 msgid "Configure…"
 msgstr "αδιαμόρφωτο"
 
 #. i18n: ectx: property (text), widget (QCheckBox, enableRefresh)
-#: googlesettingswidget.ui:49
+#: googlesettingswidget.ui:52
 #, kde-format
 msgid "Enable interval refresh"
 msgstr "Ενεργοποίηση μεσοδιαστήματος ανανέωσης"
 
 #. i18n: ectx: property (text), widget (QLabel, refreshLabel)
-#: googlesettingswidget.ui:56
+#: googlesettingswidget.ui:59
 #, kde-format
 msgid "Refresh interval:"
 msgstr "Μεσοδιάστημα ανανέωσης:"
 
 #. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
-#: googlesettingswidget.ui:79
+#: googlesettingswidget.ui:82
 #, fuzzy, kde-format
 #| msgctxt "Followed by a date picker widget"
 #| msgid "&Fetch only new events since"
@@ -266,7 +266,7 @@ msgid "Fetch only events since:"
 msgstr "&Προσκόμιση μόνο νέων γεγονότων από"
 
 #. i18n: ectx: property (text), widget (QLabel, calendarsLabel)
-#: googlesettingswidget.ui:92
+#: googlesettingswidget.ui:95
 #, fuzzy, kde-format
 #| msgid "Calendars"
 msgid "Enabled Calendars:"
@@ -274,13 +274,13 @@ msgstr "Ημερολόγια"
 
 #. i18n: ectx: property (text), widget (QPushButton, reloadCalendarsBtn)
 #. i18n: ectx: property (text), widget (QPushButton, reloadTaskListsBtn)
-#: googlesettingswidget.ui:123 googlesettingswidget.ui:166
+#: googlesettingswidget.ui:126 googlesettingswidget.ui:169
 #, kde-format
 msgid "Reload"
 msgstr "Επαναφόρτωση"
 
 #. i18n: ectx: property (text), widget (QLabel, taskListsLabel)
-#: googlesettingswidget.ui:135
+#: googlesettingswidget.ui:138
 #, fuzzy, kde-format
 #| msgid "Tasklists"
 msgid "Enabled Tasklists:"
