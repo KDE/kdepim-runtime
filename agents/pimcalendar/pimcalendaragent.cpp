@@ -25,8 +25,6 @@ PimCalendarAgent::PimCalendarAgent(const QString &id)
     QDBusConnection::sessionBus().registerService(service);
 }
 
-PimCalendarAgent::~PimCalendarAgent() = default;
-
 QList<QVariantMap> PimCalendarAgent::getServers() const
 {
     return {};
@@ -35,6 +33,50 @@ QList<QVariantMap> PimCalendarAgent::getServers() const
 PimCalendarItemList PimCalendarAgent::getCalendars() const
 {
     return {};
+}
+
+void PimCalendarAgent::slotServerAdded(const Akonadi::AgentInstance &instance)
+{
+}
+
+void PimCalendarAgent::slotServerRemoved(const Akonadi::AgentInstance &instance)
+{
+}
+
+void PimCalendarAgent::slotServerFinishedLoading(bool loadSucceeded, const QString &serverId, const QString &path)
+{
+}
+
+void PimCalendarAgent::slotCalendarAdded(const Akonadi::Collection &collection)
+{
+}
+
+void PimCalendarAgent::slotCalendarUpdated(const Akonadi::Collection &collection)
+{
+}
+
+void PimCalendarAgent::slotCalendarRemoved(const Akonadi::Collection &collection)
+{
+}
+
+void PimCalendarAgent::slotEventAdded(const Item &item, const Collection &collection)
+{
+}
+
+void PimCalendarAgent::slotEventUpdated(const Item &item, const QSet<QByteArray> &partIdentifiers)
+{
+}
+
+void PimCalendarAgent::slotEventRemoved(const Item &item)
+{
+}
+
+void PimCalendarAgent::slotEventMoved(const Akonadi::Item &item, const Akonadi::Collection &collectionSource, const Akonadi::Collection &collectionDestination)
+{
+}
+
+void PimCalendarAgent::insertServer(const AgentInstance &instance)
+{
 }
 
 } // namespace Akonadi

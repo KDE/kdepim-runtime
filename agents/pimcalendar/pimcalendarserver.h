@@ -7,8 +7,9 @@
 #pragma once
 
 #include "interfaces/pimcalendar_types.h"
+#include "pimcalendarcalendar.h"
 
-#include <QObject>
+#include <Akonadi/Monitor>
 #include <QVariantMap>
 
 namespace Akonadi
@@ -19,18 +20,37 @@ class PimCalendarServer : public QObject
     Q_PROPERTY(QString id READ id)
 
 public:
-    explicit PimCalendarServer(const QString &serverId, QObject *parent = nullptr);
-    ~PimCalendarServer() override;
+    explicit PimCalendarServer(const QString &resourceId, QObject *parent = nullptr);
 
     [[nodiscard]] QString id() const;
+    [[nodiscard]] QString path() const;
     [[nodiscard]] QList<QVariantMap> getCalendars() const;
+
+    void addCalendar(const Akonadi::Collection &collection);
+    void updateCalendar(const Akonadi::Collection &collection);
+    void removeCalendar(const Akonadi::Collection &collection);
+
+    void addEvent(const Item &item, const Collection &collection);
+    void updateEvent(const Item &item, const QSet<QByteArray> &partIdentifiers);
+    void removeEvent(const Item &item);
+    void moveEvent(const Item &item, const Collection &collectionSource, const Collection &collectionDestination);
 
 Q_SIGNALS:
     void calendarCreated(const PimCalendarItem &calendar);
     void calendarChanged(const PimCalendarItem &calendar);
     void calendarDeleted(const QString &serverId, const QString &calendarId);
 
+    void serverFinishedLoading(bool loadSucceeded, const QString &serverId, const QString &path);
+
 private:
+    QUrl extractDavUrl(const QString &instanceId);
+
+    void slotInitialCalendarsFetched(KJob *job);
+
+    void slotCalendarFinishedLoading(bool loadSucceeded, const QVariantMap &calendarMap);
+
     QString mServerId;
+    QString mPath;
+    QMap<QString, std::shared_ptr<PimCalendarCalendar>> mCalendars;
 };
 } // namespace Akonadi

@@ -7,6 +7,7 @@
 #pragma once
 
 #include <QDBusMetaType>
+#include <QDateTime>
 #include <QList>
 #include <QMap>
 #include <QString>
@@ -22,6 +23,11 @@ Q_DECLARE_METATYPE(PimCalendarItem)
 
 using PimCalendarItemList = QList<PimCalendarItem>;
 Q_DECLARE_METATYPE(PimCalendarItemList)
+
+struct PimCalendarEventId {
+    QString uid;
+    QDateTime recurrenceId;
+};
 
 inline QDBusArgument &operator<<(QDBusArgument &argument, const PimCalendarItem &entry)
 {

@@ -11,26 +11,66 @@
 
 namespace Akonadi
 {
-PimCalendarServer::PimCalendarServer(const QString &serverId, QObject *parent)
+PimCalendarServer::PimCalendarServer(const QString &resourceId, QObject *parent)
     : QObject(parent)
-    , mServerId(serverId)
 {
     new ServerAdaptor(this);
-
-    const QString path = QStringLiteral("/org/kde/pim/calendar1/Servers/") + serverId;
-    QDBusConnection::sessionBus().registerObject(path, this, QDBusConnection::ExportAdaptors);
 }
-
-PimCalendarServer::~PimCalendarServer() = default;
 
 QString PimCalendarServer::id() const
 {
     return mServerId;
 }
 
+QString PimCalendarServer::path() const
+{
+    return mPath;
+}
+
 QList<QVariantMap> PimCalendarServer::getCalendars() const
 {
     return {};
+}
+
+void PimCalendarServer::addCalendar(const Akonadi::Collection &collection)
+{
+}
+
+void PimCalendarServer::updateCalendar(const Akonadi::Collection &collection)
+{
+}
+
+void PimCalendarServer::removeCalendar(const Akonadi::Collection &collection)
+{
+}
+
+void PimCalendarServer::addEvent(const Item &item, const Collection &collection)
+{
+}
+
+void PimCalendarServer::updateEvent(const Item &item, const QSet<QByteArray> &partIdentifiers)
+{
+}
+
+void PimCalendarServer::removeEvent(const Item &item)
+{
+}
+
+void PimCalendarServer::moveEvent(const Item &item, const Collection &collectionSource, const Collection &collectionDestination)
+{
+}
+
+QUrl PimCalendarServer::extractDavUrl(const QString &instanceId)
+{
+    return QUrl();
+}
+
+void PimCalendarServer::slotInitialCalendarsFetched(KJob *job)
+{
+}
+
+void PimCalendarServer::slotCalendarFinishedLoading(bool loadSucceeded, const QVariantMap &calendarMap)
+{
 }
 
 } // namespace Akonadi
