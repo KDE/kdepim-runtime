@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the kdepim-runtime package.
 #
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-06 01:07+0000\n"
-"PO-Revision-Date: 2024-12-30 16:26+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -57,7 +58,7 @@ msgstr "Sāk migrāciju…"
 #: ../migratorbase.cpp:191
 #, kde-format
 msgid "Migration complete"
-msgstr "Migrācijas ir pabeigta"
+msgstr "Migrācija ir pabeigta"
 
 #: ../migratorbase.cpp:195
 #, kde-format
@@ -139,7 +140,7 @@ msgstr ""
 #: gidmigrator.cpp:49
 #, kde-format
 msgid "Migration failed: %1"
-msgstr "Migrācijas neizdevās: %1"
+msgstr "Migrācija neizdevās: %1"
 
 #: main.cpp:26
 #, kde-format
@@ -154,7 +155,7 @@ msgstr "„Akonadi“ vienumu migrācija, lai atbalstītu GID"
 #: main.cpp:30
 #, kde-format
 msgid "(c) 2013-2022 the Akonadi developers"
-msgstr "(c) 2013—2022 „Akonadi“ izstrādātāji"
+msgstr "(c) 2013–2022 „Akonadi“ izstrādātāji"
 
 #: main.cpp:33
 #, kde-format

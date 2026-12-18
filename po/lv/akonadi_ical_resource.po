@@ -8,13 +8,14 @@
 # Viesturs Zarins <viesturs.zarins@mii.lu.lv>, 2010.
 # Einars Sprugis <einars8@gmail.com>, 2011.
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_ical_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2024-12-27 16:47+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -25,12 +26,10 @@ msgstr ""
 "2);\n"
 
 #: icalconfigquick.cpp:12
-#, fuzzy, kde-format
-#| msgctxt "Filedialog filter for *.ics *.ical"
-#| msgid "iCal Calendar File"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "iCalendar File (*.ics)"
-msgstr "iCal Kalendāra fails"
+msgstr "iCalendar datne (*.ics)"
 
 #: icalresource.cpp:53 icalresource.cpp:130 icalresource.cpp:172
 #: icalresource.cpp:212
@@ -51,12 +50,12 @@ msgstr "Neizdevās saglabāt kalendāru datnē „%1“"
 #: icalresource.cpp:217
 #, kde-format
 msgid "Unable to retrieve added item %1."
-msgstr "Nevar atlasīt pievienoto vienumu „%1“."
+msgstr "Nevar izgūt pievienoto vienumu „%1“."
 
 #: icalresource.cpp:217
 #, kde-format
 msgid "Unable to retrieve modified item %1."
-msgstr "Nevar atlasīt laboto vienumu „%1“."
+msgstr "Nevar izgūt mainīto vienumu „%1“."
 
 #. i18n: ectx: label, entry (Path), group (General)
 #: icalresource.kcfg:10
@@ -68,7 +67,7 @@ msgstr "Ceļš uz „iCal“ datni."
 #: icalresource.kcfg:14
 #, kde-format
 msgid "Display name."
-msgstr "Attēlojamais vārds."
+msgstr "Attēlojamais nosaukums."
 
 #. i18n: ectx: label, entry (ReadOnly), group (General)
 #: icalresource.kcfg:18
@@ -92,7 +91,7 @@ msgstr "Periodiski atjaunināt datni."
 #: icalresource.kcfg:30
 #, kde-format
 msgid "Automatic update period in minutes."
-msgstr "Automātiskas saglabāšanas intervāls minūtēs."
+msgstr "Automātiskās atjaunināšanas intervāls minūtēs."
 
 #~ msgid "Autosave interval time (in minutes)."
 #~ msgstr "Pšsaglabāšanās intervāls (minūtēs)."

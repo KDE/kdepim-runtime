@@ -8,13 +8,14 @@
 # Viesturs Zarins <viesturs.zarins@mii.lu.lv>, 2010.
 # Einars Sprugis <einars8@gmail.com>, 2012.
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_singlefile_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-06 01:07+0000\n"
-"PO-Revision-Date: 2025-09-26 16:30+0300\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -25,15 +26,13 @@ msgstr ""
 "2);\n"
 
 #: ConfigurationPage.qml:25
-#, fuzzy, kde-format
-#| msgid "The resource not configured yet"
+#, kde-format
 msgctxt "@title:window"
 msgid "File Resource Configuration"
-msgstr "Resurss vēl nav konfigurēts"
+msgstr "Datnes resursa konfigurācija"
 
 #: ConfigurationPage.qml:39
-#, fuzzy, kde-format
-#| msgid "File or URL:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "File or URL:"
 msgstr "Datne vai URL:"
@@ -42,7 +41,7 @@ msgstr "Datne vai URL:"
 #, kde-format
 msgctxt "@action:button"
 msgid "Select File"
-msgstr ""
+msgstr "Izvēlēties datni"
 
 #. i18n: ectx: property (text), widget (QLabel, pathLabel)
 #: ConfigurationPage.qml:53 singlefileresourceconfigwidget_desktop.ui:66
@@ -51,7 +50,7 @@ msgid ""
 "Select a local file or a remote URL to download a file from. A new local "
 "file will be created if it doesn't exist."
 msgstr ""
-"Atlasiet lokālu datni vai norādiet attālo URL, no kuras datni lejupielādēt. "
+"Atlasiet lokālu datni vai norādiet attālo URL, no kura datni lejupielādēt. "
 "Ja datne nepastāv, programma izveidos jaunu lokālu datni."
 
 #: ConfigurationPage.qml:54
@@ -60,57 +59,50 @@ msgid ""
 "To change the file location, delete this resource and create a new one with "
 "the updated path."
 msgstr ""
+"Lai mainītu datnes atrašanās vietu, izdzēsiet šo resursu un izveidojiet "
+"jaunu ar atjaunināto ceļu."
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Display Name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display Name:"
 msgstr "Attēlojamais nosaukums:"
 
 #: ConfigurationPage.qml:64
-#, fuzzy, kde-format
-#| msgid "Read only"
+#, kde-format
 msgctxt "@option:check"
 msgid "Read only"
 msgstr "Tikai lasāms"
 
 #: ConfigurationPage.qml:65
-#, fuzzy, kde-format
-#| msgid ""
-#| "If read-only mode is enabled, no changes will be written to the directory "
-#| "selected above."
+#, kde-format
 msgid ""
 "When read-only mode is enabled, no changes will be written. Remote files are "
 "always read-only."
 msgstr ""
-"Ja ir ieslēgts tikai lasīšanas režīms, augstāk norādītajā mapē netiks "
-"rakstīti nekādi iestatījumi."
+"Ja ir ieslēgts tikai lasīšanas režīms, izmaiņas netiks rakstītas. Attālās "
+"datnes vienmēr ir tikai lasāmas."
 
 #: ConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "Monitor for &changes"
+#, kde-format
 msgctxt "@option:check"
 msgid "Monitor for changes"
-msgstr "Pārraudzīt i&zmaiņas"
+msgstr "Pārraudzīt izmaiņas"
 
 #: ConfigurationPage.qml:73
-#, fuzzy, kde-format
-#| msgid ""
-#| "Periodically updates the file. Can be used when monitoring is not "
-#| "available (e.g. for remote calendars)."
+#, kde-format
 msgid ""
 "Reload the file when another application changes it. Monitoring is not "
 "available for remote URLs."
 msgstr ""
-"Periodiski atjaunina datni. Var izmantot, ja pārraudzība nav pieejama "
-"(piemēram, attāliem kalendāriem)."
+"Pārlādēt datni, kad to maina cita lietotne. Attāliem URL pārraudzība nav "
+"pieejama."
 
 #: ConfigurationPage.qml:80
 #, kde-format
 msgctxt "@option:check"
 msgid "Update automatically"
-msgstr ""
+msgstr "Atjaunināt automātiski"
 
 #. i18n: ectx: property (text), widget (QLabel, periodicUpdateLabel)
 #: ConfigurationPage.qml:81 singlefileresourceconfigwidget_desktop.ui:193
@@ -123,11 +115,10 @@ msgstr ""
 "(piemēram, attāliem kalendāriem)."
 
 #: ConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "Autosave interval time (in minutes)."
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Update interval (minutes):"
-msgstr "Automātiskās saglabāšanas intervāls (minūtēs)."
+msgstr "Atjaunināšanas intervāls (minūtēs):"
 
 #. i18n: ectx: property (toolTip), widget (QTabWidget, tabWidget)
 #: settingsdialog.ui:29
@@ -141,7 +132,7 @@ msgstr "Resursa mapes iestatījumi."
 msgid ""
 "Select settings of the directory whose contents should be represented by "
 "this resource."
-msgstr "Atlasiet mapes iestatījumus, kuru saturu reprezentēs šis resurss."
+msgstr "Atlasiet iestatījumus mapei, kuras saturu attēlos šis resurss."
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab)
 #: settingsdialog.ui:39
@@ -174,7 +165,7 @@ msgstr ""
 #: settingsdialog.ui:81
 #, kde-format
 msgid "Access Rights"
-msgstr "Pieejas tiesības"
+msgstr "Piekļuves tiesības"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ReadOnly)
 #: settingsdialog.ui:87
@@ -184,7 +175,7 @@ msgid ""
 "selected above."
 msgstr ""
 "Ja ir ieslēgts tikai lasīšanas režīms, augstāk norādītajā mapē netiks "
-"rakstīti nekādi iestatījumi."
+"rakstītas nekādas izmaiņas."
 
 #. i18n: ectx: property (whatsThis), widget (QCheckBox, kcfg_ReadOnly)
 #. i18n: ectx: property (text), widget (QLabel, label_2)
@@ -219,9 +210,9 @@ msgid ""
 "safety and consistency against performance. In general you should be careful "
 "with changing anything here, the defaults are good enough in most cases."
 msgstr ""
-"Šī opcijas ļauj lapai mainīt parametrus, lai sabalansētu ātrdarbību un datu "
-"drošumu. Vienmēr esiet piesardzīgi, kad kaut ko maināt šajā sadaļā, jo "
-"parasti noklusējumi ir pietiekami labi."
+"Šīs lapas opcijas ļauj mainīt parametrus, kas līdzsvaro datu drošumu un "
+"konsekvenci pret veiktspēju. Šeit kaut ko mainiet piesardzīgi — vairumā "
+"gadījumu noklusējumi ir pietiekami labi."
 
 #. i18n: ectx: property (text), widget (QLabel, autosaveLabel)
 #: settingsdialog.ui:145
@@ -311,7 +302,7 @@ msgid ""
 "contents has been created at '%2'."
 msgstr ""
 "Datne „%1“ diskā ir mainīta. Piesardzības nolūkos ir izveidota iepriekšējā "
-"satura rezerves kopija „%2“."
+"satura dublējums „%2“."
 
 #: singlefileresourcebase.cpp:276
 #, kde-format
@@ -361,10 +352,10 @@ msgid ""
 "is automatically enabled when the selected file does not support write "
 "access or when displaying a calendar from remote URL."
 msgstr ""
-"Kad it ieslēgts tikai lasīšanas režīms, nekādas izmaiņas programma "
+"Kad ir ieslēgts tikai lasīšanas režīms, nekādas izmaiņas programma "
 "nesaglabās. Lasīšanas režīms ir ieslēgts automātiski gadījumos, ja atlasītā "
 "datne neatbalsta rakstīšanas piekļuvi vai kad programma parāda kalendāru no "
-"attālas URL."
+"attāla URL."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_MonitorFile)
 #: singlefileresourceconfigwidget_desktop.ui:121
@@ -382,7 +373,7 @@ msgid ""
 msgstr ""
 "Kad ir ieslēgta pārraudzība, datne tiks pārlādēta, ja to izmainīs citas "
 "programmas. Lai izvairītos no konfliktiem, iespēju robežās sistēma veidos "
-"rezerves kopijas. Pārraudzība nav pieejama attālām URL."
+"dublējumus. Pārraudzība nav pieejama attāliem URL."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PeriodicUpdate)
 #: singlefileresourceconfigwidget_desktop.ui:149
@@ -403,8 +394,8 @@ msgid ""
 "A file path or URL containing the calendar file. Once created, this location "
 "cannot be modified."
 msgstr ""
-"Ceļš vai URL adrese uz datni, kas satur kalendāra datni. Pēc tās "
-"izveidošanas tās atrašanās vietu mainīt vairs nevarēs."
+"Ceļš vai URL, kur atrodas kalendāra datne. Pēc izveides šo atrašanās vietu "
+"mainīt vairs nevarēs."
 
 #: singlefileresourceconfigwidgetbase.cpp:37
 #, kde-kuit-format

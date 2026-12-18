@@ -7,13 +7,14 @@
 # Viesturs Zarins <viesturs.zarins@mii.lu.lv>, 2010.
 # Einars Sprugis <einars8@gmail.com>, 2011, 2012.
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 01:01+0000\n"
-"PO-Revision-Date: 2025-04-06 17:31+0300\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -26,7 +27,7 @@ msgstr ""
 #: addcollectiontask.cpp:31
 #, kde-format
 msgid "Cannot add IMAP folder '%1' for a non-existing parent folder '%2'."
-msgstr "Neizdevās pievienot IMAP mapi „%1“ neesošai vecāka mapei „%2“."
+msgstr "Neizdevās pievienot IMAP mapi „%1“ neesošai vecākmapei „%2“."
 
 #: addcollectiontask.cpp:65
 #, kde-format
@@ -39,8 +40,8 @@ msgid ""
 "Failed to subscribe to the folder '%1' on the IMAP server. It will disappear "
 "on next sync. Use the subscription dialog to overcome that"
 msgstr ""
-"Neizdevās abonēt IMAP serverī esošo mapi „%1“. Tā atkal izzudīs nākamajā "
-"sinhronizācijas reizē. Lietojiet abonēšanas lodziņu, lai to novērstu"
+"Neizdevās abonēt IMAP serverī esošo mapi „%1“. Tā izzudīs nākamajā "
+"sinhronizācijā. Lietojiet abonēšanas lodziņu, lai to novērstu"
 
 #: addcollectiontask.cpp:126 changecollectiontask.cpp:276
 #, kde-format
@@ -63,9 +64,7 @@ msgstr "Neizdevās izmainīt IMAP mapi „%1“ — tā serverī nepastāv."
 msgid ""
 "ACLs for '%1' need to be retrieved from the IMAP server first. Skipping ACL "
 "change"
-msgstr ""
-"Vispirms nepieciešams no IMAP servera ielādēt „%1“ nepieciešamos „ACL“. "
-"Izlaiž ACL izmaiņas"
+msgstr "Vispirms no IMAP servera jāizgūst „%1“ ACL. ACL izmaiņa tiek izlaista"
 
 #: changecollectiontask.cpp:237
 #, kde-format
@@ -78,110 +77,93 @@ msgid ""
 "Failed to subscribe to the renamed folder '%1' on the IMAP server. It will "
 "disappear on next sync. Use the subscription dialog to overcome that"
 msgstr ""
-"Neizdevās abonēt IMAP serverī pārdēvēto mapi „%1“. Tā atkal izzudīs nākamajā "
-"sinhronizācijas reizē. Lietojiet abonēšanas lodziņu, lai to novērstu"
+"Neizdevās abonēt IMAP serverī pārdēvēto mapi „%1“. Tā izzudīs nākamajā "
+"sinhronizācijā. Lietojiet abonēšanas lodziņu, lai to novērstu"
 
 #: changecollectiontask.cpp:267
 #, kde-format
 msgid "Failed to write some ACLs for '%1' on the IMAP server. %2"
-msgstr "Neizdevās ierakstīt IMAP serverī dažus „%1“ vajadzīgos ACL. %2"
+msgstr "Neizdevās IMAP serverī ierakstīt dažus „%1“ ACL. %2"
 
 #: ConfigurationPage.qml:25
-#, fuzzy, kde-format
-#| msgid "Account Information"
+#, kde-format
 msgctxt "@title:window"
 msgid "IMAP Account Configuration"
-msgstr "Konta informācija"
+msgstr "IMAP konta konfigurācija"
 
 #: ConfigurationPage.qml:57
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "IMAP Account Settings"
+#, kde-format
 msgctxt "@title:dialog"
 msgid "Confirm IMAP Account Changes"
-msgstr "IMAP konta iestatījumi"
+msgstr "Apstiprināt IMAP konta izmaiņas"
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid ""
-#| "You have changed the user name. Even if this is a user name for the same "
-#| "account as before we will have to re-download all your emails from this "
-#| "account again. Are you sure you want to proceed?"
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Changing the server address or username will clear the local mail cache and "
 "download all mail for this account again. Do you want to continue?"
 msgstr ""
-"Jūs nomainījāt lietotājvārdu. Pat tad, ja tas ir lietotājvārds tam pašam "
-"serverim, kam tas bija iepriekš, jums vajadzēs no jauna lejupielādēt visas "
-"šī konta e-pasta vēstules. Vai vēlaties turpināt?"
+"Mainot servera adresi vai lietotājvārdu, lokālā pasta kešatmiņa tiks "
+"notīrīta un visas šī konta vēstules tiks lejupielādētas no jauna. Vai "
+"vēlaties turpināt?"
 
 #: ConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "IMAP server:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "IMAP server:"
 msgstr "IMAP serveris:"
 
 #: ConfigurationPage.qml:81
-#, fuzzy, kde-format
-#| msgid "Encryption:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Encryption:"
 msgstr "Šifrēšana:"
 
 #: ConfigurationPage.qml:85
-#, fuzzy, kde-format
-#| msgid "SSL/TLS"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "SSL/TLS"
 msgstr "SSL/TLS"
 
 #: ConfigurationPage.qml:86
-#, fuzzy, kde-format
-#| msgid "STARTTLS"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "STARTTLS"
 msgstr "STARTTLS"
 
 #: ConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "None"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "None"
 msgstr "Nav"
 
 #: ConfigurationPage.qml:94
-#, fuzzy, kde-format
-#| msgid "Port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Port:"
 msgstr "Ports:"
 
 #: ConfigurationPage.qml:102
-#, fuzzy, kde-format
-#| msgid "Username:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Username:"
 msgstr "Lietotājvārds:"
 
 #: ConfigurationPage.qml:110
-#, fuzzy, kde-format
-#| msgctxt "Authentication method"
-#| msgid "XOAuth"
+#, kde-format
 msgctxt "@option:check"
 msgid "Use OAuth2"
-msgstr "XOAuth"
+msgstr "Lietot OAuth2"
 
 #: ConfigurationPage.qml:111
 #, kde-format
 msgctxt "@info"
 msgid "Turn this off to use a Google app password."
-msgstr ""
+msgstr "Izslēdziet šo, lai lietotu Google lietotnes paroli."
 
 #: ConfigurationPage.qml:117
-#, fuzzy, kde-format
-#| msgid "Password:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "Parole:"
@@ -189,25 +171,19 @@ msgstr "Parole:"
 #: ConfigurationPage.qml:118
 #, kde-format
 msgid "Leave blank to keep the saved password."
-msgstr ""
+msgstr "Atstājiet tukšu, lai paturētu saglabāto paroli."
 
 #: imapconfigquick.cpp:53
-#, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid ""
-#| "An error occurred when saving the IMAP password in the system keychain: "
-#| "\"%1\""
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the IMAP password in the system keychain: %1"
-msgstr "Kļūda, sistēmas atslēgu saišķī saglabājot IMAP paroli: „%1“"
+msgstr "Neizdevās saglabāt IMAP paroli sistēmas atslēgu saišķī: %1"
 
 #: imapconfigquick.cpp:79
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "IMAP Account Settings"
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the IMAP account settings."
-msgstr "IMAP konta iestatījumi"
+msgstr "Neizdevās saglabāt IMAP konta iestatījumus."
 
 #: imapresource.cpp:227
 #, kde-format
@@ -228,13 +204,13 @@ msgstr "Serveris nav pieejams."
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding item in '%1'"
-msgstr "Pievieno vienumu pie „%1“"
+msgstr "Pievieno vienumu mapē „%1“"
 
 #: imapresource.cpp:322
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating item in '%1'"
-msgstr "Atjaunina vienumu, kas atrodas „%1“"
+msgstr "Atjaunina vienumu mapē „%1“"
 
 #: imapresource.cpp:329
 #, kde-format
@@ -252,7 +228,7 @@ msgstr "Noņem vienumus"
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving items from '%1' to '%2'"
-msgstr "Pārvieto vienumu no „%1“ uz „%2“"
+msgstr "Pārvieto vienumus no „%1“ uz „%2“"
 
 #: imapresource.cpp:368
 #, kde-format
@@ -264,7 +240,7 @@ msgstr "Izgūst mapes"
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving extra folder information for '%1'"
-msgstr "Izūst „%1“ papildu mapes informāciju"
+msgstr "Izgūst „%1“ papildu mapes informāciju"
 
 #: imapresource.cpp:393
 #, kde-format
@@ -311,7 +287,7 @@ msgstr "IMAP serveris"
 #: imapresource.kcfg:17
 #, kde-format
 msgid "Defines the port the IMAP service is running on"
-msgstr "Nosaka portu, caur kuru darbosies IMAP serviss"
+msgstr "Nosaka portu, kurā darbojas IMAP pakalpojums"
 
 #. i18n: ectx: label, entry (UserName), group (network)
 #: imapresource.kcfg:21
@@ -329,19 +305,19 @@ msgstr "Norāda izmantojamo šifrēšanas veidu"
 #: imapresource.kcfg:28
 #, kde-format
 msgid "Override configured encryption mode"
-msgstr "Pārrakstīt konfigurēto šifrēšanas režīmu"
+msgstr "Pārdefinēt konfigurēto šifrēšanas režīmu"
 
 #. i18n: ectx: label, entry (Authentication), group (network)
 #: imapresource.kcfg:31
 #, kde-format
 msgid "Defines the authentication type to use"
-msgstr "Norāda izmantojamo ierakstīšanās veidu"
+msgstr "Norāda izmantojamo autentifikācijas veidu"
 
 #. i18n: ectx: label, entry (SubscriptionEnabled), group (network)
 #: imapresource.kcfg:35
 #, kde-format
 msgid "Defines if the server side subscription is enabled"
-msgstr "Norāda, vai ir atbalstīta servera puses abonēšana"
+msgstr "Norāda, vai ir ieslēgta servera puses abonēšana"
 
 #. i18n: ectx: property (text), widget (QCheckBox, useProxyCheck)
 #. i18n: ectx: label, entry (UseProxy), group (network)
@@ -385,8 +361,9 @@ msgid ""
 "Defines if the annotations, ACLs and quota information of mailboxes should\n"
 "             also be retrieved when the mailboxes get listed."
 msgstr ""
-"Norāda vai no servera ielādēt anotāciju, ACL un kvotu informāciju\n"
-"             kopā ar pasta mapju saturu."
+"Norāda, vai, uzskaitot pastkastes, no servera ielādēt arī to anotācijas, "
+"ACL\n"
+"             un kvotu informāciju."
 
 #. i18n: ectx: label, entry (AutomaticExpungeEnabled), group (cache)
 #: imapresource.kcfg:67
@@ -396,9 +373,9 @@ msgid ""
 "be\n"
 "             triggered manually through the D-Bus interface."
 msgstr ""
-"Norāda vai automātiski nosūtīt dzēšanas komandu. Pretējā gadījumā to "
-"vajadzētu\n"
-"              darīt pašrocīgi no „D-Bus“ saskarnes."
+"Norāda, vai automātiski nosūtīt neatgriezeniskās dzēšanas (expunge) komandu. "
+"Pretējā gadījumā tā\n"
+"             jāpalaiž manuāli caur „D-Bus“ saskarni."
 
 #. i18n: ectx: label, entry (TrashCollection), group (cache)
 #: imapresource.kcfg:71
@@ -410,13 +387,13 @@ msgstr "Nosaka, kuru mapi izmantos kā atkritni"
 #: imapresource.kcfg:75
 #, kde-format
 msgid "Define if the trash collection received the special attribute"
-msgstr "Nosaka, vai dzēsto vienumu uzkrāšana saņem īpašu atribūtu."
+msgstr "Nosaka, vai atkritnes kolekcija ir saņēmusi īpašo atribūtu"
 
 #. i18n: ectx: label, entry (UseDefaultIdentity), group (cache)
 #: imapresource.kcfg:79
 #, kde-format
 msgid "Define if account uses the default identity"
-msgstr "Nosaka, vai konts izmanto noklusēto identitāti"
+msgstr "Nosaka, vai konts izmanto noklusējuma identitāti"
 
 #. i18n: ectx: label, entry (AccountIdentity), group (cache)
 #: imapresource.kcfg:83
@@ -447,7 +424,7 @@ msgstr "Nosaka, vai serveris atbalsta „Sieve“"
 #, kde-format
 msgid "Define if we reuse host and login configuration"
 msgstr ""
-"Nosaka, vai atkārtoti izmantot saimniekdatora un ierakstīšanās konfigurāciju"
+"Nosaka, vai atkārtoti izmantot resursdatora un ierakstīšanās konfigurāciju"
 
 #. i18n: ectx: label, entry (SievePort), group (siever)
 #: imapresource.kcfg:104
@@ -575,18 +552,18 @@ msgid ""
 "<p>Your access rights to folder <b>%1</b> have been restricted, it will no "
 "longer be possible to add messages to this folder.</p>"
 msgstr ""
-"<p>Jūsu pieejas tiesības mapei <b>%1</b> ir ierobežotas. Pievienot vēstules "
-"šai mapei vairs nebūs iespējams.</p>"
+"<p>Jūsu piekļuves tiesības mapei <b>%1</b> ir ierobežotas. Pievienot "
+"vēstules šai mapei vairs nebūs iespējams.</p>"
 
 #: retrievecollectionmetadatatask.cpp:180
 #, kde-format
 msgid "Access rights revoked"
-msgstr "Pieejas tiesības ir anulētas"
+msgstr "Piekļuves tiesības ir atsauktas"
 
 #: retrievecollectionstask.cpp:166
 #, kde-format
 msgid "Inbox"
-msgstr "Ienākošās"
+msgstr "Iesūtne"
 
 #: retrievecollectionstask.cpp:175
 #, kde-format
@@ -601,7 +578,7 @@ msgstr "Attālais ID ir tukšs vai nederīgs"
 #: retrieveitemtask.cpp:77 retrieveitemtask.cpp:93
 #, kde-format
 msgid "No message retrieved, failed to read the message."
-msgstr "Nav saņemta neviens vēstule, neizdevās vēstuli nolasīt."
+msgstr "Nav saņemta neviena vēstule, neizdevās vēstuli nolasīt."
 
 #: retrieveitemtask.cpp:114
 #, kde-format
@@ -712,8 +689,8 @@ msgid ""
 "Cannot use the IMAP server %1, some mandatory capabilities are missing: %2. "
 "Please ask your sysadmin to upgrade the server."
 msgstr ""
-"Nevar izmantot IMAP serveri „%1“. Tam trūkst dažas nepieciešamās funkcijas: "
-"%2. Lūdziet servera administratoram severi uzlabot."
+"Nevar izmantot IMAP serveri „%1“, jo tam trūkst dažu obligāto funkciju: %2. "
+"Lūdziet sistēmas administratoram jaunināt serveri."
 
 #: sessionpool.cpp:554 sessionpool.cpp:573
 #, kde-format
@@ -754,7 +731,7 @@ msgctxt "@info:status"
 msgid ""
 "An error occurred when saving the sieve password in the system keychain: "
 "\"%1\""
-msgstr "Kļūda, no sistēmas atslēgu saišķa saglabājot „Sieve“ paroli: „%1“"
+msgstr "Kļūda, sistēmas atslēgu saišķī saglabājot „Sieve“ paroli: „%1“"
 
 #: settings.cpp:216
 #, kde-format
@@ -892,8 +869,8 @@ msgid ""
 "account again. Are you sure you want to proceed?"
 msgstr ""
 "Jūs nomainījāt lietotājvārdu. Pat tad, ja tas ir lietotājvārds tam pašam "
-"serverim, kam tas bija iepriekš, jums vajadzēs no jauna lejupielādēt visas "
-"šī konta e-pasta vēstules. Vai vēlaties turpināt?"
+"kontam, kas iepriekš, jums vajadzēs no jauna lejupielādēt visas šī konta e-"
+"pasta vēstules. Vai vēlaties turpināt?"
 
 #: setupserver.cpp:264
 #, kde-format
@@ -922,8 +899,8 @@ msgid ""
 "<qt><b>No security is supported. It is not recommended to connect to this "
 "server.</b></qt>"
 msgstr ""
-"<qt><b>Nav atrasti nekādi drošības līdzekļi, tāpēc nav ieteicams savienoties "
-"ar šo serveri.</b></qt>"
+"<qt><b>Netiek atbalstīti nekādi drošības līdzekļi, tāpēc nav ieteicams "
+"savienoties ar šo serveri.</b></qt>"
 
 #: setupserver.cpp:556
 #, kde-format
@@ -934,13 +911,13 @@ msgstr "<qt><b>Izmantot šo serveri nav iespējams.</b></qt>"
 #, kde-format
 msgctxt "@title:window"
 msgid "Serverside Subscription"
-msgstr "Server puses abonements"
+msgstr "Servera puses abonēšana"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab)
 #: setupserverview_desktop.ui:33
 #, kde-format
 msgid "General"
-msgstr "Pamata"
+msgstr "Vispārīgi"
 
 #. i18n: ectx: property (text), widget (KTitleWidget, accountInfoLabel)
 #: setupserverview_desktop.ui:39
@@ -1001,13 +978,13 @@ msgstr "Parole:"
 #: setupserverview_desktop.ui:108
 #, kde-format
 msgid "Mail Checking Options"
-msgstr "Jauna pasta pārraudzības opcijas"
+msgstr "Pasta pārbaudes opcijas"
 
 #. i18n: ectx: property (text), widget (QCheckBox, disconnectedModeEnabled)
 #: setupserverview_desktop.ui:115
 #, kde-format
 msgid "&Download all messages for offline use"
-msgstr "&Visas vēstules lejupielādēt lietošanai nesaistē"
+msgstr "&Visas vēstules lejupielādēt lietošanai bezsaistē"
 
 #. i18n: ectx: property (text), widget (QCheckBox, enableMailCheckBox)
 #: setupserverview_desktop.ui:122
@@ -1037,7 +1014,7 @@ msgstr "Serveris atbalsta „Sieve“"
 #: setupserverview_desktop.ui:173
 #, kde-format
 msgid "Reuse host and login configuration"
-msgstr "Atkārtoti izmantot saimniekdatora un ierakstīšanās konfigurāciju"
+msgstr "Atkārtoti izmantot resursdatora un ierakstīšanās konfigurāciju"
 
 #. i18n: ectx: property (text), widget (QLabel, label_14)
 #: setupserverview_desktop.ui:180
@@ -1073,7 +1050,7 @@ msgstr "Autentifikācija"
 #: setupserverview_desktop.ui:233
 #, kde-format
 msgid "No authentication"
-msgstr "Bez autentifikācijas:"
+msgstr "Bez autentifikācijas"
 
 #. i18n: ectx: property (text), widget (QRadioButton, customUserPassword)
 #: setupserverview_desktop.ui:243
@@ -1152,7 +1129,7 @@ msgstr "GSSAPI"
 #: setupserverview_desktop.ui:356
 #, kde-format
 msgid "Advanced"
-msgstr "Paplašināti"
+msgstr "Papildu"
 
 #. i18n: ectx: property (text), widget (KTitleWidget)
 #: setupserverview_desktop.ui:362
@@ -1164,19 +1141,19 @@ msgstr "IMAP iestatījumi"
 #: setupserverview_desktop.ui:371
 #, kde-format
 msgid "Enable server-side subscriptions"
-msgstr "Ieslēgt servera puses abonementu"
+msgstr "Ieslēgt servera puses abonēšanu"
 
 #. i18n: ectx: property (text), widget (QPushButton, subscriptionButton)
 #: setupserverview_desktop.ui:381
 #, kde-format
 msgid "Serverside Subscription…"
-msgstr "Servera puses abonements…"
+msgstr "Servera puses abonēšana…"
 
 #. i18n: ectx: property (text), widget (QCheckBox, autoExpungeCheck)
 #: setupserverview_desktop.ui:390
 #, kde-format
 msgid "Automaticall&y compact folders (expunges deleted messages)"
-msgstr "A&utomātiski samazināt mapes (izņem dzēstās vēstules)"
+msgstr "A&utomātiski sablīvēt mapes (neatgriezeniski izņem dzēstās vēstules)"
 
 #. i18n: ectx: property (text), widget (QLabel, label_11)
 #: setupserverview_desktop.ui:397
@@ -1296,7 +1273,7 @@ msgstr "Pār&lādēt sarakstu"
 #, kde-format
 msgctxt "@option:check"
 msgid "Enable server-side subscriptions"
-msgstr "Ieslēgt servera puses abonementus"
+msgstr "Ieslēgt servera puses abonēšanu"
 
 #: subscriptiondialog.cpp:73
 #, kde-format

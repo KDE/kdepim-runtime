@@ -8,13 +8,14 @@
 # Viesturs Zarins <viesturs.zarins@mii.lu.lv>, 2010.
 # Einars Sprugis <einars8@gmail.com>, 2012.
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_maildir_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-16 01:07+0000\n"
-"PO-Revision-Date: 2024-12-27 18:20+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -137,7 +138,7 @@ msgstr "Avota mape nav derīga: „%1“."
 #: maildirresource.cpp:401
 #, kde-format
 msgid "Destination folder is invalid: '%1'."
-msgstr "Mērķa mape nav derīga: „%1“."
+msgstr "Galamērķa mape nav derīga: „%1“."
 
 #: maildirresource.cpp:418
 #, kde-format
@@ -200,13 +201,14 @@ msgstr "Ceļš uz „maildir“"
 #, kde-format
 msgid ""
 "Path points to a folder containing Maildirs instead of to a maildir itself."
-msgstr "Ceļš norāda uz mapi, kas satur „Maildir“ mapes nevis pašu „maildir“."
+msgstr ""
+"Ceļš norāda uz mapi, kas satur „Maildir“ mapes, nevis uz pašu „maildir“."
 
 #. i18n: ectx: label, entry (ReadOnly), group (General)
 #: maildirresource.kcfg:18
 #, kde-format
 msgid "Do not change the actual backend data."
-msgstr "Nemainīt aktuālos aizmugursistēmas datus."
+msgstr "Nemainīt faktiskos aizmugursistēmas datus."
 
 #. i18n: ectx: property (windowTitle), widget (QWidget, ConfigWidget)
 #: settings.ui:15

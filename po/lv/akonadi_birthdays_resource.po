@@ -6,13 +6,14 @@
 # Maris Nartiss <maris.kde@gmail.com>, 2009.
 # Viesturs Zarins <viesturs.zarins@mii.lu.lv>, 2010.
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_birthdays_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 01:02+0000\n"
-"PO-Revision-Date: 2024-12-19 15:50+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -25,12 +26,12 @@ msgstr ""
 #: birthdaysconfigagentwidget.cpp:36
 #, kde-format
 msgid "General"
-msgstr ""
+msgstr "Vispārīgi"
 
 #: birthdaysconfigagentwidget.cpp:37
 #, kde-format
 msgid "Activities"
-msgstr ""
+msgstr "Aktivitātes"
 
 #: birthdaysconfigagentwidget.cpp:46
 #, kde-format
@@ -50,7 +51,7 @@ msgstr "Atgādinājums"
 #: birthdaysconfigwidget.ui:38
 #, kde-format
 msgid "Set &reminder"
-msgstr "Uzlikt &atgādinājumu"
+msgstr "Iestatīt &atgādinājumu"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: birthdaysconfigwidget.ui:48
@@ -68,12 +69,12 @@ msgstr "Filtrs"
 #: birthdaysconfigwidget.ui:80
 #, kde-format
 msgid "&Filter by categories"
-msgstr "At&lasīt pēc kategorijas"
+msgstr "&Filtrēt pēc kategorijām"
 
 #: birthdaysresource.cpp:41
 #, kde-format
 msgid "Birthdays & Anniversaries"
-msgstr "Dzimšanas dienas & gadadienas"
+msgstr "Dzimšanas dienas un gadadienas"
 
 #: birthdaysresource.cpp:310
 #, kde-format

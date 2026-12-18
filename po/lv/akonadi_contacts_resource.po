@@ -4,13 +4,14 @@
 # Viesturs Zarins <viesturs.zarins@mii.lu.lv>, 2010.
 # Einars Sprugis <einars8@gmail.com>, 2011.
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-14 01:08+0000\n"
-"PO-Revision-Date: 2024-12-27 16:49+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -50,7 +51,7 @@ msgstr "Norādiet resursa attēlojamo mapi. Ja šāda mape nepastāv, to izveido
 #: contactsagentsettingswidget.ui:69
 #, kde-format
 msgid "Access Rights"
-msgstr "Pieejas atļaujas"
+msgstr "Piekļuves tiesības"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ReadOnly)
 #: contactsagentsettingswidget.ui:75
@@ -126,7 +127,7 @@ msgstr "Saņemts ieraksts ar nezināmu saturu „%1“"
 #: contactsresource.cpp:356
 #, kde-format
 msgid "Unable to remove file '%1'"
-msgstr "Neizdevās izmest datni „%1“"
+msgstr "Neizdevās noņemt datni „%1“"
 
 #: contactsresource.cpp:373
 #, kde-format
@@ -170,7 +171,7 @@ msgstr "Ceļš uz kontaktu mapi"
 #: contactsresource.kcfg:14
 #, kde-format
 msgid "Do not change the actual backend data."
-msgstr "Nemainīt aktuālos aizmugursistēmas datus."
+msgstr "Nemainīt faktiskos aizmugursistēmas datus."
 
 #: contactssettingswidget.cpp:36
 #, kde-format

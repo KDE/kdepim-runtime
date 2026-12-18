@@ -3,13 +3,14 @@
 #
 # Nauris Kibilds <mreloads@yahoo.co.uk>, 2009.
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-02 01:08+0000\n"
-"PO-Revision-Date: 2024-12-30 16:19+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -26,12 +27,10 @@ msgid "vCard Address Book File"
 msgstr "„vCard“ adrešu grāmatas datne"
 
 #: vcardconfigquick.cpp:12
-#, fuzzy, kde-format
-#| msgctxt "Filedialog filter for *.vcf"
-#| msgid "vCard Address Book File"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "vCard Address Book File (*.vcf)"
-msgstr "„vCard“ adrešu grāmatas datne"
+msgstr "vCard adrešu grāmatas datne (*.vcf)"
 
 #: vcardresource.cpp:71
 #, kde-format
@@ -53,13 +52,13 @@ msgstr "Ceļš uz „vCard“ datni."
 #: vcardresource.kcfg:14
 #, kde-format
 msgid "Display name."
-msgstr "Attēlojamais vārds."
+msgstr "Attēlojamais nosaukums."
 
 #. i18n: ectx: label, entry (ReadOnly), group (General)
 #: vcardresource.kcfg:18
 #, kde-format
 msgid "Do not change the actual backend data."
-msgstr "Nemainīt aktuālos aizmugursistēmas datus."
+msgstr "Nemainīt faktiskos aizmugursistēmas datus."
 
 #. i18n: ectx: label, entry (MonitorFile), group (General)
 #: vcardresource.kcfg:22

@@ -80,89 +80,72 @@ msgid "Failed to write some ACLs for '%1' on the IMAP server. %2"
 msgstr "将 %1 的访问控制列表写入 IMAP 服务器失败。%2"
 
 #: ConfigurationPage.qml:25
-#, fuzzy, kde-format
-#| msgid "Account Information"
+#, kde-format
 msgctxt "@title:window"
 msgid "IMAP Account Configuration"
-msgstr "账户信息"
+msgstr ""
 
 #: ConfigurationPage.qml:57
-#, fuzzy, kde-format
-#| msgid "IMAP Account"
+#, kde-format
 msgctxt "@title:dialog"
 msgid "Confirm IMAP Account Changes"
-msgstr "IMAP 账户"
+msgstr ""
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid ""
-#| "You have changed the user name. Even if this is a user name for the same "
-#| "account as before we will have to re-download all your emails from this "
-#| "account again. Are you sure you want to proceed?"
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Changing the server address or username will clear the local mail cache and "
 "download all mail for this account again. Do you want to continue?"
 msgstr ""
-"您修改了用户名。即便这仍是与之前相同的用户账户，我们仍不得不重新下载您在此账"
-"户中的所有邮件。您确定要执行吗？"
 
 #: ConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "IMAP server"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "IMAP server:"
-msgstr "IMAP 服务器"
+msgstr ""
 
 #: ConfigurationPage.qml:81
-#, fuzzy, kde-format
-#| msgid "Encryption:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Encryption:"
-msgstr "加密："
+msgstr ""
 
 #: ConfigurationPage.qml:85
-#, fuzzy, kde-format
-#| msgid "SSL/TLS"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "SSL/TLS"
-msgstr "SSL/TLS"
+msgstr ""
 
 #: ConfigurationPage.qml:86
-#, fuzzy, kde-format
-#| msgid "STARTTLS"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "STARTTLS"
-msgstr "开启 TLS"
+msgstr ""
 
 #: ConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "None"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "None"
-msgstr "无"
+msgstr ""
 
 #: ConfigurationPage.qml:94
-#, fuzzy, kde-format
-#| msgid "Port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Port:"
-msgstr "端口："
+msgstr ""
 
 #: ConfigurationPage.qml:102
-#, fuzzy, kde-format
-#| msgid "Username:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Username:"
-msgstr "用户名："
+msgstr ""
 
 #: ConfigurationPage.qml:110
-#, fuzzy, kde-format
-#| msgctxt "Authentication method"
-#| msgid "XOAuth"
+#, kde-format
 msgctxt "@option:check"
 msgid "Use OAuth2"
-msgstr "XOAuth"
+msgstr ""
 
 #: ConfigurationPage.qml:111
 #, kde-format
@@ -171,11 +154,10 @@ msgid "Turn this off to use a Google app password."
 msgstr ""
 
 #: ConfigurationPage.qml:117
-#, fuzzy, kde-format
-#| msgid "Password:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Password:"
-msgstr "密码："
+msgstr ""
 
 #: ConfigurationPage.qml:118
 #, kde-format
@@ -183,14 +165,10 @@ msgid "Leave blank to keep the saved password."
 msgstr ""
 
 #: imapconfigquick.cpp:53
-#, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid ""
-#| "An error occurred when saving the IMAP password in the system keychain: "
-#| "\"%1\""
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the IMAP password in the system keychain: %1"
-msgstr "保存系统密钥链中的 IMAP 密码时发生错误：“%1”"
+msgstr ""
 
 #: imapconfigquick.cpp:79
 #, kde-format

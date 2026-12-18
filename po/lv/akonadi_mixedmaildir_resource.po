@@ -3,13 +3,14 @@
 #
 # Einars Sprugis <einars8@gmail.com>, 2012.
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-10 00:58+0000\n"
-"PO-Revision-Date: 2024-12-28 17:12+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -109,13 +110,14 @@ msgstr "Ceļš uz „KMail“ e-pasta mapi"
 #, kde-format
 msgid ""
 "Path points to a folder containing Maildirs instead of to a maildir itself."
-msgstr "Ceļš norāda uz mapi, kas satur „Maildir“ mapes nevis pašu „maildir“."
+msgstr ""
+"Ceļš norāda uz mapi, kas satur „Maildir“ mapes, nevis uz pašu „maildir“."
 
 #. i18n: ectx: label, entry (ReadOnly), group (General)
 #: mixedmaildirresource.kcfg:18
 #, kde-format
 msgid "Do not change the actual backend data."
-msgstr "Nemainīt aktuālos aizmugursistēmas datus."
+msgstr "Nemainīt faktiskos aizmugursistēmas datus."
 
 #: mixedmaildirstore.cpp:550
 #, kde-format
@@ -244,14 +246,15 @@ msgstr "Neizdevās pārvietot e-pasta vēstuli no mapes „%1“ uz mapi „%2�
 #, kde-format
 msgctxt "@info:status"
 msgid "Cannot move folder %1 into one of its own subfolder tree"
-msgstr "Neizdevās pārvietot mapi „%1“ uz vienu no tās apakšmapju koku"
+msgstr "Neizdevās pārvietot mapi „%1“ uz tās apakšmapju koku"
 
 #: mixedmaildirstore.cpp:2310
 #, kde-format
 msgctxt "@info:status"
 msgid "Cannot add email to folder %1 because there is no email content"
 msgstr ""
-"Neizdevās e-pasta mapi pievienot mapei „%1“, jo nav e-pasta vēstules satura"
+"Neizdevās pievienot e-pasta vēstuli mapei „%1“, jo nav e-pasta vēstules "
+"satura"
 
 #: mixedmaildirstore.cpp:2318
 #, kde-format

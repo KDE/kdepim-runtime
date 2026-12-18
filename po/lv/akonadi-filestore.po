@@ -3,13 +3,14 @@
 #
 # Einars Sprugis <einars8@gmail.com>, 2011.
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2025-11-17 11:52+0000\n"
-"PO-Revision-Date: 2024-12-19 15:48+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -62,22 +63,22 @@ msgstr "Piekļuves kontrole liedz mapes modificēšanu mapē „%1“"
 #, kde-format
 msgctxt "@info:status"
 msgid "Given item identifier is empty"
-msgstr "Dotais vienības identifikators ir tukšs"
+msgstr "Dotais vienuma identifikators ir tukšs"
 
 #: abstractlocalstore.cpp:618 abstractlocalstore.cpp:719
 #, kde-format
 msgctxt "@info:status"
 msgid "Access control prohibits item creation in folder %1"
-msgstr "Piekļuves kontrole liedz vienības izveidi mapē „%1“"
+msgstr "Piekļuves kontrole liedz vienuma izveidi mapē „%1“"
 
 #: abstractlocalstore.cpp:651
 #, kde-format
 msgctxt "@info:status"
 msgid "Access control prohibits item modification in folder %1"
-msgstr "Piekļuves kontrole liedz vienības modificēšanu mapē „%1“"
+msgstr "Piekļuves kontrole liedz vienuma modificēšanu mapē „%1“"
 
 #: abstractlocalstore.cpp:685 abstractlocalstore.cpp:725
 #, kde-format
 msgctxt "@info:status"
 msgid "Access control prohibits item deletion in folder %1"
-msgstr "Piekļuves kontrole liedz vienības dzēšanu mapē „%1“"
+msgstr "Piekļuves kontrole liedz vienuma dzēšanu mapē „%1“"

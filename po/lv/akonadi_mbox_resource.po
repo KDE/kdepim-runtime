@@ -3,13 +3,14 @@
 #
 # Einars Sprugis <einars8@gmail.com>, 2012.
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 01:01+0000\n"
-"PO-Revision-Date: 2024-12-28 15:58+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -24,7 +25,7 @@ msgstr ""
 msgid "(1 message marked for deletion)"
 msgid_plural "(%1 messages marked for deletion)"
 msgstr[0] "(%1 vēstule atzīmēta dzēšanai)"
-msgstr[1] "(%1 vēstules atzīmēta dzēšanai)"
+msgstr[1] "(%1 vēstules atzīmētas dzēšanai)"
 msgstr[2] "(%1 vēstuļu atzīmēts dzēšanai)"
 
 #: compactpage.cpp:78
@@ -48,12 +49,12 @@ msgstr[2] "(Dzēš %1 vēstuļu)"
 #: compactpage.cpp:107 compactpage.cpp:115
 #, kde-format
 msgid "Failed to compact the mbox file."
-msgstr "Neizdevās samazināt „mbox“ datni."
+msgstr "Neizdevās sablīvēt „mbox“ datni."
 
 #: compactpage.cpp:117
 #, kde-format
 msgid "MBox file compacted."
-msgstr "„MBox“ datne ir samazināta."
+msgstr "„MBox“ datne ir sablīvēta."
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: compactpage.ui:23
@@ -107,19 +108,19 @@ msgstr ""
 #: compactpage.ui:52
 #, kde-format
 msgid "&Compact now"
-msgstr "Sa&mazināt tagad"
+msgstr "Sa&blīvēt tagad"
 
 #. i18n: ectx: property (text), widget (QRadioButton, never)
 #: compactpage.ui:82
 #, kde-format
 msgid "&Never compact automatically"
-msgstr "&Nekad nesamazināt automātiski"
+msgstr "&Nekad nesablīvēt automātiski"
 
 #. i18n: ectx: property (text), widget (QRadioButton, per_x_messages)
 #: compactpage.ui:89
 #, kde-format
 msgid "C&ompact every"
-msgstr "Sama&zināt katras"
+msgstr "Sablī&vēt ik pēc"
 
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_MessageCount)
 #: compactpage.ui:99
@@ -190,7 +191,7 @@ msgstr "&Mutt dotlock"
 #: lockfilepage.ui:63
 #, kde-format
 msgid "M&utt dotlock privileged"
-msgstr "„M&utt dotlock“ priviliģētais"
+msgstr "„M&utt dotlock“ privileģētais"
 
 #. i18n: ectx: property (text), widget (QRadioButton, none)
 #: lockfilepage.ui:70
@@ -229,7 +230,7 @@ msgstr "„MBox“ datne"
 #: mboxconfig.cpp:20
 #, kde-format
 msgid "Compact frequency"
-msgstr "Samazināšanas biežums"
+msgstr "Sablīvēšanas biežums"
 
 #: mboxconfig.cpp:21
 #, kde-format
@@ -240,68 +241,61 @@ msgstr "Slēgšanas metode"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "MBox File (*.mbox)"
-msgstr ""
+msgstr "MBox datne (*.mbox)"
 
 #: MBoxConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Compact frequency"
+#, kde-format
 msgctxt "@title:group"
 msgid "Compact frequency"
-msgstr "Samazināšanas biežums"
+msgstr "Saspiešanas biežums"
 
 #: MBoxConfigurationPage.qml:31
-#, fuzzy, kde-format
-#| msgid "&Never compact automatically"
+#, kde-format
 msgctxt "@option:check"
 msgid "Compact automatically"
-msgstr "&Nekad nesamazināt automātiski"
+msgstr "Saspiest automātiski"
 
 #: MBoxConfigurationPage.qml:37
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Deleted messages before compaction:"
-msgstr ""
+msgstr "Dzēsto vēstuļu skaits pirms saspiešanas:"
 
 #: MBoxConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Lock method"
+#, kde-format
 msgctxt "@title:group"
 msgid "Lock method"
 msgstr "Slēgšanas metode"
 
 #: MBoxConfigurationPage.qml:56
-#, fuzzy, kde-format
-#| msgid "Procmail loc&kfile"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Procmail lockfile"
-msgstr "„Procmail“ &slēgšanas datne"
+msgstr "Procmail slēgšanas datne"
 
 #: MBoxConfigurationPage.qml:64
-#, fuzzy, kde-format
-#| msgid "&Mutt dotlock"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Mutt dotlock"
-msgstr "&Mutt dotlock"
+msgstr "Mutt dotlock"
 
 #: MBoxConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "M&utt dotlock privileged"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Mutt dotlock (privileged)"
-msgstr "„M&utt dotlock“ priviliģētais"
+msgstr "Mutt dotlock (priviliģēts)"
 
 #: MBoxConfigurationPage.qml:80
 #, kde-format
 msgctxt "@option:radio"
 msgid "None"
-msgstr ""
+msgstr "Nav"
 
 #: MBoxConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "Lockfile"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Lock file:"
-msgstr "Slēgšanas datne"
+msgstr "Slēgšanas datne:"
 
 #: mboxresource.cpp:85 mboxresource.cpp:145 mboxresource.cpp:185
 #, kde-format
@@ -312,7 +306,7 @@ msgstr "„MBox“ nav konfigurēta."
 #: mboxresource.cpp:141 mboxresource.cpp:181
 #, kde-format
 msgid "MBox not loaded."
-msgstr "MBox nav ielādēta."
+msgstr "„MBox“ nav ielādēta."
 
 #: mboxresource.cpp:156
 #, kde-format
@@ -350,7 +344,7 @@ msgstr ""
 #: mboxresource.cpp:296
 #, kde-format
 msgid "Failed to save mbox file to %1"
-msgstr "Neizdevās „%1“ saglabāt „mbox“ datni"
+msgstr "Neizdevās saglabāt „mbox“ datni „%1“"
 
 #: mboxresource.cpp:355
 #, kde-format
@@ -371,13 +365,13 @@ msgstr "Ceļš uz „mbox“ datni."
 #: mboxresource.kcfg:14
 #, kde-format
 msgid "Display name."
-msgstr "Attēlojamais vārds."
+msgstr "Attēlojamais nosaukums."
 
 #. i18n: ectx: label, entry (ReadOnly), group (General)
 #: mboxresource.kcfg:18
 #, kde-format
 msgid "Do not change the actual backend data."
-msgstr "Nemainīt aktuālos aizmugursistēmas datus."
+msgstr "Nemainīt faktiskos aizmugursistēmas datus."
 
 #. i18n: ectx: label, entry (MonitorFile), group (General)
 #: mboxresource.kcfg:22
@@ -407,7 +401,7 @@ msgstr "Slēgšanas datne"
 #: mboxresource.kcfg:58
 #, kde-format
 msgid "Number of deleted messages before a purge is started."
-msgstr "Dzēsto vēstuļu skaits pirms sākas izmešana."
+msgstr "Dzēsto vēstuļu skaits, pirms sākas iztīrīšana."
 
 #~ msgid "URL:"
 #~ msgstr "URL:"

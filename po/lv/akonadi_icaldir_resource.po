@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the kdepim-runtime package.
 #
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-16 01:07+0000\n"
-"PO-Revision-Date: 2025-09-26 16:28+0300\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -56,7 +57,7 @@ msgstr "Automātiskās saglabāšanas intervāls (minūtēs)."
 #: icaldirresource.kcfg:18
 #, kde-format
 msgid "Do not change the actual backend data."
-msgstr "Nemainīt aktuālos aizmugursistēmas datus."
+msgstr "Nemainīt faktiskos aizmugursistēmas datus."
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab)
 #: icaldirsagentsettingswidget.ui:33
@@ -110,9 +111,9 @@ msgid ""
 "safety and consistency against performance. In general you should be careful "
 "with changing anything here, the defaults are good enough in most cases."
 msgstr ""
-"Šī opcijas ļauj lapai mainīt parametrus, lai sabalansētu ātrdarbību un datu "
-"drošumu. Vienmēr esiet piesardzīgi, kad kaut ko maināt šajā sadaļā, jo "
-"parasti noklusējumi ir pietiekami labi."
+"Šīs lapas opcijas ļauj mainīt parametrus, kas līdzsvaro datu drošumu un "
+"konsekvenci pret veiktspēju. Šeit kaut ko mainiet piesardzīgi — vairumā "
+"gadījumu noklusējumi ir pietiekami labi."
 
 #. i18n: ectx: property (text), widget (QLabel, autosaveLabel)
 #: icaldirsagentsettingswidget.ui:124

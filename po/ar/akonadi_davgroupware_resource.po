@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 01:04+0000\n"
-"PO-Revision-Date: 2026-12-10 09:56+0400\n"
+"PO-Revision-Date: 2026-12-17 10:54+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -370,28 +370,28 @@ msgstr "لم يُضبط المورد بعد"
 #: davgroupwareresource.cpp:1904
 #, kde-format
 msgid "A change could not be sent to the server, it will be sent again later."
-msgstr ""
+msgstr "تعذر إرسال تغيير إلى الخادم، وسيُرسل مجددًا لاحقًا."
 
 #: davgroupwareresource.cpp:1905
 #, kde-format
 msgid "\"%1\" could not be sent to the server, it will be sent again later."
-msgstr ""
+msgstr "تعذر إرسال \"%1\" إلى الخادم، وسيُرسل مجددًا لاحقًا."
 
 #: davgroupwareresource.cpp:1907
 #, kde-format
 msgid "The server refused a change, it is only stored on this computer."
-msgstr ""
+msgstr "رفض الخادم تغييرًا، وهو مخزن على هذا الحاسوب فقط."
 
 #: davgroupwareresource.cpp:1908
 #, kde-format
 msgid "The server refused \"%1\", this change is only stored on this computer."
-msgstr ""
+msgstr "رفض الخادم \"%1\"، وهذا التغيير مخزن على هذا الحاسوب فقط."
 
 #: davgroupwareresource.cpp:1914
 #, kde-format
 msgctxt "@title"
 msgid "%1: changes not sent"
-msgstr ""
+msgstr "%1: تغييرات لم تُرسل"
 
 #. i18n: ectx: label, entry (settingsVersion), group (General)
 #: davgroupwareresource.kcfg:10
