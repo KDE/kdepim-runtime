@@ -14,11 +14,11 @@
 
 using namespace Akonadi;
 
-constexpr unsigned ChunkSize = 10;
+constexpr unsigned modifyMailChunkSize = 10;
 
 EwsModifyMailJob::EwsModifyMailJob(EwsClient &client, const Akonadi::Item::List &items, const QSet<QByteArray> &parts, QObject *parent)
     : EwsModifyItemJob(client, items, parts, parent)
-    , mChunkedJob(ChunkSize)
+    , mChunkedJob(modifyMailChunkSize)
 {
 }
 

@@ -141,6 +141,16 @@ qt_add_dbus_adaptor(ewsresource_SRCS
 )
 
 add_executable(akonadi_ews_resource ${ewsresource_SRCS})
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        akonadi_ews_resource
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 target_link_libraries(
     akonadi_ews_resource
     KPim6::AkonadiAgentWidgetBase
@@ -183,6 +193,16 @@ if(HAVE_SEPARATE_MTA_RESOURCE)
     qt_add_dbus_interface(ewsmtaresource_SRCS ${CMAKE_CURRENT_BINARY_DIR}/org.kde.Akonadi.Ews.Resource.xml ewsresourceinterface)
 
     add_executable(akonadi_ewsmta_resource ${ewsmtaresource_SRCS})
+
+    if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+        set_target_properties(
+            akonadi_ewsmta_resource
+            PROPERTIES
+                UNITY_BUILD
+                    ON
+        )
+    endif()
+
     if(APPLE)
         embed_info_plist(
             akonadi_ewsmta_resource

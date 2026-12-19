@@ -54,6 +54,16 @@ install(
 kcoreaddons_add_plugin(icaldirconfig
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        icaldirconfig
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 ki18n_wrap_ui(icaldirconfig icaldirsagentsettingswidget.ui)
 
 target_sources(

@@ -63,6 +63,16 @@ install(FILES birthdaysresource.desktop DESTINATION "${KDE_INSTALL_DATAROOTDIR}/
 kcoreaddons_add_plugin(birthdaysconfig
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        birthdaysconfig
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 ki18n_wrap_ui(birthdaysconfig birthdaysconfigwidget.ui)
 target_sources(
     birthdaysconfig

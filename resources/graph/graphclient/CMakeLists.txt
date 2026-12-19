@@ -24,6 +24,15 @@ ecm_qt_declare_logging_category(graphclient_SRCS
 
 add_library(graphclient STATIC ${graphclient_SRCS})
 
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        graphclient
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 target_link_libraries(
     graphclient
     PUBLIC

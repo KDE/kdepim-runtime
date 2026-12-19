@@ -143,6 +143,15 @@ kcoreaddons_add_plugin(newmailnotifierconfig
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
 
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        newmailnotifierconfig
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 target_sources(
     newmailnotifierconfig
     PRIVATE

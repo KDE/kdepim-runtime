@@ -59,6 +59,16 @@ qt_add_dbus_adaptor(graphresource_SRCS
 )
 
 add_executable(akonadi_graph_resource ${graphresource_SRCS})
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        akonadi_graph_resource
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 target_include_directories(
     akonadi_graph_resource
     PRIVATE
@@ -92,6 +102,16 @@ qt_add_dbus_interface(graphmtaresource_SRCS
     graphresourceinterface
 )
 add_executable(akonadi_graphmta_resource ${graphmtaresource_SRCS})
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        akonadi_graphmta_resource
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 target_include_directories(
     akonadi_graphmta_resource
     PRIVATE
@@ -112,6 +132,16 @@ target_link_libraries(
 kcoreaddons_add_plugin(graphconfig
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        graphconfig
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 target_sources(graphconfig PRIVATE graphconfig.cpp)
 target_link_libraries(
     graphconfig

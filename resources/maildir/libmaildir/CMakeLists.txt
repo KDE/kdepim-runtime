@@ -17,6 +17,16 @@ ecm_qt_declare_logging_category(maildir_LIB_SRCS HEADER libmaildir_debug.h IDENT
 )
 
 add_library(maildir ${maildir_LIB_SRCS})
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        maildir
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 generate_export_header(maildir BASE_NAME maildir)
 
 target_link_libraries(

@@ -19,6 +19,16 @@ set(kmindexreader_LIB_SRCS
 )
 
 add_library(kmindexreader ${kmindexreader_LIB_SRCS})
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        kmindexreader
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 generate_export_header(kmindexreader BASE_NAME kmindexreader)
 
 target_link_libraries(kmindexreader KPim6::AkonadiMime)

@@ -26,6 +26,15 @@ qt_add_dbus_adaptor(vcardresource_SRCS
 
 add_executable(akonadi_vcard_resource ${vcardresource_SRCS})
 
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        akonadi_vcard_resource
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 if(APPLE)
     embed_info_plist(
 	akonadi_vcard_resource
@@ -57,6 +66,15 @@ kcoreaddons_add_plugin(vcardconfig
     SOURCES vcardconfig.cpp ${vcardresource_common_SRCS}
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        vcardconfig
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
 
 target_link_libraries(
     vcardconfig

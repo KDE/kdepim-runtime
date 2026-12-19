@@ -106,6 +106,16 @@ endif()
 kcoreaddons_add_plugin(mixedmaildirconfig
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        mixedmaildirconfig
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 target_sources(
     mixedmaildirconfig
     PRIVATE

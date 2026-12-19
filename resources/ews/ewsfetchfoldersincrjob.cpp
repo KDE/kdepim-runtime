@@ -94,7 +94,7 @@ using namespace Akonadi;
  * signaled once all moves are done.
  */
 
-static const EwsPropertyField propPidTagContainerClass(0x3613, EwsPropTypeString);
+static const EwsPropertyField incrPropPidTagContainerClass(0x3613, EwsPropTypeString);
 
 class FolderDescr
 {
@@ -477,7 +477,7 @@ void EwsFetchFoldersIncrJobPrivate::updateFolderCollection(Collection &collectio
 {
     collection.setName(folder[EwsFolderFieldDisplayName].toString());
     QStringList mimeTypes;
-    QString contClass = folder[propPidTagContainerClass].toString();
+    QString contClass = folder[incrPropPidTagContainerClass].toString();
     mimeTypes.append(Collection::mimeType());
     switch (folder.type()) {
     case EwsFolderTypeCalendar:
@@ -539,7 +539,7 @@ void EwsFetchFoldersIncrJob::start()
     auto syncFoldersReq = new EwsSyncFolderHierarchyRequest(d->mClient, this);
     syncFoldersReq->setFolderId(EwsId(EwsDIdMsgFolderRoot));
     EwsFolderShape shape;
-    shape << propPidTagContainerClass;
+    shape << incrPropPidTagContainerClass;
     shape << EwsPropertyField(QStringLiteral("folder:EffectiveRights"));
     shape << EwsPropertyField(QStringLiteral("folder:ParentFolderId"));
     syncFoldersReq->setFolderShape(shape);

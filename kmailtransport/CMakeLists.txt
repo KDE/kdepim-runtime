@@ -1,4 +1,14 @@
 kcoreaddons_add_plugin(mailtransport_akonadiplugin INSTALL_NAMESPACE "pim6/mailtransport")
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        mailtransport_akonadiplugin
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 target_sources(
     mailtransport_akonadiplugin
     PRIVATE

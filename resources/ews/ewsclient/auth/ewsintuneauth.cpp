@@ -44,7 +44,7 @@ using namespace Qt::Literals::StringLiterals;
 namespace
 {
 constexpr auto brokerIfaceVersion = "1.0"_L1;
-constexpr auto accessTokenMapKey = "access-token"_L1;
+constexpr auto intuneAccessTokenMapKey = "access-token"_L1;
 }
 
 class EwsInTuneAuthPrivate final : public QObject
@@ -246,7 +246,7 @@ void EwsInTuneAuthPrivate::getAuthTokenFinished(QDBusPendingCallWatcher *call)
             if (accessToken.isString()) {
                 mAuthToken = accessToken.toString();
 
-                const QMap<QString, QString> map{{accessTokenMapKey, mAuthToken}};
+                const QMap<QString, QString> map{{intuneAccessTokenMapKey, mAuthToken}};
                 Q_EMIT q->setWalletMap(map);
 
                 Q_EMIT q->authSucceeded();
@@ -324,8 +324,8 @@ void EwsInTuneAuth::walletMapRequestFinished(const QMap<QString, QString> &map)
     Q_D(EwsInTuneAuth);
     qCWarning(EWSCLI_LOG) << "walletMapRequestFinished: "_L1 << map;
 
-    if (map.contains(accessTokenMapKey)) {
-        d->mAuthToken = map[accessTokenMapKey];
+    if (map.contains(intuneAccessTokenMapKey)) {
+        d->mAuthToken = map[intuneAccessTokenMapKey];
         Q_EMIT authSucceeded();
     } else {
         Q_EMIT authFailed("Access token request failed"_L1);

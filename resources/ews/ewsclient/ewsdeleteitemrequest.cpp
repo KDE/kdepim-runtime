@@ -10,7 +10,7 @@
 
 using namespace Qt::Literals::StringLiterals;
 
-static const constexpr auto deleteTypes = std::to_array<QLatin1StringView>({
+static const constexpr auto itemDeleteTypes = std::to_array<QLatin1StringView>({
     "HardDelete"_L1,
     "SoftDelete"_L1,
     "MoveToDeletedItems"_L1,
@@ -35,7 +35,7 @@ void EwsDeleteItemRequest::start()
 
     writer.writeStartElement(ewsMsgNsUri, "DeleteItem"_L1);
 
-    writer.writeAttribute("DeleteType"_L1, deleteTypes[mType]);
+    writer.writeAttribute("DeleteType"_L1, itemDeleteTypes[mType]);
 
     writer.writeStartElement(ewsMsgNsUri, "ItemIds"_L1);
     for (const EwsId &id : std::as_const(mIds)) {

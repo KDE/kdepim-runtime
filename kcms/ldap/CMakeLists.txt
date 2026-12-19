@@ -1,6 +1,16 @@
 add_definitions(-DTRANSLATION_DOMAIN=\"kcm_ldap\")
 
 add_library(kcm_ldap MODULE)
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        kcm_ldap
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 target_sources(
     kcm_ldap
     PRIVATE

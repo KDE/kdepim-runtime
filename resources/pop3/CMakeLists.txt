@@ -41,6 +41,7 @@ if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
                 ON
     )
 endif()
+
 if(APPLE)
     embed_info_plist(
 	akonadi_pop3_resource
@@ -89,6 +90,15 @@ install(FILES akonadi_pop3_resource.notifyrc DESTINATION ${KDE_INSTALL_KNOTIFYRC
 kcoreaddons_add_plugin(pop3config
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        pop3config
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
 
 target_sources(
     pop3config

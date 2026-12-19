@@ -46,6 +46,7 @@ if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
                 ON
     )
 endif()
+
 target_link_libraries(
     akonadi_maildir_resource
     maildir
@@ -82,6 +83,15 @@ install(FILES maildirresource.desktop DESTINATION "${KDE_INSTALL_DATAROOTDIR}/ak
 kcoreaddons_add_plugin(maildirconfig
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        maildirconfig
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
 
 target_sources(
     maildirconfig

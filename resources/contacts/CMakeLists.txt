@@ -64,6 +64,16 @@ install(FILES org.kde.akonadi_contacts_resource.desktop DESTINATION ${KDE_INSTAL
 kcoreaddons_add_plugin(contactsconfig
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        contactsconfig
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 ki18n_wrap_ui(contactsconfig contactsagentsettingswidget.ui)
 
 target_sources(

@@ -29,7 +29,7 @@ static constexpr auto meetingDispositionNames = std::to_array<QLatin1StringView>
     "SendToChangedAndSaveCopy"_L1,
 });
 
-static constexpr auto updateTypeElementNames = std::to_array<QLatin1StringView>({
+static constexpr auto itemUpdateTypeElementNames = std::to_array<QLatin1StringView>({
     "AppendToItemField"_L1,
     "SetItemField"_L1,
     "DeleteItemField"_L1,
@@ -170,7 +170,7 @@ bool EwsUpdateItemRequest::Update::write(QXmlStreamWriter &writer, EwsItemType i
 {
     bool retVal = true;
 
-    writer.writeStartElement(ewsTypeNsUri, updateTypeElementNames[mType]);
+    writer.writeStartElement(ewsTypeNsUri, itemUpdateTypeElementNames[mType]);
 
     mField.write(writer);
 

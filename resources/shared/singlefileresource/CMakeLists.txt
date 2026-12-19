@@ -64,6 +64,15 @@ add_library(
     singlefileresourceconfigwidgetbase.h
 )
 
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        akonadi-singlefileresource-widget
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 generate_export_header(akonadi-singlefileresource-widget BASE_NAME akonadi-singlefileresource-widget)
 
 set_target_properties(

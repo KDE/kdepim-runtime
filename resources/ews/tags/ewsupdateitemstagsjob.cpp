@@ -19,14 +19,14 @@
 
 using namespace Akonadi;
 
-constexpr unsigned ChunkSize = 10;
+constexpr unsigned updateItemsTagsChunkSize = 10;
 
 EwsUpdateItemsTagsJob::EwsUpdateItemsTagsJob(const Akonadi::Item::List &items, EwsTagStore *tagStore, EwsClient &client, EwsResource *parent)
     : EwsJob(parent)
     , mItems(items)
     , mTagStore(tagStore)
     , mClient(client)
-    , mChunkedJob(ChunkSize)
+    , mChunkedJob(updateItemsTagsChunkSize)
 {
 }
 

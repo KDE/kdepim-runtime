@@ -68,6 +68,16 @@ install(
 kcoreaddons_add_plugin(icalconfig
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        icalconfig
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 target_sources(
     icalconfig
     PRIVATE

@@ -13,19 +13,22 @@
 
 using namespace Qt::Literals::StringLiterals;
 
-enum SyncFolderItemsResponseElementType {
-    SyncFolderItemsResponseElementInvalid = -1,
+namespace SyncFolderItems
+{
+enum ResponseElementType {
+    ResponseElementInvalid = -1,
     SyncState,
     IncludesLastItemInRange,
     Changes,
 };
 
-enum SyncFolderItemsChangeElementType {
-    SyncFolderITemsChangeElemnentInvalid = -1,
+enum ChangeElementType {
+    ChangeElementInvalid = -1,
     Item,
     ItemId,
     IsRead,
 };
+}
 
 class EwsSyncFolderItemsRequest::Response : public EwsRequest::Response
 {
@@ -145,14 +148,14 @@ EwsSyncFolderItemsRequest::Response::Response(QXmlStreamReader &reader)
         return;
     }
 
-    static const QList<EwsXml<SyncFolderItemsResponseElementType>::Item> items = {
-        {SyncState, "SyncState"_L1, &ewsXmlTextReader},
-        {IncludesLastItemInRange, "IncludesLastItemInRange"_L1, &ewsXmlBoolReader},
-        {Changes, "Changes"_L1, &EwsSyncFolderItemsRequest::Response::changeReader},
+    static const QList<EwsXml<SyncFolderItems::ResponseElementType>::Item> items = {
+        {SyncFolderItems::SyncState, "SyncState"_L1, &ewsXmlTextReader},
+        {SyncFolderItems::IncludesLastItemInRange, "IncludesLastItemInRange"_L1, &ewsXmlBoolReader},
+        {SyncFolderItems::Changes, "Changes"_L1, &EwsSyncFolderItemsRequest::Response::changeReader},
     };
-    static const EwsXml<SyncFolderItemsResponseElementType> staticReader(items);
+    static const EwsXml<SyncFolderItems::ResponseElementType> staticReader(items);
 
-    EwsXml<SyncFolderItemsResponseElementType> ewsReader(staticReader);
+    EwsXml<SyncFolderItems::ResponseElementType> ewsReader(staticReader);
 
     if (!ewsReader.readItems(reader, ewsMsgNsUri, [this](QXmlStreamReader &reader, const QString &) {
             if (!readResponseElement(reader)) {
@@ -165,11 +168,11 @@ EwsSyncFolderItemsRequest::Response::Response(QXmlStreamReader &reader)
         return;
     }
 
-    QHash<SyncFolderItemsResponseElementType, QVariant> values = ewsReader.values();
+    QHash<SyncFolderItems::ResponseElementType, QVariant> values = ewsReader.values();
 
-    mSyncState = values[SyncState].toString();
-    mIncludesLastItem = values[IncludesLastItemInRange].toBool();
-    mChanges = values[Changes].value<Change::List>();
+    mSyncState = values[SyncFolderItems::SyncState].toString();
+    mIncludesLastItem = values[SyncFolderItems::IncludesLastItemInRange].toBool();
+    mChanges = values[SyncFolderItems::Changes].value<Change::List>();
 }
 
 bool EwsSyncFolderItemsRequest::Response::changeReader(QXmlStreamReader &reader, QVariant &val)
@@ -192,23 +195,23 @@ bool EwsSyncFolderItemsRequest::Response::changeReader(QXmlStreamReader &reader,
 
 EwsSyncFolderItemsRequest::Change::Change(QXmlStreamReader &reader)
 {
-    static const QList<EwsXml<SyncFolderItemsChangeElementType>::Item> items = {
-        {Item, "Item"_L1, &ewsXmlItemReader},
-        {Item, "Message"_L1, &ewsXmlItemReader},
-        {Item, "CalendarItem"_L1, &ewsXmlItemReader},
-        {Item, "Contact"_L1, &ewsXmlItemReader},
-        {Item, "DistributionList"_L1, &ewsXmlItemReader},
-        {Item, "MeetingMessage"_L1, &ewsXmlItemReader},
-        {Item, "MeetingRequest"_L1, &ewsXmlItemReader},
-        {Item, "MeetingResponse"_L1, &ewsXmlItemReader},
-        {Item, "MeetingCancellation"_L1, &ewsXmlItemReader},
-        {Item, "Task"_L1, &ewsXmlItemReader},
-        {ItemId, "ItemId"_L1, &ewsXmlIdReader},
-        {IsRead, "IsRead"_L1, &ewsXmlBoolReader},
+    static const QList<EwsXml<SyncFolderItems::ChangeElementType>::Item> items = {
+        {SyncFolderItems::Item, "Item"_L1, &ewsXmlItemReader},
+        {SyncFolderItems::Item, "Message"_L1, &ewsXmlItemReader},
+        {SyncFolderItems::Item, "CalendarItem"_L1, &ewsXmlItemReader},
+        {SyncFolderItems::Item, "Contact"_L1, &ewsXmlItemReader},
+        {SyncFolderItems::Item, "DistributionList"_L1, &ewsXmlItemReader},
+        {SyncFolderItems::Item, "MeetingMessage"_L1, &ewsXmlItemReader},
+        {SyncFolderItems::Item, "MeetingRequest"_L1, &ewsXmlItemReader},
+        {SyncFolderItems::Item, "MeetingResponse"_L1, &ewsXmlItemReader},
+        {SyncFolderItems::Item, "MeetingCancellation"_L1, &ewsXmlItemReader},
+        {SyncFolderItems::Item, "Task"_L1, &ewsXmlItemReader},
+        {SyncFolderItems::ItemId, "ItemId"_L1, &ewsXmlIdReader},
+        {SyncFolderItems::IsRead, "IsRead"_L1, &ewsXmlBoolReader},
     };
-    static const EwsXml<SyncFolderItemsChangeElementType> staticReader(items);
+    static const EwsXml<SyncFolderItems::ChangeElementType> staticReader(items);
 
-    EwsXml<SyncFolderItemsChangeElementType> ewsReader(staticReader);
+    EwsXml<SyncFolderItems::ChangeElementType> ewsReader(staticReader);
 
     if (reader.name() == "Create"_L1) {
         mType = Create;
@@ -223,20 +226,20 @@ EwsSyncFolderItemsRequest::Change::Change(QXmlStreamReader &reader)
         return;
     }
 
-    QHash<SyncFolderItemsChangeElementType, QVariant> values = ewsReader.values();
+    QHash<SyncFolderItems::ChangeElementType, QVariant> values = ewsReader.values();
 
     switch (mType) {
     case Create:
     case Update:
-        mItem = values[Item].value<EwsItem>();
+        mItem = values[SyncFolderItems::Item].value<EwsItem>();
         mId = mItem[EwsItemFieldItemId].value<EwsId>();
         break;
     case ReadFlagChange:
-        mIsRead = values[IsRead].toBool();
+        mIsRead = values[SyncFolderItems::IsRead].toBool();
         /* fall through */
         [[fallthrough]];
     case Delete:
-        mId = values[ItemId].value<EwsId>();
+        mId = values[SyncFolderItems::ItemId].value<EwsId>();
         break;
     default:
         break;

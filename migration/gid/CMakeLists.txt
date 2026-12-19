@@ -24,6 +24,16 @@ target_link_libraries(
 )
 
 add_executable(gidmigrator main.cpp)
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        gidmigrator
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 target_link_libraries(
     gidmigrator
     gidmigration

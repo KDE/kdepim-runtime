@@ -73,6 +73,16 @@ kcoreaddons_add_plugin(maildispatcherconfig
     SOURCES maildispatcherconfig.cpp maildispatcherconfig.h
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        maildispatcherconfig
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 target_link_libraries(
     maildispatcherconfig
     KPim6::AkonadiCore

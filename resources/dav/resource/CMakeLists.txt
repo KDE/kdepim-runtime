@@ -132,6 +132,15 @@ kcoreaddons_add_plugin(davgroupwareconfig
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
 
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        davgroupwareconfig
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 target_sources(
     davgroupwareconfig
     PRIVATE
@@ -173,6 +182,15 @@ endif()
 kcoreaddons_add_plugin(davgroupwareconfigquick
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        davgroupwareconfigquick
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
 
 target_sources(
     davgroupwareconfigquick

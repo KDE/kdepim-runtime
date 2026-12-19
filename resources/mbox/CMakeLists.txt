@@ -51,6 +51,7 @@ if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
                 ON
     )
 endif()
+
 add_dependencies(akonadi_mbox_resource generated_headers)
 
 if(APPLE)
@@ -86,6 +87,15 @@ endif()
 kcoreaddons_add_plugin(mboxconfig
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        mboxconfig
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
 
 target_sources(
     mboxconfig

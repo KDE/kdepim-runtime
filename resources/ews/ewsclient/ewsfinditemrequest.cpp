@@ -14,7 +14,7 @@
 
 using namespace Qt::Literals::StringLiterals;
 
-static constexpr auto traversalTypeNames = std::to_array({
+static constexpr auto itemTraversalTypeNames = std::to_array({
     "Shallow"_L1,
     "Deep"_L1,
     "SoftDeleted"_L1,
@@ -76,7 +76,7 @@ void EwsFindItemRequest::start()
     startSoapDocument(writer);
 
     writer.writeStartElement(ewsMsgNsUri, "FindItem"_L1);
-    writer.writeAttribute("Traversal"_L1, traversalTypeNames[mTraversal]);
+    writer.writeAttribute("Traversal"_L1, itemTraversalTypeNames[mTraversal]);
 
     mShape.writeItemShape(writer);
 

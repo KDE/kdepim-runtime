@@ -27,6 +27,15 @@ install(FILES vcarddirresource.desktop DESTINATION "${KDE_INSTALL_DATAROOTDIR}/a
 
 add_executable(akonadi_vcarddir_resource ${vcarddirresource_SRCS})
 
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        akonadi_vcarddir_resource
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 if(APPLE)
     embed_info_plist(
 	akonadi_vcarddir_resource
@@ -59,6 +68,16 @@ install(FILES org.kde.akonadi_vcarddir_resource.desktop DESTINATION ${KDE_INSTAL
 kcoreaddons_add_plugin(vcarddirconfig
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        vcarddirconfig
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 ki18n_wrap_ui(vcarddirconfig vcarddiragentsettingswidget.ui)
 
 target_sources(

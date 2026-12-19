@@ -109,6 +109,24 @@ qt_add_dbus_adaptor(imapresource_LIB_SRCS
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 add_library(imapresource STATIC ${imapresource_LIB_SRCS})
 
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        imapresource
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+    # They need PasswordRequester, which only akonadi_imap_resource provides: keep them out of the objects the autotests pull in
+    set_source_files_properties(
+        imapresource.cpp
+        resourcestate.cpp
+        ${CMAKE_CURRENT_BINARY_DIR}/resourceadaptor.cpp
+        PROPERTIES
+            SKIP_UNITY_BUILD_INCLUSION
+                ON
+    )
+endif()
+
 target_link_libraries(
     imapresource
     PUBLIC
@@ -137,12 +155,10 @@ target_sources(
     akonadi_imap_resource
     PRIVATE
         main.cpp
-        resourcestate.cpp
         settingspasswordrequester.cpp
         passwordrequester.cpp
         gmailpasswordrequester.cpp
         outlookpasswordrequester.cpp
-        resourcestate.h
         settingspasswordrequester.h
         passwordrequester.h
         gmailpasswordrequester.h
@@ -205,6 +221,15 @@ kcoreaddons_add_plugin(imapconfig
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
 
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        imapconfig
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 ki18n_wrap_ui(imapconfig setupserverview_desktop.ui)
 
 target_sources(
@@ -247,6 +272,15 @@ endif()
 kcoreaddons_add_plugin(imapconfigquick
     INSTALL_NAMESPACE "pim6/akonadi/config"
 )
+
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        imapconfigquick
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
 
 target_sources(
     imapconfigquick
