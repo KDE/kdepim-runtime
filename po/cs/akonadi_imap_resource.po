@@ -11,15 +11,15 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 01:01+0000\n"
-"PO-Revision-Date: 2026-01-19 19:55+0100\n"
-"Last-Translator: Libor Filípek <filipek.libor@protonmail.com>\n"
-"Language-Team: \n"
+"PO-Revision-Date: 2026-12-18 09:54+0100\n"
+"Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
+"Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Lokalize 25.12.1\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: addcollectiontask.cpp:31
 #, kde-format
@@ -84,58 +84,48 @@ msgid "Failed to write some ACLs for '%1' on the IMAP server. %2"
 msgstr "Zápis některých ACL pro '%1' selhal na IMAP serveru. %2"
 
 #: ConfigurationPage.qml:25
-#, fuzzy, kde-format
-#| msgid "Account Information"
+#, kde-format
 msgctxt "@title:window"
 msgid "IMAP Account Configuration"
-msgstr "Informace o účtu"
+msgstr "Nastavení účtu IMAP"
 
 #: ConfigurationPage.qml:57
-#, fuzzy, kde-format
-#| msgid "IMAP Account"
+#, kde-format
 msgctxt "@title:dialog"
 msgid "Confirm IMAP Account Changes"
-msgstr "IMAP účet"
+msgstr "Potvrzení změn v účtu IMAP"
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid ""
-#| "You have changed the user name. Even if this is a user name for the same "
-#| "account as before we will have to re-download all your emails from this "
-#| "account again. Are you sure you want to proceed?"
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Changing the server address or username will clear the local mail cache and "
 "download all mail for this account again. Do you want to continue?"
 msgstr ""
-"Změnili jste uživatelské jméno. I když se jedná o uživatelské jméno pro "
-"stejný účet jako předtím, budete muset znovu stáhnout všechny vaše e-maily z "
-"tohoto účtu. Opravdu chcete pokračovat?"
+"Změna adresy serveru nebo uživatelského jména vymaže místní mezipaměť e-"
+"mailů a způsobí, že se všechny e-maily pro tento účet stáhnou znovu. Chcete "
+"pokračovat?"
 
 #: ConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "IMAP server"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "IMAP server:"
-msgstr "Server IMAP"
+msgstr "Server IMAP:"
 
 #: ConfigurationPage.qml:81
-#, fuzzy, kde-format
-#| msgid "Encryption:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Encryption:"
 msgstr "Šifrování:"
 
 #: ConfigurationPage.qml:85
-#, fuzzy, kde-format
-#| msgid "SSL/TLS"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "SSL/TLS"
 msgstr "SSL/TLS"
 
 #: ConfigurationPage.qml:86
-#, fuzzy, kde-format
-#| msgid "STARTTLS"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "STARTTLS"
 msgstr "STARTTLS"
@@ -148,8 +138,7 @@ msgid "None"
 msgstr "Nic"
 
 #: ConfigurationPage.qml:94
-#, fuzzy, kde-format
-#| msgid "Port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Port:"
 msgstr "Port:"
@@ -161,18 +150,16 @@ msgid "Username:"
 msgstr "Uživatelské jméno:"
 
 #: ConfigurationPage.qml:110
-#, fuzzy, kde-format
-#| msgctxt "Authentication method"
-#| msgid "XOAuth"
+#, kde-format
 msgctxt "@option:check"
 msgid "Use OAuth2"
-msgstr "XOAuth"
+msgstr "Použít OAuth2"
 
 #: ConfigurationPage.qml:111
 #, kde-format
 msgctxt "@info"
 msgid "Turn this off to use a Google app password."
-msgstr ""
+msgstr "Tuto možnost vypněte, chcete-li použít heslo pro aplikaci Google."
 
 #: ConfigurationPage.qml:117
 #, kde-format
@@ -183,23 +170,19 @@ msgstr "Heslo:"
 #: ConfigurationPage.qml:118
 #, kde-format
 msgid "Leave blank to keep the saved password."
-msgstr ""
+msgstr "Nechte pole prázdné, chcete-li zachovat uložené heslo."
 
 #: imapconfigquick.cpp:53
-#, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid ""
-#| "An error occurred when saving the IMAP password in the system keychain: "
-#| "\"%1\""
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the IMAP password in the system keychain: %1"
-msgstr "Při ukládání hesla IMAP do systémové klíčenky došlo k chybě: \"%1\""
+msgstr "Nelze uložit heslo IMAP do systémové klíčenky: %1"
 
 #: imapconfigquick.cpp:79
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the IMAP account settings."
-msgstr ""
+msgstr "Nastavení účtu IMAP se nepodařilo uložit."
 
 #: imapresource.cpp:227
 #, kde-format
