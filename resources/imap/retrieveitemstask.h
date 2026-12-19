@@ -68,7 +68,7 @@ private:
     // Results of SELECT
     QString m_mailBox;
     int m_messageCount = -1;
-    int m_uidValidity = -1;
+    qint64 m_uidValidity = -1;
     qint64 m_nextUid = -1;
     qint64 m_highestModSeq = -1;
     QList<QByteArray> m_flags;
