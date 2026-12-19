@@ -57,6 +57,14 @@ target_link_libraries(
     KF6::ConfigGui
 )
 
+if(APPLE)
+    embed_info_plist(
+        akonadi_maildir_resource
+        "org.kde.Akonadi.Maildir"
+        "KDE Akonadi Maildir Resource"
+    )
+endif()
+
 install(
     TARGETS
         akonadi_maildir_resource

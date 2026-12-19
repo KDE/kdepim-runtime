@@ -183,6 +183,13 @@ if(HAVE_SEPARATE_MTA_RESOURCE)
     qt_add_dbus_interface(ewsmtaresource_SRCS ${CMAKE_CURRENT_BINARY_DIR}/org.kde.Akonadi.Ews.Resource.xml ewsresourceinterface)
 
     add_executable(akonadi_ewsmta_resource ${ewsmtaresource_SRCS})
+    if(APPLE)
+        embed_info_plist(
+            akonadi_ewsmta_resource
+            "org.kde.Akonadi.EwsMta"
+            "KDE Akonadi EWS MTA Resource"
+        )
+    endif()
     target_link_libraries(
         akonadi_ewsmta_resource
         KPim6::AkonadiAgentWidgetBase
@@ -202,6 +209,14 @@ configure_file(${CMAKE_CURRENT_SOURCE_DIR}/ewsresource.desktop.cmake ${CMAKE_CUR
 
 if(BUILD_TESTING)
     add_subdirectory(test)
+endif()
+
+if(APPLE)
+    embed_info_plist(
+        akonadi_ews_resource
+        "org.kde.Akonadi.Ews"
+        "KDE Akonadi EWS Resource"
+    )
 endif()
 
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/ewsresource.desktop DESTINATION "${KDE_INSTALL_DATAROOTDIR}/akonadi/agents")

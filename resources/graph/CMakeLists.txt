@@ -126,6 +126,19 @@ if(BUILD_TESTING)
     add_subdirectory(autotests)
 endif()
 
+if(APPLE)
+    embed_info_plist(
+        akonadi_graph_resource
+        "org.kde.Akonadi.Graph"
+        "KDE Akonadi Microsoft 365 Resource"
+    )
+    embed_info_plist(
+        akonadi_graphmta_resource
+        "org.kde.Akonadi.GraphMta"
+        "KDE Akonadi Microsoft 365 MTA Resource"
+    )
+endif()
+
 install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/graphresource.desktop DESTINATION "${KDE_INSTALL_DATAROOTDIR}/akonadi/agents")
 install(
     TARGETS
