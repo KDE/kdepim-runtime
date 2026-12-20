@@ -337,3 +337,5 @@ EwsInTuneAuth::EwsInTuneAuth(QObject *parent, const QString &email, const QStrin
     , d_ptr(new EwsInTuneAuthPrivate(this, email, appId, redirectUri))
 {
 }
+
+#include "moc_ewsintuneauth.cpp"

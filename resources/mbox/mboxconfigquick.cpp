@@ -100,3 +100,5 @@ void MBoxConfigQuick::load()
 AKONADI_AGENTCONFIG_QUICK_FACTORY(MBoxConfigQuickFactory, "mboxconfigquick.json", MBoxConfigQuick, "org.kde.akonadi.mboxconfig", "MBoxConfigurationPage")
 
 #include "mboxconfigquick.moc"
+
+#include "moc_mboxconfigquick.cpp"

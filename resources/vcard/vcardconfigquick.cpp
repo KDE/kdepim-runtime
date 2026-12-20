@@ -17,3 +17,5 @@ VCardConfigQuick::VCardConfigQuick(const KSharedConfigPtr &config, const QString
 AKONADI_AGENTCONFIG_QUICK_FACTORY(VCardConfigQuickFactory, "vcardconfigquick.json", VCardConfigQuick, "org.kde.akonadi.vcardconfig", "ConfigurationPage")
 
 #include "vcardconfigquick.moc"
+
+#include "moc_vcardconfigquick.cpp"

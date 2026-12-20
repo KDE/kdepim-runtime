@@ -17,3 +17,5 @@ ICalConfigQuick::ICalConfigQuick(const KSharedConfigPtr &config, const QString &
 AKONADI_AGENTCONFIG_QUICK_FACTORY(ICalConfigQuickFactory, "icalconfigquick.json", ICalConfigQuick, "org.kde.akonadi.icalconfig", "ConfigurationPage")
 
 #include "icalconfigquick.moc"
+
+#include "moc_icalconfigquick.cpp"
