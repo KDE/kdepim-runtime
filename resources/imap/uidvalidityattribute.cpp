@@ -6,19 +6,21 @@
 
 #include "uidvalidityattribute.h"
 
+#include <limits>
+
 #include <QByteArray>
 
-UidValidityAttribute::UidValidityAttribute(int uidvalidity)
+UidValidityAttribute::UidValidityAttribute(qint64 uidvalidity)
     : mUidValidity(uidvalidity)
 {
 }
 
-void UidValidityAttribute::setUidValidity(int uidvalidity)
+void UidValidityAttribute::setUidValidity(qint64 uidvalidity)
 {
     mUidValidity = uidvalidity;
 }
 
-int UidValidityAttribute::uidValidity() const
+qint64 UidValidityAttribute::uidValidity() const
 {
     return mUidValidity;
 }
@@ -41,5 +43,10 @@ QByteArray UidValidityAttribute::serialized() const
 
 void UidValidityAttribute::deserialize(const QByteArray &data)
 {
-    mUidValidity = data.toInt();
+    mUidValidity = data.toLongLong();
+    // UIDVALIDITY is an unsigned 32-bit number (RFC 3501/9051). Older versions stored it
+    // as a signed int, so values above INT_MAX ended up negative in the cache; repair them.
+    if (mUidValidity < 0 && mUidValidity >= std::numeric_limits<qint32>::min()) {
+        mUidValidity += Q_INT64_C(4294967296);
+    }
 }

@@ -11,14 +11,14 @@
 class UidValidityAttribute : public Akonadi::Attribute
 {
 public:
-    explicit UidValidityAttribute(int uidvalidity = 0);
-    void setUidValidity(int uidvalidity);
-    int uidValidity() const;
+    explicit UidValidityAttribute(qint64 uidvalidity = 0);
+    void setUidValidity(qint64 uidvalidity);
+    qint64 uidValidity() const;
     QByteArray type() const override;
     Attribute *clone() const override;
     QByteArray serialized() const override;
     void deserialize(const QByteArray &data) override;
 
 private:
-    int mUidValidity;
+    qint64 mUidValidity;
 };

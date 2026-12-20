@@ -257,7 +257,7 @@ void RetrieveItemsTask::prepareRetrieval()
     bool modifyNeeded = false;
 
     // Get the current uid validity value and store it
-    int oldUidValidity = 0;
+    qint64 oldUidValidity = 0;
     if (!col.hasAttribute<UidValidityAttribute>()) {
         auto currentUidValidity = new UidValidityAttribute(m_uidValidity);
         col.addAttribute(currentUidValidity);
