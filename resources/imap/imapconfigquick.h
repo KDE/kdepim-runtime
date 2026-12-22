@@ -24,6 +24,13 @@ class ImapConfigQuick : public Akonadi::AgentConfigurationQuickBase
     Q_PROPERTY(bool needsPassword READ needsPassword NOTIFY settingsChanged)
     Q_PROPERTY(QString password READ password WRITE setPassword NOTIFY settingsChanged)
     Q_PROPERTY(bool canChooseOAuth2 READ canChooseOAuth2 NOTIFY settingsChanged)
+    Q_PROPERTY(bool sieveSupport MEMBER mSieveSupport NOTIFY settingsChanged)
+    Q_PROPERTY(bool sieveReuseConfig MEMBER mSieveReuseConfig NOTIFY settingsChanged)
+    Q_PROPERTY(int sievePort MEMBER mSievePort NOTIFY settingsChanged)
+    Q_PROPERTY(QString sieveServer MEMBER mSieveServer NOTIFY settingsChanged)
+    Q_PROPERTY(SieveLogin sieveLogin MEMBER mSieveLogin NOTIFY settingsChanged)
+    Q_PROPERTY(QString sieveUsername MEMBER mSieveUsername NOTIFY settingsChanged)
+    Q_PROPERTY(QString sievePassword READ sievePassword WRITE setSievePassword NOTIFY settingsChanged)
     Q_PROPERTY(bool requiresCacheReset READ requiresCacheReset NOTIFY settingsChanged)
     Q_PROPERTY(bool saving READ saving NOTIFY settingsChanged)
     Q_PROPERTY(QString saveError READ saveError NOTIFY settingsChanged)
@@ -35,6 +42,13 @@ public:
         None,
     };
     Q_ENUM(Encryption)
+
+    enum SieveLogin {
+        ImapLogin,
+        CustomLogin,
+        AnonymousLogin,
+    };
+    Q_ENUM(SieveLogin)
 
     ImapConfigQuick(const KSharedConfigPtr &config, const QString &identifier, QObject *parent);
 
@@ -53,6 +67,8 @@ public:
     [[nodiscard]] QString saveError() const;
     [[nodiscard]] QString password() const;
     void setPassword(const QString &password);
+    [[nodiscard]] QString sievePassword() const;
+    void setSievePassword(const QString &password);
 
 Q_SIGNALS:
     void settingsChanged();
@@ -60,6 +76,8 @@ Q_SIGNALS:
 
 private:
     [[nodiscard]] bool canSave() const;
+    [[nodiscard]] bool usesSievePassword() const;
+    void storePassword(QKeychain::WritePasswordJob *job, bool &stored);
     [[nodiscard]] int authentication() const;
     [[nodiscard]] QString normalizedUsername() const;
 
@@ -71,6 +89,14 @@ private:
     std::optional<bool> mOAuth2Override;
     QString mPassword;
     bool mPasswordStored = false;
+    bool mSieveSupport = false;
+    bool mSieveReuseConfig = true;
+    int mSievePort = 4190;
+    QString mSieveServer;
+    SieveLogin mSieveLogin = ImapLogin;
+    QString mSieveUsername;
+    QString mSievePassword;
+    bool mSievePasswordStored = false;
     bool mSaving = false;
     QString mSaveError;
 };

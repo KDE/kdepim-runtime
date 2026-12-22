@@ -183,10 +183,7 @@ void Settings::setSieveCustomPassword(const QString &password)
 
     m_customSievePassword = password;
 
-    auto writePasswordJob = new WritePasswordJob{QStringLiteral("imap")};
-    writePasswordJob->setKey(QLatin1StringView("custom_sieve_") + config()->name());
-    writePasswordJob->setTextData(password);
-
+    auto writePasswordJob = createSievePasswordWriteJob(password);
     connect(writePasswordJob, &WritePasswordJob::finished, this, [this, writePasswordJob](auto) {
         if (writePasswordJob->error() != Error::NoError) {
             handleError(
@@ -224,6 +221,14 @@ WritePasswordJob *Settings::createPasswordWriteJob(const QString &password, QObj
 {
     auto job = new WritePasswordJob(QStringLiteral("imap"), parent);
     job->setKey(config()->name());
+    job->setTextData(password);
+    return job;
+}
+
+WritePasswordJob *Settings::createSievePasswordWriteJob(const QString &password, QObject *parent) const
+{
+    auto job = new WritePasswordJob(QStringLiteral("imap"), parent);
+    job->setKey(QLatin1StringView("custom_sieve_") + config()->name());
     job->setTextData(password);
     return job;
 }

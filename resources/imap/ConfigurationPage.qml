@@ -121,4 +121,82 @@ Akonadi.AgentConfigurationPage {
             onTextEdited: root.settings.password = text
         }
     }
+
+    FormCard.FormHeader {
+        title: _tr.i18nc("@title:group", "Server Filters")
+    }
+
+    FormCard.FormCard {
+        id: sieveCard
+
+        readonly property bool customServer: root.settings.sieveSupport && !root.settings.sieveReuseConfig
+        readonly property bool customLogin: sieveCard.customServer && root.settings.sieveLogin === ImapConfigQuick.CustomLogin
+
+        autoSeparators: true
+        enabled: !root.saving
+
+        FormCard.FormCheckDelegate {
+            text: _tr.i18nc("@option:check", "Server supports Sieve filters")
+            checked: root.settings.sieveSupport
+            onToggled: root.settings.sieveSupport = checked
+        }
+
+        FormCard.FormSpinBoxDelegate {
+            visible: root.settings.sieveSupport
+            label: _tr.i18nc("@label:spinbox", "ManageSieve port:")
+            from: 1
+            to: 65535
+            // Without digit grouping
+            textFromValue: value => String(value)
+            value: root.settings.sievePort
+            onValueModified: root.settings.sievePort = value
+        }
+
+        FormCard.FormCheckDelegate {
+            visible: root.settings.sieveSupport
+            text: _tr.i18nc("@option:check", "Use the IMAP server and login")
+            checked: root.settings.sieveReuseConfig
+            onToggled: root.settings.sieveReuseConfig = checked
+        }
+
+        FormCard.FormTextFieldDelegate {
+            visible: sieveCard.customServer
+            label: _tr.i18nc("@label:textbox", "ManageSieve server:")
+            text: root.settings.sieveServer
+            inputMethodHints: Qt.ImhUrlCharactersOnly
+            onTextEdited: root.settings.sieveServer = text
+        }
+
+        FormCard.FormComboBoxDelegate {
+            id: sieveLoginDelegate
+
+            visible: sieveCard.customServer
+            text: _tr.i18nc("@label:listbox", "ManageSieve login:")
+            textRole: "label"
+            valueRole: "value"
+            model: [
+                { label: _tr.i18nc("@item:inlistbox", "Same as IMAP"), value: ImapConfigQuick.ImapLogin },
+                { label: _tr.i18nc("@item:inlistbox", "Separate login"), value: ImapConfigQuick.CustomLogin },
+                { label: _tr.i18nc("@item:inlistbox", "Anonymous"), value: ImapConfigQuick.AnonymousLogin },
+            ]
+            currentIndex: sieveLoginDelegate.model.findIndex(option => option.value === Number(root.settings.sieveLogin))
+            onActivated: index => root.settings.sieveLogin = sieveLoginDelegate.model[index].value
+        }
+
+        FormCard.FormTextFieldDelegate {
+            visible: sieveCard.customLogin
+            label: _tr.i18nc("@label:textbox", "ManageSieve username:")
+            text: root.settings.sieveUsername
+            inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
+            onTextEdited: root.settings.sieveUsername = text
+        }
+
+        FormCard.FormPasswordFieldDelegate {
+            visible: sieveCard.customLogin
+            label: _tr.i18nc("@label:textbox", "ManageSieve password:")
+            placeholderText: _tr.i18n("Leave blank to keep the saved password.")
+            text: root.settings.sievePassword
+            onTextEdited: root.settings.sievePassword = text
+        }
+    }
 }

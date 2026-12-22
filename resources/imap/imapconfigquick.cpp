@@ -11,6 +11,12 @@
 using Auth = MailTransport::Transport::EnumAuthenticationType;
 using namespace Qt::Literals::StringLiterals;
 
+namespace
+{
+// Same order as ImapConfigQuick::SieveLogin
+constexpr QLatin1StringView sieveLogins[] = {"ImapUserPassword"_L1, "CustomUserPassword"_L1, "NoAuthentification"_L1};
+}
+
 ImapConfigQuick::ImapConfigQuick(const KSharedConfigPtr &config, const QString &identifier, QObject *parent)
     : AgentConfigurationQuickBase(config, identifier, parent)
     , mSettings(config, Settings::Option::NoOption)
@@ -33,8 +39,35 @@ void ImapConfigQuick::load()
     mOAuth2Override.reset();
     mPassword.clear();
     mPasswordStored = false;
+    mSieveSupport = mSettings.sieveSupport();
+    mSieveReuseConfig = mSettings.sieveReuseConfig();
+    mSievePort = mSettings.sievePort();
+    mSieveServer = mSettings.sieveAlternateUrl();
+    const auto login = mSettings.sieveCustomAuthentification();
+    mSieveLogin = login == sieveLogins[CustomLogin] ? CustomLogin : login == sieveLogins[AnonymousLogin] ? AnonymousLogin : ImapLogin;
+    mSieveUsername = mSettings.sieveCustomUsername();
+    mSievePassword.clear();
+    mSievePasswordStored = false;
     mSaveError.clear();
     Q_EMIT settingsChanged();
+}
+
+void ImapConfigQuick::storePassword(QKeychain::WritePasswordJob *job, bool &stored)
+{
+    connect(job, &QKeychain::WritePasswordJob::finished, this, [this, job, &stored] {
+        mSaving = false;
+        stored = job->error() == QKeychain::NoError;
+        if (!stored) {
+            mSaveError = i18nc("@info", "Could not save the password in the system keychain: %1", job->errorString());
+        }
+        Q_EMIT settingsChanged();
+        if (stored) {
+            Q_EMIT passwordStored();
+        }
+    });
+    mSaving = true;
+    Q_EMIT settingsChanged();
+    job->start();
 }
 
 bool ImapConfigQuick::save()
@@ -45,21 +78,11 @@ bool ImapConfigQuick::save()
 
     mSaveError.clear();
     if (usesPassword() && !mPassword.isEmpty() && !mPasswordStored) {
-        auto job = mSettings.createPasswordWriteJob(mPassword, this);
-        connect(job, &QKeychain::WritePasswordJob::finished, this, [this, job] {
-            mSaving = false;
-            mPasswordStored = job->error() == QKeychain::NoError;
-            if (!mPasswordStored) {
-                mSaveError = i18nc("@info", "Could not save the IMAP password in the system keychain: %1", job->errorString());
-            }
-            Q_EMIT settingsChanged();
-            if (mPasswordStored) {
-                Q_EMIT passwordStored();
-            }
-        });
-        mSaving = true;
-        Q_EMIT settingsChanged();
-        job->start();
+        storePassword(mSettings.createPasswordWriteJob(mPassword, this), mPasswordStored);
+        return false;
+    }
+    if (usesSievePassword() && !mSievePassword.isEmpty() && !mSievePasswordStored) {
+        storePassword(mSettings.createSievePasswordWriteJob(mSievePassword, this), mSievePasswordStored);
         return false;
     }
 
@@ -74,6 +97,12 @@ bool ImapConfigQuick::save()
     mSettings.setSafety(safety[mEncryption]);
     mSettings.setUserName(username);
     mSettings.setAuthentication(authentication());
+    mSettings.setSieveSupport(mSieveSupport);
+    mSettings.setSieveReuseConfig(mSieveReuseConfig);
+    mSettings.setSievePort(mSievePort);
+    mSettings.setSieveAlternateUrl(mSieveServer.trimmed());
+    mSettings.setSieveCustomAuthentification(sieveLogins[mSieveLogin]);
+    mSettings.setSieveCustomUsername(mSieveUsername.trimmed());
 
     if (!mSettings.save()) {
         mSaveError = i18nc("@info", "Could not save the IMAP account settings.");
@@ -175,7 +204,25 @@ QString ImapConfigQuick::normalizedUsername() const
 bool ImapConfigQuick::canSave() const
 {
     return !mSaving && !mServer.trimmed().isEmpty() && (authentication() == Auth::ANONYMOUS || !mUsername.trimmed().isEmpty()) && mPort > 0 && mPort <= 65535
-        && (!needsPassword() || !mPassword.isEmpty());
+        && (!needsPassword() || !mPassword.isEmpty())
+        && (!mSieveSupport || mSieveReuseConfig || (!mSieveServer.trimmed().isEmpty() && (mSieveLogin != CustomLogin || !mSieveUsername.trimmed().isEmpty())));
+}
+
+bool ImapConfigQuick::usesSievePassword() const
+{
+    return mSieveSupport && !mSieveReuseConfig && mSieveLogin == CustomLogin;
+}
+
+QString ImapConfigQuick::sievePassword() const
+{
+    return mSievePassword;
+}
+
+void ImapConfigQuick::setSievePassword(const QString &password)
+{
+    mSievePassword = password;
+    mSievePasswordStored = false;
+    Q_EMIT settingsChanged();
 }
 
 QString ImapConfigQuick::password() const

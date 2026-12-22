@@ -65,6 +65,8 @@ public:
     /// \note the returned job is initialized but need to be started.
     [[nodiscard]] QKeychain::ReadPasswordJob *requestSieveCustomPassword();
 
+    [[nodiscard]] QKeychain::WritePasswordJob *createSievePasswordWriteJob(const QString &password, QObject *parent = nullptr) const;
+
     /// Return the sieve password if available.
     [[nodiscard]] QString sievePassword() const;
 
