@@ -243,7 +243,7 @@ KDAV::DavCollection Utils::createDavCollection(const Akonadi::Collection &collec
     if (rights & Akonadi::Collection::CanDeleteItem) {
         privileges |= KDAV::Unbind;
     }
-    if (rights & Akonadi::Collection::ReadOnly) {
+    if (collection.isReadOnly()) {
         privileges |= KDAV::Read;
     }
     davCollection.setPrivileges(privileges);
