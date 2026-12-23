@@ -25,8 +25,28 @@ namespace GraphEventHandler
 /// Graph event JSON -> KCalendarCore::Event (returns null on missing id).
 [[nodiscard]] KCalendarCore::Event::Ptr toEvent(const QJsonObject &json);
 
-/// KCalendarCore::Event -> Graph event JSON (for create/update).
+/// Create a new event, including when moving it to another calendar.
 [[nodiscard]] QJsonObject toJson(const KCalendarCore::Event::Ptr &event);
+
+/// Fingerprint the Graph event body for the Akonadi item's remote revision.
+[[nodiscard]] QString bodyRevision(const QJsonObject &json);
+
+/// The local description is complete but a PATCH may have reached Graph without a reply.
+constexpr QLatin1StringView UnconfirmedBodyRevision("body:unconfirmed");
+
+/// Old items and previews have no full description to compare against.
+[[nodiscard]] bool hasFullBody(const QString &revision);
+
+struct EventUpdate {
+    QJsonObject patch;
+    QString bodyRevision;
+};
+
+/// Only commit the returned revision if Graph accepts the PATCH.
+[[nodiscard]] EventUpdate toJsonForUpdate(const KCalendarCore::Event::Ptr &event, const QString &previousBodyRevision);
+
+/// Complete a move from a cached preview. Never create a copy without the full body.
+[[nodiscard]] bool restoreBodyForMove(QJsonObject &copy, const QJsonObject &serverEvent);
 
 /// Apply a Graph patternedRecurrence to an incidence (shared with the todo handler).
 /// The incidence's dtStart must already be set.

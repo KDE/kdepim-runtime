@@ -33,8 +33,10 @@
 #include <Akonadi/EntityDisplayAttribute>
 #include <Akonadi/ItemFetchJob>
 #include <Akonadi/ItemFetchScope>
+#include <Akonadi/ItemModifyJob>
 #include <Akonadi/ItemMoveJob>
 #include <Akonadi/ItemSync>
+#include <Akonadi/Session>
 #include <Akonadi/SpecialCollectionAttribute>
 #include <Akonadi/SpecialMailCollections>
 #include <KLocalizedString>
@@ -67,8 +69,11 @@ constexpr int kMillisecondsPerMinute = 60 * 1000;
 // 1: the stored deltaLinks no longer carry $top, which capped every delta round at
 // 200 messages.
 constexpr int kMailSyncStateVersion = 1;
-// Version 1 stores event time zones, recurrence patterns and task time zones.
-constexpr int kPimSyncStateVersion = 1;
+// Version 1 stores task time zones.
+constexpr int kTodoSyncStateVersion = 1;
+// Re-read full event descriptions and showAs once, including calendars that
+// already use version 1 for time zones and recurrence.
+constexpr int kCalendarSyncStateVersion = 2;
 
 // Graph uses a different endpoint family per collection type; mail is the default.
 enum class CollectionKind {
@@ -704,6 +709,7 @@ bool GraphResource::retrieveItems(const Akonadi::Item::List &items, [[maybe_unus
                         if (isEvent) {
                             auto ev = GraphEventHandler::toEvent(req->responseObject());
                             if (ev) {
+                                filled.setRemoteRevision(GraphEventHandler::bodyRevision(req->responseObject()));
                                 filled.setPayload<KCalendarCore::Incidence::Ptr>(ev);
                             }
                         } else if (isTodo) {
@@ -753,8 +759,8 @@ void GraphResource::deliverFreshPayloads(const Item::List &filled)
     // The items in a retrieval request carry the revision from when the request was
     // queued; a delta poll delivering e.g. a read-state change in the meantime bumps
     // it and the payload store then aborts with a revision conflict. Deliver on
-    // freshly fetched items instead: only the payload is marked dirty, so the store
-    // touches neither flags nor anything else, and the revision is current.
+    // freshly fetched items instead. Copy the payload and, for events, the matching
+    // body revision, leaving flags and other metadata alone.
     auto fetch = new ItemFetchJob(filled, this);
     fetch->fetchScope().setFetchModificationTime(false);
     fetch->fetchScope().setAncestorRetrieval(ItemFetchScope::Parent);
@@ -771,6 +777,9 @@ void GraphResource::deliverFreshPayloads(const Item::List &filled)
         for (Item &item : fresh) {
             if (const Item *source = byId.value(item.id())) {
                 item.setPayloadFromData(source->payloadData());
+                if (item.mimeType() == GraphEventHandler::mimeType()) {
+                    item.setRemoteRevision(source->remoteRevision());
+                }
             }
         }
         if (fresh.isEmpty()) {
@@ -818,7 +827,18 @@ void GraphResource::itemChanged(const Item &item, const QSet<QByteArray> &partId
         auto incidence = item.payload<KCalendarCore::Incidence::Ptr>();
         auto event = incidence.dynamicCast<KCalendarCore::Event>();
         if (event) {
-            patchPimItem(item, QStringLiteral("/me/events/%1").arg(item.remoteId()), GraphEventHandler::toJson(event));
+            const auto update = GraphEventHandler::toJsonForUpdate(event, item.remoteRevision());
+            if (!GraphEventHandler::hasFullBody(item.remoteRevision())) {
+                qCWarning(GRAPH_LOG) << "Skipping an unverified event description until the next sync";
+                if (!update.patch.contains(QLatin1String("showAs"))) {
+                    qCWarning(GRAPH_LOG) << "Skipping an ambiguous busy state from the old calendar cache";
+                }
+            }
+            // changeCommitted() stores the remote revision without overwriting
+            // an edit made while the request was in flight.
+            Item updated(item);
+            updated.setRemoteRevision(update.bodyRevision);
+            patchPimItem(updated, QStringLiteral("/me/events/%1").arg(item.remoteId()), update.patch);
             return;
         }
     } else if (mime == GraphContactHandler::mimeType() && item.hasPayload<KContacts::Addressee>()) {
@@ -943,15 +963,31 @@ void GraphResource::patchPimItem(const Akonadi::Item &item, const QString &path,
     req->setMethod(GraphRequest::Method::Patch);
     req->setPath(path);
     req->setBody(body);
-    connect(req, &KJob::result, this, [this, item, onSuccess](KJob *job) {
-        if (job->error()) {
-            cancelTask(job->errorText());
-        } else {
+    const bool sendsEventBody = item.mimeType() == GraphEventHandler::mimeType() && body.contains(QLatin1String("body"));
+    connect(req, &KJob::result, this, [this, req, item, sendsEventBody, onSuccess](KJob *job) {
+        if (!job->error()) {
             if (onSuccess) {
                 onSuccess();
             }
             putContactPhotoThenCommit(item);
+            return;
         }
+        const int status = req->httpStatus();
+        if (!sendsEventBody || (status >= 400 && status < 500 && status != 408)) {
+            cancelTask(job->errorText());
+            return;
+        }
+        // Graph may have applied the edit before the connection failed. Do not
+        // suppress a subsequent revert or mark this failed write as committed.
+        Item pending(item.id());
+        pending.setRemoteRevision(GraphEventHandler::UnconfirmedBodyRevision);
+        auto invalidate = new ItemModifyJob(pending, this);
+        connect(invalidate, &KJob::result, this, [this, message = job->errorText()](KJob *save) {
+            if (save->error()) {
+                qCWarning(GRAPH_LOG) << "Could not invalidate the event body revision" << save->errorText();
+            }
+            cancelTask(message);
+        });
     });
     req->start();
 }
@@ -969,7 +1005,10 @@ void GraphResource::itemAdded(const Item &item, const Collection &collection)
             event = item.payload<KCalendarCore::Event::Ptr>();
         }
         if (event) {
-            postPimItem(item, QStringLiteral("/me/calendars/%1/events").arg(collection.remoteId()), GraphEventHandler::toJson(event));
+            const auto body = GraphEventHandler::toJson(event);
+            Item created(item);
+            created.setRemoteRevision(GraphEventHandler::bodyRevision(body));
+            postPimItem(created, QStringLiteral("/me/calendars/%1/events").arg(collection.remoteId()), body);
         } else {
             qCWarning(GRAPH_LOG) << "event itemAdded without usable payload";
             changeProcessed();
@@ -1047,68 +1086,191 @@ void GraphResource::postPimItem(const Akonadi::Item &item, const QString &path, 
     req->start();
 }
 
-void GraphResource::movePimItem(const Item::List &items,
-                                int index,
-                                const std::shared_ptr<Item::List> &moved,
-                                const Collection &source,
-                                const Collection &destination)
+struct GraphResource::PimMove {
+    Item::List items;
+    Item::List committed;
+    Collection::List sources;
+    Collection destination;
+    QList<QJsonObject> bodies;
+    qsizetype next = 0;
+};
+
+void GraphResource::movePimItems(const Item::List &items, const Collection &source, const Collection &destination)
 {
-    if (index >= items.size()) {
-        changesCommitted(*moved);
+    auto move = std::make_shared<PimMove>();
+    move->destination = destination;
+    for (const auto &item : items) {
+        const auto previous = mPendingMoveSources.take(item.id());
+        const auto original = previous.original.isValid() && previous.nextSource == source.id() ? previous.original : source;
+        if (original == destination) {
+            // A -> B failed while B -> A was already queued. Nothing to copy.
+            move->committed.append(item);
+        } else {
+            move->items.append(item);
+            move->sources.append(original);
+        }
+    }
+
+    // Prepare the whole batch before the first POST. A missing description
+    // must not leave the first few events in a different calendar.
+    QList<GraphBatchJob::Call> calls;
+    QList<qsizetype> previews;
+    for (const auto &item : std::as_const(move->items)) {
+        const auto incidence = item.hasPayload<KCalendarCore::Incidence::Ptr>() ? item.payload<KCalendarCore::Incidence::Ptr>() : nullptr;
+        if (item.mimeType() == GraphTodoHandler::mimeType()) {
+            const auto todo = incidence.dynamicCast<KCalendarCore::Todo>();
+            if (!todo) {
+                failPimMove(move, i18n("Cannot move task %1: no payload", item.remoteId()));
+                return;
+            }
+            move->bodies.append(GraphTodoHandler::toJsonForCreate(todo));
+        } else {
+            const auto event = incidence.dynamicCast<KCalendarCore::Event>();
+            if (!event) {
+                failPimMove(move, i18n("Cannot move event %1: no payload", item.remoteId()));
+                return;
+            }
+            if (!GraphEventHandler::hasFullBody(item.remoteRevision())) {
+                previews.append(move->bodies.size());
+                calls.append({GraphRequest::Method::Get, QStringLiteral("/me/events/%1?$select=body,showAs").arg(item.remoteId()), {}});
+            }
+            move->bodies.append(GraphEventHandler::toJson(event));
+        }
+    }
+
+    if (calls.isEmpty()) {
+        moveNextPimItem(move);
         return;
     }
-    const Item item = items.at(index);
-    const bool isTodo = item.mimeType() == GraphTodoHandler::mimeType();
+    auto fetch = new GraphBatchJob(mClient, calls, this);
+    connect(fetch, &KJob::result, this, [this, move, fetch, previews](KJob *job) {
+        if (job->error()) {
+            failPimMove(move, job->errorText());
+            return;
+        }
+        const auto responses = fetch->responses();
+        for (qsizetype i = 0; i < previews.size(); ++i) {
+            if (!GraphEventHandler::restoreBodyForMove(move->bodies[previews.at(i)], responses.at(i))) {
+                failPimMove(move, i18n("Cannot move the event because its full description is unavailable."));
+                return;
+            }
+        }
+        moveNextPimItem(move);
+    });
+    fetch->start();
+}
 
-    QJsonObject body;
-    if (isTodo) {
-        const auto todo =
-            item.hasPayload<KCalendarCore::Incidence::Ptr>() ? item.payload<KCalendarCore::Incidence::Ptr>().dynamicCast<KCalendarCore::Todo>() : nullptr;
-        if (!todo) {
-            cancelTask(i18n("Cannot move task %1: no payload", item.remoteId()));
-            return;
-        }
-        body = GraphTodoHandler::toJsonForCreate(todo);
-    } else {
-        const auto event =
-            item.hasPayload<KCalendarCore::Incidence::Ptr>() ? item.payload<KCalendarCore::Incidence::Ptr>().dynamicCast<KCalendarCore::Event>() : nullptr;
-        if (!event) {
-            cancelTask(i18n("Cannot move event %1: no payload", item.remoteId()));
-            return;
-        }
-        body = GraphEventHandler::toJson(event);
+void GraphResource::moveNextPimItem(const std::shared_ptr<PimMove> &move)
+{
+    if (move->next == move->items.size()) {
+        changesCommitted(move->committed);
+        return;
     }
 
+    const bool isTodo = move->items.at(move->next).mimeType() == GraphTodoHandler::mimeType();
     auto create = new GraphRequest(mClient, this);
     create->setMethod(GraphRequest::Method::Post);
-    create->setPath(isTodo ? QStringLiteral("/me/todo/lists/%1/tasks").arg(destination.remoteId())
-                           : QStringLiteral("/me/calendars/%1/events").arg(destination.remoteId()));
-    create->setBody(body);
-    connect(create, &KJob::result, this, [this, create, items, index, moved, source, destination, item, isTodo](KJob *job) {
+    create->setPath(isTodo ? QStringLiteral("/me/todo/lists/%1/tasks").arg(move->destination.remoteId())
+                           : QStringLiteral("/me/calendars/%1/events").arg(move->destination.remoteId()));
+    create->setBody(move->bodies.at(move->next));
+    connect(create, &KJob::result, this, [this, create, move, isTodo](KJob *job) {
         if (job->error()) {
-            cancelTask(job->errorText());
+            failPimMove(move, job->errorText());
             return;
         }
         const QString newId = create->responseObject().value(QLatin1String("id")).toString();
+        if (newId.isEmpty()) {
+            failPimMove(move, i18n("Cannot remove the original item because the server returned no ID for the copy."));
+            return;
+        }
+        const auto oldId = move->items.at(move->next).remoteId();
         auto del = new GraphRequest(mClient, this);
         del->setMethod(GraphRequest::Method::Delete);
-        del->setPath(isTodo ? QStringLiteral("/me/todo/lists/%1/tasks/%2").arg(source.remoteId(), item.remoteId())
-                            : QStringLiteral("/me/events/%1").arg(item.remoteId()));
-        connect(del, &KJob::result, this, [this, del, items, index, moved, source, destination, item, newId](KJob *dj) {
+        del->setPath(isTodo ? QStringLiteral("/me/todo/lists/%1/tasks/%2").arg(move->sources.at(move->next).remoteId(), oldId)
+                            : QStringLiteral("/me/events/%1").arg(oldId));
+        connect(del, &KJob::result, this, [this, del, move, newId, isTodo](KJob *dj) {
             if (dj->error() && del->httpStatus() != 404) {
-                cancelTask(dj->errorText());
+                failPimMove(move, dj->errorText());
                 return;
             }
-            Item movedItem(item);
-            if (!newId.isEmpty()) {
-                movedItem.setRemoteId(newId);
+            auto &item = move->items[move->next];
+            item.setRemoteId(newId);
+            // A fetched body completed the POST, but the cached payload may
+            // still be a preview until the destination calendar syncs.
+            if (!isTodo && GraphEventHandler::hasFullBody(item.remoteRevision())) {
+                item.setRemoteRevision(GraphEventHandler::bodyRevision(move->bodies.at(move->next)));
             }
-            moved->append(movedItem);
-            movePimItem(items, index + 1, moved, source, destination);
+            move->committed.append(item);
+            ++move->next;
+            moveNextPimItem(move);
         });
         del->start();
     });
     create->start();
+}
+
+void GraphResource::failPimMove(const std::shared_ptr<PimMove> &move, const QString &message)
+{
+    Q_EMIT error(message);
+    // ItemRetriever skips our own items in the resource session. Ignore
+    // the undo session so it cannot trigger another outgoing move.
+    if (!mMoveBackSession) {
+        mMoveBackSession = new Session({}, this);
+        changeRecorder()->ignoreSession(mMoveBackSession);
+    }
+    // A -> B may have failed with B -> C already queued. Remember A for
+    // that replay, including the list ID needed to delete an original task.
+    auto current = new ItemFetchJob(move->items.sliced(move->next), this);
+    current->fetchScope().setCacheOnly(true);
+    current->fetchScope().setAncestorRetrieval(ItemFetchScope::Parent);
+    connect(current, &KJob::result, this, [this, move, current] {
+        if (current->error()) {
+            qCWarning(GRAPH_LOG) << "Could not check for subsequent moves" << current->errorText();
+        }
+        QHash<Item::Id, Collection::Id> parents;
+        const auto fetched = current->items();
+        for (const auto &item : fetched) {
+            parents.insert(item.id(), item.parentCollection().id());
+        }
+        QHash<Collection, Item::List> restore;
+        for (qsizetype i = move->next; i < move->items.size(); ++i) {
+            const auto &item = move->items.at(i);
+            const auto &original = move->sources.at(i);
+            if (parents.value(item.id(), move->destination.id()) != move->destination.id()) {
+                mPendingMoveSources.insert(item.id(), {move->destination.id(), original});
+                move->committed.append(item);
+            } else {
+                restore[original].append(item);
+            }
+        }
+        if (restore.isEmpty()) {
+            changesCommitted(move->committed);
+            return;
+        }
+
+        auto pending = std::make_shared<qsizetype>(restore.size());
+        for (auto it = restore.cbegin(); it != restore.cend(); ++it) {
+            // Constrain the source in case another move arrived after the fetch.
+            auto undo = new ItemMoveJob(it.value(), move->destination, it.key(), mMoveBackSession);
+            connect(undo, &KJob::result, this, [this, move, undo, pending](KJob *job) {
+                if (job->error()) {
+                    Q_EMIT error(i18nc("@info", "Could not undo the local move. %1", job->errorString()));
+                } else {
+                    move->committed.append(undo->items());
+                }
+                if (--*pending > 0) {
+                    return;
+                }
+                // Akonadi cleared the remote IDs on the local move. Restore
+                // the originals together with the IDs of successful copies.
+                if (move->committed.isEmpty()) {
+                    changeProcessed();
+                } else {
+                    changesCommitted(move->committed);
+                }
+            });
+        }
+    });
 }
 
 void GraphResource::putContactPhotoThenCommit(const Akonadi::Item &item)
@@ -1183,7 +1345,7 @@ void GraphResource::itemsMoved(const Item::List &items, const Collection &source
         // Graph has no move API for events or tasks — recreate in the destination and
         // delete the original (Outlook on the web does the same). Attendees are not
         // part of the write mapping, so recreating never sends out invitations.
-        movePimItem(items, 0, std::make_shared<Item::List>(), source, destination);
+        movePimItems(items, source, destination);
         return;
     }
     if (mime == GraphContactHandler::mimeType()) {
@@ -1511,8 +1673,9 @@ int GraphResource::syncStateVersion(const Collection &col)
     case CollectionKind::Mail:
         return kMailSyncStateVersion;
     case CollectionKind::Calendar:
+        return kCalendarSyncStateVersion;
     case CollectionKind::Todo:
-        return kPimSyncStateVersion;
+        return kTodoSyncStateVersion;
     case CollectionKind::Contacts:
         return 0;
     }

@@ -21,6 +21,11 @@
 #include <functional>
 #include <memory>
 
+namespace Akonadi
+{
+class Session;
+}
+
 class GraphSettings;
 class GraphOAuth;
 class QTimer;
@@ -167,11 +172,10 @@ private:
     void patchPimItem(const Akonadi::Item &item, const QString &path, const QJsonObject &body, const std::function<void()> &onSuccess = {});
     // Graph has no move API for events/tasks: recreate in the destination, delete the
     // original, then continue with the next item (sequential; commits when done).
-    void movePimItem(const Akonadi::Item::List &items,
-                     int index,
-                     const std::shared_ptr<Akonadi::Item::List> &moved,
-                     const Akonadi::Collection &source,
-                     const Akonadi::Collection &destination);
+    struct PimMove;
+    void movePimItems(const Akonadi::Item::List &items, const Akonadi::Collection &source, const Akonadi::Collection &destination);
+    void moveNextPimItem(const std::shared_ptr<PimMove> &move);
+    void failPimMove(const std::shared_ptr<PimMove> &move, const QString &message);
 
     // Per-collection delta state (the @odata.deltaLink) is stored as a collection
     // attribute, exactly like EwsSyncStateAttribute, tagged with the version of the
@@ -183,6 +187,12 @@ private:
     GraphClient mClient;
     QScopedPointer<GraphOAuth> mAuth;
     QScopedPointer<GraphSettings> mSettings;
+    struct PendingMoveSource {
+        Akonadi::Collection::Id nextSource = -1;
+        Akonadi::Collection original;
+    };
+    QHash<Akonadi::Item::Id, PendingMoveSource> mPendingMoveSources;
+    Akonadi::Session *mMoveBackSession = nullptr;
     Akonadi::Collection mRootCollection;
     QString mFolderDeltaLink; // top-level mailFolders delta
     QString mSentFolderRemoteId; // resolved "Sent Items" folder id (sent reconciliation)

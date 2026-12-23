@@ -13,6 +13,7 @@
 #include <KCalendarCore/RecurrenceRule>
 
 #include <QBitArray>
+#include <QCryptographicHash>
 #include <QDate>
 #include <QDateTime>
 #include <QHash>
@@ -686,6 +687,11 @@ QString mimeType()
 // Keep the more specific value across edits in calendar clients.
 constexpr QByteArrayView kServerShowAs("SERVER-SHOW-AS");
 
+static bool isHtml(const QJsonObject &body)
+{
+    return body.value(QLatin1String("contentType")).toString().compare(QLatin1String("html"), Qt::CaseInsensitive) == 0;
+}
+
 KCalendarCore::Event::Ptr toEvent(const QJsonObject &json)
 {
     if (json.value(QLatin1String("id")).toString().isEmpty()) {
@@ -697,8 +703,8 @@ KCalendarCore::Event::Ptr toEvent(const QJsonObject &json)
     event->setSummary(json.value(QLatin1String("subject")).toString());
 
     const QJsonObject body = json.value(QLatin1String("body")).toObject();
-    if (body.value(QLatin1String("contentType")).toString() == QLatin1String("text")) {
-        event->setDescription(body.value(QLatin1String("content")).toString());
+    if (body.value(QLatin1String("content")).isString()) {
+        event->setDescription(body.value(QLatin1String("content")).toString(), isHtml(body));
     } else {
         event->setDescription(json.value(QLatin1String("bodyPreview")).toString());
     }
@@ -799,7 +805,7 @@ QJsonObject toJson(const KCalendarCore::Event::Ptr &event)
     json.insert(QStringLiteral("subject"), event->summary());
 
     QJsonObject body;
-    body.insert(QStringLiteral("contentType"), QStringLiteral("text"));
+    body.insert(QStringLiteral("contentType"), event->descriptionIsRich() ? QStringLiteral("html") : QStringLiteral("text"));
     body.insert(QStringLiteral("content"), event->description());
     json.insert(QStringLiteral("body"), body);
 
@@ -851,5 +857,63 @@ QJsonObject toJson(const KCalendarCore::Event::Ptr &event)
         }
     }
     return json;
+}
+
+QString bodyRevision(const QJsonObject &json)
+{
+    const QJsonObject body = json.value(QLatin1String("body")).toObject();
+    const QJsonValue content = body.value(QLatin1String("content"));
+    if (!content.isString()) {
+        // A non-empty revision also replaces a previous fingerprint on a delta.
+        return QStringLiteral("preview");
+    }
+    // Exchange uses CRLF. iCalendar may turn it into LF on the way through Akonadi.
+    QString description = content.toString();
+    description.replace(QLatin1String("\r\n"), QLatin1String("\n"));
+    QCryptographicHash hash(QCryptographicHash::Sha256);
+    // iCalendar does not store a format for an empty description.
+    hash.addData(!description.isEmpty() && isHtml(body) ? QByteArrayView("html:") : QByteArrayView("text:"));
+    hash.addData(description.toUtf8());
+    return QStringLiteral("body:") + QString::fromLatin1(hash.result().toHex());
+}
+
+bool hasFullBody(const QString &revision)
+{
+    return revision.startsWith(QLatin1String("body:"));
+}
+
+EventUpdate toJsonForUpdate(const KCalendarCore::Event::Ptr &event, const QString &previousBodyRevision)
+{
+    QJsonObject patch = toJson(event);
+    // Before the first sync after an upgrade the description may still be a
+    // truncated bodyPreview. Never send it in place of the full server body.
+    if (!hasFullBody(previousBodyRevision)) {
+        patch.remove(QStringLiteral("body"));
+        // The old mapping also collapsed tentative, out of office, etc. to busy.
+        if (previousBodyRevision.isEmpty() && patch.value(QLatin1String("showAs")).toString() == QLatin1String("busy")) {
+            patch.remove(QStringLiteral("showAs"));
+        }
+        return {patch, previousBodyRevision};
+    }
+    const QString revision = bodyRevision(patch);
+    if (revision == previousBodyRevision) {
+        patch.remove(QStringLiteral("body"));
+    }
+    return {patch, revision};
+}
+
+bool restoreBodyForMove(QJsonObject &copy, const QJsonObject &serverEvent)
+{
+    const auto body = serverEvent.value(QLatin1String("body")).toObject();
+    if (!body.value(QLatin1String("content")).isString()) {
+        return false;
+    }
+    copy.insert(QStringLiteral("body"), body);
+    // An old cache maps every opaque state to busy. Keep explicit local choices.
+    const auto showAs = serverEvent.value(QLatin1String("showAs")).toString();
+    if (!showAs.isEmpty() && copy.value(QLatin1String("showAs")).toString() == QLatin1String("busy")) {
+        copy.insert(QStringLiteral("showAs"), showAs);
+    }
+    return true;
 }
 }
