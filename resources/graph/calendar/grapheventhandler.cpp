@@ -96,6 +96,11 @@ constexpr const char *kIndexNames[] = {"first", "second", "third", "fourth"};
         return cached.value();
     }
     QByteArray windowsId = QTimeZone::ianaIdToWindowsId(id);
+    // macOS lists Asia/Calcutta but omits Asia/Kolkata, so matching by
+    // offset below would pick Asia/Colombo.
+    if (windowsId.isEmpty() && zone.hasAlternativeName("Asia/Kolkata")) {
+        windowsId = QTimeZone::ianaIdToWindowsId(QByteArrayLiteral("Asia/Kolkata"));
+    }
     if (windowsId.isEmpty()) {
         const QList<QByteArray> all = QTimeZone::availableTimeZoneIds();
         for (const QByteArray &candidate : all) {
