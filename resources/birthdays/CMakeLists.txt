@@ -95,3 +95,36 @@ target_link_libraries(
 if(HAVE_ACTIVITY_SUPPORT)
     target_link_libraries(birthdaysconfig PUBLIC KPim6::PimCommonActivities)
 endif()
+
+################################ Quick config plugin #########################
+
+kcoreaddons_add_plugin(birthdaysconfigquick
+    INSTALL_NAMESPACE "pim6/akonadi/config"
+)
+
+target_sources(
+    birthdaysconfigquick
+    PRIVATE
+        birthdaysconfigquick.cpp
+        birthdaysconfigquick.h
+        ${birthdayresource_common_SRCS}
+)
+
+qt_add_qml_module(birthdaysconfigquick
+    URI org.kde.akonadi.birthdaysconfig
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/kde/akonadi/birthdaysconfig
+    RESOURCE_PREFIX /qt/qml
+    NO_PLUGIN
+    DEPENDENCIES org.kde.akonadi org.kde.ki18n
+    QML_FILES ConfigurationPage.qml
+)
+
+target_link_libraries(
+    birthdaysconfigquick
+    PRIVATE
+        Qt6::Qml
+        Qt6::Quick
+        KF6::ConfigGui
+        KF6::I18n
+        KPim6::AkonadiCore
+)

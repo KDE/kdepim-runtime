@@ -1,0 +1,6 @@
+{
+    "X-Akonadi-PluginType": "AgentConfig",
+    "X-Akonadi-Library": "birthdaysconfigquick",
+    "X-Akonadi-AgentConfig-Type": "akonadi_birthdays_resource",
+    "X-Akonadi-ConfigUi": "Quick"
+}
