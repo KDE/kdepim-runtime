@@ -1,0 +1,6 @@
+{
+    "X-Akonadi-PluginType": "AgentConfig",
+    "X-Akonadi-Library": "googleconfigquick",
+    "X-Akonadi-AgentConfig-Type": "akonadi_google_resource",
+    "X-Akonadi-ConfigUi": "Quick"
+}

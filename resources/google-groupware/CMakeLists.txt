@@ -156,3 +156,41 @@ target_link_libraries(
     KPim6::GAPITasks
     qt6keychain
 )
+
+################################ Quick config plugin #########################
+
+kcoreaddons_add_plugin(googleconfigquick
+    INSTALL_NAMESPACE "pim${QT_MAJOR_VERSION}/akonadi/config"
+)
+
+target_sources(
+    googleconfigquick
+    PRIVATE
+        googleconfigquick.cpp
+        googleconfigquick.h
+        ${googleresource_common_SRCS}
+)
+
+qt_add_qml_module(googleconfigquick
+    URI org.kde.akonadi.googleconfig
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/kde/akonadi/googleconfig
+    RESOURCE_PREFIX /qt/qml
+    NO_PLUGIN
+    DEPENDENCIES org.kde.akonadi org.kde.ki18n
+    QML_FILES ConfigurationPage.qml CollectionCard.qml
+)
+
+target_link_libraries(
+    googleconfigquick
+    PRIVATE
+        Qt6::DBus
+        Qt6::Qml
+        Qt6::Quick
+        KF6::ConfigGui
+        KF6::I18n
+        KPim6::AkonadiCore
+        KPim6::GAPICalendar
+        KPim6::GAPICore
+        KPim6::GAPITasks
+        qt6keychain
+)

@@ -24,3 +24,9 @@ path = [
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Malte Zilinski <malte@zilinski.eu>"
 SPDX-License-Identifier = "LGPL-2.0-or-later"
+
+[[annotations]]
+path = "resources/google-groupware/googleconfigquick.json"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Carl Schwan <carl@carlschwan.eu>"
+SPDX-License-Identifier = "GPL-3.0-or-later"

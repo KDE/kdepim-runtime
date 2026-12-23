@@ -106,13 +106,6 @@ KGAPI2::AccountPtr GoogleSettings::fetchAccountFromKeychain(const QString &accou
 
 WritePasswordJob *GoogleSettings::storeAccount(AccountPtr account)
 {
-    // Removing the old one (if present)
-    if (m_account && (account->accountName() != m_account->accountName())) {
-        cleanup();
-    }
-    // Populating the new one
-    m_account = account;
-
     QStringList scopes;
     const QList<QUrl> urlScopes = googleScopes();
     scopes.reserve(urlScopes.count());
@@ -121,8 +114,8 @@ WritePasswordJob *GoogleSettings::storeAccount(AccountPtr account)
     }
 
     const QMap<QString, QString> map = {
-        {QStringLiteral("accessToken"), m_account->accessToken()},
-        {QStringLiteral("refreshToken"), m_account->refreshToken()},
+        {QStringLiteral("accessToken"), account->accessToken()},
+        {QStringLiteral("refreshToken"), account->refreshToken()},
         {QStringLiteral("scopes"), scopes.join(u',')},
     };
 
@@ -132,15 +125,19 @@ WritePasswordJob *GoogleSettings::storeAccount(AccountPtr account)
     ds << map;
 
     auto writeJob = new WritePasswordJob(googleWalletFolder);
-    writeJob->setKey(m_account->accountName());
+    writeJob->setKey(account->accountName());
     writeJob->setBinaryData(mapData);
 
-    connect(writeJob, &WritePasswordJob::finished, this, [this, writeJob]() {
+    connect(writeJob, &WritePasswordJob::finished, this, [this, account, writeJob]() {
         if (writeJob->error() != QKeychain::Error::NoError) {
             qCWarning(GOOGLE_LOG) << "Unable to write password:" << writeJob->errorString();
             return;
         }
-        SettingsBase::setAccount(m_account->accountName());
+        if (m_account && account->accountName() != m_account->accountName()) {
+            cleanup();
+        }
+        m_account = account;
+        SettingsBase::setAccount(account->accountName());
         m_isReady = true;
     });
 
