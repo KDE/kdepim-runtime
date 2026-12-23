@@ -88,3 +88,18 @@ target_link_libraries(
 if(HAVE_ACTIVITY_SUPPORT)
     target_link_libraries(icaldirconfig KPim6::PimCommonActivities)
 endif()
+
+################################ Quick config plugin #########################
+
+kconfig_add_kcfg_files(icaldirconfigquick_SRCS
+    configquicksettings.kcfgc
+)
+
+include(../shared/directoryresource/DirectoryResourceConfigQuick.cmake)
+add_directoryresource_config_quick(icaldirconfigquick
+    URI org.kde.akonadi.icaldirconfig
+    SOURCES
+        icaldirconfigquick.cpp
+        icaldirconfigquick.h
+        ${icaldirconfigquick_SRCS}
+)

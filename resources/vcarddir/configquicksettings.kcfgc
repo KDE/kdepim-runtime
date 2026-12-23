@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Carl Schwan <carl@carlschwan.eu>
+# SPDX-License-Identifier: LGPL-2.0-or-later
+# Not a singleton, as several resources can be configured in one process
+File=vcarddirresource.kcfg
+ClassName=ConfigQuickSettings
+Singleton=false
+TranslationSystem=kde

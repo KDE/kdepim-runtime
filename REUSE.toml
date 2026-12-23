@@ -30,6 +30,8 @@ path = [
     "resources/google-groupware/googleconfigquick.json",
     "resources/birthdays/birthdaysconfigquick.json",
     "resources/contacts/contactsconfigquick.json",
+    "resources/icaldir/icaldirconfigquick.json",
+    "resources/vcarddir/vcarddirconfigquick.json",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Carl Schwan <carl@carlschwan.eu>"

@@ -1,0 +1,6 @@
+{
+    "X-Akonadi-PluginType": "AgentConfig",
+    "X-Akonadi-Library": "vcarddirconfigquick",
+    "X-Akonadi-AgentConfig-Type": "akonadi_vcarddir_resource",
+    "X-Akonadi-ConfigUi": "Quick"
+}

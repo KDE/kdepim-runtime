@@ -100,3 +100,18 @@ target_link_libraries(
 if(HAVE_ACTIVITY_SUPPORT)
     target_link_libraries(vcarddirconfig KPim6::PimCommonActivities)
 endif()
+
+################################ Quick config plugin #########################
+
+kconfig_add_kcfg_files(vcarddirconfigquick_SRCS
+    configquicksettings.kcfgc
+)
+
+include(../shared/directoryresource/DirectoryResourceConfigQuick.cmake)
+add_directoryresource_config_quick(vcarddirconfigquick
+    URI org.kde.akonadi.vcarddirconfig
+    SOURCES
+        vcarddirconfigquick.cpp
+        vcarddirconfigquick.h
+        ${vcarddirconfigquick_SRCS}
+)

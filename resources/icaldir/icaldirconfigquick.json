@@ -1,0 +1,6 @@
+{
+    "X-Akonadi-PluginType": "AgentConfig",
+    "X-Akonadi-Library": "icaldirconfigquick",
+    "X-Akonadi-AgentConfig-Type": "akonadi_icaldir_resource",
+    "X-Akonadi-ConfigUi": "Quick"
+}
