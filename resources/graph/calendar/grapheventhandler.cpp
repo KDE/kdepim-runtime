@@ -682,6 +682,10 @@ QString mimeType()
     return QStringLiteral("application/x-vnd.akonadi.calendar.event");
 }
 
+// KCalendarCore maps tentative, out of office and working elsewhere to Opaque.
+// Keep the more specific value across edits in calendar clients.
+constexpr QByteArrayView kServerShowAs("SERVER-SHOW-AS");
+
 KCalendarCore::Event::Ptr toEvent(const QJsonObject &json)
 {
     if (json.value(QLatin1String("id")).toString().isEmpty()) {
@@ -765,8 +769,11 @@ KCalendarCore::Event::Ptr toEvent(const QJsonObject &json)
     }
     event->setCategories(categories);
 
-    if (json.value(QLatin1String("showAs")).toString() == QLatin1String("free")) {
+    const QString showAs = json.value(QLatin1String("showAs")).toString();
+    if (showAs == QLatin1String("free")) {
         event->setTransparency(Event::Transparent);
+    } else if (!showAs.isEmpty() && showAs != QLatin1String("busy")) {
+        event->setCustomProperty(QByteArrayLiteral("GRAPH"), kServerShowAs.toByteArray(), showAs);
     }
     const QString sensitivity = json.value(QLatin1String("sensitivity")).toString();
     if (sensitivity == QLatin1String("private")) {
@@ -816,7 +823,13 @@ QJsonObject toJson(const KCalendarCore::Event::Ptr &event)
     if (!event->categories().isEmpty()) {
         json.insert(QStringLiteral("categories"), QJsonArray::fromStringList(event->categories()));
     }
-    json.insert(QStringLiteral("showAs"), event->transparency() == Event::Transparent ? QStringLiteral("free") : QStringLiteral("busy"));
+    QString showAs = event->customProperty(QByteArrayLiteral("GRAPH"), kServerShowAs.toByteArray());
+    if (event->transparency() == Event::Transparent) {
+        showAs = QStringLiteral("free");
+    } else if (showAs.isEmpty()) {
+        showAs = QStringLiteral("busy");
+    }
+    json.insert(QStringLiteral("showAs"), showAs);
 
     if (!event->recurs()) {
         // Explicitly, so that an update turns a series on the server into a single

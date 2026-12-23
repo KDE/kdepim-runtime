@@ -95,6 +95,20 @@ QJsonObject emailAddress(const QString &name, const QString &address)
     o.insert(QStringLiteral("emailAddress"), email);
     return o;
 }
+
+QJsonObject eventJson()
+{
+    return {{QStringLiteral("id"), QStringLiteral("AAMkEvent")},
+            {QStringLiteral("subject"), QStringLiteral("Weekly sync")},
+            {QStringLiteral("start"), graphDateTime(QStringLiteral("2026-11-23T09:00:00.0000000"))},
+            {QStringLiteral("end"), graphDateTime(QStringLiteral("2026-11-23T09:30:00.0000000"))}};
+}
+
+Event::Ptr throughICal(const Event::Ptr &event)
+{
+    ICalFormat format;
+    return format.fromString(format.toICalString(event)).dynamicCast<Event>();
+}
 } // namespace
 
 class GraphEventHandlerTest : public QObject
@@ -153,6 +167,35 @@ private Q_SLOTS:
         const Event::Ptr event = GraphEventHandler::toEvent(json);
         QVERIFY(event);
         QCOMPARE(event->uid(), QStringLiteral("AAMkAGI2"));
+    }
+
+    void shouldPreserveShowAs_data()
+    {
+        QTest::addColumn<QString>("server");
+        QTest::addColumn<bool>("toggle");
+        QTest::addColumn<QString>("expected");
+        QTest::newRow("tentative") << QStringLiteral("tentative") << false << QStringLiteral("tentative");
+        QTest::newRow("out of office") << QStringLiteral("oof") << false << QStringLiteral("oof");
+        QTest::newRow("working elsewhere") << QStringLiteral("workingElsewhere") << false << QStringLiteral("workingElsewhere");
+        QTest::newRow("free") << QStringLiteral("free") << false << QStringLiteral("free");
+        QTest::newRow("out of office to free") << QStringLiteral("oof") << true << QStringLiteral("free");
+        QTest::newRow("free to busy") << QStringLiteral("free") << true << QStringLiteral("busy");
+    }
+
+    void shouldPreserveShowAs()
+    {
+        QFETCH(QString, server);
+        QFETCH(bool, toggle);
+        QFETCH(QString, expected);
+        QJsonObject json = eventJson();
+        json.insert(QStringLiteral("showAs"), server);
+        const auto event = throughICal(GraphEventHandler::toEvent(json));
+        QVERIFY(event);
+        event->setSummary(QStringLiteral("Renamed"));
+        if (toggle) {
+            event->setTransparency(event->transparency() == Event::Transparent ? Event::Opaque : Event::Transparent);
+        }
+        QCOMPARE(GraphEventHandler::toJson(event).value(QLatin1String("showAs")).toString(), expected);
     }
 
     void shouldMapAttendeesWithStatus()
