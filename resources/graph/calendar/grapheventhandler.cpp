@@ -803,7 +803,11 @@ KCalendarCore::Event::Ptr toEvent(const QJsonObject &json)
     return event;
 }
 
-QJsonObject toJson(const KCalendarCore::Event::Ptr &event)
+// changeCommitted() updates the revision but leaves the cached event untouched.
+// Once Graph accepts free, ignore its old opaque state until the next server read.
+constexpr QLatin1StringView kFreeBusyOverride(":free-busy");
+
+QJsonObject toJson(const KCalendarCore::Event::Ptr &event, QStringView previousRevision)
 {
     QJsonObject json;
     json.insert(QStringLiteral("subject"), event->summary());
@@ -836,7 +840,7 @@ QJsonObject toJson(const KCalendarCore::Event::Ptr &event)
     QString showAs = event->customProperty(QByteArrayLiteral("GRAPH"), kServerShowAs.toByteArray());
     if (event->transparency() == Event::Transparent) {
         showAs = QStringLiteral("free");
-    } else if (showAs.isEmpty()) {
+    } else if (showAs.isEmpty() || previousRevision.endsWith(kFreeBusyOverride)) {
         showAs = QStringLiteral("busy");
     }
     json.insert(QStringLiteral("showAs"), showAs);
@@ -886,27 +890,47 @@ bool hasFullBody(const QString &revision)
     return revision.startsWith(QLatin1String("body:"));
 }
 
-EventUpdate toJsonForUpdate(const KCalendarCore::Event::Ptr &event, const QString &previousBodyRevision)
+static QStringView bodyPart(QStringView revision)
 {
-    QJsonObject patch = toJson(event);
-    // Before the first sync after an upgrade the description may still be a
-    // truncated bodyPreview. Never send it in place of the full server body.
-    if (!hasFullBody(previousBodyRevision)) {
-        patch.remove(QStringLiteral("body"));
-        // The old mapping also collapsed tentative, out of office, etc. to busy.
-        if (previousBodyRevision.isEmpty() && patch.value(QLatin1String("showAs")).toString() == QLatin1String("busy")) {
-            patch.remove(QStringLiteral("showAs"));
-        }
-        return {patch, previousBodyRevision};
+    return revision.endsWith(kFreeBusyOverride) ? revision.chopped(kFreeBusyOverride.size()) : revision;
+}
+
+QString revisionAfterWrite(const QJsonObject &json, const QString &previousRevision)
+{
+    // A move may have fetched the full body just for the POST. The payload
+    // in Akonadi is still a preview until the next sync.
+    QString revision = hasFullBody(previousRevision) ? bodyRevision(json) : bodyPart(previousRevision).toString();
+    if (previousRevision.endsWith(kFreeBusyOverride) || json.value(QLatin1String("showAs")).toString() == QLatin1String("free")) {
+        revision += kFreeBusyOverride;
     }
-    const QString revision = bodyRevision(patch);
-    if (revision == previousBodyRevision) {
+    return revision;
+}
+
+QString unconfirmedBodyRevision(QStringView previousRevision)
+{
+    QString revision = QStringLiteral("body:unconfirmed");
+    if (previousRevision.endsWith(kFreeBusyOverride)) {
+        revision += kFreeBusyOverride;
+    }
+    return revision;
+}
+
+EventUpdate toJsonForUpdate(const KCalendarCore::Event::Ptr &event, const QString &previousRevision)
+{
+    QJsonObject patch = toJson(event, previousRevision);
+    const QString revision = revisionAfterWrite(patch, previousRevision);
+    // A change to showAs alone must never send a cached preview or rewrite HTML.
+    if (bodyPart(revision) == bodyPart(previousRevision)) {
         patch.remove(QStringLiteral("body"));
+    }
+    // The old mapping also collapsed tentative, out of office, etc. to busy.
+    if (previousRevision.isEmpty() && patch.value(QLatin1String("showAs")).toString() == QLatin1String("busy")) {
+        patch.remove(QStringLiteral("showAs"));
     }
     return {patch, revision};
 }
 
-bool restoreBodyForMove(QJsonObject &copy, const QJsonObject &serverEvent)
+bool restoreBodyForMove(QJsonObject &copy, const QJsonObject &serverEvent, QStringView previousRevision)
 {
     const auto body = serverEvent.value(QLatin1String("body")).toObject();
     if (!body.value(QLatin1String("content")).isString()) {
@@ -915,7 +939,7 @@ bool restoreBodyForMove(QJsonObject &copy, const QJsonObject &serverEvent)
     copy.insert(QStringLiteral("body"), body);
     // An old cache maps every opaque state to busy. Keep explicit local choices.
     const auto showAs = serverEvent.value(QLatin1String("showAs")).toString();
-    if (!showAs.isEmpty() && copy.value(QLatin1String("showAs")).toString() == QLatin1String("busy")) {
+    if (!previousRevision.endsWith(kFreeBusyOverride) && !showAs.isEmpty() && copy.value(QLatin1String("showAs")).toString() == QLatin1String("busy")) {
         copy.insert(QStringLiteral("showAs"), showAs);
     }
     return true;

@@ -28,14 +28,17 @@ constexpr QByteArrayView CustomPropertyApp("GRAPH");
 /// Graph event JSON -> KCalendarCore::Event (returns null on missing id).
 [[nodiscard]] KCalendarCore::Event::Ptr toEvent(const QJsonObject &json);
 
-/// Create a new event, including when moving it to another calendar.
-[[nodiscard]] QJsonObject toJson(const KCalendarCore::Event::Ptr &event);
+/// Pass the source revision when moving an event to another calendar.
+[[nodiscard]] QJsonObject toJson(const KCalendarCore::Event::Ptr &event, QStringView previousRevision = {});
 
 /// Fingerprint the Graph event body for the Akonadi item's remote revision.
 [[nodiscard]] QString bodyRevision(const QJsonObject &json);
 
-/// The local description is complete but a PATCH may have reached Graph without a reply.
-constexpr QLatin1StringView UnconfirmedBodyRevision("body:unconfirmed");
+/// Keep the last confirmed availability when a body PATCH loses its reply.
+[[nodiscard]] QString unconfirmedBodyRevision(QStringView previousRevision);
+
+/// Compute the revision for an update or a move before omitting unchanged fields.
+[[nodiscard]] QString revisionAfterWrite(const QJsonObject &json, const QString &previousRevision);
 
 /// Old items and previews have no full description to compare against.
 [[nodiscard]] bool hasFullBody(const QString &revision);
@@ -46,10 +49,10 @@ struct EventUpdate {
 };
 
 /// Only commit the returned revision if Graph accepts the PATCH.
-[[nodiscard]] EventUpdate toJsonForUpdate(const KCalendarCore::Event::Ptr &event, const QString &previousBodyRevision);
+[[nodiscard]] EventUpdate toJsonForUpdate(const KCalendarCore::Event::Ptr &event, const QString &previousRevision);
 
 /// Complete a move from a cached preview. Never create a copy without the full body.
-[[nodiscard]] bool restoreBodyForMove(QJsonObject &copy, const QJsonObject &serverEvent);
+[[nodiscard]] bool restoreBodyForMove(QJsonObject &copy, const QJsonObject &serverEvent, QStringView previousRevision = {});
 
 /// Apply a Graph patternedRecurrence to an incidence (shared with the todo handler).
 /// The incidence's dtStart must already be set.

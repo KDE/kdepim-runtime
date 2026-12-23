@@ -169,7 +169,7 @@ private:
     // Contact photos live on a separate endpoint; upload after the JSON write, then commit.
     void putContactPhotoThenCommit(const Akonadi::Item &item);
     // onSuccess runs once the server took the update, before the change is committed.
-    void patchPimItem(const Akonadi::Item &item, const QString &path, const QJsonObject &body, const std::function<void()> &onSuccess = {});
+    void patchPimItem(const Akonadi::Item &item, const QString &path, const QJsonObject &body, const std::function<void(Akonadi::Item &)> &onSuccess = {});
     // Graph has no move API for events/tasks: recreate in the destination, delete the
     // original, then continue with the next item (sequential; commits when done).
     struct PimMove;

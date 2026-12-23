@@ -836,9 +836,9 @@ void GraphResource::itemChanged(const Item &item, const QSet<QByteArray> &partId
             }
             // changeCommitted() stores the remote revision without overwriting
             // an edit made while the request was in flight.
-            Item updated(item);
-            updated.setRemoteRevision(update.bodyRevision);
-            patchPimItem(updated, QStringLiteral("/me/events/%1").arg(item.remoteId()), update.patch);
+            patchPimItem(item, QStringLiteral("/me/events/%1").arg(item.remoteId()), update.patch, [revision = update.bodyRevision](Item &updated) {
+                updated.setRemoteRevision(revision);
+            });
             return;
         }
     } else if (mime == GraphContactHandler::mimeType() && item.hasPayload<KContacts::Addressee>()) {
@@ -861,7 +861,7 @@ void GraphResource::itemChanged(const Item &item, const QSet<QByteArray> &partId
             patchPimItem(item,
                          QStringLiteral("/me/todo/lists/%1/tasks/%2").arg(item.parentCollection().remoteId(), item.remoteId()),
                          body,
-                         [this, id = item.id(), readModified, sentDue] {
+                         [this, id = item.id(), readModified, sentDue](Item &) {
                              if (!sentDue.isEmpty()) {
                                  mWrittenDue.insert(id, {readModified, sentDue});
                              }
@@ -957,7 +957,7 @@ void GraphResource::createMimeMessage(const QByteArray &rawMime,
     create->start();
 }
 
-void GraphResource::patchPimItem(const Akonadi::Item &item, const QString &path, const QJsonObject &body, const std::function<void()> &onSuccess)
+void GraphResource::patchPimItem(const Akonadi::Item &item, const QString &path, const QJsonObject &body, const std::function<void(Akonadi::Item &)> &onSuccess)
 {
     auto req = new GraphRequest(mClient, this);
     req->setMethod(GraphRequest::Method::Patch);
@@ -966,10 +966,11 @@ void GraphResource::patchPimItem(const Akonadi::Item &item, const QString &path,
     const bool sendsEventBody = item.mimeType() == GraphEventHandler::mimeType() && body.contains(QLatin1String("body"));
     connect(req, &KJob::result, this, [this, req, item, sendsEventBody, onSuccess](KJob *job) {
         if (!job->error()) {
+            Item updated(item);
             if (onSuccess) {
-                onSuccess();
+                onSuccess(updated);
             }
-            putContactPhotoThenCommit(item);
+            putContactPhotoThenCommit(updated);
             return;
         }
         const int status = req->httpStatus();
@@ -980,7 +981,7 @@ void GraphResource::patchPimItem(const Akonadi::Item &item, const QString &path,
         // Graph may have applied the edit before the connection failed. Do not
         // suppress a subsequent revert or mark this failed write as committed.
         Item pending(item.id());
-        pending.setRemoteRevision(GraphEventHandler::UnconfirmedBodyRevision);
+        pending.setRemoteRevision(GraphEventHandler::unconfirmedBodyRevision(item.remoteRevision()));
         auto invalidate = new ItemModifyJob(pending, this);
         connect(invalidate, &KJob::result, this, [this, message = job->errorText()](KJob *save) {
             if (save->error()) {
@@ -1134,7 +1135,7 @@ void GraphResource::movePimItems(const Item::List &items, const Collection &sour
                 previews.append(move->bodies.size());
                 calls.append({GraphRequest::Method::Get, QStringLiteral("/me/events/%1?$select=body,showAs").arg(item.remoteId()), {}});
             }
-            move->bodies.append(GraphEventHandler::toJson(event));
+            move->bodies.append(GraphEventHandler::toJson(event, item.remoteRevision()));
         }
     }
 
@@ -1150,7 +1151,8 @@ void GraphResource::movePimItems(const Item::List &items, const Collection &sour
         }
         const auto responses = fetch->responses();
         for (qsizetype i = 0; i < previews.size(); ++i) {
-            if (!GraphEventHandler::restoreBodyForMove(move->bodies[previews.at(i)], responses.at(i))) {
+            const auto index = previews.at(i);
+            if (!GraphEventHandler::restoreBodyForMove(move->bodies[index], responses.at(i), move->items.at(index).remoteRevision())) {
                 failPimMove(move, i18n("Cannot move the event because its full description is unavailable."));
                 return;
             }
@@ -1195,10 +1197,8 @@ void GraphResource::moveNextPimItem(const std::shared_ptr<PimMove> &move)
             }
             auto &item = move->items[move->next];
             item.setRemoteId(newId);
-            // A fetched body completed the POST, but the cached payload may
-            // still be a preview until the destination calendar syncs.
-            if (!isTodo && GraphEventHandler::hasFullBody(item.remoteRevision())) {
-                item.setRemoteRevision(GraphEventHandler::bodyRevision(move->bodies.at(move->next)));
+            if (!isTodo) {
+                item.setRemoteRevision(GraphEventHandler::revisionAfterWrite(move->bodies.at(move->next), item.remoteRevision()));
             }
             move->committed.append(item);
             ++move->next;
