@@ -3,13 +3,14 @@
 #
 # Einars Sprugis <einars8@gmail.com>, 2012.
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 01:01+0000\n"
-"PO-Revision-Date: 2024-12-28 17:24+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -38,14 +39,14 @@ msgstr "[Atvērt mapi]"
 #: newmailnotificationhistorymanager.cpp:38
 #, kde-format
 msgid "[Show Mail]"
-msgstr "[Rādīt mapi]"
+msgstr "[Rādīt vēstuli]"
 
 #: newmailnotificationhistorywidget.cpp:23
 #: newmailnotifiersettingswidget.cpp:112
 #, kde-format
 msgctxt "@option:check"
 msgid "Enabled"
-msgstr "Ieslēgt"
+msgstr "Ieslēgts"
 
 #: newmailnotifieragent.cpp:368
 #, kde-format
@@ -72,7 +73,7 @@ msgstr "Neizdevās palaist „KMail“ programmu."
 #: newmailnotifieropenfolderjob.cpp:46
 #, kde-format
 msgid "Impossible to access the DBus interface."
-msgstr ""
+msgstr "Nevar piekļūt „D-Bus“ saskarnei."
 
 #: newmailnotifierselectcollectionwidget.cpp:96
 #, kde-format
@@ -190,7 +191,7 @@ msgstr "Vēstule:"
 #: newmailnotifiersettingswidget.cpp:138
 #, kde-format
 msgid "Text to Speak"
-msgstr "Teksts uz runu"
+msgstr "Izrunājamais teksts"
 
 #: newmailnotifiersettingswidget.cpp:144
 #, kde-format

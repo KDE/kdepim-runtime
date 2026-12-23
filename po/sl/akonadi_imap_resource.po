@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"POT-Creation-Date: 2026-12-23 01:10+0000\n"
 "PO-Revision-Date: 2026-12-16 09:52+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -173,18 +173,93 @@ msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "Geslo:"
 
-#: ConfigurationPage.qml:118
+#: ConfigurationPage.qml:118 ConfigurationPage.qml:197
 #, kde-format
 msgid "Leave blank to keep the saved password."
 msgstr "Pustite prazno, če želite obdržati shranjeno geslo."
 
-#: imapconfigquick.cpp:53
+#: ConfigurationPage.qml:126
 #, kde-format
+msgctxt "@title:group"
+msgid "Server Filters"
+msgstr ""
+
+#: ConfigurationPage.qml:139
+#, fuzzy, kde-format
+#| msgid "Server supports Sieve"
+msgctxt "@option:check"
+msgid "Server supports Sieve filters"
+msgstr "Strežnik podpira Sieve"
+
+#: ConfigurationPage.qml:146
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:spinbox"
+msgid "ManageSieve port:"
+msgstr "Vrata za ManageSieve:"
+
+#: ConfigurationPage.qml:157
+#, kde-format
+msgctxt "@option:check"
+msgid "Use the IMAP server and login"
+msgstr ""
+
+#: ConfigurationPage.qml:164
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:textbox"
+msgid "ManageSieve server:"
+msgstr "Vrata za ManageSieve:"
+
+#: ConfigurationPage.qml:174
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:listbox"
+msgid "ManageSieve login:"
+msgstr "Vrata za ManageSieve:"
+
+#: ConfigurationPage.qml:178
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Same as IMAP"
+msgstr ""
+
+#: ConfigurationPage.qml:179
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Separate login"
+msgstr ""
+
+#: ConfigurationPage.qml:180
+#, fuzzy, kde-format
+#| msgid "Anonymous"
+msgctxt "@item:inlistbox"
+msgid "Anonymous"
+msgstr "Anonimno"
+
+#: ConfigurationPage.qml:188
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:textbox"
+msgid "ManageSieve username:"
+msgstr "Vrata za ManageSieve:"
+
+#: ConfigurationPage.qml:196
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:textbox"
+msgid "ManageSieve password:"
+msgstr "Vrata za ManageSieve:"
+
+#: imapconfigquick.cpp:61
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Could not save the IMAP password in the system keychain: %1"
 msgctxt "@info"
-msgid "Could not save the IMAP password in the system keychain: %1"
+msgid "Could not save the password in the system keychain: %1"
 msgstr "Gesla za IMAP ni bilo mogoče shraniti v sistemsko zbirko ključev: %1"
 
-#: imapconfigquick.cpp:79
+#: imapconfigquick.cpp:108
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the IMAP account settings."
@@ -742,7 +817,7 @@ msgstr ""
 "Prišlo je do napake pri pridobivanju gesla za sieve iz sistemske verige "
 "ključev: \"%1\""
 
-#: settings.cpp:193
+#: settings.cpp:190
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -752,7 +827,7 @@ msgstr ""
 "Prišlo je do napake pri shranjevanju gesla za sieve v sistemsko verigo "
 "ključev: \"%1\""
 
-#: settings.cpp:216
+#: settings.cpp:213
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -762,7 +837,7 @@ msgstr ""
 "Prišlo je do napake pri shranjevanju gesla za IMAP v sistemsko verigo "
 "ključev: \"%1\""
 
-#: settings.cpp:311
+#: settings.cpp:316
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"
@@ -1488,9 +1563,6 @@ msgstr "Samo naročeno"
 
 #~ msgid "Clear text"
 #~ msgstr "Navadno besedilo"
-
-#~ msgid "Anonymous"
-#~ msgstr "Anonimno"
 
 #~ msgid " minutes"
 #~ msgstr " minut"

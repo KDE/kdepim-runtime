@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"POT-Creation-Date: 2026-12-23 01:10+0000\n"
 "PO-Revision-Date: 2025-09-06 06:05+0200\n"
 "Last-Translator: Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>\n"
 "Language-Team: pl\n"
@@ -188,24 +188,97 @@ msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "Hasło:"
 
-#: ConfigurationPage.qml:118
+#: ConfigurationPage.qml:118 ConfigurationPage.qml:197
 #, kde-format
 msgid "Leave blank to keep the saved password."
 msgstr ""
 
-#: imapconfigquick.cpp:53
+#: ConfigurationPage.qml:126
+#, kde-format
+msgctxt "@title:group"
+msgid "Server Filters"
+msgstr ""
+
+#: ConfigurationPage.qml:139
+#, fuzzy, kde-format
+#| msgid "Server supports Sieve"
+msgctxt "@option:check"
+msgid "Server supports Sieve filters"
+msgstr "Serwer obsługuje Sieve"
+
+#: ConfigurationPage.qml:146
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:spinbox"
+msgid "ManageSieve port:"
+msgstr "Port obsługi sieve:"
+
+#: ConfigurationPage.qml:157
+#, kde-format
+msgctxt "@option:check"
+msgid "Use the IMAP server and login"
+msgstr ""
+
+#: ConfigurationPage.qml:164
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:textbox"
+msgid "ManageSieve server:"
+msgstr "Port obsługi sieve:"
+
+#: ConfigurationPage.qml:174
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:listbox"
+msgid "ManageSieve login:"
+msgstr "Port obsługi sieve:"
+
+#: ConfigurationPage.qml:178
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Same as IMAP"
+msgstr ""
+
+#: ConfigurationPage.qml:179
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Separate login"
+msgstr ""
+
+#: ConfigurationPage.qml:180
+#, fuzzy, kde-format
+#| msgid "Anonymous"
+msgctxt "@item:inlistbox"
+msgid "Anonymous"
+msgstr "Anonimowo"
+
+#: ConfigurationPage.qml:188
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:textbox"
+msgid "ManageSieve username:"
+msgstr "Port obsługi sieve:"
+
+#: ConfigurationPage.qml:196
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:textbox"
+msgid "ManageSieve password:"
+msgstr "Port obsługi sieve:"
+
+#: imapconfigquick.cpp:61
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid ""
 #| "An error occurred when saving the IMAP password in the system keychain: "
 #| "\"%1\""
 msgctxt "@info"
-msgid "Could not save the IMAP password in the system keychain: %1"
+msgid "Could not save the password in the system keychain: %1"
 msgstr ""
 "Napotkano błąd przy próbie zapisania hasła IMAP w systemowym zbiorze kluczy: "
 "\"%1\""
 
-#: imapconfigquick.cpp:79
+#: imapconfigquick.cpp:108
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "IMAP Account Settings"
@@ -765,7 +838,7 @@ msgstr ""
 "Napotkano błąd przy próbie pobrania hasła sieve z systemowego zbioru kluczy: "
 "\"%1\""
 
-#: settings.cpp:193
+#: settings.cpp:190
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -775,7 +848,7 @@ msgstr ""
 "Napotkano błąd przy próbie zapisania hasła sieve w systemowym zbiorze "
 "kluczy: \"%1\""
 
-#: settings.cpp:216
+#: settings.cpp:213
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -785,7 +858,7 @@ msgstr ""
 "Napotkano błąd przy próbie zapisania hasła IMAP w systemowym zbiorze kluczy: "
 "\"%1\""
 
-#: settings.cpp:311
+#: settings.cpp:316
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"
@@ -1525,9 +1598,6 @@ msgstr "Tylko subskrybowane"
 
 #~ msgid "Clear text"
 #~ msgstr "Zwykły tekst"
-
-#~ msgid "Anonymous"
-#~ msgstr "Anonimowo"
 
 #~ msgid "Failed to retrieve items."
 #~ msgstr "Nieudane pobranie elementów."

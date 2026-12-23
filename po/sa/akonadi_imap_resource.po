@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"POT-Creation-Date: 2026-12-23 01:10+0000\n"
 "PO-Revision-Date: 2024-12-24 20:39+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -181,22 +181,96 @@ msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "समाभाष्:"
 
-#: ConfigurationPage.qml:118
+#: ConfigurationPage.qml:118 ConfigurationPage.qml:197
 #, kde-format
 msgid "Leave blank to keep the saved password."
 msgstr ""
 
-#: imapconfigquick.cpp:53
+#: ConfigurationPage.qml:126
+#, kde-format
+msgctxt "@title:group"
+msgid "Server Filters"
+msgstr ""
+
+#: ConfigurationPage.qml:139
+#, fuzzy, kde-format
+#| msgid "Server supports Sieve"
+msgctxt "@option:check"
+msgid "Server supports Sieve filters"
+msgstr "सर्वरः Sieve समर्थयति"
+
+#: ConfigurationPage.qml:146
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:spinbox"
+msgid "ManageSieve port:"
+msgstr "Managesyeve पोर्ट् :"
+
+#: ConfigurationPage.qml:157
+#, kde-format
+msgctxt "@option:check"
+msgid "Use the IMAP server and login"
+msgstr ""
+
+#: ConfigurationPage.qml:164
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:textbox"
+msgid "ManageSieve server:"
+msgstr "Managesyeve पोर्ट् :"
+
+#: ConfigurationPage.qml:174
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:listbox"
+msgid "ManageSieve login:"
+msgstr "Managesyeve पोर्ट् :"
+
+#: ConfigurationPage.qml:178
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Same as IMAP"
+msgstr ""
+
+#: ConfigurationPage.qml:179
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Separate login"
+msgstr ""
+
+#: ConfigurationPage.qml:180
+#, fuzzy, kde-format
+#| msgctxt "Authentication method"
+#| msgid "Anonymous"
+msgctxt "@item:inlistbox"
+msgid "Anonymous"
+msgstr "अनामक"
+
+#: ConfigurationPage.qml:188
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:textbox"
+msgid "ManageSieve username:"
+msgstr "Managesyeve पोर्ट् :"
+
+#: ConfigurationPage.qml:196
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:textbox"
+msgid "ManageSieve password:"
+msgstr "Managesyeve पोर्ट् :"
+
+#: imapconfigquick.cpp:61
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid ""
 #| "An error occured when saving the IMAP password in the system keychain: "
 #| "\"%1\""
 msgctxt "@info"
-msgid "Could not save the IMAP password in the system keychain: %1"
+msgid "Could not save the password in the system keychain: %1"
 msgstr "सिस्टम् कीचेन् मध्ये IMAP गुप्तशब्दं रक्षन्ते सति त्रुटिः अभवत्: \"%1\"."
 
-#: imapconfigquick.cpp:79
+#: imapconfigquick.cpp:108
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "IMAP Account Settings"
@@ -746,7 +820,7 @@ msgid ""
 "keychain: \"%1\""
 msgstr "प्रणाली कीलश्रृङ्खलातः चलनीगुप्तशब्दं पुनः प्राप्तुं त्रुटिः अभवत्: \"%1\"."
 
-#: settings.cpp:193
+#: settings.cpp:190
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid ""
@@ -758,7 +832,7 @@ msgid ""
 "\"%1\""
 msgstr "सिस्टम् कीलचेन् मध्ये चलनीगुप्तशब्दं रक्षन्ते सति त्रुटिः अभवत्: \"%1\"."
 
-#: settings.cpp:216
+#: settings.cpp:213
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid ""
@@ -770,7 +844,7 @@ msgid ""
 "\"%1\""
 msgstr "सिस्टम् कीचेन् मध्ये IMAP गुप्तशब्दं रक्षन्ते सति त्रुटिः अभवत्: \"%1\"."
 
-#: settings.cpp:311
+#: settings.cpp:316
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"

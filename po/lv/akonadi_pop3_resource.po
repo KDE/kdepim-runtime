@@ -3,13 +3,14 @@
 #
 # Einars Sprugis <einars8@gmail.com>, 2012.
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 01:01+0000\n"
-"PO-Revision-Date: 2024-12-30 16:07+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -36,7 +37,7 @@ msgstr[2] "%v minūšu"
 #: accountwidget.cpp:131
 #, kde-format
 msgid "Activities"
-msgstr ""
+msgstr "Aktivitātes"
 
 #: accountwidget.cpp:138 pop3resource.cpp:46
 #, kde-format
@@ -75,25 +76,25 @@ msgid ""
 "you should do some testing first by sending yourself a batch\n"
 "of mail and downloading it."
 msgstr ""
-"Ievērojiet, ka šī iespēja var izraisīt dažu POP3 serveru, kas neatbalsta "
-"cauruļošanu (pipelining), nepareizu darbību — sūtot bojātas e-pasta "
-"vēstules.\n"
-"Iespēja ir konfigurējama, jo daži serveri cauruļošanu atbalsta, bet par "
-"atbalstītajām iespējām neziņo. Lai pārbaudītu, vai jūsu POP3 serveris ziņo "
-"par\n"
-"cauruļošanas atbalstu, lietojiet pogu loga apakšā„Noteikt automātiski“.\n"
-"Ja serveris par to neziņo, bet jūs vēlaties lielāku ātrumu,\n"
-"veicat pārbaudes, nosūtot sev virkni vēstuļu un tās lejupielādējot."
+"Ievērojiet, ka šī iespēja var likt dažiem POP3 serveriem, kas neatbalsta "
+"cauruļošanu (pipelining), sūtīt bojātas vēstules;\n"
+"tomēr iespēja ir konfigurējama, jo daži serveri cauruļošanu atbalsta,\n"
+"bet par savām spējām nepaziņo. Lai pārbaudītu, vai jūsu POP3 serveris\n"
+"paziņo par cauruļošanas atbalstu, izmantojiet pogu „Noteikt automātiski“ "
+"dialoglodziņa apakšā;\n"
+"ja serveris par to nepaziņo, bet vēlaties lielāku ātrumu,\n"
+"vispirms veiciet pārbaudi, nosūtot sev vairākas\n"
+"vēstules un tās lejupielādējot."
 
 #: accountwidget.cpp:303
 #, kde-format
 msgid "Please specify a server and port on the General tab first."
-msgstr "Vispirms pamata iestatījumu cilnē norādiet serveri un portu."
+msgstr "Vispirms cilnē „Vispārīgi“ norādiet serveri un portu."
 
 #: accountwidget.cpp:336
 #, kde-format
 msgid "Unable to connect to the server, please verify the server address."
-msgstr "Neizdevās pieslēgties serverim. Pārbaudiet servera adresi."
+msgstr "Neizdevās savienoties ar serveri. Pārbaudiet servera adresi."
 
 #: accountwidget.cpp:380
 #, kde-format
@@ -108,12 +109,12 @@ msgid ""
 "which you all download in one go from the POP server."
 msgstr ""
 "Izskatās, ka serveris neatbalsta cauruļošanu, tāpēc šī opcija ir izslēgta.\n"
-"Tā kā daži serveri pareizi nepaziņo par savām spējām, jums ir iespēja "
-"cauruļošanu ieslēgt. Bet ievērojiet, ka šī iespēja var izraisīt situāciju, "
-"kad daži POP serveri, kas cauruļošanu neatbalsta, sūta bojātus ziņojumus. "
-"Tāpēc, pirms izmantojat šo iespēju ar svarīgiem e-pastiem, pārbaudiet tās "
-"darbību, nosūtot sev lielu skaitu vēstuļu, kuras pēc tam no POP servera ar "
-"vienu paņēmienu lejupielādējiet."
+"Tā kā daži serveri pareizi nepaziņo par savām spējām, jums joprojām ir "
+"iespēja cauruļošanu ieslēgt. Taču ievērojiet, ka šī iespēja var likt dažiem "
+"POP serveriem, kas cauruļošanu neatbalsta, sūtīt bojātas vēstules. Tāpēc, "
+"pirms izmantojat šo iespēju ar svarīgu pastu, vispirms pārbaudiet to, "
+"nosūtot sev lielāku skaitu testa vēstuļu, kuras pēc tam vienā paņēmienā "
+"lejupielādējat no POP servera."
 
 #: accountwidget.cpp:400
 #, kde-format
@@ -182,8 +183,8 @@ msgid ""
 "\n"
 "%2"
 msgstr ""
-"Ierakstīšanās caur APOP neizdevās. Iespējams, serveris „%1“ neatbalsta APOP, "
-"lai gan tas apgalvo, ka to atbalsta. Vai arī ievadījāt nepareizu paroli.\n"
+"Pieteikšanās ar APOP neizdevās. Iespējams, serveris „%1“ neatbalsta APOP, "
+"lai gan apgalvo, ka atbalsta, vai arī parole ir nepareiza.\n"
 "\n"
 "%2"
 
@@ -200,8 +201,8 @@ msgid ""
 "\n"
 "%3"
 msgstr ""
-"Ierakstīšanās caur SASL (%1) neizdevās. Iespējams, serveris neatbalsta „%2“. "
-"Vai arī ievadījāt nepareizu paroli.\n"
+"Pieteikšanās ar SASL (%1) neizdevās. Iespējams, serveris neatbalsta „%2“, "
+"vai arī parole ir nepareiza.\n"
 "\n"
 "%3"
 
@@ -220,7 +221,7 @@ msgid ""
 "Could not login to %1.\n"
 "\n"
 msgstr ""
-"Neizdevās ierakstīties „%1“.\n"
+"Neizdevās pieteikties „%1“.\n"
 "\n"
 
 #: pop3protocol.cpp:534
@@ -230,7 +231,7 @@ msgid ""
 "\n"
 "%2"
 msgstr ""
-"Neizdevās ierakstīties „%1“. Parole var būt nepareiza.\n"
+"Neizdevās pieteikties „%1“. Iespējams, parole ir nepareiza.\n"
 "\n"
 "%2"
 
@@ -273,9 +274,8 @@ msgid ""
 "Your POP3 server claims to support TLS but negotiation was unsuccessful.\n"
 "You can disable TLS in the POP account settings dialog."
 msgstr ""
-"Jūsu POP3 serveris norāda, ka atbalstot TLS, tomēr komunikācija ar to "
-"neizdevās.\n"
-"Varat izslēgt TLS lietošanu POP konta iestatījumu lodziņā."
+"Jūsu POP3 serveris apgalvo, ka atbalsta TLS, taču vienošanās neizdevās.\n"
+"TLS var izslēgt POP konta iestatījumu dialoglodziņā."
 
 #: pop3protocol.cpp:730
 #, kde-format
@@ -295,15 +295,14 @@ msgstr "Noildze no POP3 servera „%1“"
 #: pop3protocol.cpp:813
 #, kde-format
 msgid "Connection broken from POP3 server %1"
-msgstr "Savienojums nedarbojas no POP3 servera „%1“"
+msgstr "Savienojums ar POP3 serveri „%1“ ir pārtraukts"
 
 #: pop3protocol.cpp:874
 #, kde-format
 msgid ""
 "Error during communication with the POP3 server while trying to download "
 "mail: %1"
-msgstr ""
-"Kļūda komunikācijas laikā ar POP3 serveri, mēģinot lejupielādēt pastu: %1"
+msgstr "Kļūda saziņā ar POP3 serveri, mēģinot lejupielādēt pastu: %1"
 
 #: pop3resource.cpp:95
 #, kde-format
@@ -324,7 +323,7 @@ msgstr "Ievadiet konta „%1“ lietotājvārdu un paroli."
 #, kde-format
 msgid ""
 "You are asked here because the password could not be loaded from the wallet."
-msgstr "Jums to lūdz izdarīt šeit, jo neizdevās ielādēt paroli no maka."
+msgstr "Jums to jautā šeit, jo paroli neizdevās ielādēt no maka."
 
 #: pop3resource.cpp:164
 #, kde-format
@@ -349,7 +348,7 @@ msgstr "Izpilda pirmskomandu."
 #: pop3resource.cpp:246
 #, kde-format
 msgid "You are asked here because the previous login was not successful."
-msgstr "Jums vaicā te, jo iepriekšējā ierakstīšanās neizdevās."
+msgstr "Jums to jautā šeit, jo iepriekšējā pieteikšanās neizdevās."
 
 #: pop3resource.cpp:248
 #, kde-format
@@ -386,16 +385,15 @@ msgid ""
 "reset to the main Inbox folder.</qt>"
 msgstr ""
 "<qt>Mape, ko izdzēsāt, bija sasaistīta ar kontu <b>%1</b>, kas tajā "
-"saglabāja vēstules. Mape, kurā konts saglabā jaunās vēstules, tika atstatīta "
-"uz galveno iesūtnes mapi</qt>"
+"saglabāja vēstules. Mape, kurā konts saglabā jaunās vēstules, tika "
+"atiestatīta uz galveno iesūtnes mapi.</qt>"
 
 #: pop3resource.cpp:419
 #, kde-format
 msgid ""
 "Error while trying to get the folder for incoming mail, aborting mail check."
 msgstr ""
-"Radās kļūda, mēģinot saņemt ienākošā pasta mapi, Pasta pārbaude ir "
-"pārtraukta."
+"Radās kļūda, mēģinot iegūt ienākošā pasta mapi. Pasta pārbaude ir pārtraukta."
 
 #: pop3resource.cpp:432
 #, kde-format
@@ -410,7 +408,7 @@ msgstr "Kļūda, izpildot pirmskomandu."
 #: pop3resource.cpp:457
 #, kde-format
 msgid "Unable to login to the server \"%1\"."
-msgstr "Neizdevās ierakstīties serverī „%1“."
+msgstr "Neizdevās pieteikties serverī „%1“."
 
 #: pop3resource.cpp:466
 #, kde-format
@@ -433,9 +431,9 @@ msgid ""
 "properly."
 msgstr ""
 "Jūsu POP3 serveris (konts: „%1“) neatbalsta UIDL komandu: šī komanda ir "
-"nepieciešama, lai uzticamā veidā noteiktu, kurus e-pastus „KMail“ šajā "
-"serverījau ir redzējis.\n"
-"Bez šīs iespējas e-pastu atstāšana serverī nedarbosies pareizi."
+"nepieciešama, lai uzticamā veidā noteiktu, kuras serverī esošās vēstules "
+"„KMail“ jau ir redzējis;\n"
+"tāpēc vēstuļu atstāšana serverī nedarbosies pareizi."
 
 #: pop3resource.cpp:508
 #, kde-format
@@ -447,12 +445,12 @@ msgstr "Radās kļūda, saņemot e-pastus no servera."
 msgid ""
 "Fetching message %1 of %2 (%3 of %4 KB) for %5 (%6 KB remain on the server)."
 msgstr ""
-"Saņem %1. vēstuli no %2 (%3 no %4 KB) priekš „%5“ (serverī paliek %6 KB)."
+"Saņem %1. vēstuli no %2 (%3 no %4 KB) kontam „%5“ (serverī paliek %6 KB)."
 
 #: pop3resource.cpp:577
 #, kde-format
 msgid "Fetching message %1 of %2 (%3 of %4 KB) for %5"
-msgstr "Saņem %1. vēstuli no %2 (%3 no %4 KB) priekš „%5“"
+msgstr "Saņem %1. vēstuli no %2 (%3 no %4 KB) kontam „%5“"
 
 #: pop3resource.cpp:600
 #, kde-format
@@ -495,12 +493,12 @@ msgstr "Gatavs"
 #: pop3resource.cpp:978
 #, kde-format
 msgid "Mail check aborted after going offline."
-msgstr "Pasta pārbaude ir pārtraukta pēc pāriešanas nesaistes režīmā."
+msgstr "Pasta pārbaude ir pārtraukta pēc pārejas bezsaistē."
 
 #: pop3resource.cpp:980
 #, kde-format
 msgid "Offline"
-msgstr "Nesaistē"
+msgstr "Bezsaistē"
 
 #. i18n: ectx: property (text), widget (QLabel, titleLabel)
 #: popsettings.ui:35
@@ -512,7 +510,7 @@ msgstr "Konta tips: POP konts"
 #: popsettings.ui:61
 #, kde-format
 msgid "General"
-msgstr "Pamata"
+msgstr "Vispārīgi"
 
 #. i18n: ectx: property (text), widget (KTitleWidget, ktitlewidget_4)
 #: popsettings.ui:67
@@ -607,14 +605,14 @@ msgstr "Parole: e-pasta pakalpojumu sniedzēja sniegtā parole."
 #: popsettings.ui:157
 #, kde-format
 msgid "Mail Checking Options"
-msgstr "Jauna e-pasta pārraudzības opcijas"
+msgstr "Pasta pārbaudes opcijas"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, intervalCheck)
 #: popsettings.ui:164
 #, kde-format
 msgid ""
 "If active, the POP3 account will be checked for new mail every x minutes"
-msgstr "Ja aktīvs, POP3 kontā jaunus e-pastus pārbaudīs katras x minūtes"
+msgstr "Ja aktīvs, POP3 kontā jaunu pastu pārbaudīs ik pēc x minūtēm"
 
 #. i18n: ectx: property (text), widget (QCheckBox, intervalCheck)
 #: popsettings.ui:167
@@ -632,7 +630,7 @@ msgstr "Pasta pārbaudes intervāls:"
 #: popsettings.ui:211
 #, kde-format
 msgid "Advanced"
-msgstr "Paplašināti"
+msgstr "Papildu"
 
 #. i18n: ectx: property (text), widget (KTitleWidget, ktitlewidget)
 #: popsettings.ui:217
@@ -653,8 +651,8 @@ msgid ""
 "Check this option if you want to fetch only copies of the mails and leave "
 "the original mails on the server."
 msgstr ""
-"Atzīmējiet šo opciju, ja vēlaties saņemt tikai pastu kopijas, bet oriģinālos "
-"pastus atstāt serverī."
+"Atzīmējiet šo opciju, ja vēlaties saņemt tikai vēstuļu kopijas, bet "
+"oriģinālās vēstules atstāt serverī."
 
 #. i18n: ectx: property (text), widget (QCheckBox, leaveOnServerCheck)
 #: popsettings.ui:245
@@ -678,7 +676,7 @@ msgstr "Laiks dienās, cik ilgi vēstules atstāt serverī:"
 #: popsettings.ui:284
 #, kde-format
 msgid "Only the x most recent messages are kept on the server"
-msgstr "Serverī atstāj tikai x skaitu jaunākās vēstules"
+msgstr "Serverī patur tikai x jaunākās vēstules"
 
 #. i18n: ectx: property (whatsThis), widget (QCheckBox, leaveOnServerCountCheck)
 #: popsettings.ui:287
@@ -700,7 +698,7 @@ msgstr "Paturamo vēstuļu skaits:"
 #: popsettings.ui:313
 #, kde-format
 msgid "Keep most recent messages within the quota and delete oldest"
-msgstr "Paturēt ierobežotu daudzumu neseno vēstuļu un dzēst vecākās"
+msgstr "Paturēt jaunākās vēstules kvotas robežās un dzēst vecākās"
 
 #. i18n: ectx: property (whatsThis), widget (QCheckBox, leaveOnServerSizeCheck)
 #: popsettings.ui:316
@@ -734,7 +732,7 @@ msgstr "Ātrākai pasta lej&upielādei lietot cauruļošanu"
 #: popsettings.ui:365
 #, kde-format
 msgid "Destination folder:"
-msgstr "Mērķa mape:"
+msgstr "Galamērķa mape:"
 
 #. i18n: ectx: property (text), widget (QLabel, preCommandLabel)
 #: popsettings.ui:375
@@ -851,7 +849,7 @@ msgid ""
 "If checked, the system proxy settings will be used to connect to the mail "
 "server."
 msgstr ""
-"Ja atzīmēts, lai savienotos ar e-pasta serveri, ierīce izmantos sistēmas "
+"Ja atzīmēts, savienojumam ar pasta serveri izmantos sistēmas "
 "starpniekservera iestatījumus."
 
 #. i18n: ectx: property (text), widget (QCheckBox, proxyCheck)

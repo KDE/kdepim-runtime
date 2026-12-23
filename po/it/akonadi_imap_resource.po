@@ -1,15 +1,15 @@
 # translation of akonadi_imap_resource.po to Italian
 # Copyright (C) YEAR This_file_is_part_of_KDE
 # This file is distributed under the same license as the akonadi_imap_resource package.
-# SPDX-FileCopyrightText: 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2024, 2025 Luigi Toscano <luigi.toscano@tiscali.it>
+# SPDX-FileCopyrightText: 2009-2020, 2024-2026 Luigi Toscano <luigi.toscano@tiscali.it>
 # Federico Zenith <federico.zenith@member.fsf.org>, 2009.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
-"PO-Revision-Date: 2025-03-29 22:40+0100\n"
+"POT-Creation-Date: 2026-12-23 01:10+0000\n"
+"PO-Revision-Date: 2026-12-19 01:11+0100\n"
 "Last-Translator: Luigi Toscano <luigi.toscano@tiscali.it>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 25.03.70\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: addcollectiontask.cpp:31
 #, kde-format
@@ -90,129 +90,181 @@ msgid "Failed to write some ACLs for '%1' on the IMAP server. %2"
 msgstr "Scrittura di alcune ACL per «%1» non riuscita sul server IMAP. %2"
 
 #: ConfigurationPage.qml:25
-#, fuzzy, kde-format
-#| msgid "Account Information"
+#, kde-format
 msgctxt "@title:window"
 msgid "IMAP Account Configuration"
-msgstr "Informazioni account"
+msgstr "Configurazione account IMAP"
 
 #: ConfigurationPage.qml:57
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "IMAP Account Settings"
+#, kde-format
 msgctxt "@title:dialog"
 msgid "Confirm IMAP Account Changes"
-msgstr "Impostazioni dell'account IMAP"
+msgstr "Conferma le modifiche all'account IMAP"
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid ""
-#| "You have changed the user name. Even if this is a user name for the same "
-#| "account as before we will have to re-download all your emails from this "
-#| "account again. Are you sure you want to proceed?"
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Changing the server address or username will clear the local mail cache and "
 "download all mail for this account again. Do you want to continue?"
 msgstr ""
-"Hai cambiato il nome utente. Anche se si tratta di un nome utente per lo "
-"stesso account tutti i messaggi di posta devono essere scaricati nuovamente "
-"da questo account. Sei sicuro di voler procedere?"
+"La modifica dell'indirizzo del server o del nome utente causerà la "
+"cancellazione della cache della posta locale e scaricherà nuovamente tutta "
+"la posta per questo account. Si vuole procedere?"
 
 #: ConfigurationPage.qml:72
-#, fuzzy, kde-format
-#| msgid "IMAP server:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "IMAP server:"
 msgstr "Server IMAP:"
 
 #: ConfigurationPage.qml:81
-#, fuzzy, kde-format
-#| msgid "Encryption:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Encryption:"
 msgstr "Cifratura:"
 
 #: ConfigurationPage.qml:85
-#, fuzzy, kde-format
-#| msgid "SSL/TLS"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "SSL/TLS"
 msgstr "SSL/TLS"
 
 #: ConfigurationPage.qml:86
-#, fuzzy, kde-format
-#| msgid "STARTTLS"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "STARTTLS"
 msgstr "STARTTLS"
 
 #: ConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "None"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "None"
 msgstr "Nessuna"
 
 #: ConfigurationPage.qml:94
-#, fuzzy, kde-format
-#| msgid "Port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Port:"
 msgstr "Porta:"
 
 #: ConfigurationPage.qml:102
-#, fuzzy, kde-format
-#| msgid "Username:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Username:"
 msgstr "Nome utente:"
 
 #: ConfigurationPage.qml:110
-#, fuzzy, kde-format
-#| msgctxt "Authentication method"
-#| msgid "XOAuth"
+#, kde-format
 msgctxt "@option:check"
 msgid "Use OAuth2"
-msgstr "XOAuth"
+msgstr "Usa OAuth2"
 
 #: ConfigurationPage.qml:111
 #, kde-format
 msgctxt "@info"
 msgid "Turn this off to use a Google app password."
 msgstr ""
+"Disattiva questa opzione per usare una password per app individuale di "
+"Google."
 
 #: ConfigurationPage.qml:117
-#, fuzzy, kde-format
-#| msgid "Password:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "Password:"
 
-#: ConfigurationPage.qml:118
+#: ConfigurationPage.qml:118 ConfigurationPage.qml:197
 #, kde-format
 msgid "Leave blank to keep the saved password."
+msgstr "Lascia vuoto per tenere la password salvata."
+
+#: ConfigurationPage.qml:126
+#, kde-format
+msgctxt "@title:group"
+msgid "Server Filters"
 msgstr ""
 
-#: imapconfigquick.cpp:53
+#: ConfigurationPage.qml:139
 #, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid ""
-#| "An error occurred when saving the IMAP password in the system keychain: "
-#| "\"%1\""
+#| msgid "Server supports Sieve"
+msgctxt "@option:check"
+msgid "Server supports Sieve filters"
+msgstr "Il server supporta Sieve"
+
+#: ConfigurationPage.qml:146
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:spinbox"
+msgid "ManageSieve port:"
+msgstr "Porta di Managesieve:"
+
+#: ConfigurationPage.qml:157
+#, kde-format
+msgctxt "@option:check"
+msgid "Use the IMAP server and login"
+msgstr ""
+
+#: ConfigurationPage.qml:164
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:textbox"
+msgid "ManageSieve server:"
+msgstr "Porta di Managesieve:"
+
+#: ConfigurationPage.qml:174
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:listbox"
+msgid "ManageSieve login:"
+msgstr "Porta di Managesieve:"
+
+#: ConfigurationPage.qml:178
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Same as IMAP"
+msgstr ""
+
+#: ConfigurationPage.qml:179
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Separate login"
+msgstr ""
+
+#: ConfigurationPage.qml:180
+#, fuzzy, kde-format
+#| msgid "Anonymous"
+msgctxt "@item:inlistbox"
+msgid "Anonymous"
+msgstr "Anonimo"
+
+#: ConfigurationPage.qml:188
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:textbox"
+msgid "ManageSieve username:"
+msgstr "Porta di Managesieve:"
+
+#: ConfigurationPage.qml:196
+#, fuzzy, kde-format
+#| msgid "Managesieve port:"
+msgctxt "@label:textbox"
+msgid "ManageSieve password:"
+msgstr "Porta di Managesieve:"
+
+#: imapconfigquick.cpp:61
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Could not save the IMAP password in the system keychain: %1"
 msgctxt "@info"
-msgid "Could not save the IMAP password in the system keychain: %1"
-msgstr ""
-"Si è verificato un errore durante il salvataggio della password IMAP nel "
-"portachiavi di sistema: «%1»"
+msgid "Could not save the password in the system keychain: %1"
+msgstr "Impossibile salvare la password IMAP nel portachiavi di sistema: %1"
 
-#: imapconfigquick.cpp:79
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "IMAP Account Settings"
+#: imapconfigquick.cpp:108
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the IMAP account settings."
-msgstr "Impostazioni dell'account IMAP"
+msgstr "Impossibile salvare le impostazioni dell'account IMAP."
 
 #: imapresource.cpp:227
 #, kde-format
@@ -775,7 +827,7 @@ msgstr ""
 "Si è verificato un errore durante il recupero della password di sieve dal "
 "portachiavi di sistema: «%1»"
 
-#: settings.cpp:193
+#: settings.cpp:190
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -785,7 +837,7 @@ msgstr ""
 "Si è verificato un errore durante il salvataggio della password di sieve nel "
 "portachiavi di sistema: «%1»"
 
-#: settings.cpp:216
+#: settings.cpp:213
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -795,7 +847,7 @@ msgstr ""
 "Si è verificato un errore durante il salvataggio della password IMAP nel "
 "portachiavi di sistema: «%1»"
 
-#: settings.cpp:311
+#: settings.cpp:316
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"
@@ -1537,9 +1589,6 @@ msgstr "Solo sottoscrizioni"
 
 #~ msgid "Clear text"
 #~ msgstr "Testo in chiaro"
-
-#~ msgid "Anonymous"
-#~ msgstr "Anonimo"
 
 #~ msgid "Failed to retrieve items."
 #~ msgstr "Impossibile recuperare gli elementi."

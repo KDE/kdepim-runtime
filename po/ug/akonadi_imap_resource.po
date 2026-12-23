@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"POT-Creation-Date: 2026-12-23 01:10+0000\n"
 "PO-Revision-Date: 2026-09-23 06:56+0900\n"
 "Last-Translator: Abduqadir Abliz <sahranbay@gmail.com>\n"
 "Language-Team: Uyghur <kde-i18n-doc@kde.org>\n"
@@ -164,18 +164,87 @@ msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "ئىم:"
 
-#: ConfigurationPage.qml:118
+#: ConfigurationPage.qml:118 ConfigurationPage.qml:197
 #, kde-format
 msgid "Leave blank to keep the saved password."
 msgstr ""
 
-#: imapconfigquick.cpp:53
+#: ConfigurationPage.qml:126
 #, kde-format
-msgctxt "@info"
-msgid "Could not save the IMAP password in the system keychain: %1"
+msgctxt "@title:group"
+msgid "Server Filters"
 msgstr ""
 
-#: imapconfigquick.cpp:79
+#: ConfigurationPage.qml:139
+#, fuzzy, kde-format
+#| msgid "Define if server supports sieve"
+msgctxt "@option:check"
+msgid "Server supports Sieve filters"
+msgstr "مۇلازىمېتىر  sieve نى قوللايدىغان قوللىمايدىغانلىقىنى بەلگىلەيدۇ"
+
+#: ConfigurationPage.qml:146
+#, fuzzy, kde-format
+#| msgid "Define sieve port"
+msgctxt "@label:spinbox"
+msgid "ManageSieve port:"
+msgstr "sieve ئېغىزىنى بەلگىلەش"
+
+#: ConfigurationPage.qml:157
+#, kde-format
+msgctxt "@option:check"
+msgid "Use the IMAP server and login"
+msgstr ""
+
+#: ConfigurationPage.qml:164
+#, kde-format
+msgctxt "@label:textbox"
+msgid "ManageSieve server:"
+msgstr ""
+
+#: ConfigurationPage.qml:174
+#, kde-format
+msgctxt "@label:listbox"
+msgid "ManageSieve login:"
+msgstr ""
+
+#: ConfigurationPage.qml:178
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Same as IMAP"
+msgstr ""
+
+#: ConfigurationPage.qml:179
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Separate login"
+msgstr ""
+
+#: ConfigurationPage.qml:180
+#, fuzzy, kde-format
+#| msgid "Anonymous"
+msgctxt "@item:inlistbox"
+msgid "Anonymous"
+msgstr "ئاتسىز"
+
+#: ConfigurationPage.qml:188
+#, kde-format
+msgctxt "@label:textbox"
+msgid "ManageSieve username:"
+msgstr ""
+
+#: ConfigurationPage.qml:196
+#, kde-format
+msgctxt "@label:textbox"
+msgid "ManageSieve password:"
+msgstr ""
+
+#: imapconfigquick.cpp:61
+#, kde-format
+msgctxt "@info"
+msgid "Could not save the password in the system keychain: %1"
+msgstr ""
+
+#: imapconfigquick.cpp:108
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "IMAP Account Settings"
@@ -697,7 +766,7 @@ msgid ""
 "keychain: \"%1\""
 msgstr ""
 
-#: settings.cpp:193
+#: settings.cpp:190
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -705,7 +774,7 @@ msgid ""
 "\"%1\""
 msgstr ""
 
-#: settings.cpp:216
+#: settings.cpp:213
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -713,7 +782,7 @@ msgid ""
 "\"%1\""
 msgstr ""
 
-#: settings.cpp:311
+#: settings.cpp:316
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"
@@ -1264,9 +1333,6 @@ msgstr ""
 
 #~ msgid "Clear text"
 #~ msgstr "تېكىستنى تازىلا"
-
-#~ msgid "Anonymous"
-#~ msgstr "ئاتسىز"
 
 #~ msgid " minutes"
 #~ msgstr " مىنۇت"

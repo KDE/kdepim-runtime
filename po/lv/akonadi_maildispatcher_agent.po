@@ -4,13 +4,14 @@
 # Viesturs Zarins <viesturs.zarins@mii.lu.lv>, 2010.
 # Einars Sprugis <einars8@gmail.com>, 2012.
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-09-12 00:45+0000\n"
-"PO-Revision-Date: 2025-06-27 15:50+0300\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -63,7 +64,7 @@ msgstr "Tiešsaistē. Sūta ierindotās vēstules."
 #: maildispatcheragent.cpp:158
 #, kde-format
 msgid "Offline, message sending suspended."
-msgstr "Nesaistē. Vēstuļu sūtīšana ir apturēta."
+msgstr "Bezsaistē. Vēstuļu sūtīšana ir apturēta."
 
 #: maildispatcheragent.cpp:184
 #, kde-format
@@ -128,8 +129,8 @@ msgstr "Nederīga „D-Bus“ atbilde no resursa „%1“."
 #, kde-format
 msgid "Default sent-mail folder unavailable. Keeping message in outbox."
 msgstr ""
-"Noklusētā nosūtīto vēstuļu mape nav pieejama. Patur vēstuli izejošo vēstuļu "
-"mapē."
+"Noklusējuma nosūtīto vēstuļu mape nav pieejama. Vēstule paliek izejošo "
+"vēstuļu mapē."
 
 #: sendjob.cpp:241
 #, kde-format
@@ -147,6 +148,8 @@ msgid ""
 "Possible solution: review your send mail settings (authentication, port, "
 "encryption type, etc.)"
 msgstr ""
+"Iespējamais risinājums: pārskatiet pasta sūtīšanas iestatījumus "
+"(autentifikāciju, portu, šifrēšanas tipu utt.)"
 
 #: sendjob.cpp:288
 #, kde-format
@@ -174,12 +177,12 @@ msgstr ""
 #: sendjob.cpp:376
 #, kde-format
 msgid "Failed to store result in item."
-msgstr "Neizdevās saglabāt rezultātu ierakstā."
+msgstr "Neizdevās saglabāt rezultātu vienumā."
 
 #: storeresultjob.cpp:59
 #, kde-format
 msgid "Failed to fetch item."
-msgstr "Neizdevās ielādēt ierakstu."
+msgstr "Neizdevās izgūt vienumu."
 
 #~ msgid "Mail Dispatcher Agent Settings"
 #~ msgstr "Pasta nosūtīšanas aģenta iestatījumi"

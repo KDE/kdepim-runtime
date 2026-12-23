@@ -3,13 +3,14 @@
 #
 # Einars Sprugis <einars8@gmail.com>, 2011.
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 01:04+0000\n"
-"PO-Revision-Date: 2025-09-26 16:21+0300\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -23,11 +24,10 @@ msgstr ""
 #, kde-format
 msgctxt "@title:window"
 msgid "DAV Resource Configuration"
-msgstr "DAV resursu konfigurators"
+msgstr "DAV resursa konfigurācija"
 
 #: ConfigurationPage.qml:37
-#, fuzzy, kde-format
-#| msgid "Display name:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Display name:"
 msgstr "Attēlojamais nosaukums:"
@@ -36,24 +36,22 @@ msgstr "Attēlojamais nosaukums:"
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr ""
+msgstr "Atsvaidzināšanas intervāls (minūtes):"
 
 #: ConfigurationPage.qml:51
 #, kde-format
 msgctxt "@option:check"
 msgid "Read only"
-msgstr ""
+msgstr "Tikai lasāms"
 
 #: ConfigurationPage.qml:58
-#, fuzzy, kde-format
-#| msgid "Credentials"
+#, kde-format
 msgctxt "@title:group"
 msgid "Credentials"
-msgstr "Ierakstīšanās dati"
+msgstr "Akreditācijas dati"
 
 #: ConfigurationPage.qml:65 EndpointDialog.qml:113
-#, fuzzy, kde-format
-#| msgid "Username:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Username:"
 msgstr "Lietotājvārds:"
@@ -63,10 +61,11 @@ msgstr "Lietotājvārds:"
 msgid ""
 "These credentials are used unless an endpoint specifies its own credentials."
 msgstr ""
+"Šos akreditācijas datus izmanto, ja vien galapunktam nav norādīti savi "
+"akreditācijas dati."
 
 #: ConfigurationPage.qml:72 EndpointDialog.qml:124
-#, fuzzy, kde-format
-#| msgid "Password:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "Parole:"
@@ -75,23 +74,23 @@ msgstr "Parole:"
 #, kde-format
 msgctxt "@title:group"
 msgid "DAV Endpoints"
-msgstr ""
+msgstr "DAV galapunkti"
 
 #: ConfigurationPage.qml:119
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Endpoint"
-msgstr ""
+msgstr "Pievienot galapunktu"
 
 #: configwidget.cpp:54
 #, kde-format
 msgid "General"
-msgstr ""
+msgstr "Vispārīgi"
 
 #: configwidget.cpp:55
 #, kde-format
 msgid "Activities"
-msgstr ""
+msgstr "Aktivitātes"
 
 #: configwidget.cpp:62
 #, kde-format
@@ -227,7 +226,7 @@ msgstr "Rediģēt"
 #: davfreebusyhandler.cpp:60
 #, kde-format
 msgid "No schedule-outbox found for %1"
-msgstr "Nav atrasts „%1“ grafiks-izsūtne"
+msgstr "Nav atrasta %1 plānošanas izsūtne (schedule-outbox)"
 
 #: davfreebusyhandler.cpp:192 davfreebusyhandler.cpp:203
 #, kde-format
@@ -240,17 +239,16 @@ msgid "Unable to parse free-busy data received"
 msgstr "Nevar parsēt saņemtos „brīvs vai aizņemts“ datus"
 
 #: davgroupwareconfigquick.cpp:184
-#, fuzzy, kde-format
-#| msgid "Display name"
+#, kde-format
 msgctxt "@info"
 msgid "Enter a display name."
-msgstr "Attēlojamais nosaukums"
+msgstr "Ievadiet attēlojamo nosaukumu."
 
 #: davgroupwareconfigquick.cpp:186
 #, kde-format
 msgctxt "@info"
 msgid "Add at least one DAV endpoint."
-msgstr ""
+msgstr "Pievienojiet vismaz vienu DAV galapunktu."
 
 #: davgroupwareconfigquick.cpp:192
 #, kde-format
@@ -258,34 +256,36 @@ msgctxt "@info"
 msgid ""
 "Enter a valid HTTP or HTTPS endpoint URL without credentials or a fragment."
 msgstr ""
+"Ievadiet derīgu HTTP vai HTTPS galapunkta URL bez akreditācijas datiem un "
+"fragmenta."
 
 #: davgroupwareconfigquick.cpp:196
 #, kde-format
 msgctxt "@info"
 msgid "Enter a valid endpoint username without '|'."
-msgstr ""
+msgstr "Ievadiet derīgu galapunkta lietotājvārdu bez „|“."
 
 #: davgroupwareconfigquick.cpp:200
 #, kde-format
 msgctxt "@info"
 msgid "Select a DAV protocol."
-msgstr ""
+msgstr "Izvēlieties DAV protokolu."
 
 #: davgroupwareconfigquick.cpp:205
 #, kde-format
 msgctxt "@info"
 msgid "Each endpoint URL can only be configured once per protocol."
-msgstr ""
+msgstr "Katru galapunkta URL katram protokolam var konfigurēt tikai vienreiz."
 
 #: davgroupwareresource.cpp:294
 #, kde-format
 msgid "Unable to retrieve free-busy info while offline"
-msgstr "Nevar izgūt „brīvs vai aizņemts“ datus, esot nesaistē"
+msgstr "Nevar izgūt „brīvs vai aizņemts“ datus bezsaistē"
 
 #: davgroupwareresource.cpp:381
 #, kde-format
 msgid "Fetching collections"
-msgstr "Izgūt kolekcijas"
+msgstr "Izgūst kolekcijas"
 
 #: davgroupwareresource.cpp:441
 #, kde-format
@@ -308,10 +308,9 @@ msgid "Unable to modify collection: %1"
 msgstr "Neizdevās mainīt kolekciju: %1"
 
 #: davgroupwareresource.cpp:1103
-#, fuzzy, kde-format
-#| msgid "Unable to remove collection: %1"
+#, kde-format
 msgid "Unable to create collection: %1"
-msgstr "Neizdevās noņemt kolekciju: %1"
+msgstr "Neizdevās izveidot kolekciju: %1"
 
 #: davgroupwareresource.cpp:1132
 #, kde-format
@@ -319,21 +318,19 @@ msgid "Unable to remove collection: %1"
 msgstr "Neizdevās noņemt kolekciju: %1"
 
 #: davgroupwareresource.cpp:1154
-#, fuzzy, kde-format
-#| msgid "Unable to retrieve collections: %1"
+#, kde-format
 msgid "Unable to retrieve collection: %1"
-msgstr "Neizdevās saņemt kolekcijas: %1"
+msgstr "Neizdevās izgūt kolekciju: %1"
 
 #: davgroupwareresource.cpp:1169
-#, fuzzy, kde-format
-#| msgid "Unable to retrieve collections: %1"
+#, kde-format
 msgid "Failed to retrieve collection: %1"
-msgstr "Neizdevās saņemt kolekcijas: %1"
+msgstr "Neizdevās izgūt kolekciju: %1"
 
 #: davgroupwareresource.cpp:1213
 #, kde-format
 msgid "Unable to retrieve collections: %1"
-msgstr "Neizdevās saņemt kolekcijas: %1"
+msgstr "Neizdevās izgūt kolekcijas: %1"
 
 #: davgroupwareresource.cpp:1373 davgroupwareresource.cpp:1937
 #: davgroupwareresource.cpp:1966
@@ -379,28 +376,28 @@ msgstr "Resurss vēl nav konfigurēts"
 #: davgroupwareresource.cpp:1904
 #, kde-format
 msgid "A change could not be sent to the server, it will be sent again later."
-msgstr ""
+msgstr "Izmaiņu neizdevās nosūtīt uz serveri; to nosūtīs vēlāk vēlreiz."
 
 #: davgroupwareresource.cpp:1905
 #, kde-format
 msgid "\"%1\" could not be sent to the server, it will be sent again later."
-msgstr ""
+msgstr "„%1“ neizdevās nosūtīt uz serveri; to nosūtīs vēlāk vēlreiz."
 
 #: davgroupwareresource.cpp:1907
 #, kde-format
 msgid "The server refused a change, it is only stored on this computer."
-msgstr ""
+msgstr "Serveris atteica izmaiņu; tā ir saglabāta tikai šajā datorā."
 
 #: davgroupwareresource.cpp:1908
 #, kde-format
 msgid "The server refused \"%1\", this change is only stored on this computer."
-msgstr ""
+msgstr "Serveris atteica „%1“; šī izmaiņa ir saglabāta tikai šajā datorā."
 
 #: davgroupwareresource.cpp:1914
 #, kde-format
 msgctxt "@title"
 msgid "%1: changes not sent"
-msgstr ""
+msgstr "%1: izmaiņas nav nosūtītas"
 
 #. i18n: ectx: label, entry (settingsVersion), group (General)
 #: davgroupwareresource.kcfg:10
@@ -436,7 +433,7 @@ msgstr "Lietotājvārds"
 #: davgroupwareresource.kcfg:30
 #, kde-format
 msgid "Limit the data retrieval to the specified time range"
-msgstr "Ierobežot datu izgūšanu uz noteiktu laika diapazonu"
+msgstr "Ierobežot datu izgūšanu līdz norādītajam laika diapazonam"
 
 #. i18n: ectx: label, entry (syncRangeStartNumber), group (General)
 #: davgroupwareresource.kcfg:34
@@ -448,7 +445,7 @@ msgstr "Periods, par kuru izgūt datus, daudzums"
 #: davgroupwareresource.kcfg:38
 #, kde-format
 msgid "Period for which to retrieve data, type"
-msgstr "Periods par kuru izgūt datus, tips"
+msgstr "Periods, par kuru izgūt datus, tips"
 
 #. i18n: ectx: label, entry (collectionsUrlsMappings), group (General)
 #: davgroupwareresource.kcfg:42
@@ -464,38 +461,37 @@ msgstr ""
 #: davgroupwareresource.kcfg:46
 #, kde-format
 msgid "Do not change the actual backend data."
-msgstr "Nemainīt aktuālos aizmugursistēmas datus."
+msgstr "Nemainīt faktiskos aizmugursistēmas datus."
 
 #: EndpointDialog.qml:24
 #, kde-format
 msgctxt "@title:window"
 msgid "Edit DAV Endpoint"
-msgstr ""
+msgstr "Rediģēt DAV galapunktu"
 
 #: EndpointDialog.qml:24
 #, kde-format
 msgctxt "@title:window"
 msgid "Add DAV Endpoint"
-msgstr ""
+msgstr "Pievienot DAV galapunktu"
 
 #: EndpointDialog.qml:44
 #, kde-format
 msgctxt "@action:button"
 msgid "Remove Endpoint"
-msgstr ""
+msgstr "Noņemt galapunktu"
 
 #: EndpointDialog.qml:78
-#, fuzzy, kde-format
-#| msgid "Protocol"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol:"
-msgstr "Protokols"
+msgstr "Protokols:"
 
 #: EndpointDialog.qml:93
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Endpoint URL:"
-msgstr ""
+msgstr "Galapunkta URL:"
 
 #: EndpointDialog.qml:94
 #, kde-format
@@ -503,13 +499,14 @@ msgid ""
 "Enter the DAV URL provided by your service, including the path to your "
 "calendars or address books."
 msgstr ""
+"Ievadiet pakalpojuma sniegto DAV URL, ieskaitot ceļu uz jūsu kalendāriem vai "
+"adrešu grāmatām."
 
 #: EndpointDialog.qml:103
-#, fuzzy, kde-format
-#| msgid "Use specific credentials"
+#, kde-format
 msgctxt "@option:check"
 msgid "Use resource credentials"
-msgstr "Izmantot specifiskus ierakstīšanās datus"
+msgstr "Izmantot resursa akreditācijas datus"
 
 #: searchdialog.cpp:27
 #, kde-format
@@ -535,19 +532,19 @@ msgstr ""
 #: searchdialog.ui:32 urlconfigurationdialog.ui:94
 #, kde-format
 msgid "Use global creden&tials"
-msgstr "Izmantot gl&obālos ierakstīšanās datus"
+msgstr "Izmantot gl&obālos akreditācijas datus"
 
 #. i18n: ectx: property (text), widget (QRadioButton, useSpecificCreds)
 #: searchdialog.ui:42 urlconfigurationdialog.ui:104
 #, kde-format
 msgid "Use specific credentials"
-msgstr "Izmantot specifiskus ierakstīšanās datus"
+msgstr "Izmantot specifiskus akreditācijas datus"
 
 #. i18n: ectx: property (title), widget (QGroupBox, credentialsGroup)
 #: searchdialog.ui:49
 #, kde-format
 msgid "Credentials"
-msgstr "Ierakstīšanās dati"
+msgstr "Akreditācijas dati"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #: searchdialog.ui:61
@@ -577,7 +574,7 @@ msgstr "Meklēt"
 #: searchdialog.ui:116
 #, kde-format
 msgid "a person named"
-msgstr "personu vārdā"
+msgstr "personu ar vārdu"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, searchType)
 #: searchdialog.ui:121
@@ -594,13 +591,13 @@ msgstr "DAV grupprogrammatūras konfigurācijas vednis"
 #: setupwizard.cpp:231
 #, kde-format
 msgid "Login Credentials"
-msgstr "Ierakstīšanās dati"
+msgstr "Pieteikšanās dati"
 
 #: setupwizard.cpp:232
 #, kde-format
 msgid "Enter your credentials to login to the groupware server"
 msgstr ""
-"Ievadiet jūsu ierakstīšanās datus, lai ierakstītos grupprogrammatūras serverī"
+"Ievadiet savus akreditācijas datus, lai pieteiktos grupprogrammatūras serverī"
 
 #: setupwizard.cpp:236
 #, kde-format
@@ -631,7 +628,7 @@ msgid ""
 "can configure automatically an account for %1 services.\n"
 "Do you wish to do so?"
 msgstr ""
-"Balstoties uz e-pastu, ko izmantojāt ierakstoties, šis vednis\n"
+"Balstoties uz e-pasta adresi, ko izmantojāt pieteikšanās vārdam, šis vednis\n"
 "var automātiski konfigurēt kontu „%1“ pakalpojumiem.\n"
 "Vai vēlaties to darīt?"
 
