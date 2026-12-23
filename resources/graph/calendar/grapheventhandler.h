@@ -31,11 +31,11 @@ constexpr QByteArrayView CustomPropertyApp("GRAPH");
 /// Pass the source revision when moving an event to another calendar.
 [[nodiscard]] QJsonObject toJson(const KCalendarCore::Event::Ptr &event, QStringView previousRevision = {});
 
-/// Fingerprint the Graph event body for the Akonadi item's remote revision.
-[[nodiscard]] QString bodyRevision(const QJsonObject &json);
+/// Fingerprint the body and location read from Graph or sent on creation.
+[[nodiscard]] QString eventRevision(const QJsonObject &json);
 
-/// Keep the last confirmed availability when a body PATCH loses its reply.
-[[nodiscard]] QString unconfirmedBodyRevision(QStringView previousRevision);
+/// Invalidate only the fields sent in a PATCH whose reply was lost.
+[[nodiscard]] QString unconfirmedRevision(QStringView previousRevision, const QJsonObject &patch);
 
 /// Compute the revision for an update or a move before omitting unchanged fields.
 [[nodiscard]] QString revisionAfterWrite(const QJsonObject &json, const QString &previousRevision);
@@ -45,7 +45,7 @@ constexpr QByteArrayView CustomPropertyApp("GRAPH");
 
 struct EventUpdate {
     QJsonObject patch;
-    QString bodyRevision;
+    QString revision;
 };
 
 /// Only commit the returned revision if Graph accepts the PATCH.

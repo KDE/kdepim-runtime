@@ -216,7 +216,7 @@ private Q_SLOTS:
             json.insert(QStringLiteral("body"), QJsonObject{{QStringLiteral("content"), QStringLiteral("Agenda")}});
         }
         auto event = GraphEventHandler::toEvent(json);
-        const auto original = GraphEventHandler::bodyRevision(json);
+        const auto original = GraphEventHandler::eventRevision(json);
         event->setTransparency(Event::Transparent);
         const auto freeUpdate = GraphEventHandler::toJsonForUpdate(event, original);
         QVERIFY(!freeUpdate.patch.contains(QLatin1String("body")));
@@ -226,12 +226,12 @@ private Q_SLOTS:
         event->setTransparency(Event::Opaque);
         // Only a successful PATCH replaces the original revision.
         QCOMPARE(GraphEventHandler::toJsonForUpdate(event, original).patch.value(QLatin1String("showAs")).toString(), initial);
-        const auto busy = GraphEventHandler::toJsonForUpdate(event, freeUpdate.bodyRevision);
+        const auto busy = GraphEventHandler::toJsonForUpdate(event, freeUpdate.revision);
         QCOMPARE(busy.patch.value(QLatin1String("showAs")).toString(), QStringLiteral("busy"));
         QVERIFY(!busy.patch.contains(QLatin1String("body")));
 
         event->setSummary(QStringLiteral("Renamed before sync"));
-        const auto renamed = GraphEventHandler::toJsonForUpdate(event, busy.bodyRevision);
+        const auto renamed = GraphEventHandler::toJsonForUpdate(event, busy.revision);
         QCOMPARE(renamed.patch.value(QLatin1String("showAs")).toString(), QStringLiteral("busy"));
     }
 
@@ -240,11 +240,13 @@ private Q_SLOTS:
         auto json = eventJson();
         json.insert(QStringLiteral("showAs"), QStringLiteral("oof"));
         auto event = GraphEventHandler::toEvent(json);
-        const auto original = GraphEventHandler::bodyRevision(GraphEventHandler::toJson(event));
+        const auto original = GraphEventHandler::eventRevision(GraphEventHandler::toJson(event));
         event->setTransparency(Event::Transparent);
         const auto freeUpdate = GraphEventHandler::toJsonForUpdate(event, original);
         event->setTransparency(Event::Opaque);
-        const auto retry = GraphEventHandler::toJsonForUpdate(event, GraphEventHandler::unconfirmedBodyRevision(freeUpdate.bodyRevision));
+        event->setDescription(QStringLiteral("Edited"));
+        const auto edit = GraphEventHandler::toJsonForUpdate(event, freeUpdate.revision);
+        const auto retry = GraphEventHandler::toJsonForUpdate(event, GraphEventHandler::unconfirmedRevision(freeUpdate.revision, edit.patch));
         QCOMPARE(retry.patch.value(QLatin1String("showAs")).toString(), QStringLiteral("busy"));
     }
 
@@ -254,18 +256,108 @@ private Q_SLOTS:
         json.insert(QStringLiteral("showAs"), QStringLiteral("tentative"));
         auto event = GraphEventHandler::toEvent(json);
         event->setTransparency(Event::Transparent);
-        const auto freeUpdate = GraphEventHandler::toJsonForUpdate(event, GraphEventHandler::bodyRevision(json));
+        const auto freeUpdate = GraphEventHandler::toJsonForUpdate(event, GraphEventHandler::eventRevision(json));
         event->setTransparency(Event::Opaque);
-        auto copy = GraphEventHandler::toJson(event, freeUpdate.bodyRevision);
+        auto copy = GraphEventHandler::toJson(event, freeUpdate.revision);
         json.insert(QStringLiteral("showAs"), QStringLiteral("free"));
         json.insert(QStringLiteral("body"), QJsonObject{{QStringLiteral("content"), QStringLiteral("Full agenda")}});
-        QVERIFY(GraphEventHandler::restoreBodyForMove(copy, json, freeUpdate.bodyRevision));
+        QVERIFY(GraphEventHandler::restoreBodyForMove(copy, json, freeUpdate.revision));
         QCOMPARE(copy.value(QLatin1String("showAs")).toString(), QStringLiteral("busy"));
-        const auto moved = GraphEventHandler::revisionAfterWrite(copy, freeUpdate.bodyRevision);
+        const auto moved = GraphEventHandler::revisionAfterWrite(copy, freeUpdate.revision);
         event->setSummary(QStringLiteral("Renamed after move"));
         const auto renamed = GraphEventHandler::toJsonForUpdate(event, moved);
         QCOMPARE(renamed.patch.value(QLatin1String("showAs")).toString(), QStringLiteral("busy"));
         QVERIFY(!renamed.patch.contains(QLatin1String("body")));
+    }
+
+    void shouldNotGuessAvailabilityAfterMovingALegacyEvent()
+    {
+        auto event = GraphEventHandler::toEvent(eventJson());
+        auto copy = GraphEventHandler::toJson(event);
+        const QJsonObject server{{QStringLiteral("showAs"), QStringLiteral("tentative")},
+                                 {QStringLiteral("body"), QJsonObject{{QStringLiteral("content"), QStringLiteral("Full agenda")}}}};
+        QVERIFY(GraphEventHandler::restoreBodyForMove(copy, server));
+        const auto moved = GraphEventHandler::revisionAfterWrite(copy, {});
+
+        event->setSummary(QStringLiteral("Renamed before sync"));
+        const auto renamed = GraphEventHandler::toJsonForUpdate(event, moved);
+        QVERIFY(!renamed.patch.contains(QLatin1String("showAs")));
+
+        event->setTransparency(Event::Transparent);
+        const auto freeUpdate = GraphEventHandler::toJsonForUpdate(event, renamed.revision);
+        event->setTransparency(Event::Opaque);
+        const auto busy = GraphEventHandler::toJsonForUpdate(event, freeUpdate.revision);
+        QCOMPARE(busy.patch.value(QLatin1String("showAs")).toString(), QStringLiteral("busy"));
+    }
+
+    void shouldLeaveRichLocationAloneOnCategoryChange()
+    {
+        auto json = eventJson();
+        json.insert(QStringLiteral("location"),
+                    QJsonObject{{QStringLiteral("displayName"), QStringLiteral("Room 1")},
+                                {QStringLiteral("locationEmailAddress"), QStringLiteral("room1@example.org")}});
+        const auto event = throughICal(GraphEventHandler::toEvent(json));
+        QVERIFY(event);
+        event->setCategories({QStringLiteral("Work")});
+        const auto update = GraphEventHandler::toJsonForUpdate(event, GraphEventHandler::eventRevision(json));
+        QVERIFY(!update.patch.contains(QLatin1String("location")));
+    }
+
+    void shouldClearLocationBeforeTheNextSync()
+    {
+        auto event = GraphEventHandler::toEvent(eventJson());
+        const auto location = QStringLiteral("location");
+        const auto displayName = QStringLiteral("displayName");
+        const auto created = GraphEventHandler::toJson(event);
+        QVERIFY(!created.contains(location));
+        const auto original = GraphEventHandler::eventRevision(created);
+        event->setLocation(QStringLiteral("Room 2"));
+        const auto added = GraphEventHandler::toJsonForUpdate(event, original);
+        QCOMPARE(added.patch.value(location).toObject().value(displayName).toString(), event->location());
+        event->setLocation(QString());
+        const auto cleared = GraphEventHandler::toJsonForUpdate(event, added.revision);
+        QCOMPARE(cleared.patch.value(location).toObject().value(displayName), QJsonValue(QStringLiteral("")));
+        QVERIFY(!cleared.patch.contains(QLatin1String("body")));
+        QVERIFY(!GraphEventHandler::toJsonForUpdate(event, cleared.revision).patch.contains(location));
+    }
+
+    void shouldRetryOnlyTheUnconfirmedEventField_data()
+    {
+        QTest::addColumn<bool>("editLocation");
+        QTest::newRow("lost location reply") << true;
+        QTest::newRow("lost body reply") << false;
+    }
+
+    void shouldRetryOnlyTheUnconfirmedEventField()
+    {
+        QFETCH(bool, editLocation);
+        auto event = GraphEventHandler::toEvent(eventJson());
+        event->setLocation(QStringLiteral("Room 1"));
+        event->setDescription(QStringLiteral("Agenda"));
+        const auto original = GraphEventHandler::eventRevision(GraphEventHandler::toJson(event));
+        if (editLocation) {
+            event->setLocation(QString());
+        } else {
+            event->setDescription(QStringLiteral("New agenda"));
+        }
+        const auto edit = GraphEventHandler::toJsonForUpdate(event, original);
+        const auto pending = GraphEventHandler::unconfirmedRevision(original, edit.patch);
+        event->setLocation(QStringLiteral("Room 1"));
+        event->setDescription(QStringLiteral("Agenda"));
+        const auto retry = GraphEventHandler::toJsonForUpdate(event, pending);
+        QCOMPARE(retry.patch.contains(QLatin1String("location")), editLocation);
+        QCOMPARE(retry.patch.contains(QLatin1String("body")), !editLocation);
+        QCOMPARE(retry.revision, original);
+    }
+
+    void shouldLeaveLegacyLocationAloneUntilSync()
+    {
+        auto event = GraphEventHandler::toEvent(eventJson());
+        event->setLocation(QStringLiteral("Room 1"));
+        const auto original = QStringLiteral("preview:free-busy");
+        const auto update = GraphEventHandler::toJsonForUpdate(event, original);
+        QVERIFY(!update.patch.contains(QLatin1String("location")));
+        QCOMPARE(update.revision, original);
     }
 
     void shouldKeepHtmlOnUnrelatedEdits()
@@ -280,7 +372,7 @@ private Q_SLOTS:
         const auto event = throughICal(read);
         QVERIFY(event);
         event->setSummary(QStringLiteral("Renamed"));
-        const auto update = GraphEventHandler::toJsonForUpdate(event, GraphEventHandler::bodyRevision(json));
+        const auto update = GraphEventHandler::toJsonForUpdate(event, GraphEventHandler::eventRevision(json));
         QVERIFY(!update.patch.contains(QLatin1String("body")));
         QCOMPARE(update.patch.value(QLatin1String("subject")).toString(), event->summary());
 
@@ -294,7 +386,7 @@ private Q_SLOTS:
     {
         auto event = GraphEventHandler::toEvent(eventJson());
         event->setDescription(QStringLiteral("First\r\nSecond\r\n"));
-        const QString original = GraphEventHandler::bodyRevision(GraphEventHandler::toJson(event));
+        const QString original = GraphEventHandler::eventRevision(GraphEventHandler::toJson(event));
         event->setDescription(QStringLiteral("First\nSecond\n"));
         QVERIFY(!GraphEventHandler::toJsonForUpdate(event, original).patch.contains(QLatin1String("body")));
     }
@@ -303,7 +395,7 @@ private Q_SLOTS:
     {
         auto event = GraphEventHandler::toEvent(eventJson());
         event->setDescription(QStringLiteral("<b>Agenda</b>"), false);
-        const QString original = GraphEventHandler::bodyRevision(GraphEventHandler::toJson(event));
+        const QString original = GraphEventHandler::eventRevision(GraphEventHandler::toJson(event));
         event->setDescription(event->description(), true);
         const auto update = GraphEventHandler::toJsonForUpdate(event, original);
         const auto body = update.patch.value(QLatin1String("body")).toObject();
@@ -317,7 +409,7 @@ private Q_SLOTS:
         json.insert(QStringLiteral("bodyPreview"), QStringLiteral("Preview"));
         const auto preview = GraphEventHandler::toEvent(json);
         QCOMPARE(preview->description(), QStringLiteral("Preview"));
-        const auto revision = GraphEventHandler::bodyRevision(json);
+        const auto revision = GraphEventHandler::eventRevision(json);
         QVERIFY(!revision.isEmpty());
         QVERIFY(!GraphEventHandler::hasFullBody(revision));
         QVERIFY(!GraphEventHandler::toJsonForUpdate(preview, revision).patch.contains(QLatin1String("body")));
@@ -325,36 +417,36 @@ private Q_SLOTS:
                     QJsonObject{{QStringLiteral("contentType"), QStringLiteral("HTML")}, {QStringLiteral("content"), QStringLiteral("")}});
         const auto read = GraphEventHandler::toEvent(json);
         QVERIFY(read->description().isEmpty());
-        QVERIFY(GraphEventHandler::hasFullBody(GraphEventHandler::bodyRevision(json)));
+        QVERIFY(GraphEventHandler::hasFullBody(GraphEventHandler::eventRevision(json)));
         const auto event = throughICal(read);
         QVERIFY(event);
-        QCOMPARE(GraphEventHandler::bodyRevision(GraphEventHandler::toJson(event)), GraphEventHandler::bodyRevision(json));
+        QCOMPARE(GraphEventHandler::eventRevision(GraphEventHandler::toJson(event)), GraphEventHandler::eventRevision(json));
     }
 
     void shouldSendAnEditBackToTheOriginalDescriptionBeforeSync()
     {
         auto event = GraphEventHandler::toEvent(eventJson());
         event->setDescription(QStringLiteral("A"));
-        const QString original = GraphEventHandler::bodyRevision(GraphEventHandler::toJson(event));
+        const QString original = GraphEventHandler::eventRevision(GraphEventHandler::toJson(event));
         event->setDescription(QStringLiteral("B"));
         const auto first = GraphEventHandler::toJsonForUpdate(event, original);
         QCOMPARE(first.patch.value(QLatin1String("body")).toObject().value(QLatin1String("content")).toString(), QStringLiteral("B"));
-        QVERIFY(first.bodyRevision != original);
+        QVERIFY(first.revision != original);
 
         // Only a successful PATCH advances the stored revision.
-        QVERIFY(!GraphEventHandler::toJsonForUpdate(event, first.bodyRevision).patch.contains(QLatin1String("body")));
+        QVERIFY(!GraphEventHandler::toJsonForUpdate(event, first.revision).patch.contains(QLatin1String("body")));
         event = throughICal(event);
         QVERIFY(event);
         event->setDescription(QStringLiteral("A"));
-        const auto second = GraphEventHandler::toJsonForUpdate(event, first.bodyRevision);
+        const auto second = GraphEventHandler::toJsonForUpdate(event, first.revision);
         QCOMPARE(second.patch.value(QLatin1String("body")).toObject().value(QLatin1String("content")).toString(), QStringLiteral("A"));
-        QCOMPARE(second.bodyRevision, original);
+        QCOMPARE(second.revision, original);
         QVERIFY(!GraphEventHandler::toJsonForUpdate(event, original).patch.contains(QLatin1String("body")));
 
         // A timeout may mean Graph received B, even though no reply arrived.
-        const auto retry = GraphEventHandler::toJsonForUpdate(event, GraphEventHandler::unconfirmedBodyRevision(original));
+        const auto retry = GraphEventHandler::toJsonForUpdate(event, GraphEventHandler::unconfirmedRevision(original, first.patch));
         QCOMPARE(retry.patch.value(QLatin1String("body")).toObject().value(QLatin1String("content")).toString(), QStringLiteral("A"));
-        QCOMPARE(retry.bodyRevision, original);
+        QCOMPARE(retry.revision, original);
     }
 
     void shouldNotUploadACachedPreviewAfterAnUpgrade()
@@ -365,7 +457,7 @@ private Q_SLOTS:
         const auto update = GraphEventHandler::toJsonForUpdate(event, {});
         QVERIFY(!update.patch.contains(QLatin1String("body")));
         QCOMPARE(update.patch.value(QLatin1String("subject")).toString(), event->summary());
-        QVERIFY(update.bodyRevision.isEmpty());
+        QVERIFY(update.revision.isEmpty());
         QVERIFY(!update.patch.contains(QLatin1String("showAs")));
         event->setTransparency(Event::Transparent);
         QCOMPARE(GraphEventHandler::toJsonForUpdate(event, {}).patch.value(QLatin1String("showAs")).toString(), QStringLiteral("free"));
@@ -400,7 +492,7 @@ private Q_SLOTS:
     {
         Event::Ptr event(new Event);
         event->setDescription(QStringLiteral("Agenda"));
-        const QString created = GraphEventHandler::bodyRevision(GraphEventHandler::toJson(event));
+        const QString created = GraphEventHandler::eventRevision(GraphEventHandler::toJson(event));
         event->setDescription({});
         const auto update = GraphEventHandler::toJsonForUpdate(event, created);
         const auto body = update.patch.value(QLatin1String("body")).toObject();

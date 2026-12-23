@@ -867,7 +867,7 @@ QJsonObject toJson(const KCalendarCore::Event::Ptr &event, QStringView previousR
     return json;
 }
 
-QString bodyRevision(const QJsonObject &json)
+static QString bodyRevision(const QJsonObject &json)
 {
     const QJsonObject body = json.value(QLatin1String("body")).toObject();
     const QJsonValue content = body.value(QLatin1String("content"));
@@ -890,44 +890,101 @@ bool hasFullBody(const QString &revision)
     return revision.startsWith(QLatin1String("body:"));
 }
 
-static QStringView bodyPart(QStringView revision)
+// Older revisions have no location fingerprint. Neither hexadecimal fingerprint
+// can contain the separator or the optional availability suffix.
+struct Revision {
+    QString body;
+    QString location;
+    bool freeBusy = false;
+
+    static Revision parse(QStringView value)
+    {
+        const bool freeBusy = value.endsWith(kFreeBusyOverride);
+        if (freeBusy) {
+            value.chop(kFreeBusyOverride.size());
+        }
+        const auto separator = value.indexOf(QLatin1Char('|'));
+        if (separator < 0) {
+            return {value.toString(), {}, freeBusy};
+        }
+        return {value.first(separator).toString(), value.sliced(separator + 1).toString(), freeBusy};
+    }
+
+    QString serialize() const
+    {
+        QString result = body;
+        if (!location.isEmpty()) {
+            result += QLatin1Char('|');
+            result += location;
+        }
+        if (freeBusy) {
+            result += kFreeBusyOverride;
+        }
+        return result;
+    }
+};
+
+static QString locationFingerprint(const QJsonObject &json)
 {
-    return revision.endsWith(kFreeBusyOverride) ? revision.chopped(kFreeBusyOverride.size()) : revision;
+    const auto name = json.value(QLatin1String("location")).toObject().value(QLatin1String("displayName")).toString();
+    return QString::fromLatin1(QCryptographicHash::hash(name.toUtf8(), QCryptographicHash::Sha256).toHex());
+}
+
+QString eventRevision(const QJsonObject &json)
+{
+    return Revision{bodyRevision(json), locationFingerprint(json)}.serialize();
+}
+
+static Revision afterWrite(const QJsonObject &json, Revision previous)
+{
+    // A move may have fetched the full body just for the POST. The payload
+    // in Akonadi is still a preview until the next sync.
+    if (hasFullBody(previous.body)) {
+        previous.body = bodyRevision(json);
+    }
+    previous.location = locationFingerprint(json);
+    previous.freeBusy = previous.freeBusy || json.value(QLatin1String("showAs")).toString() == QLatin1String("free");
+    return previous;
 }
 
 QString revisionAfterWrite(const QJsonObject &json, const QString &previousRevision)
 {
-    // A move may have fetched the full body just for the POST. The payload
-    // in Akonadi is still a preview until the next sync.
-    QString revision = hasFullBody(previousRevision) ? bodyRevision(json) : bodyPart(previousRevision).toString();
-    if (previousRevision.endsWith(kFreeBusyOverride) || json.value(QLatin1String("showAs")).toString() == QLatin1String("free")) {
-        revision += kFreeBusyOverride;
-    }
-    return revision;
+    return afterWrite(json, Revision::parse(previousRevision)).serialize();
 }
 
-QString unconfirmedBodyRevision(QStringView previousRevision)
+QString unconfirmedRevision(QStringView previousRevision, const QJsonObject &patch)
 {
-    QString revision = QStringLiteral("body:unconfirmed");
-    if (previousRevision.endsWith(kFreeBusyOverride)) {
-        revision += kFreeBusyOverride;
+    auto revision = Revision::parse(previousRevision);
+    if (patch.contains(QLatin1String("body"))) {
+        revision.body = QStringLiteral("body:unconfirmed");
     }
-    return revision;
+    if (patch.contains(QLatin1String("location"))) {
+        revision.location = QStringLiteral("unconfirmed");
+    }
+    return revision.serialize();
 }
 
 EventUpdate toJsonForUpdate(const KCalendarCore::Event::Ptr &event, const QString &previousRevision)
 {
     QJsonObject patch = toJson(event, previousRevision);
-    const QString revision = revisionAfterWrite(patch, previousRevision);
-    // A change to showAs alone must never send a cached preview or rewrite HTML.
-    if (bodyPart(revision) == bodyPart(previousRevision)) {
+    const auto previous = Revision::parse(previousRevision);
+    auto revision = afterWrite(patch, previous);
+    if (revision.body == previous.body) {
         patch.remove(QStringLiteral("body"));
     }
-    // The old mapping also collapsed tentative, out of office, etc. to busy.
-    if (previousRevision.isEmpty() && patch.value(QLatin1String("showAs")).toString() == QLatin1String("busy")) {
+    // Graph replaces all locations when we send a single display name.
+    // Leave them alone until the first sync supplies a comparison value.
+    if (previous.location.isEmpty() || revision.location == previous.location) {
+        patch.remove(QStringLiteral("location"));
+        revision.location = previous.location;
+    } else if (event->location().isEmpty()) {
+        patch.insert(QStringLiteral("location"), QJsonObject{{QStringLiteral("displayName"), QStringLiteral("")}});
+    }
+    // A move can record the location while the old cache still maps every opaque state to busy.
+    if (previous.body.isEmpty() && !previous.freeBusy && patch.value(QLatin1String("showAs")).toString() == QLatin1String("busy")) {
         patch.remove(QStringLiteral("showAs"));
     }
-    return {patch, revision};
+    return {patch, revision.serialize()};
 }
 
 bool restoreBodyForMove(QJsonObject &copy, const QJsonObject &serverEvent, QStringView previousRevision)

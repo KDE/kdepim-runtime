@@ -71,9 +71,8 @@ constexpr int kMillisecondsPerMinute = 60 * 1000;
 constexpr int kMailSyncStateVersion = 1;
 // Version 1 stores task time zones.
 constexpr int kTodoSyncStateVersion = 1;
-// Re-read full event descriptions and showAs once, including calendars that
-// already use version 1 for time zones and recurrence.
-constexpr int kCalendarSyncStateVersion = 2;
+// Re-read locations once for calendars whose revisions only tracked the body.
+constexpr int kCalendarSyncStateVersion = 3;
 
 // Graph uses a different endpoint family per collection type; mail is the default.
 enum class CollectionKind {
@@ -709,7 +708,7 @@ bool GraphResource::retrieveItems(const Akonadi::Item::List &items, [[maybe_unus
                         if (isEvent) {
                             auto ev = GraphEventHandler::toEvent(req->responseObject());
                             if (ev) {
-                                filled.setRemoteRevision(GraphEventHandler::bodyRevision(req->responseObject()));
+                                filled.setRemoteRevision(GraphEventHandler::eventRevision(req->responseObject()));
                                 filled.setPayload<KCalendarCore::Incidence::Ptr>(ev);
                             }
                         } else if (isTodo) {
@@ -760,7 +759,7 @@ void GraphResource::deliverFreshPayloads(const Item::List &filled)
     // queued; a delta poll delivering e.g. a read-state change in the meantime bumps
     // it and the payload store then aborts with a revision conflict. Deliver on
     // freshly fetched items instead. Copy the payload and, for events, the matching
-    // body revision, leaving flags and other metadata alone.
+    // event revision, leaving flags and other metadata alone.
     auto fetch = new ItemFetchJob(filled, this);
     fetch->fetchScope().setFetchModificationTime(false);
     fetch->fetchScope().setAncestorRetrieval(ItemFetchScope::Parent);
@@ -836,7 +835,7 @@ void GraphResource::itemChanged(const Item &item, const QSet<QByteArray> &partId
             }
             // changeCommitted() stores the remote revision without overwriting
             // an edit made while the request was in flight.
-            patchPimItem(item, QStringLiteral("/me/events/%1").arg(item.remoteId()), update.patch, [revision = update.bodyRevision](Item &updated) {
+            patchPimItem(item, QStringLiteral("/me/events/%1").arg(item.remoteId()), update.patch, [revision = update.revision](Item &updated) {
                 updated.setRemoteRevision(revision);
             });
             return;
@@ -963,8 +962,7 @@ void GraphResource::patchPimItem(const Akonadi::Item &item, const QString &path,
     req->setMethod(GraphRequest::Method::Patch);
     req->setPath(path);
     req->setBody(body);
-    const bool sendsEventBody = item.mimeType() == GraphEventHandler::mimeType() && body.contains(QLatin1String("body"));
-    connect(req, &KJob::result, this, [this, req, item, sendsEventBody, onSuccess](KJob *job) {
+    connect(req, &KJob::result, this, [this, req, item, body, onSuccess](KJob *job) {
         if (!job->error()) {
             Item updated(item);
             if (onSuccess) {
@@ -974,18 +972,20 @@ void GraphResource::patchPimItem(const Akonadi::Item &item, const QString &path,
             return;
         }
         const int status = req->httpStatus();
-        if (!sendsEventBody || (status >= 400 && status < 500 && status != 408)) {
+        const bool tracksFields =
+            item.mimeType() == GraphEventHandler::mimeType() && (body.contains(QLatin1String("body")) || body.contains(QLatin1String("location")));
+        if (!tracksFields || (status >= 400 && status < 500 && status != 408)) {
             cancelTask(job->errorText());
             return;
         }
         // Graph may have applied the edit before the connection failed. Do not
         // suppress a subsequent revert or mark this failed write as committed.
         Item pending(item.id());
-        pending.setRemoteRevision(GraphEventHandler::unconfirmedBodyRevision(item.remoteRevision()));
+        pending.setRemoteRevision(GraphEventHandler::unconfirmedRevision(item.remoteRevision(), body));
         auto invalidate = new ItemModifyJob(pending, this);
         connect(invalidate, &KJob::result, this, [this, message = job->errorText()](KJob *save) {
             if (save->error()) {
-                qCWarning(GRAPH_LOG) << "Could not invalidate the event body revision" << save->errorText();
+                qCWarning(GRAPH_LOG) << "Could not invalidate the event revision" << save->errorText();
             }
             cancelTask(message);
         });
@@ -1008,7 +1008,7 @@ void GraphResource::itemAdded(const Item &item, const Collection &collection)
         if (event) {
             const auto body = GraphEventHandler::toJson(event);
             Item created(item);
-            created.setRemoteRevision(GraphEventHandler::bodyRevision(body));
+            created.setRemoteRevision(GraphEventHandler::eventRevision(body));
             postPimItem(created, QStringLiteral("/me/calendars/%1/events").arg(collection.remoteId()), body);
         } else {
             qCWarning(GRAPH_LOG) << "event itemAdded without usable payload";

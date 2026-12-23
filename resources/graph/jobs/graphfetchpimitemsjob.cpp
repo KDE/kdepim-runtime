@@ -136,7 +136,7 @@ void GraphFetchPimItemsJob::onDeltaFinished(KJob *job)
             }
             Item item(GraphEventHandler::mimeType());
             item.setRemoteId(id);
-            item.setRemoteRevision(GraphEventHandler::bodyRevision(obj));
+            item.setRemoteRevision(GraphEventHandler::eventRevision(obj));
             item.setParentCollection(mCollection);
             item.setPayload<KCalendarCore::Incidence::Ptr>(event);
             mChanged.append(item);
