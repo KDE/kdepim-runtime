@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:07+0000\n"
+"POT-Creation-Date: 2026-12-24 01:00+0000\n"
 "PO-Revision-Date: 2026-10-09 10:20+0300\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: צוות התרגום של KDE ישראל\n"
@@ -93,63 +93,81 @@ msgstr "לא ניתן להתחבר למשאב Microsoft 365 (Graph) עליון"
 msgid "Message to be sent has no MIME payload"
 msgstr "להודעה שתישלח אין מטען MIME (סוג תוכן)"
 
-#: graphresource.cpp:171
+#: graphresource.cpp:178
 #, kde-format
 msgctxt "@info:status"
 msgid "Authenticating with Microsoft 365"
 msgstr "אימות מול Microsoft 365"
 
-#: graphresource.cpp:185
+#: graphresource.cpp:192
 #, kde-format
 msgctxt "@info:status"
 msgid "Migrating item identifiers"
 msgstr "מזהי הפריט שמוסב"
 
-#: graphresource.cpp:190
+#: graphresource.cpp:197
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to migrate item identifiers: %1"
 msgstr "הסבת מזהי פריטים: %1"
 
-#: graphresource.cpp:208
+#: graphresource.cpp:215
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "בהמתנה"
 
-#: graphresource.cpp:226
+#: graphresource.cpp:233
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed: %1"
 msgstr "האימות נכשל: %1"
 
-#: graphresource.cpp:298 graphresource.cpp:555
+#: graphresource.cpp:305 graphresource.cpp:562
 #, kde-format
 msgid "Waiting for the item identifier migration to finish"
 msgstr "בהמתנה לסיום הסבת מזהה הפריט"
 
-#: graphresource.cpp:384
+#: graphresource.cpp:391
 #, kde-format
 msgctxt "@item mail folder"
 msgid "Contacts"
 msgstr "אנשי קשר"
 
-#: graphresource.cpp:751 graphresource.cpp:778
+#: graphresource.cpp:756 graphresource.cpp:786
 #, kde-format
 msgid "The requested items no longer exist"
 msgstr "הפריטים המבוקשים לא קיימים יותר"
 
-#: graphresource.cpp:1050
+#: graphresource.cpp:1123
 #, kde-format
 msgid "Cannot move task %1: no payload"
 msgstr "לא ניתן להעביר את המשימה %1: אין מטען"
 
-#: graphresource.cpp:1058
+#: graphresource.cpp:1130
 #, kde-format
 msgid "Cannot move event %1: no payload"
 msgstr "לא ניתן להעביר את האירוע %1: אין מטען"
 
-#: graphresource.cpp:1173
+#: graphresource.cpp:1154
+#, kde-format
+msgid "Cannot move the event because its full description is unavailable."
+msgstr ""
+
+#: graphresource.cpp:1183
+#, kde-format
+msgid ""
+"Cannot remove the original item because the server returned no ID for the "
+"copy."
+msgstr ""
+
+#: graphresource.cpp:1257
+#, kde-format
+msgctxt "@info"
+msgid "Could not undo the local move. %1"
+msgstr ""
+
+#: graphresource.cpp:1353
 #, kde-format
 msgid "Moving contacts between folders is not supported"
 msgstr "העברת אנשי קשר בין תיקיות אינה נתמכת"

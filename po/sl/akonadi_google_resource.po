@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"POT-Creation-Date: 2026-12-24 01:00+0000\n"
 "PO-Revision-Date: 2025-06-27 06:12+0200\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -95,6 +95,73 @@ msgctxt "@info:status"
 msgid "Removing calendar '%1'"
 msgstr "Odstranjevanje koledarja »%1«"
 
+#: ConfigurationPage.qml:18
+#, kde-format
+msgctxt "@title:window"
+msgid "Google Groupware Account Configuration"
+msgstr ""
+
+#: ConfigurationPage.qml:46
+#, fuzzy, kde-format
+#| msgid "Configure…"
+msgctxt "@action:button"
+msgid "Configure Account…"
+msgstr "Konfiguriraj…"
+
+#: ConfigurationPage.qml:47
+#, fuzzy, kde-format
+#| msgid "Not configured"
+msgctxt "@info:status"
+msgid "Not configured"
+msgstr "Ni nastavljeno"
+
+#. i18n: ectx: property (text), widget (QCheckBox, enableRefresh)
+#: ConfigurationPage.qml:54 googlesettingswidget.ui:52
+#, kde-format
+msgid "Enable interval refresh"
+msgstr "Omogoči samodejno osveževanje"
+
+#: ConfigurationPage.qml:61
+#, fuzzy, kde-format
+#| msgid "Refresh interval:"
+msgctxt "@label:spinbox"
+msgid "Refresh interval (minutes):"
+msgstr "Razmik osveževanja:"
+
+#. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
+#: ConfigurationPage.qml:71 googlesettingswidget.ui:82
+#, kde-format
+msgid "Fetch only events since:"
+msgstr "Pridobi samo dogodke od:"
+
+#: ConfigurationPage.qml:81
+#, fuzzy, kde-format
+#| msgid "Enabled Calendars:"
+msgctxt "@title:group"
+msgid "Enabled Calendars"
+msgstr "Omogočeni koledarji:"
+
+#: ConfigurationPage.qml:85
+#, fuzzy, kde-format
+#| msgid "Enabled Calendars:"
+msgctxt "@action:button"
+msgid "Reload Calendars"
+msgstr "Omogočeni koledarji:"
+
+#: ConfigurationPage.qml:94
+#, fuzzy, kde-format
+#| msgid "Enabled Tasklists:"
+msgctxt "@title:group"
+msgid "Enabled Task Lists"
+msgstr "Omogočeni seznami opravil:"
+
+#: ConfigurationPage.qml:98
+#, fuzzy, kde-format
+#| msgid "Enabled Tasklists:"
+msgctxt "@action:button"
+msgid "Reload Task Lists"
+msgstr "Omogočeni seznami opravil:"
+
 #: generichandler.cpp:24
 #, kde-format
 msgid "Cannot handle item linking"
@@ -120,6 +187,25 @@ msgstr "Pripravljen"
 #, kde-format
 msgid "Invalid item."
 msgstr "Neveljavni predmet."
+
+#: googleconfigquick.cpp:65
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Could not save the Google account credentials in the system keychain: %1"
+msgstr ""
+
+#: googleconfigquick.cpp:86
+#, kde-format
+msgctxt "@info"
+msgid "Could not save the Google account settings."
+msgstr ""
+
+#: googleconfigquick.cpp:150
+#, kde-format
+msgctxt "@info"
+msgid "Could not sign in to the Google account."
+msgstr ""
 
 #: googleresource.cpp:79
 #, kde-format
@@ -240,23 +326,11 @@ msgstr "Račun:"
 msgid "Configure…"
 msgstr "Konfiguriraj…"
 
-#. i18n: ectx: property (text), widget (QCheckBox, enableRefresh)
-#: googlesettingswidget.ui:52
-#, kde-format
-msgid "Enable interval refresh"
-msgstr "Omogoči samodejno osveževanje"
-
 #. i18n: ectx: property (text), widget (QLabel, refreshLabel)
 #: googlesettingswidget.ui:59
 #, kde-format
 msgid "Refresh interval:"
 msgstr "Razmik osveževanja:"
-
-#. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
-#: googlesettingswidget.ui:82
-#, kde-format
-msgid "Fetch only events since:"
-msgstr "Pridobi samo dogodke od:"
 
 #. i18n: ectx: property (text), widget (QLabel, calendarsLabel)
 #: googlesettingswidget.ui:95

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"POT-Creation-Date: 2026-12-24 01:00+0000\n"
 "PO-Revision-Date: 2024-12-20 21:52+0530\n"
 "Last-Translator: kali <skkalwar999@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -88,6 +88,73 @@ msgctxt "@info:status"
 msgid "Removing calendar '%1'"
 msgstr "'%1' पञ्चाङ्गं निष्कासयति।"
 
+#: ConfigurationPage.qml:18
+#, kde-format
+msgctxt "@title:window"
+msgid "Google Groupware Account Configuration"
+msgstr ""
+
+#: ConfigurationPage.qml:46
+#, fuzzy, kde-format
+#| msgid "Configure…"
+msgctxt "@action:button"
+msgid "Configure Account…"
+msgstr "विन्यस्तं कुर्वन्तु…"
+
+#: ConfigurationPage.qml:47
+#, fuzzy, kde-format
+#| msgid "Not configured"
+msgctxt "@info:status"
+msgid "Not configured"
+msgstr "न विन्यस्तम्"
+
+#. i18n: ectx: property (text), widget (QCheckBox, enableRefresh)
+#: ConfigurationPage.qml:54 googlesettingswidget.ui:52
+#, kde-format
+msgid "Enable interval refresh"
+msgstr "अन्तराल ताजगीकरणं सक्षमं कुर्वन्तु"
+
+#: ConfigurationPage.qml:61
+#, fuzzy, kde-format
+#| msgid "Refresh interval:"
+msgctxt "@label:spinbox"
+msgid "Refresh interval (minutes):"
+msgstr "ताजगी अन्तरालः :"
+
+#. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
+#: ConfigurationPage.qml:71 googlesettingswidget.ui:82
+#, kde-format
+msgid "Fetch only events since:"
+msgstr "केवलं घटनाः आनयन्तु यतः:"
+
+#: ConfigurationPage.qml:81
+#, fuzzy, kde-format
+#| msgid "Enabled Calendars:"
+msgctxt "@title:group"
+msgid "Enabled Calendars"
+msgstr "सक्षमाः पञ्चाङ्गाः :"
+
+#: ConfigurationPage.qml:85
+#, fuzzy, kde-format
+#| msgid "Enabled Calendars:"
+msgctxt "@action:button"
+msgid "Reload Calendars"
+msgstr "सक्षमाः पञ्चाङ्गाः :"
+
+#: ConfigurationPage.qml:94
+#, fuzzy, kde-format
+#| msgid "Enabled Tasklists:"
+msgctxt "@title:group"
+msgid "Enabled Task Lists"
+msgstr "सक्षमकार्यसूचिकाः :"
+
+#: ConfigurationPage.qml:98
+#, fuzzy, kde-format
+#| msgid "Enabled Tasklists:"
+msgctxt "@action:button"
+msgid "Reload Task Lists"
+msgstr "सक्षमकार्यसूचिकाः :"
+
 #: generichandler.cpp:24
 #, kde-format
 msgid "Cannot handle item linking"
@@ -113,6 +180,25 @@ msgstr "आत्त"
 #, kde-format
 msgid "Invalid item."
 msgstr "अमान्य मद।"
+
+#: googleconfigquick.cpp:65
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Could not save the Google account credentials in the system keychain: %1"
+msgstr ""
+
+#: googleconfigquick.cpp:86
+#, kde-format
+msgctxt "@info"
+msgid "Could not save the Google account settings."
+msgstr ""
+
+#: googleconfigquick.cpp:150
+#, kde-format
+msgctxt "@info"
+msgid "Could not sign in to the Google account."
+msgstr ""
 
 #: googleresource.cpp:79
 #, kde-format
@@ -232,23 +318,11 @@ msgstr "वृतांत्तः:"
 msgid "Configure…"
 msgstr "विन्यस्तं कुर्वन्तु…"
 
-#. i18n: ectx: property (text), widget (QCheckBox, enableRefresh)
-#: googlesettingswidget.ui:52
-#, kde-format
-msgid "Enable interval refresh"
-msgstr "अन्तराल ताजगीकरणं सक्षमं कुर्वन्तु"
-
 #. i18n: ectx: property (text), widget (QLabel, refreshLabel)
 #: googlesettingswidget.ui:59
 #, kde-format
 msgid "Refresh interval:"
 msgstr "ताजगी अन्तरालः :"
-
-#. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
-#: googlesettingswidget.ui:82
-#, kde-format
-msgid "Fetch only events since:"
-msgstr "केवलं घटनाः आनयन्तु यतः:"
 
 #. i18n: ectx: property (text), widget (QLabel, calendarsLabel)
 #: googlesettingswidget.ui:95

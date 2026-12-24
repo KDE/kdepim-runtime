@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:07+0000\n"
+"POT-Creation-Date: 2026-12-24 01:00+0000\n"
 "PO-Revision-Date: 2026-10-07 15:49+0200\n"
 "Last-Translator: Luigi Toscano <luigi.toscano@tiscali.it>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
@@ -95,65 +95,83 @@ msgstr "Impossibile connettersi alla risorsa principale Microsoft 365 (Graph)"
 msgid "Message to be sent has no MIME payload"
 msgstr "Il messaggio da inviare non ha contenuti MIME"
 
-#: graphresource.cpp:171
+#: graphresource.cpp:178
 #, kde-format
 msgctxt "@info:status"
 msgid "Authenticating with Microsoft 365"
 msgstr "Autenticazione con Microsoft 365"
 
-#: graphresource.cpp:185
+#: graphresource.cpp:192
 #, kde-format
 msgctxt "@info:status"
 msgid "Migrating item identifiers"
 msgstr "Migrazione degli identificatori degli elementi"
 
-#: graphresource.cpp:190
+#: graphresource.cpp:197
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to migrate item identifiers: %1"
 msgstr "Impossibile migrare gli identificatori degli elementi: %1"
 
-#: graphresource.cpp:208
+#: graphresource.cpp:215
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "Pronto"
 
-#: graphresource.cpp:226
+#: graphresource.cpp:233
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed: %1"
 msgstr "Autenticazione non riuscita: %1"
 
-#: graphresource.cpp:298 graphresource.cpp:555
+#: graphresource.cpp:305 graphresource.cpp:562
 #, kde-format
 msgid "Waiting for the item identifier migration to finish"
 msgstr ""
 "In attesa del completamento della migrazione degli identificatori degli "
 "elementi"
 
-#: graphresource.cpp:384
+#: graphresource.cpp:391
 #, kde-format
 msgctxt "@item mail folder"
 msgid "Contacts"
 msgstr "Contatti"
 
-#: graphresource.cpp:751 graphresource.cpp:778
+#: graphresource.cpp:756 graphresource.cpp:786
 #, kde-format
 msgid "The requested items no longer exist"
 msgstr "Gli elementi richiesti non esistono più"
 
-#: graphresource.cpp:1050
+#: graphresource.cpp:1123
 #, kde-format
 msgid "Cannot move task %1: no payload"
 msgstr "Impossibile spostare l'attività %1: nessun contenuto"
 
-#: graphresource.cpp:1058
+#: graphresource.cpp:1130
 #, kde-format
 msgid "Cannot move event %1: no payload"
 msgstr "Impossibile spostare l'evento %1: nessun contenuto"
 
-#: graphresource.cpp:1173
+#: graphresource.cpp:1154
+#, kde-format
+msgid "Cannot move the event because its full description is unavailable."
+msgstr ""
+
+#: graphresource.cpp:1183
+#, kde-format
+msgid ""
+"Cannot remove the original item because the server returned no ID for the "
+"copy."
+msgstr ""
+
+#: graphresource.cpp:1257
+#, kde-format
+msgctxt "@info"
+msgid "Could not undo the local move. %1"
+msgstr ""
+
+#: graphresource.cpp:1353
 #, kde-format
 msgid "Moving contacts between folders is not supported"
 msgstr "Lo spostamento di contatti tra cartelle non è supportato"

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 01:10+0000\n"
-"PO-Revision-Date: 2026-12-16 17:03+0100\n"
+"PO-Revision-Date: 2026-12-23 07:39+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -175,83 +175,73 @@ msgstr "დატოვეთ ცარიელი შენახული პ
 #, kde-format
 msgctxt "@title:group"
 msgid "Server Filters"
-msgstr ""
+msgstr "სერვერის ფილტრები"
 
 #: ConfigurationPage.qml:139
-#, fuzzy, kde-format
-#| msgid "Server supports Sieve"
+#, kde-format
 msgctxt "@option:check"
 msgid "Server supports Sieve filters"
-msgstr "სერვერს გააჩნია საცერის მხარდაჭერა"
+msgstr "სერვერს გააჩნია Sieve-ის ფილტრების მხარდაჭერა"
 
 #: ConfigurationPage.qml:146
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "ManageSieve port:"
-msgstr "საცრის პორტი:"
+msgstr "ManageSieve-ის პორტი:"
 
 #: ConfigurationPage.qml:157
 #, kde-format
 msgctxt "@option:check"
 msgid "Use the IMAP server and login"
-msgstr ""
+msgstr "IMAP სერვერის და მომხმარებლის გამოყენება"
 
 #: ConfigurationPage.qml:164
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve server:"
-msgstr "საცრის პორტი:"
+msgstr "ManageSieve-ის სერვერი:"
 
 #: ConfigurationPage.qml:174
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "ManageSieve login:"
-msgstr "საცრის პორტი:"
+msgstr "ManageSieve-ის მომხმარებელი:"
 
 #: ConfigurationPage.qml:178
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Same as IMAP"
-msgstr ""
+msgstr "იგივე, რაც IMAP"
 
 #: ConfigurationPage.qml:179
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Separate login"
-msgstr ""
+msgstr "ცალკე მომხმარებელი"
 
 #: ConfigurationPage.qml:180
-#, fuzzy, kde-format
-#| msgctxt "Authentication method"
-#| msgid "Anonymous"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Anonymous"
-msgstr "ანონიმურად"
+msgstr "ანონიმური"
 
 #: ConfigurationPage.qml:188
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve username:"
-msgstr "საცრის პორტი:"
+msgstr "ManageSieve-ის მომხმარებლის სახელი:"
 
 #: ConfigurationPage.qml:196
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve password:"
-msgstr "საცრის პორტი:"
+msgstr "ManageSieve-ის პაროლი:"
 
 #: imapconfigquick.cpp:61
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not save the IMAP password in the system keychain: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the password in the system keychain: %1"
-msgstr "შეცდომა IMAP პაროლის შენახვისას სისტემურ ბრელოკში: %1"
+msgstr "პაროლის სისტემურ ბრელოკში შენახვა შეუძლებელია: %1"
 
 #: imapconfigquick.cpp:108
 #, kde-format
@@ -491,7 +481,7 @@ msgstr "საფოსტო ყუთის RID ბილიკი ცვლ�
 #: imapresource.kcfg:96
 #, kde-format
 msgid "Define if server supports sieve"
-msgstr "სერვერს გააჩნია თუ არა საცრის მხარდაჭერა"
+msgstr "აღწერა თუ სერვერს Sieve-ის მხარდაჭერა ააქვს"
 
 #. i18n: ectx: label, entry (SieveReuseConfig), group (siever)
 #: imapresource.kcfg:100
@@ -504,7 +494,7 @@ msgstr ""
 #: imapresource.kcfg:104
 #, kde-format
 msgid "Define sieve port"
-msgstr "საცრის პორტის აღწერა"
+msgstr "Sieve-ის პორტის აღწერა"
 
 #. i18n: ectx: label, entry (SieveAlternateUrl), group (siever)
 #: imapresource.kcfg:108
@@ -522,20 +512,21 @@ msgstr "ალტერნატიულ სერვერზე გამო�
 #: imapresource.kcfg:115
 #, kde-format
 msgid "Define default sieve vacation filename"
-msgstr "ნაგულისხმევი საცრის დასვენების ფაილის აღწერა"
+msgstr "ნაგულისხმევი Sieve-ის დასვენების ფაილის აღწერა"
 
 #. i18n: ectx: label, entry (SieveCustomUsername), group (siever)
 #: imapresource.kcfg:119
 #, kde-format
 msgid "Define username used from custom server sieve url"
 msgstr ""
-"მითითებული სერვერის საცრის URL-ზე გამოსაყენებელი მომხმარებლის სახელის აღწერა"
+"მითითებული სერვერის Sieve-ის URL-ზე გამოსაყენებელი მომხმარებლის სახელის "
+"აღწერა"
 
 #. i18n: ectx: label, entry (SieveCustomAuthentification), group (siever)
 #: imapresource.kcfg:123
 #, kde-format
 msgid "Defines the type of identification used by custom sieve server"
-msgstr "მითითებული სერვერის საცრის იდენტიფიკაციის ტიპის აღწერა"
+msgstr "აღწერს მორგებული Sieve-ის სერვერის იდენტიფიკაციის ტიპს"
 
 #: movecollectiontask.cpp:29
 #, kde-format
@@ -1087,7 +1078,7 @@ msgstr "გაფილტვრა"
 #: setupserverview_desktop.ui:166
 #, kde-format
 msgid "Server supports Sieve"
-msgstr "სერვერს გააჩნია საცერის მხარდაჭერა"
+msgstr "სერვერს გააჩნია Sieve-ის მხარდაჭერა"
 
 #. i18n: ectx: property (text), widget (QCheckBox, sameConfigCheck)
 #: setupserverview_desktop.ui:173
@@ -1111,7 +1102,7 @@ msgstr ""
 #: setupserverview_desktop.ui:192
 #, kde-format
 msgid "Managesieve port:"
-msgstr "საცრის პორტი:"
+msgstr "Managesieve-ის პორტი:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_6)
 #: setupserverview_desktop.ui:210

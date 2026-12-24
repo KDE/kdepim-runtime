@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_google_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"POT-Creation-Date: 2026-12-24 01:00+0000\n"
 "PO-Revision-Date: 2025-07-14 11:12+0300\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
@@ -87,6 +87,74 @@ msgctxt "@info:status"
 msgid "Removing calendar '%1'"
 msgstr "Poistetaan kalenteri ”%1”"
 
+#: ConfigurationPage.qml:18
+#, kde-format
+msgctxt "@title:window"
+msgid "Google Groupware Account Configuration"
+msgstr ""
+
+#: ConfigurationPage.qml:46
+#, fuzzy, kde-format
+#| msgid "Configure…"
+msgctxt "@action:button"
+msgid "Configure Account…"
+msgstr "Asetukset…"
+
+#: ConfigurationPage.qml:47
+#, fuzzy, kde-format
+#| msgid "Not configured"
+msgctxt "@info:status"
+msgid "Not configured"
+msgstr "Ei määritetty"
+
+#. i18n: ectx: property (text), widget (QCheckBox, enableRefresh)
+#: ConfigurationPage.qml:54 googlesettingswidget.ui:52
+#, kde-format
+msgid "Enable interval refresh"
+msgstr "Päivitä aikavälein"
+
+#: ConfigurationPage.qml:61
+#, fuzzy, kde-format
+#| msgid "Refresh interval:"
+msgctxt "@label:spinbox"
+msgid "Refresh interval (minutes):"
+msgstr "Päivitysväli:"
+
+# Huono, mutta sama vanha ongelma
+#. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
+#: ConfigurationPage.qml:71 googlesettingswidget.ui:82
+#, kde-format
+msgid "Fetch only events since:"
+msgstr "Nouda tapahtumat vain alkaen:"
+
+#: ConfigurationPage.qml:81
+#, fuzzy, kde-format
+#| msgid "Enabled Calendars:"
+msgctxt "@title:group"
+msgid "Enabled Calendars"
+msgstr "Käytössä olevat kalenterit:"
+
+#: ConfigurationPage.qml:85
+#, fuzzy, kde-format
+#| msgid "Enabled Calendars:"
+msgctxt "@action:button"
+msgid "Reload Calendars"
+msgstr "Käytössä olevat kalenterit:"
+
+#: ConfigurationPage.qml:94
+#, fuzzy, kde-format
+#| msgid "Enabled Tasklists:"
+msgctxt "@title:group"
+msgid "Enabled Task Lists"
+msgstr "Käytössä olevat tehtäväluettelot:"
+
+#: ConfigurationPage.qml:98
+#, fuzzy, kde-format
+#| msgid "Enabled Tasklists:"
+msgctxt "@action:button"
+msgid "Reload Task Lists"
+msgstr "Käytössä olevat tehtäväluettelot:"
+
 #: generichandler.cpp:24
 #, kde-format
 msgid "Cannot handle item linking"
@@ -112,6 +180,25 @@ msgstr "Valmis"
 #, kde-format
 msgid "Invalid item."
 msgstr "Virheellinen tietue."
+
+#: googleconfigquick.cpp:65
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Could not save the Google account credentials in the system keychain: %1"
+msgstr ""
+
+#: googleconfigquick.cpp:86
+#, kde-format
+msgctxt "@info"
+msgid "Could not save the Google account settings."
+msgstr ""
+
+#: googleconfigquick.cpp:150
+#, kde-format
+msgctxt "@info"
+msgid "Could not sign in to the Google account."
+msgstr ""
 
 #: googleresource.cpp:79
 #, kde-format
@@ -231,24 +318,11 @@ msgstr "Tili:"
 msgid "Configure…"
 msgstr "Asetukset…"
 
-#. i18n: ectx: property (text), widget (QCheckBox, enableRefresh)
-#: googlesettingswidget.ui:52
-#, kde-format
-msgid "Enable interval refresh"
-msgstr "Päivitä aikavälein"
-
 #. i18n: ectx: property (text), widget (QLabel, refreshLabel)
 #: googlesettingswidget.ui:59
 #, kde-format
 msgid "Refresh interval:"
 msgstr "Päivitysväli:"
-
-# Huono, mutta sama vanha ongelma
-#. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
-#: googlesettingswidget.ui:82
-#, kde-format
-msgid "Fetch only events since:"
-msgstr "Nouda tapahtumat vain alkaen:"
 
 #. i18n: ectx: property (text), widget (QLabel, calendarsLabel)
 #: googlesettingswidget.ui:95
