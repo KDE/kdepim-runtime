@@ -6,14 +6,16 @@
 #pragma once
 
 #include <QDateTime>
+#include <QObject>
 #include <QString>
 
 class GraphClient;
 
 // One Akonadi notification can involve several independent requests. Retry
 // only the failed step, and charge every delay to this notification.
-class GraphReplay
+class GraphReplay : public QObject
 {
+    Q_OBJECT
 public:
     explicit GraphReplay(GraphClient &client)
         : client(client)
@@ -23,6 +25,22 @@ public:
     void begin()
     {
         mRemaining = MaxWait;
+    }
+
+    void setPaused(bool paused)
+    {
+        if (mPaused == paused) {
+            return;
+        }
+        mPaused = paused;
+        if (!paused) {
+            Q_EMIT resumed();
+        }
+    }
+
+    [[nodiscard]] bool paused() const
+    {
+        return mPaused;
     }
 
     // Includes a batch envelope and all its sub-requests. Each call may be
@@ -71,6 +89,10 @@ public:
 
     GraphClient &client;
 
+Q_SIGNALS:
+    void resumed();
+
 private:
+    bool mPaused = false;
     int mRemaining = MaxWait;
 };

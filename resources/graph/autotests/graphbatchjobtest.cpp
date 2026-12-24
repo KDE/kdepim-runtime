@@ -567,6 +567,30 @@ private Q_SLOTS:
         QCOMPARE(job->failure(), GraphRequest::Failure::Uncertain);
     }
 
+    void shouldResumeTheSamePendingBatchOnce()
+    {
+        FakeGraphServer server({200, 429, 200});
+        LiveClient live(server);
+        GraphReplay replay(live.client);
+        auto job = new GraphBatchJob(replay, deleteCalls(2), this);
+        QSignalSpy finished(job, &KJob::result);
+        job->start();
+        QTRY_COMPARE(server.served(), 2);
+        replay.setPaused(true);
+        // Let the sub-request's timer elapse while offline.
+        QTest::qWait(1200);
+        QCOMPARE(server.batches(), 1);
+        QVERIFY(finished.isEmpty());
+        replay.setPaused(false);
+        replay.setPaused(true);
+        replay.setPaused(false);
+        QVERIFY(finished.wait(3000));
+        QCOMPARE(job->error(), 0);
+        QCOMPARE(server.batches(), 2);
+        QCOMPARE(server.served(), 3);
+        QCOMPARE(server.requests().last().toObject().value(QLatin1String("id")).toString(), QStringLiteral("1"));
+    }
+
     void shouldRepeatOnlyMethodsThatMayRunTwice()
     {
         QVERIFY(GraphRequest::isRepeatable(GraphRequest::Method::Get));

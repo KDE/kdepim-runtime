@@ -18,6 +18,7 @@
 #include "graphclient/graphreplay.h"
 
 #include <QJsonObject>
+#include <QPointer>
 
 #include <functional>
 #include <memory>
@@ -101,8 +102,13 @@ protected Q_SLOTS:
     void retrieveItems(const Akonadi::Collection &collection) override;
     /// On-demand payloads: GET /me/messages/{id}/$value -> KMime, then itemsRetrieved().
     bool retrieveItems(const Akonadi::Item::List &items, const QSet<QByteArray> &parts) override;
+    void abortActivity() override;
+
+private Q_SLOTS:
+    void replayFinished();
 
 private:
+    void beginReplay();
     void delayedInit();
     // Config was changed from outside (graphconfig plugin in the client process).
     void reloadConfig();
@@ -185,6 +191,9 @@ private:
 
     GraphClient mClient;
     GraphReplay mReplay{mClient};
+    bool mReplaying = false;
+    std::unique_ptr<QObject> mSyncContext = std::make_unique<QObject>();
+    QPointer<Akonadi::ItemSync> mItemSync;
     QScopedPointer<GraphOAuth> mAuth;
     QScopedPointer<GraphSettings> mSettings;
     struct PendingMoveSource {

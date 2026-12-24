@@ -220,6 +220,10 @@ void GraphResource::onAuthReady()
 
 void GraphResource::startSyncing()
 {
+    if (!isOnline()) {
+        return;
+    }
+    mReplay.setPaused(false);
     Q_EMIT status(Idle, i18nc("@info:status", "Ready"));
     synchronizeCollectionTree();
 
@@ -249,11 +253,57 @@ void GraphResource::reconfigureClient()
 
 void GraphResource::doSetOnline(bool online)
 {
-    ResourceWidgetBase::doSetOnline(online);
     if (online) {
+        ResourceWidgetBase::doSetOnline(true);
         setUpAuth();
-    } else if (mPollTimer) {
+        return;
+    }
+
+    if (mPollTimer) {
         mPollTimer->stop();
+    }
+    mReplay.setPaused(true);
+    if (mReplaying) {
+        // Requeuing an outstanding write could execute it twice. Keep the
+        // current task until its result and any local commit have settled.
+        // Further HTTP requests in this replay wait for the account.
+        return;
+    }
+
+    // Akonadi disconnects its own pending jobs when it abandons a task.
+    // Drop our reads and their callbacks too, even on a quick reconnect.
+    mSyncContext = std::make_unique<QObject>();
+    if (mItemSync) {
+        mItemSync->rollback();
+        mItemSync = nullptr;
+    }
+    ResourceWidgetBase::doSetOnline(false);
+}
+
+void GraphResource::beginReplay()
+{
+    mReplay.begin();
+    mReplaying = true;
+    // changesCommitted() finishes asynchronously inside ResourceBase.
+    // Prepend runs immediately after that task, before the next change.
+    scheduleCustomTask(this, "replayFinished", {}, Prepend);
+}
+
+void GraphResource::abortActivity()
+{
+    if (mReplaying) {
+        // ResourceBase has just emptied the task queues, but not stopped the
+        // current replay. Its end still has to be noticed.
+        scheduleCustomTask(this, "replayFinished", {}, Prepend);
+    }
+}
+
+void GraphResource::replayFinished()
+{
+    mReplaying = false;
+    taskDone();
+    if (!isOnline()) {
+        ResourceWidgetBase::doSetOnline(false);
     }
 }
 
@@ -321,9 +371,9 @@ void GraphResource::retrieveCollections()
         for (const auto &sf : kSpecialFolders) {
             calls.append({GraphRequest::Method::Get, QStringLiteral("/me/mailFolders/%1?$select=id").arg(QLatin1String(sf.wellKnownName)), {}});
         }
-        auto job = new GraphBatchJob(mClient, calls, this);
+        auto job = new GraphBatchJob(mClient, calls, mSyncContext.get());
         job->setIgnoreNotFound(true); // a mailbox may lack e.g. a real Outbox folder
-        connect(job, &KJob::result, this, [this, job](KJob *kjob) {
+        connect(job, &KJob::result, mSyncContext.get(), [this, job](KJob *kjob) {
             if (!kjob->error()) {
                 const QList<QJsonObject> responses = job->responses();
                 for (int i = 0; i < responses.size() && i < int(std::size(kSpecialFolders)); ++i) {
@@ -355,12 +405,12 @@ void GraphResource::fetchExtraCollections()
     // Calendars + a default contacts collection, re-fetched on every tree sync and
     // delivered alongside the mail folders. Content mime types drive the
     // retrieveItems dispatch.
-    auto req = new GraphRequest(mClient, this);
+    auto req = new GraphRequest(mClient, mSyncContext.get());
     req->setPath(QStringLiteral("/me/calendars?$select=id,name,canEdit,isDefaultCalendar"));
     // Calendar ids become collection remoteIds and must stay in the traditional form —
     // IdType would rewrite them and the tree sync would see all calendars as replaced.
     req->setUseImmutableIds(false);
-    connect(req, &KJob::result, this, [this, req](KJob *job) {
+    connect(req, &KJob::result, mSyncContext.get(), [this, req](KJob *job) {
         if (job->error()) {
             // Keep the previous set: replacing it with a partial one would make the
             // known-ids diff report the missing collections as deleted on the server.
@@ -411,9 +461,9 @@ void GraphResource::fetchExtraCollections()
 void GraphResource::fetchTodoListCollections(Akonadi::Collection::List fresh)
 {
     // Task lists (Microsoft To Do): GET /me/todo/lists -> one collection per list.
-    auto req = new GraphRequest(mClient, this);
+    auto req = new GraphRequest(mClient, mSyncContext.get());
     req->setPath(QStringLiteral("/me/todo/lists"));
-    connect(req, &KJob::result, this, [this, req, fresh](KJob *job) mutable {
+    connect(req, &KJob::result, mSyncContext.get(), [this, req, fresh](KJob *job) mutable {
         if (!job->error()) {
             for (const auto &v : req->aggregatedValue()) {
                 const QJsonObject list = v.toObject();
@@ -446,7 +496,7 @@ void GraphResource::fetchFolderTree()
 {
     qCDebug(GRAPH_LOG) << "retrieveCollections, incremental:" << !mFolderDeltaLink.isEmpty();
     // GET /me/mailFolders/delta  (uses stored top-level deltaLink for incremental sync)
-    auto job = new GraphFetchFoldersJob(mClient, mRootCollection, mFolderDeltaLink, this);
+    auto job = new GraphFetchFoldersJob(mClient, mRootCollection, mFolderDeltaLink, mSyncContext.get());
     connect(job, &KJob::result, this, &GraphResource::fetchFoldersJobFinished);
     job->start();
 }
@@ -542,7 +592,7 @@ void GraphResource::deliverIncrementalTree(const Akonadi::Collection::List &chan
     auto fetch = new CollectionFetchJob(Collection::root(), CollectionFetchJob::Recursive, this);
     fetch->fetchScope().setResource(identifier());
     fetch->fetchScope().setAncestorRetrieval(CollectionFetchScope::Parent);
-    connect(fetch, &CollectionFetchJob::result, this, [this, changed, removed](KJob *job) {
+    connect(fetch, &CollectionFetchJob::result, mSyncContext.get(), [this, changed, removed](KJob *job) {
         Collection::List resolved;
         if (job->error()) {
             qCWarning(GRAPH_LOG) << "could not resolve removed collections:" << job->errorText();
@@ -577,7 +627,7 @@ void GraphResource::retrieveItems(const Akonadi::Collection &collection)
         const auto type = mimeTypes.contains(GraphEventHandler::mimeType()) ? GraphFetchPimItemsJob::Type::Events
             : mimeTypes.contains(GraphTodoHandler::mimeType())              ? GraphFetchPimItemsJob::Type::Todos
                                                                             : GraphFetchPimItemsJob::Type::Contacts;
-        auto job = new GraphFetchPimItemsJob(mClient, collection, type, collectionDeltaLink(collection), this);
+        auto job = new GraphFetchPimItemsJob(mClient, collection, type, collectionDeltaLink(collection), mSyncContext.get());
         connect(job, &KJob::result, this, &GraphResource::fetchPimItemsJobFinished);
         job->start();
         return;
@@ -585,7 +635,7 @@ void GraphResource::retrieveItems(const Akonadi::Collection &collection)
 
     // Mail: GET /me/mailFolders/{id}/messages/delta  (per-collection deltaLink)
     const QString deltaLink = collectionDeltaLink(collection);
-    auto job = new GraphFetchItemsJob(mClient, collection, deltaLink, this);
+    auto job = new GraphFetchItemsJob(mClient, collection, deltaLink, mSyncContext.get());
     connect(job, &KJob::result, this, &GraphResource::fetchItemsJobFinished);
     job->start();
 }
@@ -629,7 +679,7 @@ void GraphResource::deliverItemsIncremental(const Collection &collection, const 
     if (!removed.isEmpty()) {
         auto known = new ItemFetchJob(collection, this);
         known->fetchScope().setFetchModificationTime(false);
-        connect(known, &ItemFetchJob::result, this, [this, collection, changed, removed, deltaLink, known](KJob *job) {
+        connect(known, &ItemFetchJob::result, mSyncContext.get(), [this, collection, changed, removed, deltaLink, known](KJob *job) {
             if (job->error()) {
                 cancelTask(job->errorText());
                 return;
@@ -673,8 +723,10 @@ ItemSync *GraphResource::createItemSync(const Collection &collection, const QStr
     // (as ResourceBase's flow forces) silently loses the whole batch when the commit
     // fails: the next delta starts after the never-applied changes.
     auto sync = new ItemSync(collection, {}, this);
+    mItemSync = sync;
     sync->setTransactionMode(ItemSync::SingleTransaction);
-    connect(sync, &ItemSync::result, this, [this, collection, deltaLink](KJob *job) {
+    connect(sync, &ItemSync::result, mSyncContext.get(), [this, collection, deltaLink](KJob *job) {
+        mItemSync = nullptr;
         if (job->error()) {
             cancelTask(job->errorText());
             return;
@@ -703,7 +755,7 @@ bool GraphResource::retrieveItems(const Akonadi::Item::List &items, [[maybe_unus
             auto pending = std::make_shared<Item::List>();
             auto remaining = std::make_shared<int>(items.size());
             for (const Item &item : items) {
-                auto req = new GraphRequest(mClient, this);
+                auto req = new GraphRequest(mClient, mSyncContext.get());
                 if (isEvent) {
                     req->setPath(QStringLiteral("/me/events/%1").arg(item.remoteId()));
                 } else if (isTodo) {
@@ -711,7 +763,7 @@ bool GraphResource::retrieveItems(const Akonadi::Item::List &items, [[maybe_unus
                 } else {
                     req->setPath(QStringLiteral("/me/contacts/%1").arg(item.remoteId()));
                 }
-                connect(req, &KJob::result, this, [this, item, req, isEvent, isTodo, pending, remaining](KJob *j) {
+                connect(req, &KJob::result, mSyncContext.get(), [this, item, req, isEvent, isTodo, pending, remaining](KJob *j) {
                     if (!j->error()) {
                         Item filled(item);
                         if (isEvent) {
@@ -741,7 +793,7 @@ bool GraphResource::retrieveItems(const Akonadi::Item::List &items, [[maybe_unus
     }
 
     // Mail: GET /me/messages/{id}/$value  -> raw MIME -> KMime::Message
-    auto job = new GraphFetchItemPayloadJob(mClient, items, this);
+    auto job = new GraphFetchItemPayloadJob(mClient, items, mSyncContext.get());
     connect(job, &KJob::result, this, &GraphResource::fetchPayloadJobFinished);
     job->start();
     return true;
@@ -772,7 +824,7 @@ void GraphResource::deliverFreshPayloads(const Item::List &filled)
     auto fetch = new ItemFetchJob(filled, this);
     fetch->fetchScope().setFetchModificationTime(false);
     fetch->fetchScope().setAncestorRetrieval(ItemFetchScope::Parent);
-    connect(fetch, &ItemFetchJob::result, this, [this, filled, fetch](KJob *job) {
+    connect(fetch, &ItemFetchJob::result, mSyncContext.get(), [this, filled, fetch](KJob *job) {
         if (job->error()) {
             cancelTask(job->errorText());
             return;
@@ -806,7 +858,7 @@ void GraphResource::itemsFlagsChanged(const Item::List &items,
                                       [[maybe_unused]] const QSet<QByteArray> &addedFlags,
                                       [[maybe_unused]] const QSet<QByteArray> &removedFlags)
 {
-    mReplay.begin();
+    beginReplay();
     qCDebug(GRAPH_LOG) << "replay: flags changed on" << items.size() << "items";
     // item.flags() already carries the final state, so the added/removed sets are not needed.
     QList<GraphBatchJob::Call> calls;
@@ -832,7 +884,7 @@ void GraphResource::itemsFlagsChanged(const Item::List &items,
 
 void GraphResource::itemChanged(const Item &item, const QSet<QByteArray> &partIdentifiers)
 {
-    mReplay.begin();
+    beginReplay();
     qCDebug(GRAPH_LOG) << "replay: item changed" << item.remoteId() << item.mimeType() << "parts" << partIdentifiers;
     const QString mime = item.mimeType();
     if (mime == GraphEventHandler::mimeType() && item.hasPayload<KCalendarCore::Incidence::Ptr>()) {
@@ -1008,7 +1060,7 @@ void GraphResource::patchPimItem(const Akonadi::Item &item, const QString &path,
 
 void GraphResource::itemAdded(const Item &item, const Collection &collection)
 {
-    mReplay.begin();
+    beginReplay();
     qCDebug(GRAPH_LOG) << "replay: item added to" << collection.name() << item.mimeType();
     const QString mime = item.mimeType();
     // Calendar event -> POST /me/calendars/{cal}/events
@@ -1412,7 +1464,7 @@ void GraphResource::reconcileSentItem(const Akonadi::Item &item, const QString &
 
 void GraphResource::itemsMoved(const Item::List &items, const Collection &source, const Collection &destination)
 {
-    mReplay.begin();
+    beginReplay();
     qCDebug(GRAPH_LOG) << "replay: moving" << items.size() << "items from" << source.name() << "to" << destination.name();
     const QString mime = items.isEmpty() ? QString() : items.constFirst().mimeType();
     if (mime == GraphEventHandler::mimeType() || mime == GraphTodoHandler::mimeType()) {
@@ -1467,7 +1519,7 @@ void GraphResource::itemsMoved(const Item::List &items, const Collection &source
 
 void GraphResource::itemsRemoved(const Item::List &items)
 {
-    mReplay.begin();
+    beginReplay();
     qCDebug(GRAPH_LOG) << "replay: removing" << items.size() << "items";
     // Calendar/contact/task deletes hit different endpoints (and never carry mail flags).
     const QString mime = items.isEmpty() ? QString() : items.constFirst().mimeType();
@@ -1520,7 +1572,7 @@ void GraphResource::itemsRemoved(const Item::List &items)
 
 void GraphResource::collectionAdded(const Collection &collection, const Collection &parent)
 {
-    mReplay.begin();
+    beginReplay();
     qCDebug(GRAPH_LOG) << "replay: collection added" << collection.name() << "under" << parent.name();
     QString path;
     QJsonObject body;
@@ -1564,7 +1616,7 @@ void GraphResource::collectionAdded(const Collection &collection, const Collecti
 
 void GraphResource::collectionChanged(const Collection &collection, const QSet<QByteArray> &changedAttributes)
 {
-    mReplay.begin();
+    beginReplay();
     qCDebug(GRAPH_LOG) << "replay: collection changed" << collection.name() << changedAttributes;
     if (!changedAttributes.contains("NAME")) {
         changeProcessed(); // only renames are propagated to Graph
@@ -1605,7 +1657,7 @@ void GraphResource::collectionChanged(const Collection &collection, const QSet<Q
 
 void GraphResource::collectionMoved(const Collection &collection, [[maybe_unused]] const Collection &source, const Collection &destination)
 {
-    mReplay.begin();
+    beginReplay();
     qCDebug(GRAPH_LOG) << "replay: collection moved" << collection.name() << "to" << destination.name();
     if (collectionKind(collection) != CollectionKind::Mail) {
         // Graph calendars/task lists are flat; the next tree sync re-parents the
@@ -1637,7 +1689,7 @@ void GraphResource::collectionMoved(const Collection &collection, [[maybe_unused
 
 void GraphResource::collectionRemoved(const Collection &collection)
 {
-    mReplay.begin();
+    beginReplay();
     qCDebug(GRAPH_LOG) << "replay: collection removed" << collection.name();
     QString path;
     switch (collectionKind(collection)) {

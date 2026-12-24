@@ -105,6 +105,19 @@ void GraphRequest::start()
 
 void GraphRequest::issue(const QUrl &url)
 {
+    if (mReplay && mReplay->paused()) {
+        // The previous step may have succeeded while the account was offline.
+        // Leave this exact continuation waiting, including its retry count.
+        connect(
+            mReplay,
+            &GraphReplay::resumed,
+            this,
+            [this, url] {
+                issue(url);
+            },
+            Qt::SingleShotConnection);
+        return;
+    }
     QNetworkRequest req(url);
     req.setTransferTimeout(std::chrono::minutes(2));
     req.setRawHeader("Authorization", "Bearer " + mClient.auth()->accessToken().toUtf8());
@@ -150,6 +163,8 @@ void GraphRequest::issue(const QUrl &url)
         reply = nam->sendCustomRequest(req, "PATCH", mBody);
         break;
     }
+    // The resource discards outstanding reads when Akonadi abandons a sync.
+    connect(this, &QObject::destroyed, reply, &QObject::deleteLater);
     connect(reply, &QNetworkReply::finished, this, &GraphRequest::onReplyFinished);
 }
 
