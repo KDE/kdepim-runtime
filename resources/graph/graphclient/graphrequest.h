@@ -20,6 +20,7 @@
 #include <optional>
 
 class GraphClient;
+class GraphReplay;
 
 class GraphRequest : public KJob
 {
@@ -45,6 +46,11 @@ public:
 
     GraphRequest(GraphClient &client, QObject *parent = nullptr);
 
+    GraphRequest(GraphReplay &replay, QObject *parent);
+
+    /// Include attempts spent on sub-requests of a previous batch.
+    void setRetryCount(int count);
+    [[nodiscard]] int retryCount() const;
     void setMethod(Method m);
     void setPath(const QString &path); // e.g. "/me/mailFolders/delta" (relative to baseUrl)
     void setAbsoluteUrl(const QUrl &url); // e.g. a stored nextLink/deltaLink (overrides path)
@@ -91,6 +97,7 @@ private:
     void scheduleRetry(int seconds, const QUrl &url); // 429 backoff
 
     GraphClient &mClient;
+    GraphReplay *mReplay = nullptr;
     Method mMethod = Method::Get;
     QString mPath;
     QUrl mAbsoluteUrl;
@@ -108,4 +115,5 @@ private:
     int mHttpStatus = 0;
     int mNetworkError = 0; // QNetworkReply::NetworkError of the last reply
     bool mNotAuthenticated = false;
+    [[nodiscard]] Failure classifyFailure() const;
 };

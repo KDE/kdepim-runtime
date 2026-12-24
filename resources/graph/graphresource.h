@@ -15,6 +15,7 @@
 #include <Akonadi/TransportResourceBase>
 
 #include "graphclient/graphclient.h"
+#include "graphclient/graphreplay.h"
 
 #include <QJsonObject>
 
@@ -183,6 +184,7 @@ private:
     void saveCollectionDeltaLink(Akonadi::Collection col, const QString &deltaLink);
 
     GraphClient mClient;
+    GraphReplay mReplay{mClient};
     QScopedPointer<GraphOAuth> mAuth;
     QScopedPointer<GraphSettings> mSettings;
     struct PendingMoveSource {

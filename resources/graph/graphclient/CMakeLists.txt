@@ -9,6 +9,7 @@ set(graphclient_SRCS
     auth/graphoauth.cpp
     graphclient.h
     graphrequest.h
+    graphreplay.h
     auth/graphoauth.h
 )
 

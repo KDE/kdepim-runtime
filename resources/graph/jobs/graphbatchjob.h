@@ -36,6 +36,8 @@ public:
 
     GraphBatchJob(GraphClient &client, const QList<Call> &calls, QObject *parent = nullptr);
 
+    GraphBatchJob(GraphReplay &replay, const QList<Call> &calls, QObject *parent);
+
     /// Treat HTTP 404 as success (delete/move of an item already gone on the server).
     void setIgnoreNotFound(bool ignore);
 
@@ -59,6 +61,7 @@ private:
     void finish();
 
     GraphClient &mClient;
+    GraphReplay *mReplay = nullptr;
     const QList<Call> mCalls;
     QList<QJsonObject> mResponses;
     QList<int> mPending; // indexes not yet answered, in issue order
@@ -67,6 +70,6 @@ private:
     QHash<GraphRequest::Failure, int> mFailedBy;
     int mSucceeded = 0;
     int mFirstError = 0;
-    QHash<int, int> mThrottleRetries; // per call index
+    QHash<int, int> mRetries; // per call index
     bool mIgnoreNotFound = false;
 };

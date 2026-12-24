@@ -6,16 +6,21 @@
 #include "graphbatchjob.h"
 
 #include "graph_debug.h"
+#include "graphclient/graphreplay.h"
 
 #include <KLocalizedString>
 #include <QJsonArray>
 #include <QTimer>
 
-// A sub-request answered with 429 (or 503, when it may run twice) is re-issued this often before it counts as
-// failed (the top-level request has its own retry loop in GraphRequest). Counted per
-// call: Graph runs only a few requests per mailbox at a time and throttles the rest
-// of a batch, so a large change needs many rounds while every call still progresses.
-static constexpr int kMaxThrottleRetries = 5;
+static QString retryAfter(const QJsonObject &headers)
+{
+    for (auto it = headers.constBegin(); it != headers.constEnd(); ++it) {
+        if (it.key().compare(QLatin1String("Retry-After"), Qt::CaseInsensitive) == 0) {
+            return it.value().toVariant().toString();
+        }
+    }
+    return {};
+}
 
 static QString methodName(GraphRequest::Method method)
 {
@@ -39,6 +44,12 @@ GraphBatchJob::GraphBatchJob(GraphClient &client, const QList<Call> &calls, QObj
     , mClient(client)
     , mCalls(calls)
 {
+}
+
+GraphBatchJob::GraphBatchJob(GraphReplay &replay, const QList<Call> &calls, QObject *parent)
+    : GraphBatchJob(replay.client, calls, parent)
+{
+    mReplay = &replay;
 }
 
 void GraphBatchJob::setIgnoreNotFound(bool ignore)
@@ -73,10 +84,13 @@ void GraphBatchJob::issueNextBatch()
     // its call. Headers are not inherited from the outer request, so the immutable-id
     // preference GraphRequest sets on every single call is repeated here.
     bool repeatableBatch = true;
+    int previous = 0;
     QJsonArray requests;
     for (const int i : indexes) {
         const Call &call = mCalls.at(i);
         repeatableBatch = repeatableBatch && GraphRequest::isRepeatable(call.method);
+        // An envelope retry counts for every call it contains.
+        previous = qMax(previous, mRetries.value(i));
         QJsonObject sub;
         sub.insert(QStringLiteral("id"), QString::number(i));
         sub.insert(QStringLiteral("method"), methodName(call.method));
@@ -95,13 +109,14 @@ void GraphBatchJob::issueNextBatch()
     QJsonObject body;
     body.insert(QStringLiteral("requests"), requests);
 
-    auto req = new GraphRequest(mClient, this);
+    auto req = mReplay ? new GraphRequest(*mReplay, this) : new GraphRequest(mClient, this);
+    req->setRetryCount(previous);
     req->setMethod(GraphRequest::Method::Post);
     req->setPath(QStringLiteral("/$batch"));
     req->setBody(body);
     // The batch may be sent again as a whole only when every call in it may.
     req->setRepeatable(repeatableBatch);
-    connect(req, &KJob::result, this, [this, req, indexes](KJob *job) {
+    connect(req, &KJob::result, this, [this, req, indexes, previous](KJob *job) {
         if (job->error()) {
             // The server itself did not answer (no token yet, network gone, or the
             // batch was rejected as a whole): nothing further will get through either,
@@ -114,8 +129,8 @@ void GraphBatchJob::issueNextBatch()
             return;
         }
 
-        QList<int> throttled;
-        int retryAfter = 0;
+        QList<int> retry;
+        int wait = 0;
         QHash<QString, QJsonObject> answers;
         const QJsonArray responses = req->responseObject().value(QLatin1String("responses")).toArray();
         for (const auto &r : responses) {
@@ -130,20 +145,25 @@ void GraphBatchJob::issueNextBatch()
             const int status = resp.value(QLatin1String("status")).toInt();
             // A 503 may arrive after the server has already applied a change.
             const bool repeatable = GraphRequest::isRepeatable(mCalls.at(index).method);
-            if ((status == 429 || (status == 503 && repeatable)) && mThrottleRetries.value(index) < kMaxThrottleRetries) {
-                ++mThrottleRetries[index];
-                throttled.append(index);
-                retryAfter = qMax(retryAfter, resp.value(QLatin1String("headers")).toObject().value(QLatin1String("Retry-After")).toString().toInt());
-                continue;
+            if (status == 429 || (status == 503 && repeatable) || (mReplay && status == 408)) {
+                const int attempts = mRetries.value(index) + req->retryCount() - previous;
+                const auto header = retryAfter(resp.value(QLatin1String("headers")).toObject());
+                const int seconds = GraphReplay::delaySeconds(attempts, header, mReplay != nullptr);
+                // All entries in this round wait together. Only charge
+                // the part of a longer delay we have not reserved yet.
+                if (seconds && (seconds <= wait || !mReplay || mReplay->reserve(seconds - wait))) {
+                    mRetries[index] = attempts + 1;
+                    retry.append(index);
+                    wait = qMax(wait, seconds);
+                    continue;
+                }
             }
             finishCall(index, status, resp.value(QLatin1String("body")).toObject());
         }
 
-        if (!throttled.isEmpty()) {
-            // Re-issue the throttled ones first, after the delay the server asked for.
-            mPending = throttled + mPending;
-            const int seconds = retryAfter > 0 ? retryAfter : (1 << mThrottleRetries.value(throttled.constFirst()));
-            QTimer::singleShot(seconds * 1000, this, &GraphBatchJob::issueNextBatch);
+        if (!retry.isEmpty()) {
+            mPending = retry + mPending;
+            QTimer::singleShot(std::chrono::seconds(wait), Qt::PreciseTimer, this, &GraphBatchJob::issueNextBatch);
             return;
         }
         if (mPending.isEmpty()) {

@@ -806,6 +806,7 @@ void GraphResource::itemsFlagsChanged(const Item::List &items,
                                       [[maybe_unused]] const QSet<QByteArray> &addedFlags,
                                       [[maybe_unused]] const QSet<QByteArray> &removedFlags)
 {
+    mReplay.begin();
     qCDebug(GRAPH_LOG) << "replay: flags changed on" << items.size() << "items";
     // item.flags() already carries the final state, so the added/removed sets are not needed.
     QList<GraphBatchJob::Call> calls;
@@ -813,15 +814,17 @@ void GraphResource::itemsFlagsChanged(const Item::List &items,
     for (const Item &item : items) {
         calls.append({GraphRequest::Method::Patch, QStringLiteral("/me/messages/%1").arg(item.remoteId()), GraphMailHandler::flagPatchBody(item)});
     }
-    auto job = new GraphBatchJob(mClient, calls, this);
+    auto job = new GraphBatchJob(mReplay, calls, this);
     // A flag on a message that is already gone server-side is moot, and failing the
     // whole batch over it would drop the flags of every other message with it.
     job->setIgnoreNotFound(true);
-    connect(job, &KJob::result, this, [this, items](KJob *job) {
+    connect(job, &KJob::result, this, [this](KJob *job) {
         if (job->error()) {
             cancelTask(job->errorText());
         } else {
-            changesCommitted(items);
+            // Flags change neither the remote ID nor the payload. Marking
+            // an item clean here can hide a later edit to its contents.
+            changeProcessed();
         }
     });
     job->start();
@@ -829,6 +832,7 @@ void GraphResource::itemsFlagsChanged(const Item::List &items,
 
 void GraphResource::itemChanged(const Item &item, const QSet<QByteArray> &partIdentifiers)
 {
+    mReplay.begin();
     qCDebug(GRAPH_LOG) << "replay: item changed" << item.remoteId() << item.mimeType() << "parts" << partIdentifiers;
     const QString mime = item.mimeType();
     if (mime == GraphEventHandler::mimeType() && item.hasPayload<KCalendarCore::Incidence::Ptr>()) {
@@ -908,7 +912,7 @@ void GraphResource::replaceDraft(const Akonadi::Item &item)
             cancelTask(error);
             return;
         }
-        auto del = new GraphRequest(mClient, this);
+        auto del = new GraphRequest(mReplay, this);
         del->setMethod(GraphRequest::Method::Delete);
         del->setPath(QStringLiteral("/me/messages/%1").arg(item.remoteId()));
         connect(del, &KJob::result, this, [this, item, newId, del](KJob *dj) {
@@ -934,7 +938,7 @@ void GraphResource::createMimeMessage(const QByteArray &rawMime,
     // variant rejects the identical body with HTTP 400 UnableToDeserializePostBody. The
     // message therefore always appears as a draft in the Drafts folder first and has to
     // be moved when the target is some other folder (a move assigns a new id).
-    auto create = new GraphRequest(mClient, this);
+    auto create = new GraphRequest(mReplay, this);
     create->setMethod(GraphRequest::Method::Post);
     create->setPath(QStringLiteral("/me/messages"));
     create->setRawBody(rawMime, contentType);
@@ -949,7 +953,7 @@ void GraphResource::createMimeMessage(const QByteArray &rawMime,
             done(id, QString());
             return;
         }
-        auto move = new GraphRequest(mClient, this);
+        auto move = new GraphRequest(mReplay, this);
         move->setMethod(GraphRequest::Method::Post);
         move->setPath(QStringLiteral("/me/messages/%1/move").arg(id));
         move->setBody(QJsonObject{{QStringLiteral("destinationId"), targetFolderRid}});
@@ -967,7 +971,7 @@ void GraphResource::createMimeMessage(const QByteArray &rawMime,
 
 void GraphResource::patchPimItem(const Akonadi::Item &item, const QString &path, const QJsonObject &body, const std::function<void(Akonadi::Item &)> &onSuccess)
 {
-    auto req = new GraphRequest(mClient, this);
+    auto req = new GraphRequest(mReplay, this);
     req->setMethod(GraphRequest::Method::Patch);
     req->setPath(path);
     req->setBody(body);
@@ -1004,6 +1008,7 @@ void GraphResource::patchPimItem(const Akonadi::Item &item, const QString &path,
 
 void GraphResource::itemAdded(const Item &item, const Collection &collection)
 {
+    mReplay.begin();
     qCDebug(GRAPH_LOG) << "replay: item added to" << collection.name() << item.mimeType();
     const QString mime = item.mimeType();
     // Calendar event -> POST /me/calendars/{cal}/events
@@ -1080,7 +1085,7 @@ void GraphResource::itemAdded(const Item &item, const Collection &collection)
 
 void GraphResource::postPimItem(const Akonadi::Item &item, const QString &path, const QJsonObject &body)
 {
-    auto req = new GraphRequest(mClient, this);
+    auto req = new GraphRequest(mReplay, this);
     req->setMethod(GraphRequest::Method::Post);
     req->setPath(path);
     req->setBody(body);
@@ -1158,7 +1163,7 @@ void GraphResource::movePimItems(const Item::List &items, const Collection &sour
         moveNextPimItem(move);
         return;
     }
-    auto fetch = new GraphBatchJob(mClient, calls, this);
+    auto fetch = new GraphBatchJob(mReplay, calls, this);
     connect(fetch, &KJob::result, this, [this, move, fetch, previews](KJob *job) {
         if (job->error()) {
             failPimMove(move, job->errorText());
@@ -1185,7 +1190,7 @@ void GraphResource::moveNextPimItem(const std::shared_ptr<PimMove> &move)
     }
 
     const bool isTodo = move->items.at(move->next).mimeType() == GraphTodoHandler::mimeType();
-    auto create = new GraphRequest(mClient, this);
+    auto create = new GraphRequest(mReplay, this);
     create->setMethod(GraphRequest::Method::Post);
     create->setPath(isTodo ? QStringLiteral("/me/todo/lists/%1/tasks").arg(move->destination.remoteId())
                            : QStringLiteral("/me/calendars/%1/events").arg(move->destination.remoteId()));
@@ -1202,7 +1207,7 @@ void GraphResource::moveNextPimItem(const std::shared_ptr<PimMove> &move)
         }
         const auto &original = move->items.at(move->next);
         const auto oldId = original.remoteId();
-        auto del = new GraphRequest(mClient, this);
+        auto del = new GraphRequest(mReplay, this);
         del->setMethod(GraphRequest::Method::Delete);
         del->setPath(isTodo ? QStringLiteral("/me/todo/lists/%1/tasks/%2").arg(move->sources.value(original.id()).remoteId(), oldId)
                             : QStringLiteral("/me/events/%1").arg(oldId));
@@ -1251,7 +1256,7 @@ void GraphResource::finishMoves(const std::shared_ptr<PimMove> &move)
         returnNextItem(move);
         return;
     }
-    auto job = new GraphBatchJob(mClient, calls, this);
+    auto job = new GraphBatchJob(mReplay, calls, this);
     job->setIgnoreNotFound(true);
     connect(job, &KJob::result, this, [this, move, job, ids] {
         QHash<Item::Id, QString> homes;
@@ -1362,7 +1367,7 @@ void GraphResource::putContactPhotoThenCommit(const Akonadi::Item &item)
         changeCommitted(item);
         return;
     }
-    auto req = new GraphRequest(mClient, this);
+    auto req = new GraphRequest(mReplay, this);
     req->setMethod(GraphRequest::Method::Put);
     req->setPath(QStringLiteral("/me/contacts/%1/photo/$value").arg(item.remoteId()));
     req->setRawBody(data, contentType);
@@ -1384,7 +1389,7 @@ void GraphResource::reconcileSentItem(const Akonadi::Item &item, const QString &
     QString escapedId = messageId;
     escapedId.replace(QLatin1Char('\''), QStringLiteral("''"));
     const QString filter = QStringLiteral("internetMessageId eq '%1'").arg(escapedId);
-    auto req = new GraphRequest(mClient, this);
+    auto req = new GraphRequest(mReplay, this);
     req->setPath(QStringLiteral("/me/mailFolders/sentitems/messages?$select=id&$top=1&$filter=%1").arg(QString::fromUtf8(QUrl::toPercentEncoding(filter))));
     connect(req, &KJob::result, this, [this, item, req](KJob *job) {
         if (job->error()) {
@@ -1407,6 +1412,7 @@ void GraphResource::reconcileSentItem(const Akonadi::Item &item, const QString &
 
 void GraphResource::itemsMoved(const Item::List &items, const Collection &source, const Collection &destination)
 {
+    mReplay.begin();
     qCDebug(GRAPH_LOG) << "replay: moving" << items.size() << "items from" << source.name() << "to" << destination.name();
     const QString mime = items.isEmpty() ? QString() : items.constFirst().mimeType();
     if (mime == GraphEventHandler::mimeType() || mime == GraphTodoHandler::mimeType()) {
@@ -1428,7 +1434,7 @@ void GraphResource::itemsMoved(const Item::List &items, const Collection &source
     for (const Item &item : items) {
         calls.append({GraphRequest::Method::Post, QStringLiteral("/me/messages/%1/move").arg(item.remoteId()), body});
     }
-    auto job = new GraphBatchJob(mClient, calls, this);
+    auto job = new GraphBatchJob(mReplay, calls, this);
     // A message that no longer exists cannot be moved; treat it like any other
     // failed item below rather than failing the other moves too.
     job->setIgnoreNotFound(true);
@@ -1461,6 +1467,7 @@ void GraphResource::itemsMoved(const Item::List &items, const Collection &source
 
 void GraphResource::itemsRemoved(const Item::List &items)
 {
+    mReplay.begin();
     qCDebug(GRAPH_LOG) << "replay: removing" << items.size() << "items";
     // Calendar/contact/task deletes hit different endpoints (and never carry mail flags).
     const QString mime = items.isEmpty() ? QString() : items.constFirst().mimeType();
@@ -1479,7 +1486,7 @@ void GraphResource::itemsRemoved(const Item::List &items)
                                                    : pimBase.arg(item.remoteId());
             calls.append({GraphRequest::Method::Delete, path, {}});
         }
-        auto job = new GraphBatchJob(mClient, calls, this);
+        auto job = new GraphBatchJob(mReplay, calls, this);
         job->setIgnoreNotFound(true);
         connect(job, &KJob::result, this, [this](KJob *j) {
             if (j->error()) {
@@ -1498,7 +1505,7 @@ void GraphResource::itemsRemoved(const Item::List &items)
         // DELETE moves to Deleted Items' recoverable items; matches user expectation.
         calls.append({GraphRequest::Method::Delete, QStringLiteral("/me/messages/%1").arg(item.remoteId()), {}});
     }
-    auto job = new GraphBatchJob(mClient, calls, this);
+    auto job = new GraphBatchJob(mReplay, calls, this);
     job->setIgnoreNotFound(true);
     connect(job, &KJob::result, this, [this, count = items.size()](KJob *job) {
         if (job->error()) {
@@ -1513,6 +1520,7 @@ void GraphResource::itemsRemoved(const Item::List &items)
 
 void GraphResource::collectionAdded(const Collection &collection, const Collection &parent)
 {
+    mReplay.begin();
     qCDebug(GRAPH_LOG) << "replay: collection added" << collection.name() << "under" << parent.name();
     QString path;
     QJsonObject body;
@@ -1538,7 +1546,7 @@ void GraphResource::collectionAdded(const Collection &collection, const Collecti
     }
     }
 
-    auto req = new GraphRequest(mClient, this);
+    auto req = new GraphRequest(mReplay, this);
     req->setMethod(GraphRequest::Method::Post);
     req->setPath(path);
     req->setBody(body);
@@ -1556,6 +1564,7 @@ void GraphResource::collectionAdded(const Collection &collection, const Collecti
 
 void GraphResource::collectionChanged(const Collection &collection, const QSet<QByteArray> &changedAttributes)
 {
+    mReplay.begin();
     qCDebug(GRAPH_LOG) << "replay: collection changed" << collection.name() << changedAttributes;
     if (!changedAttributes.contains("NAME")) {
         changeProcessed(); // only renames are propagated to Graph
@@ -1580,7 +1589,7 @@ void GraphResource::collectionChanged(const Collection &collection, const QSet<Q
     }
     QJsonObject body;
     body.insert(nameField, collection.name());
-    auto req = new GraphRequest(mClient, this);
+    auto req = new GraphRequest(mReplay, this);
     req->setMethod(GraphRequest::Method::Patch);
     req->setPath(path);
     req->setBody(body);
@@ -1596,6 +1605,7 @@ void GraphResource::collectionChanged(const Collection &collection, const QSet<Q
 
 void GraphResource::collectionMoved(const Collection &collection, [[maybe_unused]] const Collection &source, const Collection &destination)
 {
+    mReplay.begin();
     qCDebug(GRAPH_LOG) << "replay: collection moved" << collection.name() << "to" << destination.name();
     if (collectionKind(collection) != CollectionKind::Mail) {
         // Graph calendars/task lists are flat; the next tree sync re-parents the
@@ -1606,7 +1616,7 @@ void GraphResource::collectionMoved(const Collection &collection, [[maybe_unused
     }
     QJsonObject body;
     body.insert(QStringLiteral("destinationId"), destination.remoteId());
-    auto req = new GraphRequest(mClient, this);
+    auto req = new GraphRequest(mReplay, this);
     req->setMethod(GraphRequest::Method::Post);
     req->setPath(QStringLiteral("/me/mailFolders/%1/move").arg(collection.remoteId()));
     req->setBody(body);
@@ -1627,6 +1637,7 @@ void GraphResource::collectionMoved(const Collection &collection, [[maybe_unused
 
 void GraphResource::collectionRemoved(const Collection &collection)
 {
+    mReplay.begin();
     qCDebug(GRAPH_LOG) << "replay: collection removed" << collection.name();
     QString path;
     switch (collectionKind(collection)) {
@@ -1643,7 +1654,7 @@ void GraphResource::collectionRemoved(const Collection &collection)
         path = QStringLiteral("/me/mailFolders/%1").arg(collection.remoteId());
         break;
     }
-    auto req = new GraphRequest(mClient, this);
+    auto req = new GraphRequest(mReplay, this);
     req->setMethod(GraphRequest::Method::Delete);
     req->setPath(path);
     connect(req, &KJob::result, this, [this, req](KJob *job) {

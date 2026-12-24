@@ -13,6 +13,7 @@
 #include "jobs/graphbatchjob.h"
 #include "graphclient/auth/graphoauth.h"
 #include "graphclient/graphclient.h"
+#include "graphclient/graphreplay.h"
 
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -67,6 +68,11 @@ public:
         mHttpStatus = status;
     }
 
+    void setEnvelopeStatuses(const QList<int> &statuses)
+    {
+        mEnvelopes = statuses;
+    }
+
     /// How many /$batch round trips it took.
     [[nodiscard]] int batches() const
     {
@@ -90,14 +96,16 @@ protected:
             if (mRequest.size() < bodyStart + length) {
                 return; // body still incomplete
             }
-            const QByteArray reply = answer(mRequest.mid(bodyStart, length));
+            ++mBatches;
+            const int http = mEnvelopes.isEmpty() ? mHttpStatus : mEnvelopes.takeFirst();
+            const QByteArray reply = http == 200 ? answer(mRequest.mid(bodyStart, length)) : QByteArrayLiteral("{}");
             mRequest.clear();
-            socket->write(
-                "HTTP/1.1 " + QByteArray::number(mHttpStatus) + " Reply\r\n"
-                "Content-Type: application/json\r\n"
-                "Connection: close\r\n"
-                "Content-Length: "
-                + QByteArray::number(reply.size()) + "\r\n\r\n" + reply);
+            socket->write("HTTP/1.1 " + QByteArray::number(http) + " Reply\r\n"
+                          "Content-Type: application/json\r\n"
+                          "Retry-After: 1\r\n"
+                          "Connection: close\r\n"
+                          "Content-Length: "
+                          + QByteArray::number(reply.size()) + "\r\n\r\n" + reply);
             socket->disconnectFromHost();
         });
     }
@@ -105,7 +113,6 @@ protected:
 private:
     [[nodiscard]] QByteArray answer(const QByteArray &batchBody)
     {
-        ++mBatches;
         QJsonArray responses;
         const QJsonArray requests = QJsonDocument::fromJson(batchBody).object().value(QLatin1String("requests")).toArray();
         for (qsizetype n = 0; n < requests.size(); ++n) {
@@ -119,7 +126,7 @@ private:
             QJsonObject resp;
             resp.insert(QStringLiteral("id"), r.toObject().value(QLatin1String("id")));
             resp.insert(QStringLiteral("status"), status);
-            if (status == 429) {
+            if (status == 429 || status == 408 || status == 503) {
                 resp.insert(QStringLiteral("headers"), QJsonObject{{QStringLiteral("Retry-After"), QStringLiteral("1")}});
             }
             resp.insert(QStringLiteral("body"),
@@ -139,6 +146,7 @@ private:
     QByteArray mRequest;
     QJsonArray mRequests;
     QJsonArray mFirstResponses;
+    QList<int> mEnvelopes;
     int mHttpStatus = 200;
     int mServed = 0;
     int mBatches = 0;
@@ -464,6 +472,99 @@ private Q_SLOTS:
         QVERIFY(job->responses().at(1).isEmpty());
         QCOMPARE(job->responses().at(2).value(QLatin1String("id")).toString(), QStringLiteral("moved"));
         QCOMPARE(server.requests().last().toObject().value(QLatin1String("id")).toString(), QStringLiteral("2"));
+    }
+
+    void shouldReadRetryAfterCaseInsensitively()
+    {
+        FakeGraphServer server({});
+        server.setFirstResponses({QJsonObject{{QStringLiteral("id"), QStringLiteral("0")},
+                                              {QStringLiteral("status"), 429},
+                                              {QStringLiteral("headers"), QJsonObject{{QStringLiteral("retry-after"), QStringLiteral("1")}}}}});
+        LiveClient live(server);
+        GraphReplay replay(live.client);
+        // Only the requested delay fits. The default backoff would give up.
+        QVERIFY(replay.reserve(GraphReplay::MaxWait - 1));
+        auto job = new GraphBatchJob(replay, deleteCalls(1), this);
+        QVERIFY(run(job));
+        QCOMPARE(job->error(), 0);
+        QCOMPARE(server.batches(), 2);
+        QVERIFY(!replay.reserve(1));
+    }
+
+    void shouldBoundBothRetryLoops()
+    {
+        // Three rejected envelopes, then two rejected sub-requests exhaust
+        // the five retries. Rebuilding the envelope must not start over.
+        FakeGraphServer server({429, 429});
+        server.setEnvelopeStatuses({429, 429, 429, 200, 200, 429});
+        LiveClient live(server);
+        GraphReplay replay(live.client);
+        auto job = new GraphBatchJob(replay, deleteCalls(1), this);
+        QVERIFY(run(job));
+        QCOMPARE(job->failure(), GraphRequest::Failure::NotExecuted);
+        QCOMPARE(server.batches(), 6);
+        QCOMPARE(server.served(), 2);
+    }
+
+    void shouldChargeAllDelaysToOneReplay()
+    {
+        FakeGraphServer server({429, 429});
+        server.setEnvelopeStatuses({429, 200, 429});
+        LiveClient live(server);
+        GraphReplay replay(live.client);
+        QVERIFY(replay.reserve(GraphReplay::MaxWait - 2));
+        auto job = new GraphBatchJob(replay, deleteCalls(2), this);
+        QVERIFY(run(job));
+        QCOMPARE(server.batches(), 3); // one second per layer, both calls wait together
+        QCOMPARE(job->failure(), GraphRequest::Failure::NotExecuted);
+        QVERIFY(!replay.reserve(1));
+        replay.begin(); // even a second change on the same item gets a fresh budget
+        QVERIFY(replay.reserve(GraphReplay::MaxWait));
+    }
+
+    void shouldRespectRetryAfterOrStop()
+    {
+        FakeGraphServer server({});
+        LiveClient live(server);
+        GraphReplay replay(live.client);
+        int attempts = 1;
+        while (replay.reserve(GraphReplay::delaySeconds(attempts - 1, QStringLiteral("300"), true))) {
+            ++attempts;
+        }
+        QCOMPARE(attempts, 3);
+        QCOMPARE(GraphReplay::delaySeconds(0, QStringLiteral("999999999999999999999"), true), 0);
+        QCOMPARE(GraphReplay::delaySeconds(0, QStringLiteral("3600"), true), 0);
+        QCOMPARE(GraphReplay::delaySeconds(0, QStringLiteral("-1"), true), 0);
+        const auto date = QDateTime::currentDateTimeUtc().addDays(1).toString(Qt::RFC2822Date);
+        QCOMPARE(GraphReplay::delaySeconds(0, date, true), 0);
+        QCOMPARE(GraphReplay::delaySeconds(5, QStringLiteral("1"), true), 0);
+        int total = 0;
+        for (int attempt = 0; attempt < GraphReplay::MaxRetries; ++attempt) {
+            total += GraphReplay::delaySeconds(attempt, {}, true);
+        }
+        QCOMPARE(total, GraphReplay::MaxWait);
+    }
+
+    void shouldOnlyRetryTheRefusedMove()
+    {
+        FakeGraphServer server({201, 408, 503, 201});
+        LiveClient live(server);
+        GraphReplay replay(live.client);
+        const QList<GraphBatchJob::Call> calls{
+            {GraphRequest::Method::Post, QStringLiteral("/me/messages/a/move"), {}},
+            {GraphRequest::Method::Post, QStringLiteral("/me/messages/b/move"), {}},
+            {GraphRequest::Method::Post, QStringLiteral("/me/messages/c/move"), {}},
+        };
+        auto job = new GraphBatchJob(replay, calls, this);
+        QVERIFY(run(job));
+        QCOMPARE(server.batches(), 2);
+        QCOMPARE(server.served(), 4);
+        QCOMPARE(server.requests().last().toObject().value(QLatin1String("url")).toString(), calls.at(1).path);
+        QCOMPARE(job->succeeded(), 2);
+        QVERIFY(!job->responses().at(0).isEmpty());
+        QVERIFY(!job->responses().at(1).isEmpty());
+        QVERIFY(job->responses().at(2).isEmpty());
+        QCOMPARE(job->failure(), GraphRequest::Failure::Uncertain);
     }
 
     void shouldRepeatOnlyMethodsThatMayRunTwice()

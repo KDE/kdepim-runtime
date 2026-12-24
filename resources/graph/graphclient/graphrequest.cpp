@@ -7,6 +7,7 @@
 
 #include "auth/graphoauth.h"
 #include "graphclient.h"
+#include "graphreplay.h"
 
 #include <KLocalizedString>
 #include <QJsonArray>
@@ -16,12 +17,26 @@
 #include <QNetworkRequest>
 #include <QTimer>
 
-static constexpr int MaxRetries = 5;
-
 GraphRequest::GraphRequest(GraphClient &client, QObject *parent)
     : KJob(parent)
     , mClient(client)
 {
+}
+
+GraphRequest::GraphRequest(GraphReplay &replay, QObject *parent)
+    : GraphRequest(replay.client, parent)
+{
+    mReplay = &replay;
+}
+
+void GraphRequest::setRetryCount(int count)
+{
+    mRetryCount = count;
+}
+
+int GraphRequest::retryCount() const
+{
+    return mRetryCount;
 }
 
 void GraphRequest::setMethod(Method m)
@@ -91,6 +106,7 @@ void GraphRequest::start()
 void GraphRequest::issue(const QUrl &url)
 {
     QNetworkRequest req(url);
+    req.setTransferTimeout(std::chrono::minutes(2));
     req.setRawHeader("Authorization", "Bearer " + mClient.auth()->accessToken().toUtf8());
     if (!mContentType.isEmpty()) {
         req.setHeader(QNetworkRequest::ContentTypeHeader, mContentType);
@@ -146,14 +162,16 @@ void GraphRequest::onReplyFinished()
     mHttpStatus = http;
     mNetworkError = reply->error();
 
-    // --- 429 / 503 throttling: honour Retry-After and re-issue -----------------
-    // 429 is refused before any work; 503 may come after it, so only a request that
-    // may run twice is sent again.
-    if ((http == 429 || (http == 503 && repeatable())) && mRetryCount < MaxRetries) {
-        const int retryAfter = reply->rawHeader("Retry-After").toInt();
-        scheduleRetry(retryAfter > 0 ? retryAfter : (1 << mRetryCount), reply->url());
-        ++mRetryCount;
-        return;
+    // A replay can also wait out a connection failure before sending.
+    // Retry the request itself, never the successful steps preceding it.
+    const bool rejected = mReplay && http != 401 && reply->error() != QNetworkReply::NoError && classifyFailure() == Failure::NotExecuted;
+    if (http == 429 || (http == 503 && repeatable()) || rejected) {
+        const int seconds = GraphReplay::delaySeconds(mRetryCount, QString::fromLatin1(reply->rawHeader("Retry-After")), mReplay != nullptr);
+        if (seconds && (!mReplay || mReplay->reserve(seconds))) {
+            ++mRetryCount;
+            scheduleRetry(seconds, reply->url());
+            return;
+        }
     }
 
     if (reply->error() != QNetworkReply::NoError) {
@@ -195,7 +213,7 @@ void GraphRequest::onReplyFinished()
 
 void GraphRequest::scheduleRetry(int seconds, const QUrl &url)
 {
-    QTimer::singleShot(seconds * 1000, this, [this, url] {
+    QTimer::singleShot(std::chrono::seconds(seconds), Qt::PreciseTimer, this, [this, url] {
         issue(url);
     });
 }
@@ -242,9 +260,11 @@ GraphRequest::Failure GraphRequest::failureForStatus(int httpStatus)
 
 GraphRequest::Failure GraphRequest::failure() const
 {
-    if (!error()) {
-        return Failure::None;
-    }
+    return error() ? classifyFailure() : Failure::None;
+}
+
+GraphRequest::Failure GraphRequest::classifyFailure() const
+{
     if (mNotAuthenticated) {
         return Failure::NotExecuted;
     }
