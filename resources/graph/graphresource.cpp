@@ -20,6 +20,7 @@
 #include "jobs/graphfetchitemsjob.h"
 #include "jobs/graphfetchpimitemsjob.h"
 #include "jobs/graphmigrateidsjob.h"
+#include "jobs/graphmovebackjob.h"
 #include "mail/graphmailhandler.h"
 #include "todo/graphtodohandler.h"
 
@@ -34,13 +35,12 @@
 #include <Akonadi/ItemFetchJob>
 #include <Akonadi/ItemFetchScope>
 #include <Akonadi/ItemModifyJob>
-#include <Akonadi/ItemMoveJob>
 #include <Akonadi/ItemSync>
-#include <Akonadi/Session>
 #include <Akonadi/SpecialCollectionAttribute>
 #include <Akonadi/SpecialMailCollections>
 #include <KLocalizedString>
 #include <KMime/Message>
+#include <KNotification>
 #include <QBuffer>
 #include <QTimer>
 #include <QUrl>
@@ -95,6 +95,15 @@ CollectionKind collectionKind(const Akonadi::Collection &col)
         return CollectionKind::Todo;
     }
     return CollectionKind::Mail;
+}
+
+bool isMeeting(const Item &item)
+{
+    if (item.mimeType() != GraphEventHandler::mimeType() || !item.hasPayload<KCalendarCore::Incidence::Ptr>()) {
+        return false;
+    }
+    const auto incidence = item.payload<KCalendarCore::Incidence::Ptr>();
+    return incidence && !incidence->attendees().isEmpty();
 }
 }
 
@@ -1090,7 +1099,8 @@ void GraphResource::postPimItem(const Akonadi::Item &item, const QString &path, 
 struct GraphResource::PimMove {
     Item::List items;
     Item::List committed;
-    Collection::List sources;
+    Item::List unmoved;
+    QHash<Item::Id, Collection> sources;
     Collection destination;
     QList<QJsonObject> bodies;
     qsizetype next = 0;
@@ -1105,10 +1115,15 @@ void GraphResource::movePimItems(const Item::List &items, const Collection &sour
         const auto original = previous.original.isValid() && previous.nextSource == source.id() ? previous.original : source;
         if (original == destination) {
             // A -> B failed while B -> A was already queued. Nothing to copy.
-            move->committed.append(item);
+            continue;
+        }
+        move->sources.insert(item.id(), original);
+        if (isMeeting(item)) {
+            // Deleting a meeting cancels it or declines the invitation. Do
+            // not even prepare a copy, but keep moving ordinary events.
+            move->unmoved.append(item);
         } else {
             move->items.append(item);
-            move->sources.append(original);
         }
     }
 
@@ -1165,7 +1180,7 @@ void GraphResource::movePimItems(const Item::List &items, const Collection &sour
 void GraphResource::moveNextPimItem(const std::shared_ptr<PimMove> &move)
 {
     if (move->next == move->items.size()) {
-        changesCommitted(move->committed);
+        finishMoves(move);
         return;
     }
 
@@ -1185,10 +1200,11 @@ void GraphResource::moveNextPimItem(const std::shared_ptr<PimMove> &move)
             failPimMove(move, i18n("Cannot remove the original item because the server returned no ID for the copy."));
             return;
         }
-        const auto oldId = move->items.at(move->next).remoteId();
+        const auto &original = move->items.at(move->next);
+        const auto oldId = original.remoteId();
         auto del = new GraphRequest(mClient, this);
         del->setMethod(GraphRequest::Method::Delete);
-        del->setPath(isTodo ? QStringLiteral("/me/todo/lists/%1/tasks/%2").arg(move->sources.at(move->next).remoteId(), oldId)
+        del->setPath(isTodo ? QStringLiteral("/me/todo/lists/%1/tasks/%2").arg(move->sources.value(original.id()).remoteId(), oldId)
                             : QStringLiteral("/me/events/%1").arg(oldId));
         connect(del, &KJob::result, this, [this, del, move, newId, isTodo](KJob *dj) {
             if (dj->error() && del->httpStatus() != 404) {
@@ -1212,65 +1228,118 @@ void GraphResource::moveNextPimItem(const std::shared_ptr<PimMove> &move)
 void GraphResource::failPimMove(const std::shared_ptr<PimMove> &move, const QString &message)
 {
     Q_EMIT error(message);
-    // ItemRetriever skips our own items in the resource session. Ignore
-    // the undo session so it cannot trigger another outgoing move.
-    if (!mMoveBackSession) {
-        mMoveBackSession = new Session({}, this);
-        changeRecorder()->ignoreSession(mMoveBackSession);
+    move->unmoved += move->items.sliced(move->next);
+    finishMoves(move);
+}
+
+void GraphResource::finishMoves(const std::shared_ptr<PimMove> &move)
+{
+    // A meeting or a message may already have passed through several
+    // folders before replay. Ask Graph for its actual home. Keep the
+    // recorded source as a fallback if Graph cannot tell us.
+    QList<GraphBatchJob::Call> calls;
+    QList<Item::Id> ids;
+    for (const Item &item : std::as_const(move->unmoved)) {
+        const bool meeting = isMeeting(item);
+        if (!meeting && item.mimeType() != GraphMailHandler::mimeType()) {
+            continue;
+        }
+        // Calendar collection IDs are in the traditional form, see fetchExtraCollections().
+        calls.append({.method = GraphRequest::Method::Get,
+                      .path = (meeting ? QStringLiteral("/me/events/%1/calendar?$select=id") : QStringLiteral("/me/messages/%1?$select=parentFolderId"))
+                                  .arg(item.remoteId()),
+                      .body = {},
+                      .immutableIds = !meeting});
+        ids.append(item.id());
     }
-    // A -> B may have failed with B -> C already queued. Remember A for
-    // that replay, including the list ID needed to delete an original task.
-    auto current = new ItemFetchJob(move->items.sliced(move->next), this);
-    current->fetchScope().setCacheOnly(true);
-    current->fetchScope().setAncestorRetrieval(ItemFetchScope::Parent);
-    connect(current, &KJob::result, this, [this, move, current] {
-        if (current->error()) {
-            qCWarning(GRAPH_LOG) << "Could not check for subsequent moves" << current->errorText();
-        }
-        QHash<Item::Id, Collection::Id> parents;
-        const auto fetched = current->items();
-        for (const auto &item : fetched) {
-            parents.insert(item.id(), item.parentCollection().id());
-        }
-        QHash<Collection, Item::List> restore;
-        for (qsizetype i = move->next; i < move->items.size(); ++i) {
-            const auto &item = move->items.at(i);
-            const auto &original = move->sources.at(i);
-            if (parents.value(item.id(), move->destination.id()) != move->destination.id()) {
-                mPendingMoveSources.insert(item.id(), {move->destination.id(), original});
-                move->committed.append(item);
-            } else {
-                restore[original].append(item);
+    if (calls.isEmpty()) {
+        returnNextItem(move);
+        return;
+    }
+    auto job = new GraphBatchJob(mClient, calls, this);
+    job->setIgnoreNotFound(true);
+    connect(job, &KJob::result, this, [this, move, job, ids] {
+        QHash<Item::Id, QString> homes;
+        const auto responses = job->responses();
+        const bool mail = move->unmoved.constFirst().mimeType() == GraphMailHandler::mimeType();
+        for (qsizetype i = 0; i < responses.size(); ++i) {
+            const auto home = responses.at(i).value(mail ? QLatin1String("parentFolderId") : QLatin1String("id")).toString();
+            if (!home.isEmpty() && home != move->sources.value(ids.at(i)).remoteId()) {
+                homes.insert(ids.at(i), home);
             }
         }
-        if (restore.isEmpty()) {
-            changesCommitted(move->committed);
+        if (homes.isEmpty()) {
+            returnNextItem(move);
             return;
         }
 
-        auto pending = std::make_shared<qsizetype>(restore.size());
-        for (auto it = restore.cbegin(); it != restore.cend(); ++it) {
-            // Constrain the source in case another move arrived after the fetch.
-            auto undo = new ItemMoveJob(it.value(), move->destination, it.key(), mMoveBackSession);
-            connect(undo, &KJob::result, this, [this, move, undo, pending](KJob *job) {
-                if (job->error()) {
-                    Q_EMIT error(i18nc("@info", "Could not undo the local move. %1", job->errorString()));
-                } else {
-                    move->committed.append(undo->items());
+        auto fetch = new CollectionFetchJob(Collection::root(), CollectionFetchJob::Recursive, this);
+        fetch->fetchScope().setResource(identifier());
+        connect(fetch, &KJob::result, this, [this, move, fetch, homes] {
+            QHash<QString, Collection> folders;
+            const auto collections = fetch->collections();
+            for (const auto &folder : collections) {
+                if (!folder.isVirtual() && folder.contentMimeTypes().contains(move->unmoved.constFirst().mimeType())) {
+                    folders.insert(folder.remoteId(), folder);
                 }
-                if (--*pending > 0) {
-                    return;
+            }
+            for (auto it = homes.cbegin(); it != homes.cend(); ++it) {
+                if (folders.contains(it.value())) {
+                    move->sources.insert(it.key(), folders.value(it.value()));
                 }
-                // Akonadi cleared the remote IDs on the local move. Restore
-                // the originals together with the IDs of successful copies.
-                if (move->committed.isEmpty()) {
-                    changeProcessed();
-                } else {
-                    changesCommitted(move->committed);
-                }
-            });
-        }
+            }
+            returnNextItem(move);
+        });
     });
+    job->start();
+}
+
+void GraphResource::returnNextItem(const std::shared_ptr<PimMove> &move)
+{
+    if (move->unmoved.isEmpty()) {
+        // Only acknowledge successful writes. Clearing the dirty flag on
+        // returned items could hide an edit queued behind the move.
+        if (move->committed.isEmpty()) {
+            changeProcessed();
+        } else {
+            changesCommitted(move->committed);
+        }
+        return;
+    }
+
+    const Item item = move->unmoved.takeFirst();
+    const auto home = move->sources.value(item.id());
+    const bool meeting = isMeeting(item);
+    auto undo = new GraphMoveBackJob(item, home, meeting ? Collection() : move->destination, changeRecorder(), this);
+    connect(undo, &KJob::result, this, [this, move, undo, item, home, meeting] {
+        if (undo->error()) {
+            Q_EMIT error(i18nc("@info", "Could not undo the local move of item %1. %2", item.id(), undo->errorString()));
+        } else if (undo->outcome() == GraphMoveBackJob::MovedOn) {
+            // A -> B failed with B -> C queued. Remember A for that replay,
+            // including the list ID needed to delete an original task.
+            mPendingMoveSources.insert(item.id(), {move->destination.id(), home});
+        } else if (meeting && undo->outcome() == GraphMoveBackJob::Returned) {
+            notifyMeetingNotMoved(item);
+        }
+        returnNextItem(move);
+    });
+    undo->start();
+}
+
+void GraphResource::notifyMeetingNotMoved(const Item &item)
+{
+    const auto incidence = item.payload<KCalendarCore::Incidence::Ptr>();
+    const QString message =
+        i18nc("@info",
+              "The meeting \"%1\" cannot be moved to another calendar. Removing the original would cancel the meeting or decline the invitation.",
+              incidence->summary());
+    Q_EMIT error(message);
+    KNotification::event(QStringLiteral("meeting-move-refused"),
+                         i18nc("@title:notification", "Meeting Not Moved"),
+                         message.toHtmlEscaped(),
+                         QStringLiteral("view-calendar"),
+                         KNotification::CloseOnTimeout,
+                         QStringLiteral("akonadi_graph_resource"));
 }
 
 void GraphResource::putContactPhotoThenCommit(const Akonadi::Item &item)
@@ -1343,8 +1412,7 @@ void GraphResource::itemsMoved(const Item::List &items, const Collection &source
     const QString mime = items.isEmpty() ? QString() : items.constFirst().mimeType();
     if (mime == GraphEventHandler::mimeType() || mime == GraphTodoHandler::mimeType()) {
         // Graph has no move API for events or tasks — recreate in the destination and
-        // delete the original (Outlook on the web does the same). Attendees are not
-        // part of the write mapping, so recreating never sends out invitations.
+        // delete the original. Meetings cannot be moved this way.
         movePimItems(items, source, destination);
         return;
     }
@@ -1370,46 +1438,24 @@ void GraphResource::itemsMoved(const Item::List &items, const Collection &source
         // every move that went through, even when others failed: with the old id
         // left in place, the next delta of the destination folder would not
         // recognise the message and insert it a second time.
-        Item::List moved;
-        moved.reserve(items.size());
-        Item::List failed;
-        const QList<QJsonObject> responses = job->responses();
-        for (int i = 0; i < items.size(); ++i) {
-            const QString newId = i < responses.size() ? responses.at(i).value(QLatin1String("id")).toString() : QString();
+        auto move = std::make_shared<PimMove>();
+        const auto responses = job->responses();
+        for (qsizetype i = 0; i < items.size(); ++i) {
+            Item item = items.at(i);
+            const auto newId = responses.at(i).value(QLatin1String("id")).toString();
             if (newId.isEmpty()) {
-                failed.append(items.at(i));
+                move->unmoved.append(item);
+                move->sources.insert(item.id(), source);
             } else {
-                Item item = items.at(i);
                 item.setRemoteId(newId);
-                moved.append(item);
+                move->committed.append(item);
             }
         }
         if (kjob->error()) {
             Q_EMIT error(kjob->errorText());
         }
-        qCDebug(GRAPH_LOG) << "replay: moved" << moved.size() << "of" << items.size() << "messages on the server";
-        if (failed.isEmpty()) {
-            changesCommitted(moved);
-            return;
-        }
-        // The rest is still in the source folder on the server (or, after a tolerated
-        // 404, nowhere at all), while the client already shows it in the destination.
-        // Put it back where the server has it, keeping the remote id: a message that
-        // is genuinely gone then meets its tombstone in the source folder on the next
-        // poll. The resource's own session is not recorded for replay, so this does
-        // not come back as another move.
-        auto undo = new ItemMoveJob(failed, source, this);
-        connect(undo, &KJob::result, this, [this, moved, failed](KJob *undoJob) {
-            if (undoJob->error()) {
-                qCWarning(GRAPH_LOG) << "could not move" << failed.size() << "unmoved items back locally:" << undoJob->errorText();
-            }
-            if (moved.isEmpty()) {
-                changeProcessed();
-            } else {
-                changesCommitted(moved);
-            }
-        });
-        undo->start();
+        qCDebug(GRAPH_LOG) << "replay: moved" << move->committed.size() << "of" << items.size() << "messages on the server";
+        finishMoves(move);
     });
     job->start();
 }

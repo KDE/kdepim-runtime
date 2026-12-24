@@ -81,7 +81,7 @@ void GraphBatchJob::issueNextBatch()
         sub.insert(QStringLiteral("method"), methodName(call.method));
         sub.insert(QStringLiteral("url"), call.path);
         QJsonObject headers;
-        if (GraphRequest::usesImmutableIds(call.path)) {
+        if (call.immutableIds && GraphRequest::usesImmutableIds(call.path)) {
             headers.insert(QStringLiteral("Prefer"), QStringLiteral("IdType=\"ImmutableId\""));
         }
         if (call.method == GraphRequest::Method::Post || call.method == GraphRequest::Method::Patch) {

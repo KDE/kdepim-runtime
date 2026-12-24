@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Malte Zilinski <malte@zilinski.eu>
+# SPDX-License-Identifier: LGPL-2.0-or-later
+[Global]
+IconName=akonadi
+Comment=Microsoft 365
+
+[Event/meeting-move-refused]
+Name=Meeting not moved
+Comment=Moving a meeting would cancel it or decline the invitation
+Action=Popup

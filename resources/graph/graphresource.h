@@ -21,11 +21,6 @@
 #include <functional>
 #include <memory>
 
-namespace Akonadi
-{
-class Session;
-}
-
 class GraphSettings;
 class GraphOAuth;
 class QTimer;
@@ -176,6 +171,9 @@ private:
     void movePimItems(const Akonadi::Item::List &items, const Akonadi::Collection &source, const Akonadi::Collection &destination);
     void moveNextPimItem(const std::shared_ptr<PimMove> &move);
     void failPimMove(const std::shared_ptr<PimMove> &move, const QString &message);
+    void finishMoves(const std::shared_ptr<PimMove> &move);
+    void returnNextItem(const std::shared_ptr<PimMove> &move);
+    void notifyMeetingNotMoved(const Akonadi::Item &item);
 
     // Per-collection delta state (the @odata.deltaLink) is stored as a collection
     // attribute, exactly like EwsSyncStateAttribute, tagged with the version of the
@@ -192,7 +190,6 @@ private:
         Akonadi::Collection original;
     };
     QHash<Akonadi::Item::Id, PendingMoveSource> mPendingMoveSources;
-    Akonadi::Session *mMoveBackSession = nullptr;
     Akonadi::Collection mRootCollection;
     QString mFolderDeltaLink; // top-level mailFolders delta
     QString mSentFolderRemoteId; // resolved "Sent Items" folder id (sent reconciliation)

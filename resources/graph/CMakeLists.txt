@@ -31,6 +31,7 @@ set(graphresource_SRCS
     jobs/graphfetchitempayloadjob.cpp
     jobs/graphfetchpimitemsjob.cpp
     jobs/graphmigrateidsjob.cpp
+    jobs/graphmovebackjob.cpp
     graphresource.h
     graphsyncstateattribute.h
     mail/graphmailhandler.h
@@ -43,6 +44,7 @@ set(graphresource_SRCS
     jobs/graphfetchitempayloadjob.h
     jobs/graphfetchpimitemsjob.h
     jobs/graphmigrateidsjob.h
+    jobs/graphmovebackjob.h
     ${graph_common_SRCS}
 )
 
@@ -86,6 +88,7 @@ target_link_libraries(
     KF6::I18n
     KF6::ConfigCore
     KF6::ConfigGui
+    KF6::Notifications
     Qt::DBus
     graphclient
 )
@@ -170,6 +173,7 @@ if(APPLE)
 endif()
 
 install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/graphresource.desktop DESTINATION "${KDE_INSTALL_DATAROOTDIR}/akonadi/agents")
+install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/akonadi_graph_resource.notifyrc DESTINATION "${KDE_INSTALL_KNOTIFYRCDIR}")
 install(
     TARGETS
         akonadi_graph_resource
