@@ -17,7 +17,6 @@ using namespace KCalendarCore;
 namespace
 {
 // Marks the due date read from the server (X-KDE-GRAPH-SERVER-DUE), see toJson().
-constexpr QByteArrayView kCustomApp("GRAPH");
 constexpr QByteArrayView kServerDue("SERVER-DUE");
 // The server's lastModifiedDateTime as read (X-KDE-GRAPH-SERVER-MODIFIED): tells whether
 // a sync has delivered the task since a given moment.
@@ -86,11 +85,11 @@ KCalendarCore::Todo::Ptr toTodo(const QJsonObject &json)
     const QDate due = taskDate(json.value(QLatin1String("dueDateTime")).toObject());
     if (due.isValid()) {
         todo->setDtDue(QDateTime(due, QTime(0, 0)), true);
-        todo->setCustomProperty(kCustomApp.toByteArray(), kServerDue.toByteArray(), due.toString(Qt::ISODate));
+        todo->setCustomProperty(GraphEventHandler::CustomPropertyApp.toByteArray(), kServerDue.toByteArray(), due.toString(Qt::ISODate));
     }
     const QString modified = json.value(QLatin1String("lastModifiedDateTime")).toString();
     if (!modified.isEmpty()) {
-        todo->setCustomProperty(kCustomApp.toByteArray(), kServerModified.toByteArray(), modified);
+        todo->setCustomProperty(GraphEventHandler::CustomPropertyApp.toByteArray(), kServerModified.toByteArray(), modified);
     }
     todo->setAllDay(start.isValid() || due.isValid());
 
@@ -160,7 +159,7 @@ QJsonObject toJson(const KCalendarCore::Todo::Ptr &todo)
         const QJsonObject due = taskDateToJson(todo->dtDue(), todo->allDay());
         // To Do moves the due date of a recurring task on by one occurrence whenever
         // it is written, whatever the value; leave an unchanged one out.
-        const QString serverDue = todo->customProperty(kCustomApp.toByteArray(), kServerDue.toByteArray());
+        const QString serverDue = todo->customProperty(GraphEventHandler::CustomPropertyApp.toByteArray(), kServerDue.toByteArray());
         const bool unchanged = todo->recurs() && !serverDue.isEmpty() && due.value(QLatin1String("dateTime")).toString().startsWith(serverDue);
         if (!unchanged) {
             json.insert(QStringLiteral("dueDateTime"), due);
@@ -212,22 +211,22 @@ QJsonObject toJson(const KCalendarCore::Todo::Ptr &todo)
 
 QString serverDue(const KCalendarCore::Todo::Ptr &todo)
 {
-    return todo->customProperty(kCustomApp.toByteArray(), kServerDue.toByteArray());
+    return todo->customProperty(GraphEventHandler::CustomPropertyApp.toByteArray(), kServerDue.toByteArray());
 }
 
 void setServerDue(const KCalendarCore::Todo::Ptr &todo, const QString &date)
 {
     // An empty value would be ignored rather than clear the property.
     if (date.isEmpty()) {
-        todo->removeCustomProperty(kCustomApp.toByteArray(), kServerDue.toByteArray());
+        todo->removeCustomProperty(GraphEventHandler::CustomPropertyApp.toByteArray(), kServerDue.toByteArray());
     } else {
-        todo->setCustomProperty(kCustomApp.toByteArray(), kServerDue.toByteArray(), date);
+        todo->setCustomProperty(GraphEventHandler::CustomPropertyApp.toByteArray(), kServerDue.toByteArray(), date);
     }
 }
 
 QString serverModified(const KCalendarCore::Todo::Ptr &todo)
 {
-    return todo->customProperty(kCustomApp.toByteArray(), kServerModified.toByteArray());
+    return todo->customProperty(GraphEventHandler::CustomPropertyApp.toByteArray(), kServerModified.toByteArray());
 }
 
 QJsonObject toJsonForCreate(const KCalendarCore::Todo::Ptr &todo)

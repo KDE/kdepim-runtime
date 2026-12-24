@@ -22,6 +22,9 @@ namespace GraphEventHandler
 /// Akonadi item content mime type for calendar events.
 [[nodiscard]] QString mimeType();
 
+/// Application name of the custom properties (X-KDE-GRAPH-...), shared with the task handler.
+constexpr QByteArrayView CustomPropertyApp("GRAPH");
+
 /// Graph event JSON -> KCalendarCore::Event (returns null on missing id).
 [[nodiscard]] KCalendarCore::Event::Ptr toEvent(const QJsonObject &json);
 

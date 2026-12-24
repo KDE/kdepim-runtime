@@ -30,7 +30,6 @@ const QString kGraphDateTimeFormat = QStringLiteral("yyyy-MM-ddTHH:mm:ss.0000000
 // (X-KDE-GRAPH-KEEP-SERVER-RECURRENCE): one that could not be read, or one that
 // KOrganizer's editor cannot represent (BYSETPOS) and drops on every save. toJson()
 // then never sends "recurrence": null for it; the next delta restores the series.
-constexpr QByteArrayView kCustomApp("GRAPH");
 constexpr QByteArrayView kKeepServerRecurrence("KEEP-SERVER-RECURRENCE");
 // The server's rule as read (X-KDE-GRAPH-SERVER-RECURRENCE), in the form toJson()
 // writes it; its range carries the start date it was read with. KOrganizer's editor
@@ -399,7 +398,7 @@ void addRelativeDays(Recurrence *r, int pos, const QBitArray &days, bool yearly)
 // The server's rule stored by applyRecurrence(), if any.
 [[nodiscard]] QJsonObject storedServerRecurrence(const Incidence::Ptr &incidence)
 {
-    const QString stored = incidence->customProperty(kCustomApp.toByteArray(), kServerRecurrence.toByteArray());
+    const QString stored = incidence->customProperty(GraphEventHandler::CustomPropertyApp.toByteArray(), kServerRecurrence.toByteArray());
     if (stored.isEmpty()) {
         return {};
     }
@@ -616,7 +615,7 @@ void applyRecurrence(const QJsonObject &recurrence, const Incidence::Ptr &incide
     const QJsonObject asWritten = recurrenceToJson(incidence);
     if (!asWritten.isEmpty()) {
         const QJsonObject stored{{QStringLiteral("recurrence"), asWritten}};
-        incidence->setCustomProperty(kCustomApp.toByteArray(),
+        incidence->setCustomProperty(CustomPropertyApp.toByteArray(),
                                      kServerRecurrence.toByteArray(),
                                      QString::fromUtf8(QJsonDocument(stored).toJson(QJsonDocument::Compact)));
     }
@@ -792,7 +791,7 @@ KCalendarCore::Event::Ptr toEvent(const QJsonObject &json)
     if (!recurrence.isEmpty()) {
         applyRecurrence(recurrence, event);
         if (!event->recurs() || event->recurrence()->recurrenceType() == Recurrence::rOther) {
-            event->setCustomProperty(kCustomApp.toByteArray(), kKeepServerRecurrence.toByteArray(), QStringLiteral("1"));
+            event->setCustomProperty(CustomPropertyApp.toByteArray(), kKeepServerRecurrence.toByteArray(), QStringLiteral("1"));
         }
     }
 
@@ -842,7 +841,7 @@ QJsonObject toJson(const KCalendarCore::Event::Ptr &event)
         // event — unless the series may have been lost unasked (see above): then the
         // server's rule goes out again, which also keeps it when the event is created
         // anew in another calendar.
-        if (event->customProperty(kCustomApp.toByteArray(), kKeepServerRecurrence.toByteArray()).isEmpty()) {
+        if (event->customProperty(CustomPropertyApp.toByteArray(), kKeepServerRecurrence.toByteArray()).isEmpty()) {
             json.insert(QStringLiteral("recurrence"), QJsonValue::Null);
         } else {
             const QJsonObject server = storedServerRecurrence(event);
