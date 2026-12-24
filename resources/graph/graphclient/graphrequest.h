@@ -17,6 +17,8 @@
 #include <QJsonObject>
 #include <QUrl>
 
+#include <optional>
+
 class GraphClient;
 
 class GraphRequest : public KJob
@@ -32,6 +34,15 @@ public:
     };
     Q_ENUM(Method)
 
+    /// What a failed request means for repeating it.
+    enum class Failure : uint8_t {
+        None, ///< succeeded
+        NotExecuted, ///< the server certainly did not act on it; repeating is always safe
+        Uncertain, ///< it may already have been carried out; repeat only what is harmless twice
+        Permanent, ///< repeating would fail the same way
+    };
+    Q_ENUM(Failure)
+
     GraphRequest(GraphClient &client, QObject *parent = nullptr);
 
     void setMethod(Method m);
@@ -45,6 +56,10 @@ public:
     // collection remoteIds are not migrated.
     void setUseImmutableIds(bool use);
     void addHeader(const QByteArray &name, const QByteArray &value); // e.g. Prefer
+    /// Whether sending the request twice does no harm. Defaults to isRepeatable() of
+    /// the method; a POST that only reads (a /$batch of GETs) may say so.
+    void setRepeatable(bool repeatable);
+    [[nodiscard]] bool repeatable() const;
 
     void start() override;
 
@@ -54,6 +69,7 @@ public:
     [[nodiscard]] QString deltaLink() const; // @odata.deltaLink from the final page (if any)
     [[nodiscard]] int httpStatus() const; // HTTP status of the (last) reply
     [[nodiscard]] QString graphErrorCode() const; // "error.code" from a Graph error body
+    [[nodiscard]] Failure failure() const;
 
     /// Graph's /$batch accepts at most 20 sub-requests per call.
     static constexpr int MaxBatchSize = 20;
@@ -63,6 +79,11 @@ public:
     [[nodiscard]] static bool usesImmutableIds(const QString &path);
     /// User-visible text for a Graph error body ({"code", "message"}) and HTTP status.
     [[nodiscard]] static QString formatError(const QJsonObject &graphError, int httpStatus);
+    /// Failure class of an HTTP status the server answered with.
+    [[nodiscard]] static Failure failureForStatus(int httpStatus);
+    /// Conservative defaults. Even DELETE can move a message to Deleted
+    /// Items first and remove it from there on a second invocation.
+    [[nodiscard]] static bool isRepeatable(Method method);
 
 private:
     void onReplyFinished();
@@ -77,6 +98,7 @@ private:
     QByteArray mContentType;
     QList<std::pair<QByteArray, QByteArray>> mHeaders;
     bool mUseImmutableIds = true;
+    std::optional<bool> mRepeatable; // unset: by the method
 
     QJsonObject mResponseObject;
     QJsonArray mAggregated;
@@ -84,4 +106,6 @@ private:
     QString mGraphErrorCode;
     int mRetryCount = 0;
     int mHttpStatus = 0;
+    int mNetworkError = 0; // QNetworkReply::NetworkError of the last reply
+    bool mNotAuthenticated = false;
 };

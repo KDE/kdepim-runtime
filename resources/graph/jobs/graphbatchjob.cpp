@@ -9,10 +9,9 @@
 
 #include <KLocalizedString>
 #include <QJsonArray>
-#include <QSet>
 #include <QTimer>
 
-// A sub-request answered with 429/503 is re-issued this often before it counts as
+// A sub-request answered with 429 (or 503, when it may run twice) is re-issued this often before it counts as
 // failed (the top-level request has its own retry loop in GraphRequest). Counted per
 // call: Graph runs only a few requests per mailbox at a time and throttles the rest
 // of a batch, so a large change needs many rounds while every call still progresses.
@@ -73,9 +72,11 @@ void GraphBatchJob::issueNextBatch()
     // The sub-request "id" is the index into mCalls, so each response routes back to
     // its call. Headers are not inherited from the outer request, so the immutable-id
     // preference GraphRequest sets on every single call is repeated here.
+    bool repeatableBatch = true;
     QJsonArray requests;
     for (const int i : indexes) {
         const Call &call = mCalls.at(i);
+        repeatableBatch = repeatableBatch && GraphRequest::isRepeatable(call.method);
         QJsonObject sub;
         sub.insert(QStringLiteral("id"), QString::number(i));
         sub.insert(QStringLiteral("method"), methodName(call.method));
@@ -98,13 +99,15 @@ void GraphBatchJob::issueNextBatch()
     req->setMethod(GraphRequest::Method::Post);
     req->setPath(QStringLiteral("/$batch"));
     req->setBody(body);
+    // The batch may be sent again as a whole only when every call in it may.
+    req->setRepeatable(repeatableBatch);
     connect(req, &KJob::result, this, [this, req, indexes](KJob *job) {
         if (job->error()) {
             // The server itself did not answer (no token yet, network gone, or the
             // batch was rejected as a whole): nothing further will get through either,
             // so account for every remaining call and stop.
             for (int i = 0; i < indexes.size() + mPending.size(); ++i) {
-                failCall(job->error(), job->errorText());
+                failCall(job->error(), job->errorText(), req->failure());
             }
             mPending.clear();
             finish();
@@ -113,28 +116,27 @@ void GraphBatchJob::issueNextBatch()
 
         QList<int> throttled;
         int retryAfter = 0;
-        QSet<int> answered;
+        QHash<QString, QJsonObject> answers;
         const QJsonArray responses = req->responseObject().value(QLatin1String("responses")).toArray();
         for (const auto &r : responses) {
-            const QJsonObject resp = r.toObject();
-            const int index = resp.value(QLatin1String("id")).toString().toInt();
-            if (!indexes.contains(index) || answered.contains(index)) {
-                continue;
-            }
-            answered.insert(index);
+            const auto response = r.toObject();
+            const auto id = response.value(QLatin1String("id")).toString();
+            // A duplicate ID gives no reliable status. In particular, a 429
+            // followed by a success must not cause another POST.
+            answers.insert(id, answers.contains(id) ? QJsonObject() : response);
+        }
+        for (const int index : indexes) {
+            const auto resp = answers.value(QString::number(index));
             const int status = resp.value(QLatin1String("status")).toInt();
-            if ((status == 429 || status == 503) && mThrottleRetries.value(index) < kMaxThrottleRetries) {
+            // A 503 may arrive after the server has already applied a change.
+            const bool repeatable = GraphRequest::isRepeatable(mCalls.at(index).method);
+            if ((status == 429 || (status == 503 && repeatable)) && mThrottleRetries.value(index) < kMaxThrottleRetries) {
                 ++mThrottleRetries[index];
                 throttled.append(index);
                 retryAfter = qMax(retryAfter, resp.value(QLatin1String("headers")).toObject().value(QLatin1String("Retry-After")).toString().toInt());
                 continue;
             }
             finishCall(index, status, resp.value(QLatin1String("body")).toObject());
-        }
-        for (const int i : indexes) {
-            if (!answered.contains(i)) {
-                failCall(KJob::UserDefinedError, i18n("The server did not answer this request"));
-            }
         }
 
         if (!throttled.isEmpty()) {
@@ -157,20 +159,27 @@ void GraphBatchJob::finishCall(int index, int status, const QJsonObject &body)
 {
     if (status >= 200 && status < 300) {
         mResponses[index] = body;
+        ++mSucceeded;
         return;
     }
     if (mIgnoreNotFound && status == 404) {
         // Expected when the item is already gone on the server; logged so that a
         // systematic cause (such as a wrong id) does not go unnoticed.
         qCInfo(GRAPH_LOG) << "batch: treating 404 as done for" << mCalls.at(index).path;
-        return; // success without a response body
+        ++mSucceeded; // without a response body
+        return;
+    }
+    if (status == 0) {
+        failCall(KJob::UserDefinedError, i18n("The server did not answer this request"), GraphRequest::Failure::Uncertain);
+        return;
     }
     const QJsonObject err = body.value(QLatin1String("error")).toObject();
-    failCall(KJob::UserDefinedError, err.isEmpty() ? i18n("HTTP %1", status) : GraphRequest::formatError(err, status));
+    failCall(KJob::UserDefinedError, err.isEmpty() ? i18n("HTTP %1", status) : GraphRequest::formatError(err, status), GraphRequest::failureForStatus(status));
 }
 
-void GraphBatchJob::failCall(int error, const QString &errorText)
+void GraphBatchJob::failCall(int error, const QString &errorText, GraphRequest::Failure failure)
 {
+    ++mFailedBy[failure];
     // Carry on with the remaining calls instead of abandoning them. One Akonadi
     // change notification fans out into one call per item, and a failed replay is
     // not retried: ResourceBase::cancelTask() marks it as processed. Whatever is
@@ -199,6 +208,23 @@ void GraphBatchJob::finish()
 QList<QJsonObject> GraphBatchJob::responses() const
 {
     return mResponses;
+}
+
+GraphRequest::Failure GraphBatchJob::failure() const
+{
+    using Failure = GraphRequest::Failure;
+    if (mFailed == 0) {
+        return Failure::None;
+    }
+    if (mFailedBy.value(Failure::NotExecuted) == mFailed) {
+        return Failure::NotExecuted;
+    }
+    return mFailedBy.value(Failure::Uncertain) > 0 ? Failure::Uncertain : Failure::Permanent;
+}
+
+int GraphBatchJob::succeeded() const
+{
+    return mSucceeded;
 }
 
 #include "moc_graphbatchjob.cpp"

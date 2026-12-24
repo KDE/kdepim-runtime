@@ -45,11 +45,26 @@ public:
         return mServed;
     }
 
+    [[nodiscard]] QJsonArray requests() const
+    {
+        return mRequests;
+    }
+
     /// Throttle the last entry of every batch that has more than one, the way Graph
     /// answers when a mailbox has too many requests in flight.
     void setThrottleLastOfEachBatch(bool throttle)
     {
         mThrottleLast = throttle;
+    }
+
+    void setFirstResponses(const QJsonArray &responses)
+    {
+        mFirstResponses = responses;
+    }
+
+    void setHttpStatus(int status)
+    {
+        mHttpStatus = status;
     }
 
     /// How many /$batch round trips it took.
@@ -78,7 +93,7 @@ protected:
             const QByteArray reply = answer(mRequest.mid(bodyStart, length));
             mRequest.clear();
             socket->write(
-                "HTTP/1.1 200 OK\r\n"
+                "HTTP/1.1 " + QByteArray::number(mHttpStatus) + " Reply\r\n"
                 "Content-Type: application/json\r\n"
                 "Connection: close\r\n"
                 "Content-Length: "
@@ -95,6 +110,7 @@ private:
         const QJsonArray requests = QJsonDocument::fromJson(batchBody).object().value(QLatin1String("requests")).toArray();
         for (qsizetype n = 0; n < requests.size(); ++n) {
             const QJsonValue r = requests.at(n);
+            mRequests.append(r);
             int status = mServed < mStatuses.size() ? mStatuses.at(mServed) : 200;
             if (mThrottleLast && requests.size() > 1 && n == requests.size() - 1) {
                 status = 429;
@@ -113,14 +129,49 @@ private:
                                                                 {QStringLiteral("message"), QStringLiteral("not found")}}}});
             responses.append(resp);
         }
+        if (mBatches == 1 && !mFirstResponses.isEmpty()) {
+            responses = mFirstResponses;
+        }
         return QJsonDocument(QJsonObject{{QStringLiteral("responses"), responses}}).toJson(QJsonDocument::Compact);
     }
 
     const QList<int> mStatuses;
     QByteArray mRequest;
+    QJsonArray mRequests;
+    QJsonArray mFirstResponses;
+    int mHttpStatus = 200;
     int mServed = 0;
     int mBatches = 0;
     bool mThrottleLast = false;
+};
+
+/// Reads a whole request and then drops the connection without answering: the request
+/// reached the server, so whether it was carried out is unknown.
+class DroppingServer : public QTcpServer
+{
+    Q_OBJECT
+public:
+    explicit DroppingServer(QObject *parent = nullptr)
+        : QTcpServer(parent)
+    {
+        listen(QHostAddress::LocalHost);
+    }
+
+    [[nodiscard]] QString baseUrl() const
+    {
+        return QStringLiteral("http://127.0.0.1:%1").arg(serverPort());
+    }
+
+protected:
+    void incomingConnection(qintptr handle) override
+    {
+        auto socket = new QTcpSocket(this);
+        socket->setSocketDescriptor(handle);
+        connect(socket, &QTcpSocket::readyRead, this, [socket] {
+            socket->readAll();
+            socket->abort();
+        });
+    }
 };
 
 class GraphBatchJobTest : public QObject
@@ -146,10 +197,14 @@ private:
 
     struct LiveClient {
         explicit LiveClient(const FakeGraphServer &server)
+            : LiveClient(server.baseUrl())
+        {
+        }
+        explicit LiveClient(const QString &baseUrl)
             : auth(QStringLiteral("tenant"), QStringLiteral("client"), QStringLiteral("wallet"))
         {
             client.setAuth(&auth);
-            client.setBaseUrl(server.baseUrl());
+            client.setBaseUrl(baseUrl);
         }
         GraphOAuth auth;
         GraphClient client;
@@ -176,6 +231,9 @@ private Q_SLOTS:
         QCOMPARE(job->responses().size(), 5);
         // Not translated here (no catalog is loaded), so the source string applies.
         QVERIFY(job->errorText().contains(QLatin1String("5 of 5")));
+        // Nothing left the machine: safe to send again.
+        QCOMPARE(job->failure(), GraphRequest::Failure::NotExecuted);
+        QCOMPARE(job->succeeded(), 0);
     }
 
     void shouldReportASingleFailureVerbatim()
@@ -232,6 +290,115 @@ private Q_SLOTS:
         QCOMPARE(job->responses().at(0).value(QLatin1String("id")).toString(), QStringLiteral("moved"));
         QVERIFY(job->responses().at(1).isEmpty());
         QCOMPARE(job->responses().at(2).value(QLatin1String("id")).toString(), QStringLiteral("moved"));
+        // A 500 may have done the work anyway.
+        QCOMPARE(job->failure(), GraphRequest::Failure::Uncertain);
+        QCOMPARE(job->succeeded(), 2);
+    }
+
+    void shouldTreatARefusedConnectionAsNotExecuted()
+    {
+        // Take a free port and close it again, so that nothing listens there.
+        QTcpServer closed;
+        QVERIFY(closed.listen(QHostAddress::LocalHost));
+        const QString baseUrl = QStringLiteral("http://127.0.0.1:%1").arg(closed.serverPort());
+        closed.close();
+        LiveClient live(baseUrl);
+        auto job = new GraphBatchJob(live.client, deleteCalls(3), this);
+        QVERIFY(run(job));
+        QVERIFY(job->error() != 0);
+        QCOMPARE(job->failure(), GraphRequest::Failure::NotExecuted);
+    }
+
+    void shouldTreatADroppedConnectionAsUncertain()
+    {
+        DroppingServer server;
+        LiveClient live(server.baseUrl());
+        auto job = new GraphBatchJob(live.client, deleteCalls(3), this);
+        QVERIFY(run(job));
+        QVERIFY(job->error() != 0);
+        QCOMPARE(job->failure(), GraphRequest::Failure::Uncertain);
+    }
+
+    void shouldSummarizeTheFailuresOfABatch_data()
+    {
+        QTest::addColumn<QList<int>>("statuses");
+        QTest::addColumn<GraphRequest::Failure>("failure");
+        QTest::addColumn<int>("succeeded");
+        // 401 and 408, not 429/503: the job re-issues throttled calls itself, and the
+        // server here answers those with 200.
+        QTest::newRow("all through") << QList<int>{200, 204, 200} << GraphRequest::Failure::None << 3;
+        QTest::newRow("only not executed") << QList<int>{200, 408, 401} << GraphRequest::Failure::NotExecuted << 1;
+        QTest::newRow("not executed and uncertain") << QList<int>{401, 504, 200} << GraphRequest::Failure::Uncertain << 1;
+        QTest::newRow("not executed and permanent") << QList<int>{401, 400, 200} << GraphRequest::Failure::Permanent << 1;
+        QTest::newRow("all three") << QList<int>{400, 401, 504, 200} << GraphRequest::Failure::Uncertain << 1;
+    }
+
+    void shouldSummarizeTheFailuresOfABatch()
+    {
+        QFETCH(QList<int>, statuses);
+        QFETCH(GraphRequest::Failure, failure);
+        QFETCH(int, succeeded);
+        FakeGraphServer server(statuses);
+        LiveClient live(server);
+        auto job = new GraphBatchJob(live.client, deleteCalls(statuses.size()), this);
+        QVERIFY(run(job));
+        QCOMPARE(job->error() != 0, failure != GraphRequest::Failure::None);
+        QCOMPARE(job->failure(), failure);
+        QCOMPARE(job->succeeded(), succeeded);
+    }
+
+    void shouldNotRetryAnAmbiguousResponse()
+    {
+        // The same move appears as both rejected and completed. Never
+        // trust the first answer enough to send the POST again.
+        FakeGraphServer server({});
+        server.setFirstResponses(QJsonDocument::fromJson(R"({"responses":[
+            {"id":"0","status":429,"headers":{"Retry-After":"1"}},
+            {"id":"1","status":201,"body":{"id":"moved"}},
+            {"id":"0","status":201},{"id":"02","status":201},{"status":201}
+        ]})")
+                                     .object()
+                                     .value(QLatin1String("responses"))
+                                     .toArray());
+        LiveClient live(server);
+        const QList<GraphBatchJob::Call> calls{
+            {GraphRequest::Method::Post, QStringLiteral("/me/messages/a/move"), {}},
+            {GraphRequest::Method::Post, QStringLiteral("/me/messages/b/move"), {}},
+            {GraphRequest::Method::Post, QStringLiteral("/me/messages/c/move"), {}},
+        };
+        auto job = new GraphBatchJob(live.client, calls, this);
+        QVERIFY(run(job));
+        QCOMPARE(server.batches(), 1);
+        QCOMPARE(job->failure(), GraphRequest::Failure::Uncertain);
+        QCOMPARE(job->succeeded(), 1);
+        QVERIFY(job->responses().at(0).isEmpty());
+        QCOMPARE(job->responses().at(1).value(QLatin1String("id")).toString(), QStringLiteral("moved"));
+        QVERIFY(job->responses().at(2).isEmpty());
+    }
+
+    void shouldClassifyHttpStatuses_data()
+    {
+        QTest::addColumn<int>("status");
+        QTest::addColumn<GraphRequest::Failure>("failure");
+        QTest::newRow("200") << 200 << GraphRequest::Failure::None;
+        QTest::newRow("204") << 204 << GraphRequest::Failure::None;
+        QTest::newRow("401") << 401 << GraphRequest::Failure::NotExecuted;
+        QTest::newRow("408") << 408 << GraphRequest::Failure::NotExecuted;
+        QTest::newRow("429") << 429 << GraphRequest::Failure::NotExecuted;
+        QTest::newRow("503") << 503 << GraphRequest::Failure::Uncertain;
+        QTest::newRow("500") << 500 << GraphRequest::Failure::Uncertain;
+        QTest::newRow("502") << 502 << GraphRequest::Failure::Uncertain;
+        QTest::newRow("504") << 504 << GraphRequest::Failure::Uncertain;
+        QTest::newRow("400") << 400 << GraphRequest::Failure::Permanent;
+        QTest::newRow("403") << 403 << GraphRequest::Failure::Permanent;
+        QTest::newRow("404") << 404 << GraphRequest::Failure::Permanent;
+    }
+
+    void shouldClassifyHttpStatuses()
+    {
+        QFETCH(int, status);
+        QFETCH(GraphRequest::Failure, failure);
+        QCOMPARE(GraphRequest::failureForStatus(status), failure);
     }
 
     void shouldKeepRetryingWhileThrottledCallsProgress()
@@ -259,6 +426,53 @@ private Q_SLOTS:
         QCOMPARE(server.batches(), 2);
         QCOMPARE(server.served(), 4);
         QCOMPARE(job->responses().at(1).value(QLatin1String("id")).toString(), QStringLiteral("moved"));
+    }
+
+    void shouldNotRetryAnUncertainBatch()
+    {
+        FakeGraphServer server({});
+        LiveClient live(server);
+        // A top-level failure must not resend a mixed batch containing a POST.
+        server.setHttpStatus(503);
+        const QList<GraphBatchJob::Call> calls{
+            {GraphRequest::Method::Get, QStringLiteral("/me/messages/id1"), {}},
+            {GraphRequest::Method::Post, QStringLiteral("/me/messages/id2/move"), {}},
+        };
+        auto job = new GraphBatchJob(live.client, calls, this);
+        QVERIFY(run(job));
+        QCOMPARE(job->failure(), GraphRequest::Failure::Uncertain);
+        QCOMPARE(server.batches(), 1);
+        QCOMPARE(job->succeeded(), 0);
+    }
+
+    void shouldRepeatOnlyRepeatableCallsOn503()
+    {
+        FakeGraphServer server({503, 503, 503});
+        LiveClient live(server);
+        const QList<GraphBatchJob::Call> calls{
+            {GraphRequest::Method::Post, QStringLiteral("/me/messages/id0/move"), QJsonObject{{QStringLiteral("destinationId"), QStringLiteral("archive")}}},
+            {GraphRequest::Method::Delete, QStringLiteral("/me/messages/id1"), {}},
+            {GraphRequest::Method::Get, QStringLiteral("/me/messages/id2"), {}},
+        };
+        auto job = new GraphBatchJob(live.client, calls, this);
+        QVERIFY(run(job));
+        QCOMPARE(server.batches(), 2);
+        QCOMPARE(server.served(), 4);
+        QCOMPARE(job->failure(), GraphRequest::Failure::Uncertain);
+        QCOMPARE(job->succeeded(), 1);
+        QVERIFY(job->responses().at(0).isEmpty());
+        QVERIFY(job->responses().at(1).isEmpty());
+        QCOMPARE(job->responses().at(2).value(QLatin1String("id")).toString(), QStringLiteral("moved"));
+        QCOMPARE(server.requests().last().toObject().value(QLatin1String("id")).toString(), QStringLiteral("2"));
+    }
+
+    void shouldRepeatOnlyMethodsThatMayRunTwice()
+    {
+        QVERIFY(GraphRequest::isRepeatable(GraphRequest::Method::Get));
+        QVERIFY(GraphRequest::isRepeatable(GraphRequest::Method::Put));
+        QVERIFY(!GraphRequest::isRepeatable(GraphRequest::Method::Patch));
+        QVERIFY(!GraphRequest::isRepeatable(GraphRequest::Method::Delete));
+        QVERIFY(!GraphRequest::isRepeatable(GraphRequest::Method::Post));
     }
 };
 

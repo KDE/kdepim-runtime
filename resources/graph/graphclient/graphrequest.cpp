@@ -49,6 +49,16 @@ void GraphRequest::addHeader(const QByteArray &name, const QByteArray &value)
     mHeaders.append({name, value});
 }
 
+void GraphRequest::setRepeatable(bool repeatable)
+{
+    mRepeatable = repeatable;
+}
+
+bool GraphRequest::repeatable() const
+{
+    return mRepeatable.value_or(isRepeatable(mMethod));
+}
+
 void GraphRequest::setBody(const QJsonObject &body)
 {
     mBody = QJsonDocument(body).toJson(QJsonDocument::Compact);
@@ -66,6 +76,7 @@ void GraphRequest::start()
     // Requests can be scheduled before the OAuth handshake has produced a token —
     // e.g. a sync or send triggered while the interactive login is still open.
     if (!mClient.auth()) {
+        mNotAuthenticated = true;
         setError(KJob::UserDefinedError);
         setErrorText(i18n("Not authenticated with Microsoft 365 yet"));
         QTimer::singleShot(0, this, [this] {
@@ -133,9 +144,12 @@ void GraphRequest::onReplyFinished()
 
     const int http = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
     mHttpStatus = http;
+    mNetworkError = reply->error();
 
     // --- 429 / 503 throttling: honour Retry-After and re-issue -----------------
-    if ((http == 429 || http == 503) && mRetryCount < MaxRetries) {
+    // 429 is refused before any work; 503 may come after it, so only a request that
+    // may run twice is sent again.
+    if ((http == 429 || (http == 503 && repeatable())) && mRetryCount < MaxRetries) {
         const int retryAfter = reply->rawHeader("Retry-After").toInt();
         scheduleRetry(retryAfter > 0 ? retryAfter : (1 << mRetryCount), reply->url());
         ++mRetryCount;
@@ -186,6 +200,11 @@ void GraphRequest::scheduleRetry(int seconds, const QUrl &url)
     });
 }
 
+bool GraphRequest::isRepeatable(Method method)
+{
+    return method == Method::Get || method == Method::Put;
+}
+
 bool GraphRequest::usesImmutableIds(const QString &path)
 {
     // Microsoft To Do has a separate id space that IdType must not switch.
@@ -199,6 +218,55 @@ QString GraphRequest::formatError(const QJsonObject &graphError, int httpStatus)
                  graphError.value(QLatin1String("message")).toString(),
                  httpStatus,
                  graphError.value(QLatin1String("code")).toString());
+}
+
+GraphRequest::Failure GraphRequest::failureForStatus(int httpStatus)
+{
+    if (httpStatus >= 200 && httpStatus < 300) {
+        return Failure::None;
+    }
+    switch (httpStatus) {
+    case 401: // token missing, expired or revoked: checked before the work
+    case 408: // the server gave up waiting for the request
+    case 429: // throttled before being processed
+        return Failure::NotExecuted;
+    case 500:
+    case 502:
+    case 503: // no guarantee the backend did not process it
+    case 504: // may have failed after the work was done, or the answer got lost
+        return Failure::Uncertain;
+    default:
+        return Failure::Permanent;
+    }
+}
+
+GraphRequest::Failure GraphRequest::failure() const
+{
+    if (!error()) {
+        return Failure::None;
+    }
+    if (mNotAuthenticated) {
+        return Failure::NotExecuted;
+    }
+    if (mHttpStatus != 0) {
+        // A 2xx status followed by a truncated reply is not a success.
+        const auto result = failureForStatus(mHttpStatus);
+        return result == Failure::None ? Failure::Uncertain : result;
+    }
+    // No HTTP answer at all. Only errors that occur before the request can have
+    // reached the server are certain; a timeout or a dropped connection may hit
+    // after Graph already did the work, and so may a network that went away
+    // (TemporaryNetworkFailureError, NetworkSessionFailedError).
+    switch (static_cast<QNetworkReply::NetworkError>(mNetworkError)) {
+    case QNetworkReply::ConnectionRefusedError:
+    case QNetworkReply::HostNotFoundError:
+    case QNetworkReply::SslHandshakeFailedError:
+    case QNetworkReply::ProxyConnectionRefusedError:
+    case QNetworkReply::ProxyNotFoundError:
+        return Failure::NotExecuted;
+    default:
+        return Failure::Uncertain;
+    }
 }
 
 QJsonObject GraphRequest::responseObject() const

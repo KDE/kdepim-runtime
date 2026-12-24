@@ -44,11 +44,18 @@ public:
     /// One entry per call, in order; empty object for responses without a body (204)
     /// and for calls that failed.
     [[nodiscard]] QList<QJsonObject> responses() const;
+    /// None when every call went through; NotExecuted only when the server certainly
+    /// acted on none of the failed calls; otherwise Uncertain if any of them may have
+    /// been carried out, else Permanent. Calls that went through are not counted:
+    /// whether repeating those is harmless is up to the caller.
+    [[nodiscard]] GraphRequest::Failure failure() const;
+    /// Calls the server carried out, including tolerated 404s.
+    [[nodiscard]] int succeeded() const;
 
 private:
     void issueNextBatch();
     void finishCall(int index, int status, const QJsonObject &body);
-    void failCall(int error, const QString &errorText);
+    void failCall(int error, const QString &errorText, GraphRequest::Failure failure);
     void finish();
 
     GraphClient &mClient;
@@ -57,6 +64,8 @@ private:
     QList<int> mPending; // indexes not yet answered, in issue order
     QString mFirstErrorText;
     int mFailed = 0;
+    QHash<GraphRequest::Failure, int> mFailedBy;
+    int mSucceeded = 0;
     int mFirstError = 0;
     QHash<int, int> mThrottleRetries; // per call index
     bool mIgnoreNotFound = false;
