@@ -181,6 +181,15 @@ void GraphOAuth::startInteractive()
         mReplyHandler = new QOAuthHttpServerReplyHandler(this);
         mReplyHandler->setCallbackHost(QStringLiteral("localhost"));
         mReplyHandler->setCallbackPath(kCallbackPath);
+        // The default tab title is the agent instance ID. Use the heading
+        // as plain text. The same page answers a denied sign-in as well.
+        const QString title = i18nc("@title:tab", "Microsoft 365 Sign-In").toHtmlEscaped();
+        const QString text = i18n("You can close this page now and return to your mail program.").toHtmlEscaped();
+        mReplyHandler->setCallbackText(QStringLiteral("<meta charset='utf-8'>"
+                                                      "<div style='font-family: sans-serif; margin: 3em auto; max-width: 30em; text-align: center'>"
+                                                      "<h2 id='sign-in-title'>%1</h2><p>%2</p></div>"
+                                                      "<script>document.title = document.getElementById('sign-in-title').textContent;</script>")
+                                           .arg(title, text));
     }
     if (!mReplyHandler->isListening() && !mReplyHandler->listen(QHostAddress::LocalHost, kCallbackPort)) {
         // Preferred port taken (e.g. another app of the same registration). Azure ignores
