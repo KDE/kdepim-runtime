@@ -45,11 +45,6 @@ public:
         return mServed;
     }
 
-    [[nodiscard]] QJsonArray requests() const
-    {
-        return mRequests;
-    }
-
     /// Throttle the last entry of every batch that has more than one, the way Graph
     /// answers when a mailbox has too many requests in flight.
     void setThrottleLastOfEachBatch(bool throttle)
@@ -100,7 +95,6 @@ private:
         const QJsonArray requests = QJsonDocument::fromJson(batchBody).object().value(QLatin1String("requests")).toArray();
         for (qsizetype n = 0; n < requests.size(); ++n) {
             const QJsonValue r = requests.at(n);
-            mRequests.append(r);
             int status = mServed < mStatuses.size() ? mStatuses.at(mServed) : 200;
             if (mThrottleLast && requests.size() > 1 && n == requests.size() - 1) {
                 status = 429;
@@ -124,7 +118,6 @@ private:
 
     const QList<int> mStatuses;
     QByteArray mRequest;
-    QJsonArray mRequests;
     int mServed = 0;
     int mBatches = 0;
     bool mThrottleLast = false;
@@ -192,24 +185,6 @@ private Q_SLOTS:
         QVERIFY(run(job));
         // No "1 of 1" noise around the only error there is.
         QCOMPARE(job->errorText(), QStringLiteral("Not authenticated with Microsoft 365 yet"));
-    }
-
-    void shouldKeepCalendarIdsInTheSameFormatAsCollectionIds()
-    {
-        FakeGraphServer server({});
-        LiveClient live(server);
-        const QList<GraphBatchJob::Call> calls = {
-            {GraphRequest::Method::Get, QStringLiteral("/me/events/event/calendar?$select=id"), {}, false},
-            {GraphRequest::Method::Get, QStringLiteral("/me/events/event?$select=body"), {}},
-        };
-        auto job = new GraphBatchJob(live.client, calls, this);
-        QVERIFY(run(job));
-        QCOMPARE(job->error(), 0);
-        const auto requests = server.requests();
-        QCOMPARE(requests.size(), 2);
-        QVERIFY(!requests.at(0).toObject().value(QLatin1String("headers")).toObject().contains(QLatin1String("Prefer")));
-        QCOMPARE(requests.at(1).toObject().value(QLatin1String("headers")).toObject().value(QLatin1String("Prefer")).toString(),
-                 QStringLiteral("IdType=\"ImmutableId\""));
     }
 
     void shouldBundleTwentyCallsPerRoundTrip()

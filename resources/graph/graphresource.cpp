@@ -1234,22 +1234,17 @@ void GraphResource::failPimMove(const std::shared_ptr<PimMove> &move, const QStr
 
 void GraphResource::finishMoves(const std::shared_ptr<PimMove> &move)
 {
-    // A meeting or a message may already have passed through several
-    // folders before replay. Ask Graph for its actual home. Keep the
-    // recorded source as a fallback if Graph cannot tell us.
+    // A message may already have passed through several folders before
+    // replay. Ask Graph for its actual home. Keep the recorded source as a
+    // fallback if Graph cannot tell us. Meetings always use the recorded
+    // source: /me/events/{id}/calendar can name a different calendar.
     QList<GraphBatchJob::Call> calls;
     QList<Item::Id> ids;
     for (const Item &item : std::as_const(move->unmoved)) {
-        const bool meeting = isMeeting(item);
-        if (!meeting && item.mimeType() != GraphMailHandler::mimeType()) {
+        if (item.mimeType() != GraphMailHandler::mimeType()) {
             continue;
         }
-        // Calendar collection IDs are in the traditional form, see fetchExtraCollections().
-        calls.append({.method = GraphRequest::Method::Get,
-                      .path = (meeting ? QStringLiteral("/me/events/%1/calendar?$select=id") : QStringLiteral("/me/messages/%1?$select=parentFolderId"))
-                                  .arg(item.remoteId()),
-                      .body = {},
-                      .immutableIds = !meeting});
+        calls.append({GraphRequest::Method::Get, QStringLiteral("/me/messages/%1?$select=parentFolderId").arg(item.remoteId()), {}});
         ids.append(item.id());
     }
     if (calls.isEmpty()) {
@@ -1261,9 +1256,8 @@ void GraphResource::finishMoves(const std::shared_ptr<PimMove> &move)
     connect(job, &KJob::result, this, [this, move, job, ids] {
         QHash<Item::Id, QString> homes;
         const auto responses = job->responses();
-        const bool mail = move->unmoved.constFirst().mimeType() == GraphMailHandler::mimeType();
         for (qsizetype i = 0; i < responses.size(); ++i) {
-            const auto home = responses.at(i).value(mail ? QLatin1String("parentFolderId") : QLatin1String("id")).toString();
+            const auto home = responses.at(i).value(QLatin1String("parentFolderId")).toString();
             if (!home.isEmpty() && home != move->sources.value(ids.at(i)).remoteId()) {
                 homes.insert(ids.at(i), home);
             }
@@ -1279,7 +1273,7 @@ void GraphResource::finishMoves(const std::shared_ptr<PimMove> &move)
             QHash<QString, Collection> folders;
             const auto collections = fetch->collections();
             for (const auto &folder : collections) {
-                if (!folder.isVirtual() && folder.contentMimeTypes().contains(move->unmoved.constFirst().mimeType())) {
+                if (!folder.isVirtual() && folder.contentMimeTypes().contains(GraphMailHandler::mimeType())) {
                     folders.insert(folder.remoteId(), folder);
                 }
             }
@@ -1312,6 +1306,11 @@ void GraphResource::returnNextItem(const std::shared_ptr<PimMove> &move)
     const bool meeting = isMeeting(item);
     auto undo = new GraphMoveBackJob(item, home, meeting ? Collection() : move->destination, changeRecorder(), this);
     connect(undo, &KJob::result, this, [this, move, undo, item, home, meeting] {
+        if (meeting) {
+            // A queued B -> C names B as its source. If the meeting is moved
+            // again while that replay runs, it still has to return to A.
+            mPendingMoveSources.insert(item.id(), {move->destination.id(), home});
+        }
         if (undo->error()) {
             Q_EMIT error(i18nc("@info", "Could not undo the local move of item %1. %2", item.id(), undo->errorString()));
         } else if (undo->outcome() == GraphMoveBackJob::MovedOn) {

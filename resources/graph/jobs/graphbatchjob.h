@@ -32,7 +32,6 @@ public:
         GraphRequest::Method method;
         QString path;
         QJsonObject body; // ignored for Get/Delete
-        bool immutableIds = true;
     };
 
     GraphBatchJob(GraphClient &client, const QList<Call> &calls, QObject *parent = nullptr);
