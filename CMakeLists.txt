@@ -100,6 +100,7 @@ include(ECMDeprecationSettings)
 include(ECMFeatureSummary)
 include(GenerateExportHeader)
 if(APPLE)
+    # TODO: frameworks 6.34: use the new ECMEmbedInfoPlist
     include(${CMAKE_SOURCE_DIR}/cmake/MacOSSupport.cmake)
 endif()
 
