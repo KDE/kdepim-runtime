@@ -12,8 +12,6 @@
 #include <QSet>
 #include <QTimer>
 
-// Graph's /$batch accepts at most 20 sub-requests per call.
-static constexpr int kBatchSize = 20;
 // A sub-request answered with 429/503 is re-issued this often before it counts as
 // failed (the top-level request has its own retry loop in GraphRequest). Counted per
 // call: Graph runs only a few requests per mailbox at a time and throttles the rest
@@ -69,7 +67,7 @@ void GraphBatchJob::start()
 
 void GraphBatchJob::issueNextBatch()
 {
-    const QList<int> indexes = mPending.mid(0, kBatchSize);
+    const QList<int> indexes = mPending.mid(0, GraphRequest::MaxBatchSize);
     mPending.remove(0, indexes.size());
 
     // The sub-request "id" is the index into mCalls, so each response routes back to

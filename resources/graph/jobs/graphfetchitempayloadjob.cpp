@@ -14,9 +14,6 @@
 
 using namespace Akonadi;
 
-// Graph's /$batch accepts at most 20 sub-requests per call.
-static constexpr int kBatchSize = 20;
-
 GraphFetchItemPayloadJob::GraphFetchItemPayloadJob(GraphClient &client, const Item::List &items, QObject *parent)
     : KJob(parent)
     , mClient(client)
@@ -35,10 +32,10 @@ void GraphFetchItemPayloadJob::start()
 
 void GraphFetchItemPayloadJob::fetchBatch()
 {
-    // Build one /$batch call for up to kBatchSize messages. The sub-request "id" is the
+    // Build one /$batch call for up to MaxBatchSize messages. The sub-request "id" is the
     // index into mItems so we can route each response back to the right item.
     const int first = mIndex;
-    const int last = qMin(mIndex + kBatchSize, mItems.size());
+    const int last = qMin(mIndex + GraphRequest::MaxBatchSize, mItems.size());
 
     QJsonArray requests;
     for (int i = first; i < last; ++i) {

@@ -55,6 +55,9 @@ public:
     [[nodiscard]] int httpStatus() const; // HTTP status of the (last) reply
     [[nodiscard]] QString graphErrorCode() const; // "error.code" from a Graph error body
 
+    /// Graph's /$batch accepts at most 20 sub-requests per call.
+    static constexpr int MaxBatchSize = 20;
+
     // Shared with GraphBatchJob, which builds the same requests as /$batch entries.
     /// Whether a request to @p path asks for immutable ids (not in Microsoft To Do).
     [[nodiscard]] static bool usesImmutableIds(const QString &path);
