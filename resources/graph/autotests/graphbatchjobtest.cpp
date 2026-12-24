@@ -591,6 +591,48 @@ private Q_SLOTS:
         QCOMPARE(server.requests().last().toObject().value(QLatin1String("id")).toString(), QStringLiteral("1"));
     }
 
+    void shouldRenewOnceForTheRejectedCalls()
+    {
+        FakeGraphServer server({200, 401, 401, 200, 401});
+        LiveClient live(server);
+        GraphReplay replay(live.client);
+        QSignalSpy rejected(&replay, &GraphReplay::tokenRejected);
+        auto job = new GraphBatchJob(replay, deleteCalls(3), this);
+        QSignalSpy finished(job, &KJob::result);
+        job->start();
+        QVERIFY(rejected.wait(3000));
+        QVERIFY(replay.paused());
+        QCOMPARE(server.served(), 3);
+        replay.setPaused(false);
+        QVERIFY(finished.wait(3000));
+        QCOMPARE(rejected.size(), 1);
+        QCOMPARE(server.batches(), 2);
+        QCOMPARE(server.served(), 5);
+        QCOMPARE(server.requests().at(3).toObject().value(QLatin1String("id")).toString(), QStringLiteral("1"));
+        QCOMPARE(server.requests().at(4).toObject().value(QLatin1String("id")).toString(), QStringLiteral("2"));
+        QCOMPARE(job->succeeded(), 2);
+        QCOMPARE(job->failure(), GraphRequest::Failure::NotExecuted);
+    }
+
+    void shouldNotLoopOnRejectedCredentials()
+    {
+        FakeGraphServer server({});
+        server.setHttpStatus(401);
+        LiveClient live(server);
+        GraphReplay replay(live.client);
+        auto job = new GraphBatchJob(replay, deleteCalls(1), this);
+        QSignalSpy rejected(&replay, &GraphReplay::tokenRejected);
+        QSignalSpy finished(job, &KJob::result);
+        job->start();
+        QVERIFY(rejected.wait(3000));
+        QCOMPARE(server.batches(), 1);
+        replay.setPaused(false);
+        QVERIFY(finished.wait(3000));
+        QCOMPARE(rejected.size(), 1);
+        QCOMPARE(server.batches(), 2);
+        QCOMPARE(job->failure(), GraphRequest::Failure::NotExecuted);
+    }
+
     void shouldRepeatOnlyMethodsThatMayRunTwice()
     {
         QVERIFY(GraphRequest::isRepeatable(GraphRequest::Method::Get));

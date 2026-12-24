@@ -177,6 +177,12 @@ void GraphRequest::onReplyFinished()
     mHttpStatus = http;
     mNetworkError = reply->error();
 
+    if (http == 401 && mReplay && mRetryCount < GraphReplay::MaxRetries && mReplay->renewToken()) {
+        ++mRetryCount;
+        issue(reply->url()); // paused until the new token is ready
+        return;
+    }
+
     // A replay can also wait out a connection failure before sending.
     // Retry the request itself, never the successful steps preceding it.
     const bool rejected = mReplay && http != 401 && reply->error() != QNetworkReply::NoError && classifyFailure() == Failure::NotExecuted;

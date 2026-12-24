@@ -114,7 +114,10 @@ private:
     void reloadConfig();
     // Keep the account root collection's name in sync with instance renames.
     void updateRootCollectionName(const QString &name);
+    void pauseTasks();
+    void signInAgain();
     void onAuthReady();
+    void onAuthUnreachable();
     void onAuthFailed(const QString &error);
 
     void fetchFoldersJobFinished(KJob *job);
@@ -195,6 +198,10 @@ private:
     std::unique_ptr<QObject> mSyncContext = std::make_unique<QObject>();
     QPointer<Akonadi::ItemSync> mItemSync;
     QScopedPointer<GraphOAuth> mAuth;
+    bool mAuthPending = false;
+    bool mReauthenticate = false;
+    bool mMigrating = false;
+    bool mSyncStarted = false;
     QScopedPointer<GraphSettings> mSettings;
     struct PendingMoveSource {
         Akonadi::Collection::Id nextSource = -1;

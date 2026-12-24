@@ -113,6 +113,12 @@ GraphResource::GraphResource(const QString &id)
 {
     setNeedsNetwork(true);
 
+    // The base class may already have scheduled a replay at startup.
+    // Wait for a token before letting it process the first change.
+    ResourceWidgetBase::doSetOnline(false);
+    mReplay.setPaused(true);
+    connect(&mReplay, &GraphReplay::tokenRejected, this, &GraphResource::signInAgain);
+
     AttributeFactory::registerAttribute<GraphSyncStateAttribute>();
 
     new GraphResourceAdaptor(this); // exports sendMessage/messageSent for the MTA agent
@@ -167,17 +173,24 @@ void GraphResource::delayedInit()
         }
     });
 
-    setUpAuth();
+    if (isOnline() && !mAuth) {
+        setUpAuth();
+    }
 }
 
 void GraphResource::setUpAuth()
 {
+    if (!isOnline() || mAuthPending) {
+        return;
+    }
+    mAuthPending = true;
     // OAuth2 (Auth Code + PKCE) against login.microsoftonline.com, Graph scopes.
     // Silent refresh via the keychain-stored refresh token; interactive browser
     // login only when that fails. Tokens are persisted via QtKeychain/KWallet.
     mAuth.reset(new GraphOAuth(mSettings->tenantId(), mSettings->clientId(), identifier(), this));
     connect(mAuth.data(), &GraphOAuth::ready, this, &GraphResource::onAuthReady);
     connect(mAuth.data(), &GraphOAuth::failed, this, &GraphResource::onAuthFailed);
+    connect(mAuth.data(), &GraphOAuth::unreachable, this, &GraphResource::onAuthUnreachable);
     // Repoint the client before any request can run again: doSetOnline(true) re-enters
     // here while a poll sync or throttling retry may still be in flight, and such a
     // request would otherwise dereference the just-destroyed auth object in
@@ -189,8 +202,11 @@ void GraphResource::setUpAuth()
 
 void GraphResource::onAuthReady()
 {
-    qCDebug(GRAPH_LOG) << "auth ready, starting collection tree sync";
-    reconfigureClient();
+    mAuthPending = false;
+    mReauthenticate = false;
+    if (!isOnline() || mMigrating) {
+        return;
+    }
 
     // Every request now asks Graph for immutable ids (see GraphRequest::issue), so
     // remoteIds stored by earlier versions must be translated first — a delta that
@@ -198,14 +214,20 @@ void GraphResource::onAuthReady()
     // account has nothing to translate and just sets the flag.
     if (!mSettings->immutableIdsMigrated()) {
         Q_EMIT status(Running, i18nc("@info:status", "Migrating item identifiers"));
+        mMigrating = true;
         auto job = new GraphMigrateIdsJob(mClient, identifier(), this);
         connect(job, &KJob::result, this, [this](KJob *job) {
+            mMigrating = false;
             if (job->error()) {
                 qCWarning(GRAPH_LOG) << "id migration failed:" << job->errorText();
                 Q_EMIT status(Broken, i18nc("@info:status", "Failed to migrate item identifiers: %1", job->errorText()));
                 // Retry on the poll interval; syncing before the migration is done is
                 // blocked in retrieveCollections()/retrieveItems().
-                QTimer::singleShot(mSettings->pollInterval() * kMillisecondsPerMinute, this, &GraphResource::onAuthReady);
+                QTimer::singleShot(qMax(1, mSettings->pollInterval()) * kMillisecondsPerMinute, mAuth.data(), [this] {
+                    if (isOnline() && !mSettings->immutableIdsMigrated()) {
+                        doSetOnline(true);
+                    }
+                });
                 return;
             }
             mSettings->setImmutableIdsMigrated(true);
@@ -220,17 +242,25 @@ void GraphResource::onAuthReady()
 
 void GraphResource::startSyncing()
 {
-    if (!isOnline()) {
+    if (!isOnline() || mAuthPending || mReauthenticate) {
         return;
     }
+    ResourceWidgetBase::doSetOnline(true);
     mReplay.setPaused(false);
     Q_EMIT status(Idle, i18nc("@info:status", "Ready"));
-    synchronizeCollectionTree();
+    if (!mSyncStarted) {
+        mSyncStarted = true;
+        synchronizeCollectionTree();
+    }
 
     // No push notifications on Graph for desktop clients — poll with delta queries.
     if (!mPollTimer) {
         mPollTimer = new QTimer(this);
         connect(mPollTimer, &QTimer::timeout, this, [this] {
+            // The refresh timer may have stood still while suspended.
+            if (mAuth && !mAuth->hasValidToken()) {
+                signInAgain();
+            }
             synchronize();
         });
     }
@@ -242,7 +272,27 @@ void GraphResource::startSyncing()
 void GraphResource::onAuthFailed(const QString &error)
 {
     qCWarning(GRAPH_LOG) << "auth failed:" << error;
+    mAuthPending = false;
+    mReauthenticate = true;
+    setOnline(false);
     Q_EMIT status(Broken, i18nc("@info:status", "Authentication failed: %1", error));
+}
+
+void GraphResource::onAuthUnreachable()
+{
+    mAuthPending = false;
+    if (mAuth && mAuth->hasValidToken() && !mReauthenticate) {
+        return; // the current token is still valid during a background renewal
+    }
+    setTemporaryOffline(60);
+    Q_EMIT status(Idle, i18nc("@info:status", "Microsoft 365 is not reachable, trying again shortly"));
+}
+
+void GraphResource::signInAgain()
+{
+    mReauthenticate = true;
+    pauseTasks();
+    setUpAuth();
 }
 
 void GraphResource::reconfigureClient()
@@ -253,12 +303,17 @@ void GraphResource::reconfigureClient()
 
 void GraphResource::doSetOnline(bool online)
 {
-    if (online) {
-        ResourceWidgetBase::doSetOnline(true);
+    if (!online) {
+        pauseTasks();
+    } else if (mAuth && !mAuthPending && !mReauthenticate && mAuth->hasValidToken()) {
+        onAuthReady();
+    } else {
         setUpAuth();
-        return;
     }
+}
 
+void GraphResource::pauseTasks()
+{
     if (mPollTimer) {
         mPollTimer->stop();
     }
@@ -284,6 +339,9 @@ void GraphResource::beginReplay()
 {
     mReplay.begin();
     mReplaying = true;
+    if (mAuth && !mAuthPending && !mAuth->hasValidToken()) {
+        signInAgain();
+    }
     // changesCommitted() finishes asynchronously inside ResourceBase.
     // Prepend runs immediately after that task, before the next change.
     scheduleCustomTask(this, "replayFinished", {}, Prepend);
@@ -302,7 +360,7 @@ void GraphResource::replayFinished()
 {
     mReplaying = false;
     taskDone();
-    if (!isOnline()) {
+    if (mReplay.paused()) {
         ResourceWidgetBase::doSetOnline(false);
     }
 }
@@ -342,8 +400,10 @@ void GraphResource::reloadConfig()
         if (mAuth) {
             mAuth->forgetTokens();
         }
-        setUpAuth();
-    } else if (mPollTimer) {
+        mSyncStarted = false;
+        mAuthPending = false;
+        signInAgain();
+    } else if (mPollTimer && isOnline() && !mAuthPending) {
         if (mSettings->pollInterval() > 0) {
             mPollTimer->start(mSettings->pollInterval() * kMillisecondsPerMinute);
         } else {

@@ -131,6 +131,7 @@ void GraphBatchJob::issueNextBatch()
 
         QList<int> retry;
         int wait = 0;
+        bool renewing = false;
         QHash<QString, QJsonObject> answers;
         const QJsonArray responses = req->responseObject().value(QLatin1String("responses")).toArray();
         for (const auto &r : responses) {
@@ -145,8 +146,15 @@ void GraphBatchJob::issueNextBatch()
             const int status = resp.value(QLatin1String("status")).toInt();
             // A 503 may arrive after the server has already applied a change.
             const bool repeatable = GraphRequest::isRepeatable(mCalls.at(index).method);
+            const int attempts = mRetries.value(index) + req->retryCount() - previous;
+            if (status == 401 && mReplay && attempts < GraphReplay::MaxRetries && (renewing || mReplay->renewToken())) {
+                // All 401s in this envelope share one token renewal.
+                renewing = true;
+                mRetries[index] = attempts + 1;
+                retry.append(index);
+                continue;
+            }
             if (status == 429 || (status == 503 && repeatable) || (mReplay && status == 408)) {
-                const int attempts = mRetries.value(index) + req->retryCount() - previous;
                 const auto header = retryAfter(resp.value(QLatin1String("headers")).toObject());
                 const int seconds = GraphReplay::delaySeconds(attempts, header, mReplay != nullptr);
                 // All entries in this round wait together. Only charge

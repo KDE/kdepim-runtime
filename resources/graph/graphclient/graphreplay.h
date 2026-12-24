@@ -25,6 +25,20 @@ public:
     void begin()
     {
         mRemaining = MaxWait;
+        mRenewed = false;
+    }
+
+    // A rejected token can be replaced once per change. A second 401
+    // must not start another sign-in loop.
+    [[nodiscard]] bool renewToken()
+    {
+        if (mRenewed) {
+            return false;
+        }
+        mRenewed = true;
+        setPaused(true);
+        Q_EMIT tokenRejected();
+        return true;
     }
 
     void setPaused(bool paused)
@@ -91,8 +105,10 @@ public:
 
 Q_SIGNALS:
     void resumed();
+    void tokenRejected();
 
 private:
     bool mPaused = false;
+    bool mRenewed = false;
     int mRemaining = MaxWait;
 };
