@@ -5,25 +5,20 @@
 
 #include "graphmovebackjob.h"
 
-#include "graph_debug.h"
-
-#include <Akonadi/ChangeRecorder>
 #include <Akonadi/ItemFetchJob>
 #include <Akonadi/ItemFetchScope>
 #include <Akonadi/ItemModifyJob>
 #include <Akonadi/ItemMoveJob>
-#include <Akonadi/Session>
 #include <Akonadi/TransactionSequence>
 #include <KLocalizedString>
 
 using namespace Akonadi;
 
-GraphMoveBackJob::GraphMoveBackJob(const Item &item, const Collection &home, const Collection &expected, ChangeRecorder *recorder, QObject *parent)
+GraphMoveBackJob::GraphMoveBackJob(const Item &item, const Collection &home, const Collection &expected, QObject *parent)
     : KJob(parent)
     , mItem(item)
     , mHome(home)
     , mExpected(expected)
-    , mRecorder(recorder)
 {
 }
 
@@ -34,27 +29,19 @@ GraphMoveBackJob::Result GraphMoveBackJob::outcome() const
 
 void GraphMoveBackJob::start()
 {
-    restore(false);
-}
-
-void GraphMoveBackJob::restore(bool afterLegacyMove)
-{
     auto transaction = new TransactionSequence(this);
     transaction->setAutomaticCommittingEnabled(false);
     connect(transaction, &KJob::result, this, [this](KJob *job) {
         if (job->error() && !error()) {
             setError(job->error());
             setErrorText(job->errorString());
-        } else if (!error() && mLegacySource.isValid()) {
-            legacyMove();
-            return;
         }
         emitResult();
     });
 
     auto fetch = new ItemFetchJob(Item(mItem.id()), transaction);
     fetch->fetchScope().setCacheOnly(true);
-    connect(fetch, &KJob::result, transaction, [this, transaction, fetch, afterLegacyMove] {
+    connect(fetch, &KJob::result, transaction, [this, transaction, fetch] {
         if (fetch->error()) {
             return; // TransactionSequence rolls back failed jobs.
         }
@@ -65,12 +52,6 @@ void GraphMoveBackJob::restore(bool afterLegacyMove)
         }
         const auto &row = rows.constFirst();
         const Collection current(row.storageCollectionId());
-        if (afterLegacyMove && current != mHome) {
-            setError(UserDefinedError);
-            setErrorText(i18n("The item is no longer in the expected folder."));
-            transaction->rollback();
-            return;
-        }
         // A meeting or a message can already be home from a previous
         // replay. An ordinary item can also have its ID back *in transit*
         // when a second move fails. It still needs to be returned.
@@ -79,7 +60,7 @@ void GraphMoveBackJob::restore(bool afterLegacyMove)
             transaction->commit();
             return;
         }
-        if (mExpected.isValid() && current != mExpected && !afterLegacyMove) {
+        if (mExpected.isValid() && current != mExpected) {
             // An ordinary event or task was moved again. Leave it there and
             // keep the original ID available for the next replay.
             mOutcome = MovedOn;
@@ -122,21 +103,16 @@ void GraphMoveBackJob::restore(bool afterLegacyMove)
 void GraphMoveBackJob::moveBack(TransactionSequence *transaction, const Collection &current)
 {
     // The source is required for an owner MOVE. Verify the result before
-    // restoring the ID because servers before akonadi!470 can return success
-    // without moving anything. The protocol version did not change.
+    // restoring the ID, it must not end up on an item in another folder.
     new ItemMoveJob({Item(mItem.id())}, current, mHome, transaction);
     auto check = new ItemFetchJob(Item(mItem.id()), transaction);
     check->fetchScope().setCacheOnly(true);
-    connect(check, &KJob::result, transaction, [this, transaction, check, current] {
+    connect(check, &KJob::result, transaction, [this, transaction, check] {
         if (check->error()) {
             return;
         }
-        const auto folder = check->items().value(0).storageCollectionId();
-        if (folder == mHome.id()) {
+        if (check->items().value(0).storageCollectionId() == mHome.id()) {
             restoreId(transaction);
-        } else if (folder == current.id()) {
-            mLegacySource = current;
-            transaction->commit();
         } else {
             setError(UserDefinedError);
             setErrorText(i18n("The item is no longer in the expected folder."));
@@ -152,26 +128,6 @@ void GraphMoveBackJob::restoreId(TransactionSequence *transaction)
     auto modify = new ItemModifyJob(restored, transaction);
     modify->setIgnorePayload(true);
     transaction->commit();
-}
-
-void GraphMoveBackJob::legacyMove()
-{
-    // Only the old server needs a temporary non-owner session. Restore
-    // the ID from the owner session after verifying the destination.
-    qCDebug(GRAPH_LOG) << "Using legacy Akonadi move for item" << mItem.id();
-    auto session = new Session({}, this);
-    mRecorder->ignoreSession(session);
-    auto move = new ItemMoveJob({Item(mItem.id())}, mLegacySource, mHome, session);
-    mLegacySource = Collection();
-    connect(move, &KJob::result, this, [this](KJob *job) {
-        if (job->error()) {
-            setError(job->error());
-            setErrorText(job->errorString());
-            emitResult();
-        } else {
-            restore(true);
-        }
-    });
 }
 
 #include "moc_graphmovebackjob.cpp"

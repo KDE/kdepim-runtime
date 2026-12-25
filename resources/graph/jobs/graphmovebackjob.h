@@ -11,7 +11,6 @@
 
 namespace Akonadi
 {
-class ChangeRecorder;
 class TransactionSequence;
 }
 
@@ -23,11 +22,7 @@ class GraphMoveBackJob : public KJob
 public:
     // With an expected destination, leave a later move for its own replay.
     // Without one, return the item directly to its server folder.
-    GraphMoveBackJob(const Akonadi::Item &item,
-                     const Akonadi::Collection &home,
-                     const Akonadi::Collection &expected,
-                     Akonadi::ChangeRecorder *recorder,
-                     QObject *parent);
+    GraphMoveBackJob(const Akonadi::Item &item, const Akonadi::Collection &home, const Akonadi::Collection &expected, QObject *parent);
 
     void start() override;
 
@@ -39,15 +34,11 @@ public:
     [[nodiscard]] Result outcome() const;
 
 private:
-    void restore(bool afterLegacyMove);
     void moveBack(Akonadi::TransactionSequence *transaction, const Akonadi::Collection &current);
     void restoreId(Akonadi::TransactionSequence *transaction);
-    void legacyMove();
 
     const Akonadi::Item mItem;
     const Akonadi::Collection mHome;
     const Akonadi::Collection mExpected;
-    Akonadi::ChangeRecorder *const mRecorder;
-    Akonadi::Collection mLegacySource;
     Result mOutcome = AlreadyHandled;
 };

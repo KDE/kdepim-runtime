@@ -1304,7 +1304,7 @@ void GraphResource::returnNextItem(const std::shared_ptr<PimMove> &move)
     const Item item = move->unmoved.takeFirst();
     const auto home = move->sources.value(item.id());
     const bool meeting = isMeeting(item);
-    auto undo = new GraphMoveBackJob(item, home, meeting ? Collection() : move->destination, changeRecorder(), this);
+    auto undo = new GraphMoveBackJob(item, home, meeting ? Collection() : move->destination, this);
     connect(undo, &KJob::result, this, [this, move, undo, item, home, meeting] {
         if (meeting) {
             // A queued B -> C names B as its source. If the meeting is moved
