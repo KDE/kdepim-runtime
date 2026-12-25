@@ -3,13 +3,13 @@
 # This file is distributed under the same license as the kdepim-runtime package.
 #
 # Automatically generated, 2022.
-# SPDX-FileCopyrightText: 2022, 2023, 2024, 2025 Mincho Kondarev <mkondarev@yahoo.de>
+# SPDX-FileCopyrightText: 2022-2026 Mincho Kondarev <mkondarev@yahoo.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2025-07-11 23:38+0200\n"
+"PO-Revision-Date: 2026-12-24 21:07+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 25.07.70\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: calendarhandler.cpp:89
 #, kde-format
@@ -92,18 +92,16 @@ msgstr "Премахване на календар „%1“"
 #, kde-format
 msgctxt "@title:window"
 msgid "Google Groupware Account Configuration"
-msgstr ""
+msgstr "Конфигуриране на профил за Google Groupware"
 
 #: ConfigurationPage.qml:46
-#, fuzzy, kde-format
-#| msgid "Configure…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Configure Account…"
-msgstr "Конфигуриране…"
+msgstr "Конфигуриране на профил…"
 
 #: ConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Not configured"
+#, kde-format
 msgctxt "@info:status"
 msgid "Not configured"
 msgstr "Не е конфигуриран"
@@ -115,11 +113,10 @@ msgid "Enable interval refresh"
 msgstr "Активирайте интервалното опресняване"
 
 #: ConfigurationPage.qml:61
-#, fuzzy, kde-format
-#| msgid "Refresh interval:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr "Интервал на опресняване:"
+msgstr "Интервал на опресняване (минути):"
 
 #. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
 #: ConfigurationPage.qml:71 googlesettingswidget.ui:82
@@ -128,32 +125,28 @@ msgid "Fetch only events since:"
 msgstr "Донесете само събития оттогава:"
 
 #: ConfigurationPage.qml:81
-#, fuzzy, kde-format
-#| msgid "Enabled Calendars:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Enabled Calendars"
-msgstr "Активирани календари:"
+msgstr "Активирани календари"
 
 #: ConfigurationPage.qml:85
-#, fuzzy, kde-format
-#| msgid "Enabled Calendars:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload Calendars"
-msgstr "Активирани календари:"
+msgstr "Повторно зареждане на календари"
 
 #: ConfigurationPage.qml:94
-#, fuzzy, kde-format
-#| msgid "Enabled Tasklists:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Enabled Task Lists"
-msgstr "Активирани списъци със задачи:"
+msgstr "Активирани списъци със задачи"
 
 #: ConfigurationPage.qml:98
-#, fuzzy, kde-format
-#| msgid "Enabled Tasklists:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload Task Lists"
-msgstr "Активирани списъци със задачи:"
+msgstr "Повторно зареждане на списъци със задачи:"
 
 #: generichandler.cpp:24
 #, kde-format
@@ -187,18 +180,20 @@ msgctxt "@info"
 msgid ""
 "Could not save the Google account credentials in the system keychain: %1"
 msgstr ""
+"Удостоверителните данни за профила в Google не могат да бъдат запазени в "
+"системния мениджър на пароли: %1"
 
 #: googleconfigquick.cpp:86
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the Google account settings."
-msgstr ""
+msgstr "Настройките на профила в Google не могат да бъдат запазени."
 
 #: googleconfigquick.cpp:150
 #, kde-format
 msgctxt "@info"
 msgid "Could not sign in to the Google account."
-msgstr ""
+msgstr "Неуспешно влизане в профила в Google."
 
 #: googleresource.cpp:79
 #, kde-format

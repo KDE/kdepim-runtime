@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2025-06-27 05:13+0200\n"
+"PO-Revision-Date: 2026-12-24 05:32+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.10\n"
 
 #: calendarhandler.cpp:89
 #, kde-format
@@ -91,18 +91,16 @@ msgstr "კალენდრის წაშლა: %1"
 #, kde-format
 msgctxt "@title:window"
 msgid "Google Groupware Account Configuration"
-msgstr ""
+msgstr "Google Groupware-ის ანგარიშის მორგება"
 
 #: ConfigurationPage.qml:46
-#, fuzzy, kde-format
-#| msgid "Configure…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Configure Account…"
-msgstr "მორგება…"
+msgstr "ანგარიშის მორგება…"
 
 #: ConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Not configured"
+#, kde-format
 msgctxt "@info:status"
 msgid "Not configured"
 msgstr "მორგებული არაა"
@@ -114,11 +112,10 @@ msgid "Enable interval refresh"
 msgstr "განახლების ინტერვალის ჩართვა"
 
 #: ConfigurationPage.qml:61
-#, fuzzy, kde-format
-#| msgid "Refresh interval:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr "განახლების ინტერვალი:"
+msgstr "განახლების ინტერვალი (წთ):"
 
 #. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
 #: ConfigurationPage.qml:71 googlesettingswidget.ui:82
@@ -127,32 +124,28 @@ msgid "Fetch only events since:"
 msgstr "გამოსათხოვი მოვლენების საწყისი დრო:"
 
 #: ConfigurationPage.qml:81
-#, fuzzy, kde-format
-#| msgid "Enabled Calendars:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Enabled Calendars"
-msgstr "ჩართული კალენდრები:"
+msgstr "ჩართული კალენდრები"
 
 #: ConfigurationPage.qml:85
-#, fuzzy, kde-format
-#| msgid "Enabled Calendars:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload Calendars"
-msgstr "ჩართული კალენდრები:"
+msgstr "კალენდრების თავიდან ჩატვირთვა"
 
 #: ConfigurationPage.qml:94
-#, fuzzy, kde-format
-#| msgid "Enabled Tasklists:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Enabled Task Lists"
-msgstr "ჩართული ამოცანების სიები:"
+msgstr "ჩართული ამოცანის სიები"
 
 #: ConfigurationPage.qml:98
-#, fuzzy, kde-format
-#| msgid "Enabled Tasklists:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload Task Lists"
-msgstr "ჩართული ამოცანების სიები:"
+msgstr "ამოცანის სიები თავიდან ჩატვირთვა"
 
 #: generichandler.cpp:24
 #, kde-format
@@ -186,18 +179,20 @@ msgctxt "@info"
 msgid ""
 "Could not save the Google account credentials in the system keychain: %1"
 msgstr ""
+"Google-ის ანგარიშის ავტორიზაციის პარამეტრების სისტემურ ბრელოკში შენახვა "
+"შეუძლებელია: %1"
 
 #: googleconfigquick.cpp:86
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the Google account settings."
-msgstr ""
+msgstr "Google-ის ანგარიშის პარამეტრების შენახვა შეუძლებელია."
 
 #: googleconfigquick.cpp:150
 #, kde-format
 msgctxt "@info"
 msgid "Could not sign in to the Google account."
-msgstr ""
+msgstr "Google-ის ანგარიშში შესვლა შეუძლებელია."
 
 #: googleresource.cpp:79
 #, kde-format

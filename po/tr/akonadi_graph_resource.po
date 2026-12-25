@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2026-10-07 18:53+0300\n"
+"POT-Creation-Date: 2026-12-25 01:04+0000\n"
+"PO-Revision-Date: 2026-12-24 17:18+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: graphclient/auth/graphoauth.cpp:137
 #, kde-format
@@ -152,7 +152,7 @@ msgstr "Etkinlik %1 taşınamıyor: Yük yok"
 #: graphresource.cpp:1154
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
-msgstr ""
+msgstr "Etkinlik taşınamıyor; çünkü tam açıklaması kullanılabilir değil."
 
 #: graphresource.cpp:1183
 #, kde-format
@@ -160,12 +160,14 @@ msgid ""
 "Cannot remove the original item because the server returned no ID for the "
 "copy."
 msgstr ""
+"Özgün öge kaldırılamıyor; çünkü sunucu kopya için kimlik olmadığı bilgisini "
+"döndürdü."
 
 #: graphresource.cpp:1257
 #, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move. %1"
-msgstr ""
+msgstr "Yerel taşıma geri alınamıyor. %1"
 
 #: graphresource.cpp:1353
 #, kde-format
@@ -223,17 +225,17 @@ msgstr ""
 "Depolanan remoteIds’lerin Graph değişiklik yapılamaz kimliklerine aktarılıp "
 "aktarılmadığı"
 
-#: jobs/graphbatchjob.cpp:138
+#: jobs/graphbatchjob.cpp:136
 #, kde-format
 msgid "The server did not answer this request"
 msgstr "Sunucu, bu isteği yanıtlamadı."
 
-#: jobs/graphbatchjob.cpp:171
+#: jobs/graphbatchjob.cpp:169
 #, kde-format
 msgid "HTTP %1"
 msgstr "HTTP %1"
 
-#: jobs/graphbatchjob.cpp:193
+#: jobs/graphbatchjob.cpp:191
 #, kde-format
 msgctxt "%1 and %2 are counts, %3 the server error message"
 msgid "%1 of %2 requests failed, first error: %3"
@@ -244,7 +246,7 @@ msgstr "%1/%2 istek başarısız oldu; ilk hata: %3"
 msgid "Could not resolve the mailbox root folder"
 msgstr "Posta kutusu kök klasörü çözülemedi."
 
-#: jobs/graphfetchitempayloadjob.cpp:75
+#: jobs/graphfetchitempayloadjob.cpp:72
 #, kde-format
 msgid "Failed to fetch the content of message %1 (HTTP %2)"
 msgstr "%1 iletisinin içeriği getirilemedi (HTTP %2)."

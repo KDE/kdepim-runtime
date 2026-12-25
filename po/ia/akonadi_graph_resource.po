@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 01:00+0000\n"
+"POT-Creation-Date: 2026-12-25 01:04+0000\n"
 "PO-Revision-Date: 2026-10-09 12:28+0200\n"
 "Last-Translator: giovanni <g.sora@tiscali.it>\n"
 "Language-Team: Interlingua <kde-i18n-doc@kde.org>\n"
@@ -219,17 +219,17 @@ msgstr ""
 msgid "Whether stored remoteIds have been migrated to Graph immutable ids."
 msgstr "SI remoteids immagazinate ha essite migrate a ids immutabile de Graph."
 
-#: jobs/graphbatchjob.cpp:138
+#: jobs/graphbatchjob.cpp:136
 #, kde-format
 msgid "The server did not answer this request"
 msgstr "Le servitor non respondeva a iste requesta"
 
-#: jobs/graphbatchjob.cpp:171
+#: jobs/graphbatchjob.cpp:169
 #, kde-format
 msgid "HTTP %1"
 msgstr "HTTP %1"
 
-#: jobs/graphbatchjob.cpp:193
+#: jobs/graphbatchjob.cpp:191
 #, kde-format
 msgctxt "%1 and %2 are counts, %3 the server error message"
 msgid "%1 of %2 requests failed, first error: %3"
@@ -240,7 +240,7 @@ msgstr "%1 de %2 requestas falleva, prime error: %3"
 msgid "Could not resolve the mailbox root folder"
 msgstr "Non poteva resolver le dossier radice (root) de  cassa de posta"
 
-#: jobs/graphfetchitempayloadjob.cpp:75
+#: jobs/graphfetchitempayloadjob.cpp:72
 #, kde-format
 msgid "Failed to fetch the content of message %1 (HTTP %2)"
 msgstr "Falleva a trovar le contento del message %1 (HTTP %2)"

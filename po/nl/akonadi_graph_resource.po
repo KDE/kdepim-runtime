@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2026-10-07 13:24+0200\n"
+"POT-Creation-Date: 2026-12-25 01:04+0000\n"
+"PO-Revision-Date: 2026-12-24 15:55+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.1\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: graphclient/auth/graphoauth.cpp:137
 #, kde-format
@@ -153,6 +153,8 @@ msgstr "Kan afspraak %1 niet verplaatsen: geen inhoud"
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
 msgstr ""
+"Het evenement kan niet worden verplaatst omdat de volledige beschrijving "
+"ervan niet beschikbaar is."
 
 #: graphresource.cpp:1183
 #, kde-format
@@ -160,12 +162,14 @@ msgid ""
 "Cannot remove the original item because the server returned no ID for the "
 "copy."
 msgstr ""
+"Het oorspronkelijke item kan niet worden verwijderd omdat de server geen ID "
+"voor de kopie heeft geretourneerd."
 
 #: graphresource.cpp:1257
 #, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move. %1"
-msgstr ""
+msgstr "De lokale verplaatsing kon niet ongedaan worden gemaakt. %1"
 
 #: graphresource.cpp:1353
 #, kde-format
@@ -219,17 +223,17 @@ msgid "Whether stored remoteIds have been migrated to Graph immutable ids."
 msgstr ""
 "Of opgeslagen remote-ID's zijn gemigreerd naar onveranderlijke Graph-ID's."
 
-#: jobs/graphbatchjob.cpp:138
+#: jobs/graphbatchjob.cpp:136
 #, kde-format
 msgid "The server did not answer this request"
 msgstr "De server gaf geen antwoord op dit verzoek"
 
-#: jobs/graphbatchjob.cpp:171
+#: jobs/graphbatchjob.cpp:169
 #, kde-format
 msgid "HTTP %1"
 msgstr "HTTP %1"
 
-#: jobs/graphbatchjob.cpp:193
+#: jobs/graphbatchjob.cpp:191
 #, kde-format
 msgctxt "%1 and %2 are counts, %3 the server error message"
 msgid "%1 of %2 requests failed, first error: %3"
@@ -240,7 +244,7 @@ msgstr "%1 van %2 verzoeken is mislukt, eerste fout: %3"
 msgid "Could not resolve the mailbox root folder"
 msgstr "De hoofdmap van het postvak kon niet worden opgelost"
 
-#: jobs/graphfetchitempayloadjob.cpp:75
+#: jobs/graphfetchitempayloadjob.cpp:72
 #, kde-format
 msgid "Failed to fetch the content of message %1 (HTTP %2)"
 msgstr "Ophalen van de inhoud van bericht %1 mislukt (HTTP %2)"

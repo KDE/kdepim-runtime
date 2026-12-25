@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2026-10-07 07:18+0200\n"
+"POT-Creation-Date: 2026-12-25 01:04+0000\n"
+"PO-Revision-Date: 2026-12-24 07:27+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
 "%100==4 ? 3 : 0);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: graphclient/auth/graphoauth.cpp:137
 #, kde-format
@@ -152,7 +152,7 @@ msgstr "Dogodka %1 ni mogoče premakniti: ni koristne vsebine"
 #: graphresource.cpp:1154
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
-msgstr ""
+msgstr "Dogodka ni mogoče premakniti, saj njegov celoten opis ni na voljo."
 
 #: graphresource.cpp:1183
 #, kde-format
@@ -160,12 +160,14 @@ msgid ""
 "Cannot remove the original item because the server returned no ID for the "
 "copy."
 msgstr ""
+"Izvirnega elementa ni mogoče odstraniti, ker strežnik ni vrnil ID-ja za "
+"kopijo."
 
 #: graphresource.cpp:1257
 #, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move. %1"
-msgstr ""
+msgstr "Lokalnega premika ni bilo mogoče razveljaviti. %1"
 
 #: graphresource.cpp:1353
 #, kde-format
@@ -222,17 +224,17 @@ msgstr ""
 "Ali so bili shranjeni oddaljeni ID-ji preseljeni v nespremenljive ID-je "
 "Grapha."
 
-#: jobs/graphbatchjob.cpp:138
+#: jobs/graphbatchjob.cpp:136
 #, kde-format
 msgid "The server did not answer this request"
 msgstr "Strežnik se ni odzval na to zahtevo"
 
-#: jobs/graphbatchjob.cpp:171
+#: jobs/graphbatchjob.cpp:169
 #, kde-format
 msgid "HTTP %1"
 msgstr "HTTP %1"
 
-#: jobs/graphbatchjob.cpp:193
+#: jobs/graphbatchjob.cpp:191
 #, kde-format
 msgctxt "%1 and %2 are counts, %3 the server error message"
 msgid "%1 of %2 requests failed, first error: %3"
@@ -243,7 +245,7 @@ msgstr "%1 od %2 zahtev je spodletelo, prva napaka: %3"
 msgid "Could not resolve the mailbox root folder"
 msgstr "Ni bilo mogoče razrešiti korenske mape nabiralnika"
 
-#: jobs/graphfetchitempayloadjob.cpp:75
+#: jobs/graphfetchitempayloadjob.cpp:72
 #, kde-format
 msgid "Failed to fetch the content of message %1 (HTTP %2)"
 msgstr "Neuspelo pridobivanje vsebine sporočila %1 (HTTP %2)"

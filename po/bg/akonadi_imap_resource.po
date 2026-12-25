@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 01:10+0000\n"
-"PO-Revision-Date: 2026-12-16 22:06+0100\n"
+"PO-Revision-Date: 2026-12-24 21:00+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: addcollectiontask.cpp:31
 #, kde-format
@@ -178,83 +178,73 @@ msgstr "Оставете празно за запазване на съхран�
 #, kde-format
 msgctxt "@title:group"
 msgid "Server Filters"
-msgstr ""
+msgstr "Филтри на сървър"
 
 #: ConfigurationPage.qml:139
-#, fuzzy, kde-format
-#| msgid "Server supports Sieve"
+#, kde-format
 msgctxt "@option:check"
 msgid "Server supports Sieve filters"
-msgstr "Сървърът поддържа Sieve"
+msgstr "Сървърът поддържа филтри на Sieve"
 
 #: ConfigurationPage.qml:146
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "ManageSieve port:"
-msgstr "Управление на филтриращ порт:"
+msgstr "Порт на ManageSieve:"
 
 #: ConfigurationPage.qml:157
 #, kde-format
 msgctxt "@option:check"
 msgid "Use the IMAP server and login"
-msgstr ""
+msgstr "Използване на регистрация и сървър на IMAP"
 
 #: ConfigurationPage.qml:164
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve server:"
-msgstr "Управление на филтриращ порт:"
+msgstr "Сървър на ManageSieve:"
 
 #: ConfigurationPage.qml:174
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "ManageSieve login:"
-msgstr "Управление на филтриращ порт:"
+msgstr "Регистрация в ManageSieve:"
 
 #: ConfigurationPage.qml:178
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Same as IMAP"
-msgstr ""
+msgstr "Също като на IMAP"
 
 #: ConfigurationPage.qml:179
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Separate login"
-msgstr ""
+msgstr "Отделена регистрация"
 
 #: ConfigurationPage.qml:180
-#, fuzzy, kde-format
-#| msgctxt "Authentication method"
-#| msgid "Anonymous"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Anonymous"
-msgstr "Анонимен"
+msgstr "Анонимно"
 
 #: ConfigurationPage.qml:188
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve username:"
-msgstr "Управление на филтриращ порт:"
+msgstr "Име потребител за ManageSieve:"
 
 #: ConfigurationPage.qml:196
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve password:"
-msgstr "Управление на филтриращ порт:"
+msgstr "Парола на ManageSieve:"
 
 #: imapconfigquick.cpp:61
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not save the IMAP password in the system keychain: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the password in the system keychain: %1"
-msgstr "Не може да се запази паролата за IMAP в системния ключодържател: „%1“"
+msgstr "Не може да се запази паролата в системния ключодържател: „%1“"
 
 #: imapconfigquick.cpp:108
 #, kde-format

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_graph_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2026-10-09 19:38+0200\n"
+"POT-Creation-Date: 2026-12-25 01:04+0000\n"
+"PO-Revision-Date: 2026-12-24 07:49+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -155,7 +155,7 @@ msgstr "Не удалось переместить событие %1: нет д�
 #: graphresource.cpp:1154
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
-msgstr ""
+msgstr "Не удалось переместить событие: его полное описание недоступно."
 
 #: graphresource.cpp:1183
 #, kde-format
@@ -163,12 +163,13 @@ msgid ""
 "Cannot remove the original item because the server returned no ID for the "
 "copy."
 msgstr ""
+"Не удалось удалить исходный объект: сервер не вернул идентификатор копии."
 
 #: graphresource.cpp:1257
 #, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move. %1"
-msgstr ""
+msgstr "Не удалось отменить локальное перемещение. %1"
 
 #: graphresource.cpp:1353
 #, kde-format
@@ -225,17 +226,17 @@ msgstr ""
 "Указывает, перенесены ли сохранённые remoteIds в неизменяемые идентификаторы "
 "Graph."
 
-#: jobs/graphbatchjob.cpp:138
+#: jobs/graphbatchjob.cpp:136
 #, kde-format
 msgid "The server did not answer this request"
 msgstr "Сервер не ответил на этот запрос"
 
-#: jobs/graphbatchjob.cpp:171
+#: jobs/graphbatchjob.cpp:169
 #, kde-format
 msgid "HTTP %1"
 msgstr "HTTP %1"
 
-#: jobs/graphbatchjob.cpp:193
+#: jobs/graphbatchjob.cpp:191
 #, kde-format
 msgctxt "%1 and %2 are counts, %3 the server error message"
 msgid "%1 of %2 requests failed, first error: %3"
@@ -246,7 +247,7 @@ msgstr "Не удалось выполнить %1 из %2 запросов, пе
 msgid "Could not resolve the mailbox root folder"
 msgstr "Не удалось определить корневую папку почтового ящика"
 
-#: jobs/graphfetchitempayloadjob.cpp:75
+#: jobs/graphfetchitempayloadjob.cpp:72
 #, kde-format
 msgid "Failed to fetch the content of message %1 (HTTP %2)"
 msgstr "Не удалось получить содержимое сообщения %1 (HTTP %2)"

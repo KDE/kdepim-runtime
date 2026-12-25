@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 01:00+0000\n"
+"POT-Creation-Date: 2026-12-25 01:04+0000\n"
 "PO-Revision-Date: 2026-11-19 12:01+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
@@ -215,17 +215,17 @@ msgstr ""
 "Tulisiko talletetut etätunnisteet siirtää Graphin muuttumattomiksi "
 "tunnisteiksi."
 
-#: jobs/graphbatchjob.cpp:138
+#: jobs/graphbatchjob.cpp:136
 #, kde-format
 msgid "The server did not answer this request"
 msgstr "Palvelin ei vastannut tähän pyyntöön"
 
-#: jobs/graphbatchjob.cpp:171
+#: jobs/graphbatchjob.cpp:169
 #, kde-format
 msgid "HTTP %1"
 msgstr "HTTP %1"
 
-#: jobs/graphbatchjob.cpp:193
+#: jobs/graphbatchjob.cpp:191
 #, kde-format
 msgctxt "%1 and %2 are counts, %3 the server error message"
 msgid "%1 of %2 requests failed, first error: %3"
@@ -236,7 +236,7 @@ msgstr "%1/%2 pyyntöä epäonnistui, ensimmäinen virhe: %3"
 msgid "Could not resolve the mailbox root folder"
 msgstr "Postilaatikon juurikansiota ei voitu ratkaista"
 
-#: jobs/graphfetchitempayloadjob.cpp:75
+#: jobs/graphfetchitempayloadjob.cpp:72
 #, kde-format
 msgid "Failed to fetch the content of message %1 (HTTP %2)"
 msgstr "Viestin %1 sisällön noutaminen epäonnistui (HTTP %2)"

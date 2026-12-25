@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2025-06-27 06:12+0200\n"
+"PO-Revision-Date: 2026-12-24 07:31+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
 "%100==4 ? 3 : 0);\n"
 "Translator: Andrej Mernik <andrejm@ubuntu.si>\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.10\n"
 
 #: calendarhandler.cpp:89
 #, kde-format
@@ -99,21 +99,19 @@ msgstr "Odstranjevanje koledarja »%1«"
 #, kde-format
 msgctxt "@title:window"
 msgid "Google Groupware Account Configuration"
-msgstr ""
+msgstr "Konfiguracija računa za Googlovo skupinsko programsko opremo"
 
 #: ConfigurationPage.qml:46
-#, fuzzy, kde-format
-#| msgid "Configure…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Configure Account…"
-msgstr "Konfiguriraj…"
+msgstr "Konfiguriraj račun…"
 
 #: ConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Not configured"
+#, kde-format
 msgctxt "@info:status"
 msgid "Not configured"
-msgstr "Ni nastavljeno"
+msgstr "Ni konfigurirano"
 
 #. i18n: ectx: property (text), widget (QCheckBox, enableRefresh)
 #: ConfigurationPage.qml:54 googlesettingswidget.ui:52
@@ -122,11 +120,10 @@ msgid "Enable interval refresh"
 msgstr "Omogoči samodejno osveževanje"
 
 #: ConfigurationPage.qml:61
-#, fuzzy, kde-format
-#| msgid "Refresh interval:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr "Razmik osveževanja:"
+msgstr "Razmik osveževanja (minute):"
 
 #. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
 #: ConfigurationPage.qml:71 googlesettingswidget.ui:82
@@ -135,32 +132,28 @@ msgid "Fetch only events since:"
 msgstr "Pridobi samo dogodke od:"
 
 #: ConfigurationPage.qml:81
-#, fuzzy, kde-format
-#| msgid "Enabled Calendars:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Enabled Calendars"
-msgstr "Omogočeni koledarji:"
+msgstr "Omogočeni koledarji"
 
 #: ConfigurationPage.qml:85
-#, fuzzy, kde-format
-#| msgid "Enabled Calendars:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload Calendars"
-msgstr "Omogočeni koledarji:"
+msgstr "Ponovno naloži koledarje"
 
 #: ConfigurationPage.qml:94
-#, fuzzy, kde-format
-#| msgid "Enabled Tasklists:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Enabled Task Lists"
-msgstr "Omogočeni seznami opravil:"
+msgstr "Omogočeni seznami opravil"
 
 #: ConfigurationPage.qml:98
-#, fuzzy, kde-format
-#| msgid "Enabled Tasklists:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload Task Lists"
-msgstr "Omogočeni seznami opravil:"
+msgstr "Ponovno naloži sezname opravil"
 
 #: generichandler.cpp:24
 #, kde-format
@@ -194,18 +187,20 @@ msgctxt "@info"
 msgid ""
 "Could not save the Google account credentials in the system keychain: %1"
 msgstr ""
+"Podatkov za prijavo v Google račun ni bilo mogoče shraniti v sistemsko "
+"zbirko ključev: %1"
 
 #: googleconfigquick.cpp:86
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the Google account settings."
-msgstr ""
+msgstr "Nastavitev Google računa ni bilo mogoče shraniti."
 
 #: googleconfigquick.cpp:150
 #, kde-format
 msgctxt "@info"
 msgid "Could not sign in to the Google account."
-msgstr ""
+msgstr "V Google račun se ni bilo mogoče prijaviti."
 
 #: googleresource.cpp:79
 #, kde-format

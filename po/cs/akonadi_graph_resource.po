@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2026-12-08 22:21+0100\n"
+"POT-Creation-Date: 2026-12-25 01:04+0000\n"
+"PO-Revision-Date: 2026-12-24 11:27+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: graphclient/auth/graphoauth.cpp:137
 #, kde-format
@@ -153,7 +153,7 @@ msgstr "Nelze přesunout událost %1: chybí obsah"
 #: graphresource.cpp:1154
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
-msgstr ""
+msgstr "Událost nelze přesunout, protože není k dispozici její úplný popis."
 
 #: graphresource.cpp:1183
 #, kde-format
@@ -161,12 +161,13 @@ msgid ""
 "Cannot remove the original item because the server returned no ID for the "
 "copy."
 msgstr ""
+"Původní položku nelze odstranit, protože server nevrátil žádné ID kopie."
 
 #: graphresource.cpp:1257
 #, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move. %1"
-msgstr ""
+msgstr "Nelze vrátit zpět místní přesun. %1"
 
 #: graphresource.cpp:1353
 #, kde-format
@@ -222,17 +223,17 @@ msgstr ""
 "Zda byly uložené identifikátory remoteId převedeny na neměnné identifikátory "
 "Graph."
 
-#: jobs/graphbatchjob.cpp:138
+#: jobs/graphbatchjob.cpp:136
 #, kde-format
 msgid "The server did not answer this request"
 msgstr "Server na tento požadavek neodpověděl"
 
-#: jobs/graphbatchjob.cpp:171
+#: jobs/graphbatchjob.cpp:169
 #, kde-format
 msgid "HTTP %1"
 msgstr "HTTP %1"
 
-#: jobs/graphbatchjob.cpp:193
+#: jobs/graphbatchjob.cpp:191
 #, kde-format
 msgctxt "%1 and %2 are counts, %3 the server error message"
 msgid "%1 of %2 requests failed, first error: %3"
@@ -243,7 +244,7 @@ msgstr "%1 z %2 požadavků selhalo, první chyba: %3"
 msgid "Could not resolve the mailbox root folder"
 msgstr "Nepodařilo se najít kořenovou složku poštovní schránky"
 
-#: jobs/graphfetchitempayloadjob.cpp:75
+#: jobs/graphfetchitempayloadjob.cpp:72
 #, kde-format
 msgid "Failed to fetch the content of message %1 (HTTP %2)"
 msgstr "Nepodařilo se načíst obsah zprávy %1 (HTTP %2)"

@@ -9,15 +9,15 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2026-02-05 16:10+0100\n"
-"Last-Translator:  Vít Pelčák <vit@pelcak.org>\n"
-"Language-Team: \n"
+"PO-Revision-Date: 2026-12-24 11:29+0100\n"
+"Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
+"Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Lokalize 25.12.1\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: calendarhandler.cpp:89
 #, kde-format
@@ -94,18 +94,16 @@ msgstr "Odstraňování kalendáře '%1'"
 #, kde-format
 msgctxt "@title:window"
 msgid "Google Groupware Account Configuration"
-msgstr ""
+msgstr "Nastavení účtu Google Groupware"
 
 #: ConfigurationPage.qml:46
-#, fuzzy, kde-format
-#| msgid "Configure…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Configure Account…"
-msgstr "Nastavit…"
+msgstr "Nastavení účtu…"
 
 #: ConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Not configured"
+#, kde-format
 msgctxt "@info:status"
 msgid "Not configured"
 msgstr "Nenastaveno"
@@ -117,11 +115,10 @@ msgid "Enable interval refresh"
 msgstr "Povolit intervalové obnovování"
 
 #: ConfigurationPage.qml:61
-#, fuzzy, kde-format
-#| msgid "Refresh interval:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr "Interval pro obnovení:"
+msgstr "Interval pro obnovení (minuty):"
 
 #. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
 #: ConfigurationPage.qml:71 googlesettingswidget.ui:82
@@ -130,32 +127,28 @@ msgid "Fetch only events since:"
 msgstr "Načíst pouze události od:"
 
 #: ConfigurationPage.qml:81
-#, fuzzy, kde-format
-#| msgid "Enabled Calendars:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Enabled Calendars"
-msgstr "Povolené kalendáře:"
+msgstr "Povolené kalendáře"
 
 #: ConfigurationPage.qml:85
-#, fuzzy, kde-format
-#| msgid "Enabled Calendars:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload Calendars"
-msgstr "Povolené kalendáře:"
+msgstr "Obnovit kalendáře"
 
 #: ConfigurationPage.qml:94
-#, fuzzy, kde-format
-#| msgid "Enabled Tasklists:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Enabled Task Lists"
-msgstr "Povolené seznamy úkolů:"
+msgstr "Povolené seznamy úkolů"
 
 #: ConfigurationPage.qml:98
-#, fuzzy, kde-format
-#| msgid "Enabled Tasklists:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload Task Lists"
-msgstr "Povolené seznamy úkolů:"
+msgstr "Obnovit seznam úkolů"
 
 #: generichandler.cpp:24
 #, kde-format
@@ -189,18 +182,20 @@ msgctxt "@info"
 msgid ""
 "Could not save the Google account credentials in the system keychain: %1"
 msgstr ""
+"Nepodařilo se uložit přihlašovací údaje k účtu Google do systémové klíčenky: "
+"%1"
 
 #: googleconfigquick.cpp:86
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the Google account settings."
-msgstr ""
+msgstr "Nastavení účtu Google se nepodařilo uložit."
 
 #: googleconfigquick.cpp:150
 #, kde-format
 msgctxt "@info"
 msgid "Could not sign in to the Google account."
-msgstr ""
+msgstr "Nepodařilo se přihlásit k účtu Google."
 
 #: googleresource.cpp:79
 #, kde-format

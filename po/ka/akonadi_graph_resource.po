@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2026-10-07 04:09+0200\n"
+"POT-Creation-Date: 2026-12-25 01:04+0000\n"
+"PO-Revision-Date: 2026-12-24 05:33+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: graphclient/auth/graphoauth.cpp:137
 #, kde-format
@@ -153,6 +153,7 @@ msgstr "მოვლენის %1 გადატანა შეუძლე�
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
 msgstr ""
+"მოვლენის გადატანა შეუძლებელია, რადგან მისი სრული აღწერა ხელმისაწვდომი არაა."
 
 #: graphresource.cpp:1183
 #, kde-format
@@ -160,12 +161,14 @@ msgid ""
 "Cannot remove the original item because the server returned no ID for the "
 "copy."
 msgstr ""
+"ორიგინალი ელემენტის წაშლა შეუძლებელია, რადგან სერვერმა ასლისთვის ID არ "
+"დააბრუნა."
 
 #: graphresource.cpp:1257
 #, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move. %1"
-msgstr ""
+msgstr "ლოკალური გადაადგილების გაუქმება შეუძლებელია: %1"
 
 #: graphresource.cpp:1353
 #, kde-format
@@ -219,17 +222,17 @@ msgid "Whether stored remoteIds have been migrated to Graph immutable ids."
 msgstr ""
 "მოხდა, თუ არა დამახსოვრებული remoteId-ების მიგრაცია Graph-ის უცვლელ id-ებზე."
 
-#: jobs/graphbatchjob.cpp:138
+#: jobs/graphbatchjob.cpp:136
 #, kde-format
 msgid "The server did not answer this request"
 msgstr "სერვერმა ამ მოთხოვნას არ უპასუხა"
 
-#: jobs/graphbatchjob.cpp:171
+#: jobs/graphbatchjob.cpp:169
 #, kde-format
 msgid "HTTP %1"
 msgstr "HTTP %1"
 
-#: jobs/graphbatchjob.cpp:193
+#: jobs/graphbatchjob.cpp:191
 #, kde-format
 msgctxt "%1 and %2 are counts, %3 the server error message"
 msgid "%1 of %2 requests failed, first error: %3"
@@ -240,7 +243,7 @@ msgstr "%1 მოთხოვნა %2-დან ჩავარდა. პი�
 msgid "Could not resolve the mailbox root folder"
 msgstr "ელფოსტის ძირითადი საქაღალდის ამოხსნა შეუძლებელია"
 
-#: jobs/graphfetchitempayloadjob.cpp:75
+#: jobs/graphfetchitempayloadjob.cpp:72
 #, kde-format
 msgid "Failed to fetch the content of message %1 (HTTP %2)"
 msgstr "შეტყობინების %1 შემცველობის გამოთხოვა ჩავარდა (HTTP %2)"

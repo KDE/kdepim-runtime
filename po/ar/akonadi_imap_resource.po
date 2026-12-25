@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 01:10+0000\n"
-"PO-Revision-Date: 2026-12-19 08:24+0400\n"
+"PO-Revision-Date: 2026-12-24 10:23+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -171,83 +171,73 @@ msgstr "اتركه فارغًا للإبقاء على كلمة المرور ال
 #, kde-format
 msgctxt "@title:group"
 msgid "Server Filters"
-msgstr ""
+msgstr "مرشحات الخادم"
 
 #: ConfigurationPage.qml:139
-#, fuzzy, kde-format
-#| msgid "Server supports Sieve"
+#, kde-format
 msgctxt "@option:check"
 msgid "Server supports Sieve filters"
-msgstr "يدعم الخادم الغربال"
+msgstr "الخادم يدعم مرشحات Sieve"
 
 #: ConfigurationPage.qml:146
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "ManageSieve port:"
-msgstr "منفذ Managesieve:"
+msgstr "منفذ ManageSieve:"
 
 #: ConfigurationPage.qml:157
 #, kde-format
 msgctxt "@option:check"
 msgid "Use the IMAP server and login"
-msgstr ""
+msgstr "استخدم خادم IMAP وبيانات الدخول"
 
 #: ConfigurationPage.qml:164
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve server:"
-msgstr "منفذ Managesieve:"
+msgstr "خادم ManageSieve:"
 
 #: ConfigurationPage.qml:174
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "ManageSieve login:"
-msgstr "منفذ Managesieve:"
+msgstr "دخول ManageSieve:"
 
 #: ConfigurationPage.qml:178
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Same as IMAP"
-msgstr ""
+msgstr "نفس IMAP"
 
 #: ConfigurationPage.qml:179
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Separate login"
-msgstr ""
+msgstr "دخول منفصل"
 
 #: ConfigurationPage.qml:180
-#, fuzzy, kde-format
-#| msgctxt "Authentication method"
-#| msgid "Anonymous"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Anonymous"
-msgstr "مجهّل"
+msgstr "مجهول"
 
 #: ConfigurationPage.qml:188
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve username:"
-msgstr "منفذ Managesieve:"
+msgstr "اسم مستخدم ManageSieve:"
 
 #: ConfigurationPage.qml:196
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve password:"
-msgstr "منفذ Managesieve:"
+msgstr "كلمة سر ManageSieve:"
 
 #: imapconfigquick.cpp:61
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not save the IMAP password in the system keychain: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the password in the system keychain: %1"
-msgstr "تعذّر حفظ كلمة سر IMAP في سلسلة مفاتيح النظام: %1"
+msgstr "تعذر حفظ كلمة السر في سلسلة مفاتيح النظام: %1"
 
 #: imapconfigquick.cpp:108
 #, kde-format

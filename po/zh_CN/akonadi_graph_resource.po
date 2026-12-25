@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 01:00+0000\n"
+"POT-Creation-Date: 2026-12-25 01:04+0000\n"
 "PO-Revision-Date: 2026-08-24 19:39\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -214,17 +214,17 @@ msgstr "增量轮询间隔时间 (分钟) (桌面版 Graph 不推送)。"
 msgid "Whether stored remoteIds have been migrated to Graph immutable ids."
 msgstr "存储的远程 ID 是否已迁移到 Graph 不可变 ID。"
 
-#: jobs/graphbatchjob.cpp:138
+#: jobs/graphbatchjob.cpp:136
 #, kde-format
 msgid "The server did not answer this request"
 msgstr "服务器没有回应此请求"
 
-#: jobs/graphbatchjob.cpp:171
+#: jobs/graphbatchjob.cpp:169
 #, kde-format
 msgid "HTTP %1"
 msgstr "HTTP %1"
 
-#: jobs/graphbatchjob.cpp:193
+#: jobs/graphbatchjob.cpp:191
 #, kde-format
 msgctxt "%1 and %2 are counts, %3 the server error message"
 msgid "%1 of %2 requests failed, first error: %3"
@@ -235,7 +235,7 @@ msgstr "%2 个请求中有 %1 个失败，第一个错误：%3"
 msgid "Could not resolve the mailbox root folder"
 msgstr "无法解析邮箱根文件夹"
 
-#: jobs/graphfetchitempayloadjob.cpp:75
+#: jobs/graphfetchitempayloadjob.cpp:72
 #, kde-format
 msgid "Failed to fetch the content of message %1 (HTTP %2)"
 msgstr "无法获取消息 %1 的内容 (HTTP %2)"

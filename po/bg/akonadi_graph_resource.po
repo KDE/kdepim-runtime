@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2026-11-19 22:03+0100\n"
+"POT-Creation-Date: 2026-12-25 01:04+0000\n"
+"PO-Revision-Date: 2026-12-24 21:03+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: graphclient/auth/graphoauth.cpp:137
 #, kde-format
@@ -155,6 +155,8 @@ msgstr "Не може да се премести събитието %1: липс
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
 msgstr ""
+"Събитието не може да бъде преместено, тъй като пълното му описание не е "
+"налично."
 
 #: graphresource.cpp:1183
 #, kde-format
@@ -162,12 +164,14 @@ msgid ""
 "Cannot remove the original item because the server returned no ID for the "
 "copy."
 msgstr ""
+"Оригиналният елемент не може да бъде премахнат, тъй като сървърът не е "
+"върнал идентификатор (ID) на копието."
 
 #: graphresource.cpp:1257
 #, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move. %1"
-msgstr ""
+msgstr "Не може да се отмени локално преместване. %1"
 
 #: graphresource.cpp:1353
 #, kde-format
@@ -224,17 +228,17 @@ msgstr ""
 "Съхранените отдалечени идентификатори (remoteIds) са мигрирани към "
 "неизменяеми идентификатори на Graph."
 
-#: jobs/graphbatchjob.cpp:138
+#: jobs/graphbatchjob.cpp:136
 #, kde-format
 msgid "The server did not answer this request"
 msgstr "Сървърът не отговори на тази заявка"
 
-#: jobs/graphbatchjob.cpp:171
+#: jobs/graphbatchjob.cpp:169
 #, kde-format
 msgid "HTTP %1"
 msgstr "HTTP %1"
 
-#: jobs/graphbatchjob.cpp:193
+#: jobs/graphbatchjob.cpp:191
 #, kde-format
 msgctxt "%1 and %2 are counts, %3 the server error message"
 msgid "%1 of %2 requests failed, first error: %3"
@@ -245,7 +249,7 @@ msgstr "%1 от %2 заявки не бяха успешни, първа гре�
 msgid "Could not resolve the mailbox root folder"
 msgstr "Неуспешно разрешаване на основната папка на пощенската кутия"
 
-#: jobs/graphfetchitempayloadjob.cpp:75
+#: jobs/graphfetchitempayloadjob.cpp:72
 #, kde-format
 msgid "Failed to fetch the content of message %1 (HTTP %2)"
 msgstr "Грешка при извличане на съдържанието на съобщение %1 (HTTP %2)"

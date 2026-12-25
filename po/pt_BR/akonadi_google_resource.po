@@ -4,22 +4,22 @@
 #
 # André Marcelo Alvarenga <alvarenga@kde.org>, 2013, 2014, 2018.
 # Luiz Fernando Ranghetti <elchevive@opensuse.org>, 2020, 2021, 2023.
-# SPDX-FileCopyrightText: 2025 Marcus Gama <marcus.gama@kde.org>
+# SPDX-FileCopyrightText: 2025-2026 Marcus Gama <marcus.gama@kde.org>
 # SPDX-FileCopyrightText: 2025 Guilherme Marçal Silva <guimarcalsilva@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_googlecalendar_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2025-11-08 21:10-0300\n"
-"Last-Translator: Guilherme Marçal Silva <guimarcalsilva@gmail.com>\n"
+"PO-Revision-Date: 2026-12-24 05:35-0300\n"
+"Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 25.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: calendarhandler.cpp:89
 #, kde-format
@@ -94,21 +94,19 @@ msgstr "Removendo o calendário '%1'"
 #, kde-format
 msgctxt "@title:window"
 msgid "Google Groupware Account Configuration"
-msgstr ""
+msgstr "Configuração de conta do Google Groupware"
 
 #: ConfigurationPage.qml:46
-#, fuzzy, kde-format
-#| msgid "Configure…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Configure Account…"
-msgstr "Configurar…"
+msgstr "Configurar conta…"
 
 #: ConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Not configured"
+#, kde-format
 msgctxt "@info:status"
 msgid "Not configured"
-msgstr "Não configurado"
+msgstr "Não configurada"
 
 #. i18n: ectx: property (text), widget (QCheckBox, enableRefresh)
 #: ConfigurationPage.qml:54 googlesettingswidget.ui:52
@@ -117,11 +115,10 @@ msgid "Enable interval refresh"
 msgstr "Ativar a atualização periódica"
 
 #: ConfigurationPage.qml:61
-#, fuzzy, kde-format
-#| msgid "Refresh interval:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr "Intervalo de atualização:"
+msgstr "Intervalo de atualização (minutos):"
 
 #. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
 #: ConfigurationPage.qml:71 googlesettingswidget.ui:82
@@ -130,32 +127,28 @@ msgid "Fetch only events since:"
 msgstr "Obter apenas os novos eventos a partir de:"
 
 #: ConfigurationPage.qml:81
-#, fuzzy, kde-format
-#| msgid "Enabled Calendars:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Enabled Calendars"
-msgstr "Calendários habilitados:"
+msgstr "Calendários habilitados"
 
 #: ConfigurationPage.qml:85
-#, fuzzy, kde-format
-#| msgid "Enabled Calendars:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload Calendars"
-msgstr "Calendários habilitados:"
+msgstr "Recarregar calendários"
 
 #: ConfigurationPage.qml:94
-#, fuzzy, kde-format
-#| msgid "Enabled Tasklists:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Enabled Task Lists"
-msgstr "Listas de tarefas habilitadas:"
+msgstr "Listas de tarefas habilitadas"
 
 #: ConfigurationPage.qml:98
-#, fuzzy, kde-format
-#| msgid "Enabled Tasklists:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload Task Lists"
-msgstr "Listas de tarefas habilitadas:"
+msgstr "Recarregar listas de tarefas"
 
 #: generichandler.cpp:24
 #, kde-format
@@ -189,18 +182,20 @@ msgctxt "@info"
 msgid ""
 "Could not save the Google account credentials in the system keychain: %1"
 msgstr ""
+"Não foi possível salvar as credenciais da conta do Google no chaveiro do "
+"sistema: %1"
 
 #: googleconfigquick.cpp:86
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the Google account settings."
-msgstr ""
+msgstr "Não foi possível salvar as configurações da conta Google."
 
 #: googleconfigquick.cpp:150
 #, kde-format
 msgctxt "@info"
 msgid "Could not sign in to the Google account."
-msgstr ""
+msgstr "Não foi possível entrar na conta do Google."
 
 #: googleresource.cpp:79
 #, kde-format
