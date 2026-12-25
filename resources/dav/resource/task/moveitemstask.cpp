@@ -262,5 +262,3 @@ void MoveItemsTask::finished()
         break;
     }
 }
-
-#include "moc_moveitemstask.cpp"

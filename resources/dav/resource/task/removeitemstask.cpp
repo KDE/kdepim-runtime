@@ -326,5 +326,3 @@ void RemoveItemsTask::finished()
         break;
     }
 }
-
-#include "moc_removeitemstask.cpp"
