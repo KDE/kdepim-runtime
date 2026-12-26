@@ -52,6 +52,8 @@ set(EWSCLIENT_SRCS
     ewsclient_debug.cpp
     ewsclient_debug.h
     auth/ewsabstractauth.h
+    auth/ewspkeyauthjob.cpp
+    auth/ewspkeyauthjob.h
     auth/ewspasswordauth.h
     ewsattachment.h
     ewsattendee.h
@@ -113,14 +115,6 @@ if(TARGET Qt::NetworkAuth)
     )
 endif()
 
-if(Qca-qt6_FOUND)
-    list(
-        APPEND EWSCLIENT_SRCS
-        auth/ewspkeyauthjob.cpp
-        auth/ewspkeyauthjob.h
-    )
-endif()
-
 ecm_qt_declare_logging_category(EWSCLIENT_SRCS
     HEADER ewscli_debug.h
     IDENTIFIER EWSCLI_LOG
@@ -175,6 +169,7 @@ target_link_libraries(
     KF6::Mime
     KF6::CalendarCore
     qt6keychain
+    OpenSSL::Crypto
 )
 if(UNIX)
     target_link_libraries(ewsclient Qt::DBus)
@@ -186,8 +181,4 @@ if(TARGET Qt::NetworkAuth)
         Qt::NetworkAuth
         Qt::WebEngineWidgets
     )
-endif()
-
-if(Qca-qt6_FOUND)
-    target_link_libraries(ewsclient qca-qt6)
 endif()

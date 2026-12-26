@@ -7,37 +7,88 @@
 #include "ewspkeyauthjob.h"
 
 #include <QDateTime>
+#include <QFile>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
+#include <QSslCertificate>
 #include <QUrlQuery>
 
-#include <QtCrypto>
+#include <openssl/evp.h>
+#include <openssl/pem.h>
 
-static const QMap<QString, QCA::CertificateInfoTypeKnown> stringToKnownCertInfoType = {
-    {QStringLiteral("CN"), QCA::CommonName},
-    {QStringLiteral("L"), QCA::Locality},
-    {QStringLiteral("ST"), QCA::State},
-    {QStringLiteral("O"), QCA::Organization},
-    {QStringLiteral("OU"), QCA::OrganizationalUnit},
-    {QStringLiteral("C"), QCA::Country},
-    {QStringLiteral("emailAddress"), QCA::EmailLegacy},
-};
+#include <memory>
 
-static QMultiMap<QCA::CertificateInfoType, QString> parseCertSubjectInfo(const QString &info)
+// The other attributes are ignored when looking for the certificate
+static bool isKnownAttribute(const QByteArray &attribute)
 {
-    QMultiMap<QCA::CertificateInfoType, QString> map;
+    static const QList<QByteArray> attributes{"CN", "L", "ST", "O", "OU", "C", "emailAddress"};
+    return attributes.contains(attribute);
+}
+
+static QMultiMap<QByteArray, QString> parseCertSubjectInfo(const QString &info)
+{
+    QMultiMap<QByteArray, QString> map;
     const auto infos{info.split(u',', Qt::SkipEmptyParts)};
     for (const auto &token : infos) {
         const auto keyval = token.trimmed().split(u'=');
-        if (keyval.count() == 2) {
-            if (stringToKnownCertInfoType.contains(keyval[0])) {
-                map.insert(stringToKnownCertInfoType[keyval[0]], keyval[1]);
+        if (keyval.count() == 2 && isKnownAttribute(keyval[0].toLatin1())) {
+            map.insert(keyval[0].toLatin1(), keyval[1]);
+        }
+    }
+
+    return map;
+}
+
+static QMultiMap<QByteArray, QString> issuerInfo(const QSslCertificate &certificate)
+{
+    QMultiMap<QByteArray, QString> map;
+    const auto attributes = certificate.issuerInfoAttributes();
+    for (const auto &attribute : attributes) {
+        if (isKnownAttribute(attribute)) {
+            const auto values = certificate.issuerInfo(attribute);
+            for (const auto &value : values) {
+                map.insert(attribute, value);
             }
         }
     }
 
     return map;
+}
+
+using PrivateKey = std::unique_ptr<EVP_PKEY, decltype(&EVP_PKEY_free)>;
+
+static PrivateKey readRsaKey(const QString &fileName, const QByteArray &password)
+{
+    PrivateKey key(nullptr, EVP_PKEY_free);
+    QFile file(fileName);
+    if (!file.open(QIODevice::ReadOnly)) {
+        return key;
+    }
+    const QByteArray pem = file.readAll();
+    const std::unique_ptr<BIO, decltype(&BIO_free)> bio(BIO_new_mem_buf(pem.constData(), pem.size()), BIO_free);
+    // Without a callback, OpenSSL uses the last argument as the password
+    key.reset(PEM_read_bio_PrivateKey(bio.get(), nullptr, nullptr, const_cast<char *>(password.constData())));
+    if (key && EVP_PKEY_get_base_id(key.get()) != EVP_PKEY_RSA) {
+        key.reset();
+    }
+    return key;
+}
+
+static QByteArray signRs256(EVP_PKEY *key, const QByteArray &data)
+{
+    const std::unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)> context(EVP_MD_CTX_new(), EVP_MD_CTX_free);
+    const auto input = reinterpret_cast<const unsigned char *>(data.constData());
+    size_t size = 0;
+    if (EVP_DigestSignInit(context.get(), nullptr, EVP_sha256(), nullptr, key) != 1 || EVP_DigestSign(context.get(), nullptr, &size, input, data.size()) != 1) {
+        return {};
+    }
+    QByteArray signature(size, Qt::Uninitialized);
+    if (EVP_DigestSign(context.get(), reinterpret_cast<unsigned char *>(signature.data()), &size, input, data.size()) != 1) {
+        return {};
+    }
+    signature.truncate(size);
+    return signature;
 }
 
 static QString escapeSlashes(const QString &str)
@@ -110,13 +161,6 @@ void EwsPKeyAuthJob::authRequestFinished()
 
 QByteArray EwsPKeyAuthJob::buildAuthResponse(const QMap<QString, QString> &params)
 {
-    QCA::Initializer init;
-
-    if (!QCA::isSupported("cert")) {
-        setErrorMsg(QStringLiteral("QCA was not built with PKI certificate support"));
-        return QByteArray();
-    }
-
     if (params[QStringLiteral("version")] != QLatin1StringView("1.0")) {
         setErrorMsg(QStringLiteral("Unknown version of PKey Authentication: %1").arg(params[QStringLiteral("version")]));
         return QByteArray();
@@ -124,18 +168,15 @@ QByteArray EwsPKeyAuthJob::buildAuthResponse(const QMap<QString, QString> &param
 
     const auto authoritiesInfo = parseCertSubjectInfo(params[QStringLiteral("certauthorities")]);
 
-    QCA::ConvertResult importResult;
-    const QCA::CertificateCollection certs = QCA::CertificateCollection::fromFlatTextFile(mCertFile, &importResult);
-
-    if (importResult != QCA::ConvertGood) {
+    const auto certificates = QSslCertificate::fromPath(mCertFile, QSsl::Pem);
+    if (certificates.isEmpty()) {
         setErrorMsg(QStringLiteral("Certificate import failed"));
         return QByteArray();
     }
 
-    QCA::Certificate cert;
-    const auto certificates = certs.certificates();
+    QSslCertificate cert;
     for (const auto &c : certificates) {
-        if (c.issuerInfo() == authoritiesInfo) {
+        if (issuerInfo(c) == authoritiesInfo) {
             cert = c;
             break;
         }
@@ -146,13 +187,13 @@ QByteArray EwsPKeyAuthJob::buildAuthResponse(const QMap<QString, QString> &param
         return QByteArray();
     }
 
-    QCA::PrivateKey privateKey = QCA::PrivateKey::fromPEMFile(mKeyFile, mKeyPassword.toUtf8(), &importResult);
-    if (importResult != QCA::ConvertGood) {
+    const auto privateKey = readRsaKey(mKeyFile, mKeyPassword.toUtf8());
+    if (!privateKey) {
         setErrorMsg(QStringLiteral("Private key import failed"));
         return QByteArray();
     }
 
-    const QString certStr = escapeSlashes(QString::fromLatin1(cert.toDER().toBase64()));
+    const QString certStr = escapeSlashes(QString::fromLatin1(cert.toDer().toBase64()));
     const QString header = QStringLiteral("{\"x5c\":[\"%1\"],\"typ\":\"JWT\",\"alg\":\"RS256\"}").arg(certStr);
 
     const QString payload = QStringLiteral("{\"nonce\":\"%1\",\"iat\":\"%2\",\"aud\":\"%3\"}")
@@ -163,9 +204,11 @@ QByteArray EwsPKeyAuthJob::buildAuthResponse(const QMap<QString, QString> &param
     const auto headerB64 = header.toUtf8().toBase64(QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals);
     const auto payloadB64 = payload.toUtf8().toBase64(QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals);
 
-    QCA::SecureArray data(headerB64 + '.' + payloadB64);
-
-    QByteArray sig = privateKey.signMessage(data, QCA::EMSA3_SHA256, QCA::IEEE_1363);
+    const QByteArray sig = signRs256(privateKey.get(), headerB64 + '.' + payloadB64);
+    if (sig.isEmpty()) {
+        setErrorMsg(QStringLiteral("Failed to sign the PKeyAuth response"));
+        return QByteArray();
+    }
 
     return headerB64 + '.' + payloadB64 + '.' + sig.toBase64(QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals);
 }

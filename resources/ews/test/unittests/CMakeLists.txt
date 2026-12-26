@@ -51,6 +51,13 @@ endmacro(
 
 akonadi_ews_add_ut(ewsattachment_ut)
 
+akonadi_ews_add_ut(ewspkeyauthjob_ut)
+target_link_libraries(
+    ewspkeyauthjob_ut
+    Qt::Network
+    OpenSSL::Crypto
+)
+
 if(TARGET Qt::NetworkAuth)
     set(ewsoauth_ut_SRCS
         ewsoauth_ut_mock.cpp
