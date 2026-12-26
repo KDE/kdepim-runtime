@@ -62,34 +62,38 @@ install(FILES org.kde.akonadi_vcard_resource.desktop DESTINATION ${KDE_INSTALL_A
 
 ############################# Config plugin #################################
 
-kcoreaddons_add_plugin(vcardconfig
-    SOURCES vcardconfig.cpp ${vcardresource_common_SRCS}
-    INSTALL_NAMESPACE "pim6/akonadi/config"
-)
+if(KDEPIM_BUILD_WIDGETS_CONFIG)
+    kcoreaddons_add_plugin(vcardconfig
+        SOURCES vcardconfig.cpp ${vcardresource_common_SRCS}
+        INSTALL_NAMESPACE "pim6/akonadi/config"
+    )
 
-if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
-    set_target_properties(
+    if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+        set_target_properties(
+            vcardconfig
+            PROPERTIES
+                UNITY_BUILD
+                    ON
+        )
+    endif()
+
+    target_link_libraries(
         vcardconfig
-        PROPERTIES
-            UNITY_BUILD
-                ON
+        KPim6::AkonadiCore
+        akonadi-singlefileresource-widget
+    )
+    if(HAVE_ACTIVITY_SUPPORT)
+        target_link_libraries(vcardconfig KPim6::PimCommonActivities)
+    endif()
+endif()
+
+if(KDEPIM_BUILD_QTQUICK_CONFIG)
+    include(../shared/singlefileresource/SingleFileResourceConfigQuick.cmake)
+    add_singlefileresource_config_quick(vcardconfigquick
+        URI org.kde.akonadi.vcardconfig
+        SOURCES
+            vcardconfigquick.cpp
+            vcardconfigquick.h
+            ${vcardresource_common_SRCS}
     )
 endif()
-
-target_link_libraries(
-    vcardconfig
-    KPim6::AkonadiCore
-    akonadi-singlefileresource-widget
-)
-if(HAVE_ACTIVITY_SUPPORT)
-    target_link_libraries(vcardconfig KPim6::PimCommonActivities)
-endif()
-
-include(../shared/singlefileresource/SingleFileResourceConfigQuick.cmake)
-add_singlefileresource_config_quick(vcardconfigquick
-    URI org.kde.akonadi.vcardconfig
-    SOURCES
-        vcardconfigquick.cpp
-        vcardconfigquick.h
-        ${vcardresource_common_SRCS}
-)

@@ -136,6 +136,15 @@ set_package_properties(
 
 option(KDEPIM_EWS "Enable EWS resource" ON)
 option(KDEPIM_RUN_AKONADI_TEST "Enable autotest based on Akonadi." TRUE)
+option(
+    KDEPIM_BUILD_WIDGETS_CONFIG
+    "Build the LDAP KCM, the new mail notifier config and history dialogs, and the widgets config plugins of the resources which also have a QtQuick one"
+    ON
+)
+option(KDEPIM_BUILD_QTQUICK_CONFIG "Build the QtQuick config plugins" ON)
+if(NOT KDEPIM_BUILD_WIDGETS_CONFIG AND NOT KDEPIM_BUILD_QTQUICK_CONFIG)
+    message(FATAL_ERROR "At least one of KDEPIM_BUILD_WIDGETS_CONFIG and KDEPIM_BUILD_QTQUICK_CONFIG must be enabled")
+endif()
 # QT package
 find_package(Qt6TextToSpeech ${QT_REQUIRED_VERSION} CONFIG)
 set_package_properties(
@@ -156,15 +165,23 @@ find_package(
     REQUIRED
         Network
         Widgets
-        Qml
-        Quick
-        QuickControls2
         Test
         DBus
         NetworkAuth
         Concurrent
         Xml
 )
+if(KDEPIM_BUILD_QTQUICK_CONFIG)
+    find_package(
+        Qt6
+        ${QT_REQUIRED_VERSION}
+        CONFIG
+        REQUIRED
+            Qml
+            Quick
+            QuickControls2
+    )
+endif()
 if(KDEPIM_EWS)
     find_package(Qt6WebEngineWidgets ${QT_REQUIRED_VERSION} CONFIG REQUIRED)
     find_package(OpenSSL REQUIRED COMPONENTS Crypto)
@@ -179,29 +196,36 @@ find_package(KF6ItemModels ${KF_MIN_VERSION} CONFIG REQUIRED)
 find_package(KF6Codecs ${KF_MIN_VERSION} CONFIG REQUIRED)
 find_package(KF6WindowSystem ${KF_MIN_VERSION} CONFIG REQUIRED)
 find_package(KF6Notifications ${KF_MIN_VERSION} CONFIG REQUIRED) # pop3, ews, dav
-find_package(KF6KCMUtils ${KF_MIN_VERSION} CONFIG REQUIRED)
 find_package(KF6DAV ${KF_MIN_VERSION} CONFIG REQUIRED)
 find_package(KF6I18n ${KF_MIN_VERSION} CONFIG REQUIRED)
-find_package(KF6Kirigami ${KF_MIN_VERSION} CONFIG REQUIRED)
-find_package(KF6KirigamiAddons 1.8 CONFIG REQUIRED)
+if(KDEPIM_BUILD_QTQUICK_CONFIG)
+    find_package(KF6Kirigami ${KF_MIN_VERSION} CONFIG REQUIRED)
+    find_package(KF6KirigamiAddons 1.8 CONFIG REQUIRED)
+endif()
 
-find_package(KF6TextCustomEditor ${KTEXTADDONS_MIN_VERSION} CONFIG REQUIRED)
+if(KDEPIM_BUILD_WIDGETS_CONFIG)
+    find_package(KF6TextCustomEditor ${KTEXTADDONS_MIN_VERSION} CONFIG REQUIRED)
+endif()
 
 # KdepimLibs package
 find_package(KPim6Akonadi ${AKONADI_VERSION} CONFIG REQUIRED)
 find_package(KF6Mime ${KF_MIN_VERSION} CONFIG REQUIRED)
 find_package(KPim6AkonadiMime ${AKONADIMIME_LIB_VERSION} CONFIG REQUIRED)
 find_package(KPim6MailTransport ${KMAILTRANSPORT_LIB_VERSION} CONFIG REQUIRED)
-find_package(KPim6IdentityManagementWidgets ${IDENTITYMANAGEMENT_LIB_VERSION} CONFIG REQUIRED)
+find_package(KPim6IdentityManagementCore ${IDENTITYMANAGEMENT_LIB_VERSION} CONFIG REQUIRED)
 find_package(KPim6AkonadiContactWidgets ${AKONADICONTACT_LIB_VERSION} CONFIG REQUIRED)
 find_package(KF6Contacts ${KF_MIN_VERSION} CONFIG REQUIRED)
 find_package(KF6CalendarCore ${KF_MIN_VERSION} CONFIG REQUIRED)
 find_package(KPim6Mbox ${KMBOX_LIB_VERSION} CONFIG REQUIRED)
 find_package(KPim6IMAP ${KIMAP_LIB_VERSION} CONFIG REQUIRED)
-find_package(KPim6AkonadiCalendar ${AKONADICALENDAR_LIB_VERSION} CONFIG REQUIRED)
 find_package(KPim6AkonadiCalendarCore ${AKONADICALENDAR_LIB_VERSION} CONFIG REQUIRED)
 find_package(KPim6GAPI ${KGAPI_LIB_VERSION} CONFIG REQUIRED)
-find_package(KPim6LdapWidgets ${KLDAP_LIB_VERSION} CONFIG REQUIRED)
+if(KDEPIM_BUILD_WIDGETS_CONFIG)
+    find_package(KF6KCMUtils ${KF_MIN_VERSION} CONFIG REQUIRED)
+    find_package(KPim6LdapWidgets ${KLDAP_LIB_VERSION} CONFIG REQUIRED)
+    find_package(KPim6IdentityManagementWidgets ${IDENTITYMANAGEMENT_LIB_VERSION} CONFIG REQUIRED)
+    find_package(KPim6AkonadiCalendar ${AKONADICALENDAR_LIB_VERSION} CONFIG REQUIRED)
+endif()
 
 find_package(KPim6PimCommonActivities ${PIMCOMMON_LIB_VERSION} CONFIG)
 
@@ -284,7 +308,9 @@ add_subdirectory(agents)
 add_subdirectory(defaultsetup)
 add_subdirectory(kioworker)
 add_subdirectory(migration)
-add_subdirectory(kcms)
+if(KDEPIM_BUILD_WIDGETS_CONFIG)
+    add_subdirectory(kcms)
+endif()
 add_subdirectory(kmailtransport)
 add_subdirectory(images)
 ## install the MIME type spec file for KDEPIM specific MIME types

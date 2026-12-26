@@ -128,98 +128,102 @@ install(
 )
 
 ################################## Config plugin ##############################
-kcoreaddons_add_plugin(davgroupwareconfig
-    INSTALL_NAMESPACE "pim6/akonadi/config"
-)
-
-if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
-    set_target_properties(
-        davgroupwareconfig
-        PROPERTIES
-            UNITY_BUILD
-                ON
+if(KDEPIM_BUILD_WIDGETS_CONFIG)
+    kcoreaddons_add_plugin(davgroupwareconfig
+        INSTALL_NAMESPACE "pim6/akonadi/config"
     )
-endif()
 
-target_sources(
-    davgroupwareconfig
-    PRIVATE
-        ${davgroupwareresource_common_SRCS}
-        davgroupwareconfig.cpp
-        urlconfigurationdialog.cpp
-        urlconfigurationdialog.h
-        configwidget.cpp
-        searchdialog.cpp
-        setupwizard.cpp
-        configwidget.h
-        searchdialog.h
-        setupwizard.h
-)
+    if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+        set_target_properties(
+            davgroupwareconfig
+            PROPERTIES
+                UNITY_BUILD
+                    ON
+        )
+    endif()
 
-ki18n_wrap_ui(davgroupwareconfig configwidget.ui urlconfigurationdialog.ui searchdialog.ui)
+    target_sources(
+        davgroupwareconfig
+        PRIVATE
+            ${davgroupwareresource_common_SRCS}
+            davgroupwareconfig.cpp
+            urlconfigurationdialog.cpp
+            urlconfigurationdialog.h
+            configwidget.cpp
+            searchdialog.cpp
+            setupwizard.cpp
+            configwidget.h
+            searchdialog.h
+            setupwizard.h
+    )
 
-target_link_libraries(
-    davgroupwareconfig
-    PUBLIC
-        KF6::Completion
-        KF6::WidgetsAddons
-        KF6::I18n
-        KF6::CalendarCore
-        KF6::Notifications
-        KF6::DAV
-        KF6::Service
-        KF6::Contacts
-        KPim6::AkonadiCore
-        KPim6::AkonadiWidgets
-        KPim6::AkonadiAgentBase
-        qt6keychain
-)
-if(HAVE_ACTIVITY_SUPPORT)
-    target_link_libraries(davgroupwareconfig PUBLIC KPim6::PimCommonActivities)
+    ki18n_wrap_ui(davgroupwareconfig configwidget.ui urlconfigurationdialog.ui searchdialog.ui)
+
+    target_link_libraries(
+        davgroupwareconfig
+        PUBLIC
+            KF6::Completion
+            KF6::WidgetsAddons
+            KF6::I18n
+            KF6::CalendarCore
+            KF6::Notifications
+            KF6::DAV
+            KF6::Service
+            KF6::Contacts
+            KPim6::AkonadiCore
+            KPim6::AkonadiWidgets
+            KPim6::AkonadiAgentBase
+            qt6keychain
+    )
+    if(HAVE_ACTIVITY_SUPPORT)
+        target_link_libraries(davgroupwareconfig PUBLIC KPim6::PimCommonActivities)
+    endif()
 endif()
 
 ################################## Quick config plugin ########################
-kcoreaddons_add_plugin(davgroupwareconfigquick
-    INSTALL_NAMESPACE "pim6/akonadi/config"
-)
+if(KDEPIM_BUILD_QTQUICK_CONFIG)
+    kcoreaddons_add_plugin(davgroupwareconfigquick
+        INSTALL_NAMESPACE "pim6/akonadi/config"
+    )
 
-if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
-    set_target_properties(
+    if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+        set_target_properties(
+            davgroupwareconfigquick
+            PROPERTIES
+                UNITY_BUILD
+                    ON
+        )
+    endif()
+
+    target_sources(
         davgroupwareconfigquick
-        PROPERTIES
-            UNITY_BUILD
-                ON
+        PRIVATE
+            ${davgroupwareresource_common_SRCS}
+            davgroupwareconfigquick.cpp
+            davgroupwareconfigquick.h
+    )
+
+    qt_add_qml_module(davgroupwareconfigquick
+        URI org.kde.akonadi.davgroupwareconfig
+        OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/kde/akonadi/davgroupwareconfig
+        RESOURCE_PREFIX /qt/qml
+        NO_PLUGIN
+        DEPENDENCIES org.kde.akonadi org.kde.ki18n
+        QML_FILES ConfigurationPage.qml EndpointDialog.qml
+    )
+
+    target_link_libraries(
+        davgroupwareconfigquick
+        PRIVATE
+            Qt6::Qml
+            Qt6::Quick
+            KF6::ConfigGui
+            KF6::CoreAddons
+            KF6::I18n
+            KF6::DAV
+            KF6::CalendarCore
+            KF6::Contacts
+            KPim6::AkonadiCore
+            qt6keychain
     )
 endif()
-
-target_sources(
-    davgroupwareconfigquick
-    PRIVATE
-        ${davgroupwareresource_common_SRCS}
-        davgroupwareconfigquick.cpp
-        davgroupwareconfigquick.h
-)
-
-qt_add_qml_module(davgroupwareconfigquick
-    URI org.kde.akonadi.davgroupwareconfig
-    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/kde/akonadi/davgroupwareconfig
-    RESOURCE_PREFIX /qt/qml
-    NO_PLUGIN
-    DEPENDENCIES org.kde.akonadi org.kde.ki18n
-    QML_FILES ConfigurationPage.qml EndpointDialog.qml
-)
-
-target_link_libraries(
-    davgroupwareconfigquick
-    PRIVATE
-        Qt6::Qml
-        Qt6::Quick
-        KF6::ConfigGui
-        KF6::CoreAddons
-        KF6::I18n
-        KF6::DAV
-        KF6::CalendarCore
-        KF6::Contacts
-        KPim6::AkonadiCore
-        qt6keychain
-)

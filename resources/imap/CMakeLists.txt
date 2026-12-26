@@ -216,100 +216,104 @@ if(BUILD_TESTING)
 endif()
 
 ################################## Config plugin ##############################
-kcoreaddons_add_plugin(imapconfig
-    INSTALL_NAMESPACE "pim6/akonadi/config"
-)
-
-if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
-    set_target_properties(
-        imapconfig
-        PROPERTIES
-            UNITY_BUILD
-                ON
+if(KDEPIM_BUILD_WIDGETS_CONFIG)
+    kcoreaddons_add_plugin(imapconfig
+        INSTALL_NAMESPACE "pim6/akonadi/config"
     )
-endif()
 
-ki18n_wrap_ui(imapconfig setupserverview_desktop.ui)
+    if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+        set_target_properties(
+            imapconfig
+            PROPERTIES
+                UNITY_BUILD
+                    ON
+        )
+    endif()
 
-target_sources(
-    imapconfig
-    PRIVATE
-        imapconfig.cpp
-        serverinfodialog.cpp
-        setupserver.cpp
-        subscriptiondialog.cpp
-        serverinfodialog.h
-        setupserver.h
-        subscriptiondialog.h
-        ${imap_common_SRCS}
-)
+    ki18n_wrap_ui(imapconfig setupserverview_desktop.ui)
 
-target_link_libraries(
-    imapconfig
-    PUBLIC
-        KF6::WidgetsAddons
-        KF6::I18n
-        KF6::Notifications
-        KPim6::AkonadiCore
-        KPim6::IMAP
-        KPim6::MailTransport
-        KPim6::AkonadiWidgets
-        KPim6::AkonadiAgentWidgetBase
-        KPim6::AkonadiMime
-        KPim6::IdentityManagementCore
-        KPim6::IdentityManagementWidgets
-        KF6::KIOWidgets # SslUi
-        qt6keychain
-        folderarchivesettings
-)
+    target_sources(
+        imapconfig
+        PRIVATE
+            imapconfig.cpp
+            serverinfodialog.cpp
+            setupserver.cpp
+            subscriptiondialog.cpp
+            serverinfodialog.h
+            setupserver.h
+            subscriptiondialog.h
+            ${imap_common_SRCS}
+    )
 
-if(HAVE_ACTIVITY_SUPPORT)
-    target_link_libraries(imapconfig PUBLIC KPim6::PimCommonActivities)
+    target_link_libraries(
+        imapconfig
+        PUBLIC
+            KF6::WidgetsAddons
+            KF6::I18n
+            KF6::Notifications
+            KPim6::AkonadiCore
+            KPim6::IMAP
+            KPim6::MailTransport
+            KPim6::AkonadiWidgets
+            KPim6::AkonadiAgentWidgetBase
+            KPim6::AkonadiMime
+            KPim6::IdentityManagementCore
+            KPim6::IdentityManagementWidgets
+            KF6::KIOWidgets # SslUi
+            qt6keychain
+            folderarchivesettings
+    )
+
+    if(HAVE_ACTIVITY_SUPPORT)
+        target_link_libraries(imapconfig PUBLIC KPim6::PimCommonActivities)
+    endif()
 endif()
 
 ################################## Quick config plugin ########################
-kcoreaddons_add_plugin(imapconfigquick
-    INSTALL_NAMESPACE "pim6/akonadi/config"
-)
+if(KDEPIM_BUILD_QTQUICK_CONFIG)
+    kcoreaddons_add_plugin(imapconfigquick
+        INSTALL_NAMESPACE "pim6/akonadi/config"
+    )
 
-if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
-    set_target_properties(
+    if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+        set_target_properties(
+            imapconfigquick
+            PROPERTIES
+                UNITY_BUILD
+                    ON
+        )
+    endif()
+
+    target_sources(
         imapconfigquick
-        PROPERTIES
-            UNITY_BUILD
-                ON
+        PRIVATE
+            imapconfigquick.cpp
+            imapconfigquick.h
+            ${imap_common_SRCS}
+    )
+
+    qt_add_qml_module(imapconfigquick
+        URI org.kde.akonadi.imapconfig
+        OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/kde/akonadi/imapconfig
+        RESOURCE_PREFIX /qt/qml
+        NO_PLUGIN
+        DEPENDENCIES org.kde.akonadi org.kde.ki18n
+        QML_FILES ConfigurationPage.qml
+    )
+
+    target_link_libraries(
+        imapconfigquick
+        PRIVATE
+            Qt6::DBus
+            Qt6::Qml
+            Qt6::Quick
+            KF6::ConfigGui
+            KF6::CoreAddons
+            KF6::I18n
+            KF6::Notifications
+            KPim6::AkonadiCore
+            KPim6::IMAP
+            KPim6::MailTransport
+            qt6keychain
     )
 endif()
-
-target_sources(
-    imapconfigquick
-    PRIVATE
-        imapconfigquick.cpp
-        imapconfigquick.h
-        ${imap_common_SRCS}
-)
-
-qt_add_qml_module(imapconfigquick
-    URI org.kde.akonadi.imapconfig
-    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/kde/akonadi/imapconfig
-    RESOURCE_PREFIX /qt/qml
-    NO_PLUGIN
-    DEPENDENCIES org.kde.akonadi org.kde.ki18n
-    QML_FILES ConfigurationPage.qml
-)
-
-target_link_libraries(
-    imapconfigquick
-    PRIVATE
-        Qt6::DBus
-        Qt6::Qml
-        Qt6::Quick
-        KF6::ConfigGui
-        KF6::CoreAddons
-        KF6::I18n
-        KF6::Notifications
-        KPim6::AkonadiCore
-        KPim6::IMAP
-        KPim6::MailTransport
-        qt6keychain
-)

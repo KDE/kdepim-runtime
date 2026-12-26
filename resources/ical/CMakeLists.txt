@@ -65,36 +65,40 @@ install(
 
 ################################ Config plugin ###############################
 
-kcoreaddons_add_plugin(icalconfig
-    INSTALL_NAMESPACE "pim6/akonadi/config"
-)
+if(KDEPIM_BUILD_WIDGETS_CONFIG)
+    kcoreaddons_add_plugin(icalconfig
+        INSTALL_NAMESPACE "pim6/akonadi/config"
+    )
 
-if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
-    set_target_properties(
+    if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+        set_target_properties(
+            icalconfig
+            PROPERTIES
+                UNITY_BUILD
+                    ON
+        )
+    endif()
+
+    target_sources(
         icalconfig
-        PROPERTIES
-            UNITY_BUILD
-                ON
+        PRIVATE
+            icalconfig.cpp
+            ${icalresource_common_SRCS}
+    )
+    target_link_libraries(
+        icalconfig
+        KPim6::AkonadiCore
+        akonadi-singlefileresource-widget
     )
 endif()
 
-target_sources(
-    icalconfig
-    PRIVATE
-        icalconfig.cpp
-        ${icalresource_common_SRCS}
-)
-target_link_libraries(
-    icalconfig
-    KPim6::AkonadiCore
-    akonadi-singlefileresource-widget
-)
-
-include(../shared/singlefileresource/SingleFileResourceConfigQuick.cmake)
-add_singlefileresource_config_quick(icalconfigquick
-    URI org.kde.akonadi.icalconfig
-    SOURCES
-        icalconfigquick.cpp
-        icalconfigquick.h
-        ${icalresource_common_SRCS}
-)
+if(KDEPIM_BUILD_QTQUICK_CONFIG)
+    include(../shared/singlefileresource/SingleFileResourceConfigQuick.cmake)
+    add_singlefileresource_config_quick(icalconfigquick
+        URI org.kde.akonadi.icalconfig
+        SOURCES
+            icalconfigquick.cpp
+            icalconfigquick.h
+            ${icalresource_common_SRCS}
+    )
+endif()

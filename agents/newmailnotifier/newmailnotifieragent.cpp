@@ -8,7 +8,9 @@
 
 #include "newmailnotifieragent.h"
 
+#if KDEPIM_BUILD_WIDGETS_CONFIG
 #include "newmailnotificationhistorydialog.h"
+#endif
 #include "newmailnotifieradaptor.h"
 #include "newmailnotifieragentsettings.h"
 #include "specialnotifierjob.h"
@@ -86,7 +88,9 @@ NewMailNotifierAgent::NewMailNotifierAgent(const QString &id)
 
 NewMailNotifierAgent::~NewMailNotifierAgent()
 {
+#if KDEPIM_BUILD_WIDGETS_CONFIG
     delete mHistoryNotificationDialog;
+#endif
 }
 
 void NewMailNotifierAgent::slotReloadConfiguration()
@@ -274,6 +278,7 @@ void NewMailNotifierAgent::itemAdded(const Akonadi::Item &item, const Akonadi::C
 
 void NewMailNotifierAgent::showNotNotificationHistoryDialog(qlonglong windowId)
 {
+#if KDEPIM_BUILD_WIDGETS_CONFIG
     if (!mHistoryNotificationDialog) {
         mHistoryNotificationDialog = new NewMailNotificationHistoryDialog(nullptr);
         mHistoryNotificationDialog->setAttribute(Qt::WA_NativeWindow, true);
@@ -283,6 +288,9 @@ void NewMailNotifierAgent::showNotNotificationHistoryDialog(qlonglong windowId)
     mHistoryNotificationDialog->raise();
     mHistoryNotificationDialog->activateWindow();
     mHistoryNotificationDialog->setModal(false);
+#else
+    Q_UNUSED(windowId)
+#endif
 }
 
 void NewMailNotifierAgent::setVerboseMailNotification(bool b)

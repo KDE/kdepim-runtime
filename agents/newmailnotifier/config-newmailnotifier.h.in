@@ -6,3 +6,4 @@
 
 #pragma once
 #cmakedefine01 HAVE_TEXT_TO_SPEECH_SUPPORT
+#cmakedefine01 KDEPIM_BUILD_WIDGETS_CONFIG
