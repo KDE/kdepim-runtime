@@ -30,8 +30,6 @@
 
 #include <QStandardPaths>
 
-#include <PimCommonAkonadi/ImapAclAttribute>
-
 #include "collectionflagsattribute.h"
 #include "highestmodseqattribute.h"
 #include "imapquotaattribute.h"
@@ -99,7 +97,6 @@ ImapResource::ImapResource(const QString &id)
 
     Akonadi::AttributeFactory::registerAttribute<CollectionFlagsAttribute>();
 
-    Akonadi::AttributeFactory::registerAttribute<PimCommon::ImapAclAttribute>();
     Akonadi::AttributeFactory::registerAttribute<ImapQuotaAttribute>();
 
     // For QMetaObject::invokeMethod()

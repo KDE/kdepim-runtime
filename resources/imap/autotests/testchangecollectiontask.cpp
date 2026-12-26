@@ -10,7 +10,7 @@
 #include "changecollectiontask.h"
 
 #include <Akonadi/CollectionAnnotationsAttribute>
-#include <PimCommonAkonadi/ImapAclAttribute>
+#include <Akonadi/ImapAclAttribute>
 #include <QSignalSpy>
 #include <QTest>
 Q_DECLARE_METATYPE(QSet<QByteArray>)
@@ -39,7 +39,7 @@ private Q_SLOTS:
         collection.setName(QStringLiteral("Bar"));
         collection.setRights(Akonadi::Collection::AllRights);
 
-        auto acls = new PimCommon::ImapAclAttribute;
+        auto acls = new Akonadi::ImapAclAttribute;
         QMap<QByteArray, KIMAP::Acl::Rights> rights;
         // Old rights
         rights["test@kdab.com"] = KIMAP::Acl::rightsFromString("lrswipckxtda");
@@ -130,7 +130,7 @@ private Q_SLOTS:
         collection.setName(QStringLiteral("Bar"));
         collection.setRights(Akonadi::Collection::AllRights);
 
-        acls = new PimCommon::ImapAclAttribute;
+        acls = new Akonadi::ImapAclAttribute;
         // Old rights
         rights["test@kdab.com"] = KIMAP::Acl::rightsFromString("lrswipckxtda");
         rights["foo@kde.org"] = KIMAP::Acl::rightsFromString("lrswipcda");

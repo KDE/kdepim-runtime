@@ -5,7 +5,7 @@
 */
 
 #include "collectionmetadatahelper.h"
-#include <PimCommonAkonadi/ImapAclAttribute>
+#include <Akonadi/ImapAclAttribute>
 
 Akonadi::Collection::Rights CollectionMetadataHelper::convertRights(const KIMAP::Acl::Rights imapRights, KIMAP::Acl::Rights parentRights)
 {

@@ -135,14 +135,13 @@ target_link_libraries(
         KF6::ConfigGui
         KF6::I18n
         KF6::Notifications
-        KPim6::AkonadiAgentWidgetBase # Widgets due to PimCommonAkonadi/ImapAclAttribute TODO FIXME
+        KPim6::AkonadiAgentWidgetBase # Widgets due to KMessageBox in ResourceState TODO FIXME
         KPim6::AkonadiCore
         KPim6::AkonadiMime
         KPim6::IdentityManagementCore
         KPim6::IMAP
         KPim6::MailTransport
         KF6::Mime
-        KPim6::PimCommonAkonadi
         KF6::KIOWidgets # SslUi
         qt6keychain
         akonadi-singlefileresource
@@ -195,7 +194,7 @@ target_link_libraries(
         KPim6::MailTransport
         KF6::Mime
         KPim6::AkonadiMime
-        KPim6::AkonadiAgentWidgetBase # Widgets due to PimCommonAkonadi/ImapAclAttribute TODO FIXME
+        KPim6::AkonadiAgentWidgetBase # Widgets due to KMessageBox in ResourceState TODO FIXME
         KPim6::IdentityManagementCore
         KPim6::GAPICore
         KF6::I18n
