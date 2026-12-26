@@ -71,14 +71,6 @@ target_sources(
         newmailnotifierreplymessagejob.h
         newmailnotifieropenfolderjob.h
         newmailnotifieropenfolderjob.cpp
-        newmailnotificationhistorywidget.h
-        newmailnotificationhistorywidget.cpp
-        newmailnotificationhistorydialog.h
-        newmailnotificationhistorydialog.cpp
-        newmailnotificationhistorybrowsertextwidget.h
-        newmailnotificationhistorybrowsertextwidget.cpp
-        newmailnotificationhistorybrowsertext.h
-        newmailnotificationhistorybrowsertext.cpp
         ${newmailnotifier_common_SRCS}
         ${newmailnotifieragent_SRCS}
 )
@@ -108,9 +100,24 @@ target_link_libraries(
         KF6::KIOGui
         KF6::WindowSystem
         KF6::ConfigWidgets
-        KF6::TextCustomEditor
         newmailnotifier
 )
+
+if(KDEPIM_BUILD_WIDGETS_CONFIG)
+    target_sources(
+        akonadi_newmailnotifier_agent
+        PRIVATE
+            newmailnotificationhistorywidget.h
+            newmailnotificationhistorywidget.cpp
+            newmailnotificationhistorydialog.h
+            newmailnotificationhistorydialog.cpp
+            newmailnotificationhistorybrowsertextwidget.h
+            newmailnotificationhistorybrowsertextwidget.cpp
+            newmailnotificationhistorybrowsertext.h
+            newmailnotificationhistorybrowsertext.cpp
+    )
+    target_link_libraries(akonadi_newmailnotifier_agent PRIVATE KF6::TextCustomEditor)
+endif()
 
 if(Qt6TextToSpeech_FOUND)
     target_link_libraries(akonadi_newmailnotifier_agent PRIVATE Qt::TextToSpeech)
@@ -139,39 +146,41 @@ install(FILES akonadi_newmailnotifier_agent.notifyrc DESTINATION ${KDE_INSTALL_K
 
 ########################## Config plugin #################################
 
-kcoreaddons_add_plugin(newmailnotifierconfig
-    INSTALL_NAMESPACE "pim6/akonadi/config"
-)
+if(KDEPIM_BUILD_WIDGETS_CONFIG)
+    kcoreaddons_add_plugin(newmailnotifierconfig
+        INSTALL_NAMESPACE "pim6/akonadi/config"
+    )
 
-if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
-    set_target_properties(
+    if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+        set_target_properties(
+            newmailnotifierconfig
+            PROPERTIES
+                UNITY_BUILD
+                    ON
+        )
+    endif()
+
+    target_sources(
         newmailnotifierconfig
-        PROPERTIES
-            UNITY_BUILD
-                ON
+        PRIVATE
+            newmailnotifiersettingswidget.cpp
+            newmailnotifierselectcollectionwidget.cpp
+            newmailnotifiersettingswidget.h
+            newmailnotifierselectcollectionwidget.h
+            ${newmailnotifier_common_SRCS}
+    )
+
+    target_link_libraries(
+        newmailnotifierconfig
+        PRIVATE
+            KPim6::AkonadiCore
+            KPim6::AkonadiMime
+            Qt::Widgets
+            KF6::NotifyConfig
+            KF6::ConfigGui
+            KF6::I18n
+            KF6::XmlGui
+            KF6::Mime
+            KF6::Completion
     )
 endif()
-
-target_sources(
-    newmailnotifierconfig
-    PRIVATE
-        newmailnotifiersettingswidget.cpp
-        newmailnotifierselectcollectionwidget.cpp
-        newmailnotifiersettingswidget.h
-        newmailnotifierselectcollectionwidget.h
-        ${newmailnotifier_common_SRCS}
-)
-
-target_link_libraries(
-    newmailnotifierconfig
-    PRIVATE
-        KPim6::AkonadiCore
-        KPim6::AkonadiMime
-        Qt::Widgets
-        KF6::NotifyConfig
-        KF6::ConfigGui
-        KF6::I18n
-        KF6::XmlGui
-        KF6::Mime
-        KF6::Completion
-)

@@ -118,79 +118,83 @@ install(FILES akonadi_google_resource.notifyrc DESTINATION ${KDE_INSTALL_KNOTIFY
 
 ################################ Config plugin ###############################
 
-kcoreaddons_add_plugin(googleconfig
-    INSTALL_NAMESPACE "pim${QT_MAJOR_VERSION}/akonadi/config"
-)
-
-if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
-    set_target_properties(
-        googleconfig
-        PROPERTIES
-            UNITY_BUILD
-                ON
+if(KDEPIM_BUILD_WIDGETS_CONFIG)
+    kcoreaddons_add_plugin(googleconfig
+        INSTALL_NAMESPACE "pim${QT_MAJOR_VERSION}/akonadi/config"
     )
-endif()
 
-target_sources(
-    googleconfig
-    PRIVATE
-        googleconfig.cpp
-        googlesettingswidget.cpp
-        googlesettingswidget.h
-        ${googleresource_common_SRCS}
-)
+    if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+        set_target_properties(
+            googleconfig
+            PROPERTIES
+                UNITY_BUILD
+                    ON
+        )
+    endif()
 
-ki18n_wrap_ui(googleconfig googlesettingswidget.ui)
+    target_sources(
+        googleconfig
+        PRIVATE
+            googleconfig.cpp
+            googlesettingswidget.cpp
+            googlesettingswidget.h
+            ${googleresource_common_SRCS}
+    )
 
-target_link_libraries(
-    googleconfig
-    KPim6::AkonadiCore
-    KPim6::AkonadiCalendar
-    KPim6::AkonadiAgentBase
-    KF6::CalendarCore
-    KF6::Contacts
-    KF6::I18n
-    KPim6::GAPICalendar
-    KPim6::GAPIPeople
-    KPim6::GAPICore
-    KPim6::GAPITasks
-    qt6keychain
-)
+    ki18n_wrap_ui(googleconfig googlesettingswidget.ui)
 
-################################ Quick config plugin #########################
-
-kcoreaddons_add_plugin(googleconfigquick
-    INSTALL_NAMESPACE "pim${QT_MAJOR_VERSION}/akonadi/config"
-)
-
-target_sources(
-    googleconfigquick
-    PRIVATE
-        googleconfigquick.cpp
-        googleconfigquick.h
-        ${googleresource_common_SRCS}
-)
-
-qt_add_qml_module(googleconfigquick
-    URI org.kde.akonadi.googleconfig
-    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/kde/akonadi/googleconfig
-    RESOURCE_PREFIX /qt/qml
-    NO_PLUGIN
-    DEPENDENCIES org.kde.akonadi org.kde.ki18n
-    QML_FILES ConfigurationPage.qml CollectionCard.qml
-)
-
-target_link_libraries(
-    googleconfigquick
-    PRIVATE
-        Qt6::DBus
-        Qt6::Qml
-        Qt6::Quick
-        KF6::ConfigGui
-        KF6::I18n
+    target_link_libraries(
+        googleconfig
         KPim6::AkonadiCore
+        KPim6::AkonadiCalendar
+        KPim6::AkonadiAgentBase
+        KF6::CalendarCore
+        KF6::Contacts
+        KF6::I18n
         KPim6::GAPICalendar
+        KPim6::GAPIPeople
         KPim6::GAPICore
         KPim6::GAPITasks
         qt6keychain
-)
+    )
+endif()
+
+################################ Quick config plugin #########################
+
+if(KDEPIM_BUILD_QTQUICK_CONFIG)
+    kcoreaddons_add_plugin(googleconfigquick
+        INSTALL_NAMESPACE "pim${QT_MAJOR_VERSION}/akonadi/config"
+    )
+
+    target_sources(
+        googleconfigquick
+        PRIVATE
+            googleconfigquick.cpp
+            googleconfigquick.h
+            ${googleresource_common_SRCS}
+    )
+
+    qt_add_qml_module(googleconfigquick
+        URI org.kde.akonadi.googleconfig
+        OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/kde/akonadi/googleconfig
+        RESOURCE_PREFIX /qt/qml
+        NO_PLUGIN
+        DEPENDENCIES org.kde.akonadi org.kde.ki18n
+        QML_FILES ConfigurationPage.qml CollectionCard.qml
+    )
+
+    target_link_libraries(
+        googleconfigquick
+        PRIVATE
+            Qt6::DBus
+            Qt6::Qml
+            Qt6::Quick
+            KF6::ConfigGui
+            KF6::I18n
+            KPim6::AkonadiCore
+            KPim6::GAPICalendar
+            KPim6::GAPICore
+            KPim6::GAPITasks
+            qt6keychain
+    )
+endif()

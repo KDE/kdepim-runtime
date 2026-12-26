@@ -65,53 +65,57 @@ install(
 install(FILES org.kde.akonadi_vcarddir_resource.desktop DESTINATION ${KDE_INSTALL_APPDIR})
 
 ############################## Config plugin ################################
-kcoreaddons_add_plugin(vcarddirconfig
-    INSTALL_NAMESPACE "pim6/akonadi/config"
-)
-
-if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
-    set_target_properties(
-        vcarddirconfig
-        PROPERTIES
-            UNITY_BUILD
-                ON
+if(KDEPIM_BUILD_WIDGETS_CONFIG)
+    kcoreaddons_add_plugin(vcarddirconfig
+        INSTALL_NAMESPACE "pim6/akonadi/config"
     )
-endif()
 
-ki18n_wrap_ui(vcarddirconfig vcarddiragentsettingswidget.ui)
+    if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+        set_target_properties(
+            vcarddirconfig
+            PROPERTIES
+                UNITY_BUILD
+                    ON
+        )
+    endif()
 
-target_sources(
-    vcarddirconfig
-    PRIVATE
-        vcarddirsettingswidget.cpp
-        vcarddirsettingswidget.h
-        ${vcarddirresource_common_SRCS}
-)
+    ki18n_wrap_ui(vcarddirconfig vcarddiragentsettingswidget.ui)
 
-target_link_libraries(
-    vcarddirconfig
-    KPim6::AkonadiCore
-    KF6::CalendarCore
-    KPim6::AkonadiAgentBase
-    KPim6::AkonadiWidgets
-    KF6::I18n
-    KF6::KIOWidgets
-)
-if(HAVE_ACTIVITY_SUPPORT)
-    target_link_libraries(vcarddirconfig KPim6::PimCommonActivities)
+    target_sources(
+        vcarddirconfig
+        PRIVATE
+            vcarddirsettingswidget.cpp
+            vcarddirsettingswidget.h
+            ${vcarddirresource_common_SRCS}
+    )
+
+    target_link_libraries(
+        vcarddirconfig
+        KPim6::AkonadiCore
+        KF6::CalendarCore
+        KPim6::AkonadiAgentBase
+        KPim6::AkonadiWidgets
+        KF6::I18n
+        KF6::KIOWidgets
+    )
+    if(HAVE_ACTIVITY_SUPPORT)
+        target_link_libraries(vcarddirconfig KPim6::PimCommonActivities)
+    endif()
 endif()
 
 ################################ Quick config plugin #########################
 
-kconfig_add_kcfg_files(vcarddirconfigquick_SRCS
-    configquicksettings.kcfgc
-)
+if(KDEPIM_BUILD_QTQUICK_CONFIG)
+    kconfig_add_kcfg_files(vcarddirconfigquick_SRCS
+        configquicksettings.kcfgc
+    )
 
-include(../shared/directoryresource/DirectoryResourceConfigQuick.cmake)
-add_directoryresource_config_quick(vcarddirconfigquick
-    URI org.kde.akonadi.vcarddirconfig
-    SOURCES
-        vcarddirconfigquick.cpp
-        vcarddirconfigquick.h
-        ${vcarddirconfigquick_SRCS}
-)
+    include(../shared/directoryresource/DirectoryResourceConfigQuick.cmake)
+    add_directoryresource_config_quick(vcarddirconfigquick
+        URI org.kde.akonadi.vcarddirconfig
+        SOURCES
+            vcarddirconfigquick.cpp
+            vcarddirconfigquick.h
+            ${vcarddirconfigquick_SRCS}
+    )
+endif()

@@ -79,5 +79,7 @@ private:
 #if HAVE_TEXT_TO_SPEECH_SUPPORT
     QTextToSpeech *mTextToSpeech = nullptr;
 #endif
+#if KDEPIM_BUILD_WIDGETS_CONFIG
     NewMailNotificationHistoryDialog *mHistoryNotificationDialog = nullptr;
+#endif
 };

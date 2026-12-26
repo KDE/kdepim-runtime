@@ -51,55 +51,59 @@ install(
 )
 
 ############################## Config plugin ################################
-kcoreaddons_add_plugin(icaldirconfig
-    INSTALL_NAMESPACE "pim6/akonadi/config"
-)
-
-if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
-    set_target_properties(
-        icaldirconfig
-        PROPERTIES
-            UNITY_BUILD
-                ON
+if(KDEPIM_BUILD_WIDGETS_CONFIG)
+    kcoreaddons_add_plugin(icaldirconfig
+        INSTALL_NAMESPACE "pim6/akonadi/config"
     )
-endif()
 
-ki18n_wrap_ui(icaldirconfig icaldirsagentsettingswidget.ui)
+    if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+        set_target_properties(
+            icaldirconfig
+            PROPERTIES
+                UNITY_BUILD
+                    ON
+        )
+    endif()
 
-target_sources(
-    icaldirconfig
-    PRIVATE
-        icaldirsettingswidget.cpp
-        icaldirsettingswidget.h
-        ${icaldirresource_common_SRCS}
-)
+    ki18n_wrap_ui(icaldirconfig icaldirsagentsettingswidget.ui)
 
-target_link_libraries(
-    icaldirconfig
-    KPim6::AkonadiCore
-    KF6::CalendarCore
-    KPim6::AkonadiAgentBase
-    KF6::Contacts
-    KPim6::AkonadiWidgets
-    KF6::I18n
-    KF6::KIOWidgets
-)
+    target_sources(
+        icaldirconfig
+        PRIVATE
+            icaldirsettingswidget.cpp
+            icaldirsettingswidget.h
+            ${icaldirresource_common_SRCS}
+    )
 
-if(HAVE_ACTIVITY_SUPPORT)
-    target_link_libraries(icaldirconfig KPim6::PimCommonActivities)
+    target_link_libraries(
+        icaldirconfig
+        KPim6::AkonadiCore
+        KF6::CalendarCore
+        KPim6::AkonadiAgentBase
+        KF6::Contacts
+        KPim6::AkonadiWidgets
+        KF6::I18n
+        KF6::KIOWidgets
+    )
+
+    if(HAVE_ACTIVITY_SUPPORT)
+        target_link_libraries(icaldirconfig KPim6::PimCommonActivities)
+    endif()
 endif()
 
 ################################ Quick config plugin #########################
 
-kconfig_add_kcfg_files(icaldirconfigquick_SRCS
-    configquicksettings.kcfgc
-)
+if(KDEPIM_BUILD_QTQUICK_CONFIG)
+    kconfig_add_kcfg_files(icaldirconfigquick_SRCS
+        configquicksettings.kcfgc
+    )
 
-include(../shared/directoryresource/DirectoryResourceConfigQuick.cmake)
-add_directoryresource_config_quick(icaldirconfigquick
-    URI org.kde.akonadi.icaldirconfig
-    SOURCES
-        icaldirconfigquick.cpp
-        icaldirconfigquick.h
-        ${icaldirconfigquick_SRCS}
-)
+    include(../shared/directoryresource/DirectoryResourceConfigQuick.cmake)
+    add_directoryresource_config_quick(icaldirconfigquick
+        URI org.kde.akonadi.icaldirconfig
+        SOURCES
+            icaldirconfigquick.cpp
+            icaldirconfigquick.h
+            ${icaldirconfigquick_SRCS}
+    )
+endif()

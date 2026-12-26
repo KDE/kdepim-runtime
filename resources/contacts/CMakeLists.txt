@@ -61,72 +61,76 @@ install(
 install(FILES org.kde.akonadi_contacts_resource.desktop DESTINATION ${KDE_INSTALL_APPDIR})
 
 ############################## Config plugin ################################
-kcoreaddons_add_plugin(contactsconfig
-    INSTALL_NAMESPACE "pim6/akonadi/config"
-)
+if(KDEPIM_BUILD_WIDGETS_CONFIG)
+    kcoreaddons_add_plugin(contactsconfig
+        INSTALL_NAMESPACE "pim6/akonadi/config"
+    )
 
-if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
-    set_target_properties(
+    if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+        set_target_properties(
+            contactsconfig
+            PROPERTIES
+                UNITY_BUILD
+                    ON
+        )
+    endif()
+
+    ki18n_wrap_ui(contactsconfig contactsagentsettingswidget.ui)
+
+    target_sources(
         contactsconfig
-        PROPERTIES
-            UNITY_BUILD
-                ON
+        PRIVATE
+            contactssettingswidget.cpp
+            contactssettingswidget.h
+            ${contactsresource_common_SRCS}
+    )
+
+    target_link_libraries(
+        contactsconfig
+        KPim6::AkonadiCore
+        KF6::CalendarCore
+        KF6::Codecs
+        KPim6::AkonadiAgentBase
+        KF6::Contacts
+        KPim6::AkonadiWidgets
+        KF6::I18n
+        KF6::KIOWidgets
+    )
+    if(HAVE_ACTIVITY_SUPPORT)
+        target_link_libraries(contactsconfig KPim6::PimCommonActivities)
+    endif()
+endif()
+
+if(KDEPIM_BUILD_QTQUICK_CONFIG)
+    kcoreaddons_add_plugin(contactsconfigquick
+        INSTALL_NAMESPACE "pim6/akonadi/config"
+    )
+
+    target_sources(
+        contactsconfigquick
+        PRIVATE
+            contactsconfigquick.cpp
+            contactsconfigquick.h
+            ${contactsresource_common_SRCS}
+    )
+
+    qt_add_qml_module(contactsconfigquick
+        URI org.kde.akonadi.contactsconfig
+        OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/kde/akonadi/contactsconfig
+        RESOURCE_PREFIX /qt/qml
+        NO_PLUGIN
+        DEPENDENCIES org.kde.akonadi org.kde.ki18n
+        QML_FILES ConfigurationPage.qml
+    )
+
+    target_link_libraries(
+        contactsconfigquick
+        PRIVATE
+            Qt6::Qml
+            Qt6::Quick
+            KF6::ConfigGui
+            KF6::CoreAddons
+            KF6::I18n
+            KPim6::AkonadiCore
     )
 endif()
-
-ki18n_wrap_ui(contactsconfig contactsagentsettingswidget.ui)
-
-target_sources(
-    contactsconfig
-    PRIVATE
-        contactssettingswidget.cpp
-        contactssettingswidget.h
-        ${contactsresource_common_SRCS}
-)
-
-target_link_libraries(
-    contactsconfig
-    KPim6::AkonadiCore
-    KF6::CalendarCore
-    KF6::Codecs
-    KPim6::AkonadiAgentBase
-    KF6::Contacts
-    KPim6::AkonadiWidgets
-    KF6::I18n
-    KF6::KIOWidgets
-)
-if(HAVE_ACTIVITY_SUPPORT)
-    target_link_libraries(contactsconfig KPim6::PimCommonActivities)
-endif()
-
-kcoreaddons_add_plugin(contactsconfigquick
-    INSTALL_NAMESPACE "pim6/akonadi/config"
-)
-
-target_sources(
-    contactsconfigquick
-    PRIVATE
-        contactsconfigquick.cpp
-        contactsconfigquick.h
-        ${contactsresource_common_SRCS}
-)
-
-qt_add_qml_module(contactsconfigquick
-    URI org.kde.akonadi.contactsconfig
-    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/kde/akonadi/contactsconfig
-    RESOURCE_PREFIX /qt/qml
-    NO_PLUGIN
-    DEPENDENCIES org.kde.akonadi org.kde.ki18n
-    QML_FILES ConfigurationPage.qml
-)
-
-target_link_libraries(
-    contactsconfigquick
-    PRIVATE
-        Qt6::Qml
-        Qt6::Quick
-        KF6::ConfigGui
-        KF6::CoreAddons
-        KF6::I18n
-        KPim6::AkonadiCore
-)
