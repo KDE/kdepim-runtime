@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:04+0000\n"
+"POT-Creation-Date: 2026-12-26 01:12+0000\n"
 "PO-Revision-Date: 2026-12-24 15:55+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
@@ -93,70 +93,70 @@ msgstr ""
 msgid "Message to be sent has no MIME payload"
 msgstr "Het te verzenden bericht bevat geen MIME-inhoud."
 
-#: graphresource.cpp:178
+#: graphresource.cpp:186
 #, kde-format
 msgctxt "@info:status"
 msgid "Authenticating with Microsoft 365"
 msgstr "Verificatie met Microsoft 365"
 
-#: graphresource.cpp:192
+#: graphresource.cpp:200
 #, kde-format
 msgctxt "@info:status"
 msgid "Migrating item identifiers"
 msgstr "Item-identifiers worden gemigreerd"
 
-#: graphresource.cpp:197
+#: graphresource.cpp:205
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to migrate item identifiers: %1"
 msgstr "Migreren van item-identifiers is mislukt: %1"
 
-#: graphresource.cpp:215
+#: graphresource.cpp:223
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "Gereed"
 
-#: graphresource.cpp:233
+#: graphresource.cpp:241
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed: %1"
 msgstr "Verificatie is mislukt: %1"
 
-#: graphresource.cpp:305 graphresource.cpp:562
+#: graphresource.cpp:313 graphresource.cpp:570
 #, kde-format
 msgid "Waiting for the item identifier migration to finish"
 msgstr "Wachtend totdat item-identifier migratie klaar is"
 
-#: graphresource.cpp:391
+#: graphresource.cpp:399
 #, kde-format
 msgctxt "@item mail folder"
 msgid "Contacts"
 msgstr "Contactpersonen"
 
-#: graphresource.cpp:756 graphresource.cpp:786
+#: graphresource.cpp:764 graphresource.cpp:794
 #, kde-format
 msgid "The requested items no longer exist"
 msgstr "De gevraagde items bestaan niet langer"
 
-#: graphresource.cpp:1123
+#: graphresource.cpp:1139
 #, kde-format
 msgid "Cannot move task %1: no payload"
 msgstr "Kan taak %1 niet verplaatsen: geen inhoud"
 
-#: graphresource.cpp:1130
+#: graphresource.cpp:1146
 #, kde-format
 msgid "Cannot move event %1: no payload"
 msgstr "Kan afspraak %1 niet verplaatsen: geen inhoud"
 
-#: graphresource.cpp:1154
+#: graphresource.cpp:1171
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
 msgstr ""
 "Het evenement kan niet worden verplaatst omdat de volledige beschrijving "
 "ervan niet beschikbaar is."
 
-#: graphresource.cpp:1183
+#: graphresource.cpp:1200
 #, kde-format
 msgid ""
 "Cannot remove the original item because the server returned no ID for the "
@@ -165,13 +165,29 @@ msgstr ""
 "Het oorspronkelijke item kan niet worden verwijderd omdat de server geen ID "
 "voor de kopie heeft geretourneerd."
 
-#: graphresource.cpp:1257
-#, kde-format
+#: graphresource.cpp:1315
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Could not undo the local move. %1"
 msgctxt "@info"
-msgid "Could not undo the local move. %1"
+msgid "Could not undo the local move of item %1. %2"
 msgstr "De lokale verplaatsing kon niet ongedaan worden gemaakt. %1"
 
-#: graphresource.cpp:1353
+#: graphresource.cpp:1333
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The meeting \"%1\" cannot be moved to another calendar. Removing the "
+"original would cancel the meeting or decline the invitation."
+msgstr ""
+
+#: graphresource.cpp:1337
+#, kde-format
+msgctxt "@title:notification"
+msgid "Meeting Not Moved"
+msgstr ""
+
+#: graphresource.cpp:1420
 #, kde-format
 msgid "Moving contacts between folders is not supported"
 msgstr "Contactpersonen verplaatsen tussen mappen wordt niet ondersteund"
@@ -248,3 +264,13 @@ msgstr "De hoofdmap van het postvak kon niet worden opgelost"
 #, kde-format
 msgid "Failed to fetch the content of message %1 (HTTP %2)"
 msgstr "Ophalen van de inhoud van bericht %1 mislukt (HTTP %2)"
+
+#: jobs/graphmovebackjob.cpp:89
+#, kde-format
+msgid "Another item in the original folder already has this server ID."
+msgstr ""
+
+#: jobs/graphmovebackjob.cpp:118
+#, kde-format
+msgid "The item is no longer in the expected folder."
+msgstr ""

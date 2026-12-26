@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_graph_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:04+0000\n"
+"POT-Creation-Date: 2026-12-26 01:12+0000\n"
 "PO-Revision-Date: 2026-12-20 12:40+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
@@ -92,81 +92,95 @@ msgstr "Neizdodas savienoties ar pamata „Microsoft 365“ (Graph) resursu"
 msgid "Message to be sent has no MIME payload"
 msgstr "Nosūtāmajai vēstulei nav MIME satura"
 
-#: graphresource.cpp:178
+#: graphresource.cpp:186
 #, kde-format
 msgctxt "@info:status"
 msgid "Authenticating with Microsoft 365"
 msgstr "Autentificējas ar „Microsoft 365“"
 
-#: graphresource.cpp:192
+#: graphresource.cpp:200
 #, kde-format
 msgctxt "@info:status"
 msgid "Migrating item identifiers"
 msgstr "Migrē vienumu identifikatorus"
 
-#: graphresource.cpp:197
+#: graphresource.cpp:205
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to migrate item identifiers: %1"
 msgstr "Neizdevās migrēt vienumu identifikatorus: %1"
 
-#: graphresource.cpp:215
+#: graphresource.cpp:223
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "Gatavs"
 
-#: graphresource.cpp:233
+#: graphresource.cpp:241
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed: %1"
 msgstr "Autentifikācija neizdevās: %1"
 
-#: graphresource.cpp:305 graphresource.cpp:562
+#: graphresource.cpp:313 graphresource.cpp:570
 #, kde-format
 msgid "Waiting for the item identifier migration to finish"
 msgstr "Gaida, līdz pabeigsies vienumu identifikatoru migrācija"
 
-#: graphresource.cpp:391
+#: graphresource.cpp:399
 #, kde-format
 msgctxt "@item mail folder"
 msgid "Contacts"
 msgstr "Kontakti"
 
-#: graphresource.cpp:756 graphresource.cpp:786
+#: graphresource.cpp:764 graphresource.cpp:794
 #, kde-format
 msgid "The requested items no longer exist"
 msgstr "Pieprasītie vienumi vairs nepastāv"
 
-#: graphresource.cpp:1123
+#: graphresource.cpp:1139
 #, kde-format
 msgid "Cannot move task %1: no payload"
 msgstr "Nevar pārvietot uzdevumu %1: nav satura"
 
-#: graphresource.cpp:1130
+#: graphresource.cpp:1146
 #, kde-format
 msgid "Cannot move event %1: no payload"
 msgstr "Nevar pārvietot notikumu %1: nav satura"
 
-#: graphresource.cpp:1154
+#: graphresource.cpp:1171
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
 msgstr ""
 
-#: graphresource.cpp:1183
+#: graphresource.cpp:1200
 #, kde-format
 msgid ""
 "Cannot remove the original item because the server returned no ID for the "
 "copy."
 msgstr ""
 
-#: graphresource.cpp:1257
+#: graphresource.cpp:1315
 #, kde-format
 msgctxt "@info"
-msgid "Could not undo the local move. %1"
+msgid "Could not undo the local move of item %1. %2"
 msgstr ""
 
-#: graphresource.cpp:1353
+#: graphresource.cpp:1333
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The meeting \"%1\" cannot be moved to another calendar. Removing the "
+"original would cancel the meeting or decline the invitation."
+msgstr ""
+
+#: graphresource.cpp:1337
+#, kde-format
+msgctxt "@title:notification"
+msgid "Meeting Not Moved"
+msgstr ""
+
+#: graphresource.cpp:1420
 #, kde-format
 msgid "Moving contacts between folders is not supported"
 msgstr "Kontaktu pārvietošana starp mapēm nav atbalstīta"
@@ -243,3 +257,13 @@ msgstr "Nevarēja noteikt pastkastes saknes mapi"
 #, kde-format
 msgid "Failed to fetch the content of message %1 (HTTP %2)"
 msgstr "Neizdevās izgūt vēstules %1 saturu (HTTP %2)"
+
+#: jobs/graphmovebackjob.cpp:89
+#, kde-format
+msgid "Another item in the original folder already has this server ID."
+msgstr ""
+
+#: jobs/graphmovebackjob.cpp:118
+#, kde-format
+msgid "The item is no longer in the expected folder."
+msgstr ""

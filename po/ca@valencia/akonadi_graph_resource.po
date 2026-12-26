@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:04+0000\n"
+"POT-Creation-Date: 2026-12-26 01:12+0000\n"
 "PO-Revision-Date: 2026-10-07 09:13+0200\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -96,81 +96,95 @@ msgstr "No s'ha pogut connectar amb el recurs mestre de Microsoft 365 (Graph)"
 msgid "Message to be sent has no MIME payload"
 msgstr "El missatge que s'ha d'enviar no té contingut MIME"
 
-#: graphresource.cpp:178
+#: graphresource.cpp:186
 #, kde-format
 msgctxt "@info:status"
 msgid "Authenticating with Microsoft 365"
 msgstr "Autenticació amb Microsoft 365"
 
-#: graphresource.cpp:192
+#: graphresource.cpp:200
 #, kde-format
 msgctxt "@info:status"
 msgid "Migrating item identifiers"
 msgstr "S'estan migrant els identificadors d'elements"
 
-#: graphresource.cpp:197
+#: graphresource.cpp:205
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to migrate item identifiers: %1"
 msgstr "Ha fallat mentre es migraven els identificadors d'elements: %1"
 
-#: graphresource.cpp:215
+#: graphresource.cpp:223
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "Llest"
 
-#: graphresource.cpp:233
+#: graphresource.cpp:241
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed: %1"
 msgstr "No s'ha pogut fer l'autenticació: %1"
 
-#: graphresource.cpp:305 graphresource.cpp:562
+#: graphresource.cpp:313 graphresource.cpp:570
 #, kde-format
 msgid "Waiting for the item identifier migration to finish"
 msgstr "S'està esperant que finalitze la migració d'identificadors d'elements"
 
-#: graphresource.cpp:391
+#: graphresource.cpp:399
 #, kde-format
 msgctxt "@item mail folder"
 msgid "Contacts"
 msgstr "Contactes"
 
-#: graphresource.cpp:756 graphresource.cpp:786
+#: graphresource.cpp:764 graphresource.cpp:794
 #, kde-format
 msgid "The requested items no longer exist"
 msgstr "Els elements sol·licitats ja no existixen"
 
-#: graphresource.cpp:1123
+#: graphresource.cpp:1139
 #, kde-format
 msgid "Cannot move task %1: no payload"
 msgstr "No s'ha pogut moure la tasca %1: sense contingut"
 
-#: graphresource.cpp:1130
+#: graphresource.cpp:1146
 #, kde-format
 msgid "Cannot move event %1: no payload"
 msgstr "No s'ha pogut moure l'esdeveniment %1: sense contingut"
 
-#: graphresource.cpp:1154
+#: graphresource.cpp:1171
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
 msgstr ""
 
-#: graphresource.cpp:1183
+#: graphresource.cpp:1200
 #, kde-format
 msgid ""
 "Cannot remove the original item because the server returned no ID for the "
 "copy."
 msgstr ""
 
-#: graphresource.cpp:1257
+#: graphresource.cpp:1315
 #, kde-format
 msgctxt "@info"
-msgid "Could not undo the local move. %1"
+msgid "Could not undo the local move of item %1. %2"
 msgstr ""
 
-#: graphresource.cpp:1353
+#: graphresource.cpp:1333
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The meeting \"%1\" cannot be moved to another calendar. Removing the "
+"original would cancel the meeting or decline the invitation."
+msgstr ""
+
+#: graphresource.cpp:1337
+#, kde-format
+msgctxt "@title:notification"
+msgid "Meeting Not Moved"
+msgstr ""
+
+#: graphresource.cpp:1420
 #, kde-format
 msgid "Moving contacts between folders is not supported"
 msgstr "No es permet moure contactes entre carpetes"
@@ -251,3 +265,13 @@ msgstr "No s'ha pogut resoldre la carpeta arrel de la bústia"
 #, kde-format
 msgid "Failed to fetch the content of message %1 (HTTP %2)"
 msgstr "Ha fallat mentre es recuperava el contingut del missatge %1 (HTTP %2)"
+
+#: jobs/graphmovebackjob.cpp:89
+#, kde-format
+msgid "Another item in the original folder already has this server ID."
+msgstr ""
+
+#: jobs/graphmovebackjob.cpp:118
+#, kde-format
+msgid "The item is no longer in the expected folder."
+msgstr ""

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:04+0000\n"
+"POT-Creation-Date: 2026-12-26 01:12+0000\n"
 "PO-Revision-Date: 2026-08-24 19:39\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -93,81 +93,95 @@ msgstr "无法连接到主 Microsoft 365 (Graph) 资源"
 msgid "Message to be sent has no MIME payload"
 msgstr "要发送的消息没有 MIME 有效负载"
 
-#: graphresource.cpp:178
+#: graphresource.cpp:186
 #, kde-format
 msgctxt "@info:status"
 msgid "Authenticating with Microsoft 365"
 msgstr "正在使用 Microsoft 365 进行身份验证"
 
-#: graphresource.cpp:192
+#: graphresource.cpp:200
 #, kde-format
 msgctxt "@info:status"
 msgid "Migrating item identifiers"
 msgstr "正在迁移项目标识符"
 
-#: graphresource.cpp:197
+#: graphresource.cpp:205
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to migrate item identifiers: %1"
 msgstr "迁移项目标识符失败：%1"
 
-#: graphresource.cpp:215
+#: graphresource.cpp:223
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "就绪"
 
-#: graphresource.cpp:233
+#: graphresource.cpp:241
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed: %1"
 msgstr "身份验证失败：%1"
 
-#: graphresource.cpp:305 graphresource.cpp:562
+#: graphresource.cpp:313 graphresource.cpp:570
 #, kde-format
 msgid "Waiting for the item identifier migration to finish"
 msgstr "正在等待项目标识符迁移完成"
 
-#: graphresource.cpp:391
+#: graphresource.cpp:399
 #, kde-format
 msgctxt "@item mail folder"
 msgid "Contacts"
 msgstr "联系人"
 
-#: graphresource.cpp:756 graphresource.cpp:786
+#: graphresource.cpp:764 graphresource.cpp:794
 #, kde-format
 msgid "The requested items no longer exist"
 msgstr "请求的项目不存在"
 
-#: graphresource.cpp:1123
+#: graphresource.cpp:1139
 #, kde-format
 msgid "Cannot move task %1: no payload"
 msgstr "无法移动任务 %1：没有有效负载"
 
-#: graphresource.cpp:1130
+#: graphresource.cpp:1146
 #, kde-format
 msgid "Cannot move event %1: no payload"
 msgstr "无法移动事件 %1：没有有效负载"
 
-#: graphresource.cpp:1154
+#: graphresource.cpp:1171
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
 msgstr ""
 
-#: graphresource.cpp:1183
+#: graphresource.cpp:1200
 #, kde-format
 msgid ""
 "Cannot remove the original item because the server returned no ID for the "
 "copy."
 msgstr ""
 
-#: graphresource.cpp:1257
+#: graphresource.cpp:1315
 #, kde-format
 msgctxt "@info"
-msgid "Could not undo the local move. %1"
+msgid "Could not undo the local move of item %1. %2"
 msgstr ""
 
-#: graphresource.cpp:1353
+#: graphresource.cpp:1333
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The meeting \"%1\" cannot be moved to another calendar. Removing the "
+"original would cancel the meeting or decline the invitation."
+msgstr ""
+
+#: graphresource.cpp:1337
+#, kde-format
+msgctxt "@title:notification"
+msgid "Meeting Not Moved"
+msgstr ""
+
+#: graphresource.cpp:1420
 #, kde-format
 msgid "Moving contacts between folders is not supported"
 msgstr "不支持在文件夹之间移动联系人"
@@ -239,3 +253,13 @@ msgstr "无法解析邮箱根文件夹"
 #, kde-format
 msgid "Failed to fetch the content of message %1 (HTTP %2)"
 msgstr "无法获取消息 %1 的内容 (HTTP %2)"
+
+#: jobs/graphmovebackjob.cpp:89
+#, kde-format
+msgid "Another item in the original folder already has this server ID."
+msgstr ""
+
+#: jobs/graphmovebackjob.cpp:118
+#, kde-format
+msgid "The item is no longer in the expected folder."
+msgstr ""

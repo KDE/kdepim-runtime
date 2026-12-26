@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 01:10+0000\n"
-"PO-Revision-Date: 2026-12-16 11:25+0200\n"
+"PO-Revision-Date: 2026-12-25 14:41+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -180,84 +180,73 @@ msgstr "Не заповнюйте, щоб використати збереже�
 #, kde-format
 msgctxt "@title:group"
 msgid "Server Filters"
-msgstr ""
+msgstr "Фільтри сервера"
 
 #: ConfigurationPage.qml:139
-#, fuzzy, kde-format
-#| msgid "Server supports Sieve"
+#, kde-format
 msgctxt "@option:check"
 msgid "Server supports Sieve filters"
-msgstr "Сервер підтримує Sieve"
+msgstr "На сервері передбачено підтримку фільтрів Sieve"
 
 #: ConfigurationPage.qml:146
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "ManageSieve port:"
-msgstr "Порт managesieve:"
+msgstr "Порт ManageSieve:"
 
 #: ConfigurationPage.qml:157
 #, kde-format
 msgctxt "@option:check"
 msgid "Use the IMAP server and login"
-msgstr ""
+msgstr "Використати сервер і обліковий запис IMAP"
 
 #: ConfigurationPage.qml:164
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve server:"
-msgstr "Порт managesieve:"
+msgstr "Сервер ManageSieve:"
 
 #: ConfigurationPage.qml:174
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "ManageSieve login:"
-msgstr "Порт managesieve:"
+msgstr "Обліковий запис ManageSieve:"
 
 #: ConfigurationPage.qml:178
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Same as IMAP"
-msgstr ""
+msgstr "Той самий, що і IMAP"
 
 #: ConfigurationPage.qml:179
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Separate login"
-msgstr ""
+msgstr "Окремий обліковий запис"
 
 #: ConfigurationPage.qml:180
-#, fuzzy, kde-format
-#| msgid "Anonymous"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Anonymous"
 msgstr "Анонімний"
 
 #: ConfigurationPage.qml:188
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve username:"
-msgstr "Порт managesieve:"
+msgstr "Користувач ManageSieve:"
 
 #: ConfigurationPage.qml:196
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve password:"
-msgstr "Порт managesieve:"
+msgstr "Пароль ManageSieve:"
 
 #: imapconfigquick.cpp:61
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not save the IMAP password in the system keychain: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the password in the system keychain: %1"
-msgstr ""
-"Не вдалося зберегти пароль до IMAP у сховищі ключів системи сталася помилка: "
-"«%1»"
+msgstr "Не вдалося зберегти пароль у сховищі ключів системи: «%1»"
 
 #: imapconfigquick.cpp:108
 #, kde-format

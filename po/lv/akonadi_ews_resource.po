@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 01:01+0000\n"
-"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
-"X-Generator: Lokalize 25.08.0\n"
+"X-Generator: Poedit 3.10\n"
 
 #: ewsautodiscoveryjob.cpp:45 ewsautodiscoveryjob.cpp:52
 #, kde-format
@@ -225,7 +225,7 @@ msgstr "Konta nosaukums:"
 #: ewsconfigdialog.ui:64
 #, kde-format
 msgid "This is the account name that will appear in all Akonadi applications"
-msgstr "Šis ir konta nosaukums, kas būs redzams visās „Akonadi“ programmās"
+msgstr "Šis ir konta nosaukums, kas būs redzams visās „Akonadi“ lietotnēs"
 
 #. i18n: ectx: property (text), widget (QLabel, emailLabel)
 #: ewsconfigdialog.ui:71
@@ -329,9 +329,9 @@ msgid ""
 "p><p><span style=\" font-weight:600;\">Note:</span> This can be left empty "
 "when using Kerberos authentication.</p></body></html>"
 msgstr ""
-"<html><head/><body><p>Parole, lai pieteiktos „Exchange“ serverī.</p><p><span "
-"style=\" font-weight:600;\">Ievērībai:</span> To varat atstāt tukšu, ja "
-"izmantojat „Kerberos“ autentifikāciju.</p></body></html>"
+"<html><head/><body><p>Parole, lai pierakstītos „Exchange“ serverī.</"
+"p><p><span style=\" font-weight:600;\">Ievērībai:</span> To varat atstāt "
+"tukšu, ja izmantojat „Kerberos“ autentifikāciju.</p></body></html>"
 
 #. i18n: ectx: property (whatsThis), widget (QLineEdit, kcfg_Username)
 #: ewsconfigdialog.ui:193
@@ -341,7 +341,7 @@ msgid ""
 "p><p><span style=\" font-weight:600;\">Note:</span> This can be left empty "
 "when using Kerberos authentication.</p></body></html>"
 msgstr ""
-"<html><head/><body><p>Lietotājvārds, lai pieteiktos „Exchange“ serverī.</"
+"<html><head/><body><p>Lietotājvārds, lai pierakstītos „Exchange“ serverī.</"
 "p><p><span style=\" font-weight:600;\">Ievērībai:</span> To varat atstāt "
 "tukšu, ja izmantojat „Kerberos“ autentifikāciju.</p></body></html>"
 
@@ -1226,7 +1226,7 @@ msgstr ""
 #: ewsresource.kcfg:68
 #, kde-format
 msgid "OAuth2 application identifier"
-msgstr "„OAuth2“ programmas identifikators"
+msgstr "„OAuth2“ lietotnes identifikators"
 
 #. i18n: ectx: label, entry (OAuth2ReturnUri), group (General)
 #: ewsresource.kcfg:72

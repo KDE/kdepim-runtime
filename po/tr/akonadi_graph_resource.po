@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:04+0000\n"
+"POT-Creation-Date: 2026-12-26 01:12+0000\n"
 "PO-Revision-Date: 2026-12-24 17:18+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -93,68 +93,68 @@ msgstr "Ana Microsoft 365 (Graph) özkaynağına bağlanılamıyor."
 msgid "Message to be sent has no MIME payload"
 msgstr "Gönderilecek iletide bir MIME yükü yok."
 
-#: graphresource.cpp:178
+#: graphresource.cpp:186
 #, kde-format
 msgctxt "@info:status"
 msgid "Authenticating with Microsoft 365"
 msgstr "Microsoft 365 ile kimlik doğrulanıyor…"
 
-#: graphresource.cpp:192
+#: graphresource.cpp:200
 #, kde-format
 msgctxt "@info:status"
 msgid "Migrating item identifiers"
 msgstr "Öge tanımlayıcıları aktarılıyor…"
 
-#: graphresource.cpp:197
+#: graphresource.cpp:205
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to migrate item identifiers: %1"
 msgstr "Öge tanımlayıcıları aktarılamadı: %1"
 
-#: graphresource.cpp:215
+#: graphresource.cpp:223
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "Hazır"
 
-#: graphresource.cpp:233
+#: graphresource.cpp:241
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed: %1"
 msgstr "Kimlik doğrulama başarısız: %1"
 
-#: graphresource.cpp:305 graphresource.cpp:562
+#: graphresource.cpp:313 graphresource.cpp:570
 #, kde-format
 msgid "Waiting for the item identifier migration to finish"
 msgstr "Öge tanımlayıcısı aktarımının bitmesi bekleniyor…"
 
-#: graphresource.cpp:391
+#: graphresource.cpp:399
 #, kde-format
 msgctxt "@item mail folder"
 msgid "Contacts"
 msgstr "Kişiler"
 
-#: graphresource.cpp:756 graphresource.cpp:786
+#: graphresource.cpp:764 graphresource.cpp:794
 #, kde-format
 msgid "The requested items no longer exist"
 msgstr "İstenen ögeler artık yok"
 
-#: graphresource.cpp:1123
+#: graphresource.cpp:1139
 #, kde-format
 msgid "Cannot move task %1: no payload"
 msgstr "Görev %1 taşınamıyor: Yük yok"
 
-#: graphresource.cpp:1130
+#: graphresource.cpp:1146
 #, kde-format
 msgid "Cannot move event %1: no payload"
 msgstr "Etkinlik %1 taşınamıyor: Yük yok"
 
-#: graphresource.cpp:1154
+#: graphresource.cpp:1171
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
 msgstr "Etkinlik taşınamıyor; çünkü tam açıklaması kullanılabilir değil."
 
-#: graphresource.cpp:1183
+#: graphresource.cpp:1200
 #, kde-format
 msgid ""
 "Cannot remove the original item because the server returned no ID for the "
@@ -163,13 +163,29 @@ msgstr ""
 "Özgün öge kaldırılamıyor; çünkü sunucu kopya için kimlik olmadığı bilgisini "
 "döndürdü."
 
-#: graphresource.cpp:1257
-#, kde-format
+#: graphresource.cpp:1315
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Could not undo the local move. %1"
 msgctxt "@info"
-msgid "Could not undo the local move. %1"
+msgid "Could not undo the local move of item %1. %2"
 msgstr "Yerel taşıma geri alınamıyor. %1"
 
-#: graphresource.cpp:1353
+#: graphresource.cpp:1333
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The meeting \"%1\" cannot be moved to another calendar. Removing the "
+"original would cancel the meeting or decline the invitation."
+msgstr ""
+
+#: graphresource.cpp:1337
+#, kde-format
+msgctxt "@title:notification"
+msgid "Meeting Not Moved"
+msgstr ""
+
+#: graphresource.cpp:1420
 #, kde-format
 msgid "Moving contacts between folders is not supported"
 msgstr "Klasörler arasında kişileri taşıma desteklenmiyor."
@@ -250,3 +266,13 @@ msgstr "Posta kutusu kök klasörü çözülemedi."
 #, kde-format
 msgid "Failed to fetch the content of message %1 (HTTP %2)"
 msgstr "%1 iletisinin içeriği getirilemedi (HTTP %2)."
+
+#: jobs/graphmovebackjob.cpp:89
+#, kde-format
+msgid "Another item in the original folder already has this server ID."
+msgstr ""
+
+#: jobs/graphmovebackjob.cpp:118
+#, kde-format
+msgid "The item is no longer in the expected folder."
+msgstr ""

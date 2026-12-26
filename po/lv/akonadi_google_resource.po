@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -258,7 +258,7 @@ msgstr "„%1“ vajadzīga jūsu uzmanība."
 #, kde-format
 msgctxt "@action"
 msgid "Log in"
-msgstr "Ierakstīties"
+msgstr "Pierakstīties"
 
 #: googleresource.cpp:215 googleresource.cpp:216
 #, kde-format
@@ -534,7 +534,6 @@ msgstr "Noņem uzdevumu sarakstu: „%1“"
 #~ msgstr "Nevar izgūt paroli"
 
 #, fuzzy
-#~| msgid "Failed to remove contact"
 #~ msgctxt "@info:status"
 #~ msgid "Retrieving %1 contact photo for group '%2'"
 #~ msgid_plural "Retrieving %1 contact photos for group '%2'"
@@ -546,7 +545,6 @@ msgstr "Noņem uzdevumu sarakstu: „%1“"
 #~ msgstr "Pārtraukts"
 
 #, fuzzy
-#~| msgid "Remove"
 #~ msgid "&Remove"
 #~ msgstr "Izņemt"
 
@@ -565,17 +563,14 @@ msgstr "Noņem uzdevumu sarakstu: „%1“"
 #~ "Augšējā līmeņa kolekcija nevar saturēt nevienu uzdevumu vai notikumu"
 
 #, fuzzy
-#~| msgid "Account"
 #~ msgid "Unknown Account"
 #~ msgstr "Konts"
 
 #, fuzzy
-#~| msgid "Received invalid reply"
 #~ msgid "Invalid reply"
 #~ msgstr "Saņemta nederīga atbilde"
 
 #, fuzzy
-#~| msgid "Other Contacts"
 #~ msgctxt "Name of a group of contacts"
 #~ msgid "Other Contacts"
 #~ msgstr "Citi kontakti"

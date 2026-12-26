@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 01:01+0000\n"
-"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
-"X-Generator: Lokalize 24.12.0\n"
+"X-Generator: Poedit 3.10\n"
 
 #: accountwidget.cpp:90
 #, kde-format
@@ -183,7 +183,7 @@ msgid ""
 "\n"
 "%2"
 msgstr ""
-"Pieteikšanās ar APOP neizdevās. Iespējams, serveris „%1“ neatbalsta APOP, "
+"Pierakstīšanās ar APOP neizdevās. Iespējams, serveris „%1“ neatbalsta APOP, "
 "lai gan apgalvo, ka atbalsta, vai arī parole ir nepareiza.\n"
 "\n"
 "%2"
@@ -201,7 +201,7 @@ msgid ""
 "\n"
 "%3"
 msgstr ""
-"Pieteikšanās ar SASL (%1) neizdevās. Iespējams, serveris neatbalsta „%2“, "
+"Pierakstīšanās ar SASL (%1) neizdevās. Iespējams, serveris neatbalsta „%2“, "
 "vai arī parole ir nepareiza.\n"
 "\n"
 "%3"
@@ -221,7 +221,7 @@ msgid ""
 "Could not login to %1.\n"
 "\n"
 msgstr ""
-"Neizdevās pieteikties „%1“.\n"
+"Neizdevās pierakstīties „%1“.\n"
 "\n"
 
 #: pop3protocol.cpp:534
@@ -231,7 +231,7 @@ msgid ""
 "\n"
 "%2"
 msgstr ""
-"Neizdevās pieteikties „%1“. Iespējams, parole ir nepareiza.\n"
+"Neizdevās pierakstīties „%1“. Iespējams, parole ir nepareiza.\n"
 "\n"
 "%2"
 
@@ -348,7 +348,7 @@ msgstr "Izpilda pirmskomandu."
 #: pop3resource.cpp:246
 #, kde-format
 msgid "You are asked here because the previous login was not successful."
-msgstr "Jums to jautā šeit, jo iepriekšējā pieteikšanās neizdevās."
+msgstr "Jums to jautā šeit, jo iepriekšējā pierakstīšanās neizdevās."
 
 #: pop3resource.cpp:248
 #, kde-format
@@ -408,7 +408,7 @@ msgstr "Kļūda, izpildot pirmskomandu."
 #: pop3resource.cpp:457
 #, kde-format
 msgid "Unable to login to the server \"%1\"."
-msgstr "Neizdevās pieteikties serverī „%1“."
+msgstr "Neizdevās pierakstīties serverī „%1“."
 
 #: pop3resource.cpp:466
 #, kde-format
@@ -865,7 +865,6 @@ msgid "Defines the authentication type to use"
 msgstr "Norāda izmantojamo autentifikācijas veidu"
 
 #, fuzzy
-#~| msgid "Deleting messages from the server."
 #~ msgid "Unexpected response from POP3 server."
 #~ msgstr "Dzēš vēstules no servera."
 

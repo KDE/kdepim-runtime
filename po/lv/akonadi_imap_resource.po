@@ -13,16 +13,16 @@ msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 01:10+0000\n"
-"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 24.12.3\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
+"X-Generator: Lokalize 24.12.3\n"
 
 #: addcollectiontask.cpp:31
 #, kde-format
@@ -41,7 +41,7 @@ msgid ""
 "on next sync. Use the subscription dialog to overcome that"
 msgstr ""
 "Neizdevās abonēt IMAP serverī esošo mapi „%1“. Tā izzudīs nākamajā "
-"sinhronizācijā. Lietojiet abonēšanas lodziņu, lai to novērstu"
+"sinhronizācijā. Lietojiet abonēšanas dialoglodziņu, lai to novērstu"
 
 #: addcollectiontask.cpp:126 changecollectiontask.cpp:276
 #, kde-format
@@ -78,7 +78,7 @@ msgid ""
 "disappear on next sync. Use the subscription dialog to overcome that"
 msgstr ""
 "Neizdevās abonēt IMAP serverī pārdēvēto mapi „%1“. Tā izzudīs nākamajā "
-"sinhronizācijā. Lietojiet abonēšanas lodziņu, lai to novērstu"
+"sinhronizācijā. Lietojiet abonēšanas dialoglodziņu, lai to novērstu"
 
 #: changecollectiontask.cpp:267
 #, kde-format
@@ -177,18 +177,16 @@ msgstr "Atstājiet tukšu, lai paturētu saglabāto paroli."
 #, kde-format
 msgctxt "@title:group"
 msgid "Server Filters"
-msgstr ""
+msgstr "Servera filtri"
 
 #: ConfigurationPage.qml:139
-#, fuzzy, kde-format
-#| msgid "Server supports Sieve"
+#, kde-format
 msgctxt "@option:check"
 msgid "Server supports Sieve filters"
-msgstr "Serveris atbalsta „Sieve“"
+msgstr "Serveris atbalsta „Sieve“ filtrus"
 
 #: ConfigurationPage.qml:146
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "ManageSieve port:"
 msgstr "„ManageSieve“ ports:"
@@ -197,62 +195,55 @@ msgstr "„ManageSieve“ ports:"
 #, kde-format
 msgctxt "@option:check"
 msgid "Use the IMAP server and login"
-msgstr ""
+msgstr "Izmantot IMAP serveri un pierakstīšanās datus"
 
 #: ConfigurationPage.qml:164
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve server:"
-msgstr "„ManageSieve“ ports:"
+msgstr "„ManageSieve“ serveris:"
 
 #: ConfigurationPage.qml:174
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "ManageSieve login:"
-msgstr "„ManageSieve“ ports:"
+msgstr "„ManageSieve“ pierakstīšanās:"
 
 #: ConfigurationPage.qml:178
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Same as IMAP"
-msgstr ""
+msgstr "Tāda pati kā IMAP"
 
 #: ConfigurationPage.qml:179
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Separate login"
-msgstr ""
+msgstr "Atsevišķa pierakstīšanās"
 
 #: ConfigurationPage.qml:180
-#, fuzzy, kde-format
-#| msgid "Anonymous"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Anonymous"
-msgstr "Anonīms"
+msgstr "Anonīma"
 
 #: ConfigurationPage.qml:188
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve username:"
-msgstr "„ManageSieve“ ports:"
+msgstr "„ManageSieve“ lietotājvārds:"
 
 #: ConfigurationPage.qml:196
-#, fuzzy, kde-format
-#| msgid "Managesieve port:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve password:"
-msgstr "„ManageSieve“ ports:"
+msgstr "„ManageSieve“ parole:"
 
 #: imapconfigquick.cpp:61
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not save the IMAP password in the system keychain: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the password in the system keychain: %1"
-msgstr "Neizdevās saglabāt IMAP paroli sistēmas atslēgu saišķī: %1"
+msgstr "Neizdevās saglabāt paroli sistēmas atslēgu saišķī: %1"
 
 #: imapconfigquick.cpp:108
 #, kde-format
@@ -499,7 +490,7 @@ msgstr "Nosaka, vai serveris atbalsta „Sieve“"
 #, kde-format
 msgid "Define if we reuse host and login configuration"
 msgstr ""
-"Nosaka, vai atkārtoti izmantot resursdatora un ierakstīšanās konfigurāciju"
+"Nosaka, vai atkārtoti izmantot resursdatora un pierakstīšanās konfigurāciju"
 
 #. i18n: ectx: label, entry (SievePort), group (siever)
 #: imapresource.kcfg:104
@@ -705,7 +696,7 @@ msgstr ""
 #: sessionpool.cpp:434 sessionpool.cpp:511
 #, kde-format
 msgid "Disconnected from server during login."
-msgstr "Atvienojās no servera ierakstīšanās laikā."
+msgstr "Atvienojās no servera pierakstīšanās laikā."
 
 #: sessionpool.cpp:305
 #, kde-format
@@ -770,7 +761,7 @@ msgstr ""
 #: sessionpool.cpp:554 sessionpool.cpp:573
 #, kde-format
 msgid "Disconnected during login."
-msgstr "Atvienojās ierakstīšanās laikā."
+msgstr "Atvienojās pierakstīšanās laikā."
 
 #: settings.cpp:125
 #, kde-format
@@ -1089,7 +1080,7 @@ msgstr "Serveris atbalsta „Sieve“"
 #: setupserverview_desktop.ui:173
 #, kde-format
 msgid "Reuse host and login configuration"
-msgstr "Atkārtoti izmantot resursdatora un ierakstīšanās konfigurāciju"
+msgstr "Atkārtoti izmantot resursdatora un pierakstīšanās konfigurāciju"
 
 #. i18n: ectx: property (text), widget (QLabel, label_14)
 #: setupserverview_desktop.ui:180
@@ -1373,7 +1364,6 @@ msgstr "Tikai abonētie"
 #~ msgstr "Iegūst „%3“ trūkstošo vēstuļu saturu: %1/%2"
 
 #, fuzzy
-#~| msgid "Could Not Authenticate"
 #~ msgctxt "@title:window"
 #~ msgid "Could Not Authenticate"
 #~ msgstr "Neizdevās autentificēties"
@@ -1398,7 +1388,6 @@ msgstr "Tikai abonētie"
 #~ msgstr "Neizmantot KWallet"
 
 #, fuzzy
-#~| msgid "Failed to connect to server"
 #~ msgctxt "@status"
 #~ msgid "Failed to open KWallet"
 #~ msgstr "Neizdevās pieslēgties serverim"
@@ -1416,9 +1405,6 @@ msgstr "Tikai abonētie"
 #~ msgstr "Izvēlieties šim kontam lietoto KMail identitāti"
 
 #, fuzzy
-#~| msgid ""
-#~| "Could not connect to the IMAP-server %1.\n"
-#~| "%2"
 #~ msgid ""
 #~ "Could not retrieve namespaces from the IMAP server %1.\n"
 #~ "%2"
@@ -1427,9 +1413,6 @@ msgstr "Tikai abonētie"
 #~ "%2"
 
 #, fuzzy
-#~| msgid ""
-#~| "Cound not connect to the IMAP server.\n"
-#~| "%1"
 #~ msgid ""
 #~ "Could not retrieve namespaces from the IMAP server.\n"
 #~ "%1"
@@ -1438,9 +1421,6 @@ msgstr "Tikai abonētie"
 #~ "%1"
 
 #, fuzzy
-#~| msgid ""
-#~| "Could not connect to the IMAP-server %1.\n"
-#~| "%2"
 #~ msgid ""
 #~ "Could not send client ID to the IMAP server %1.\n"
 #~ "%2"
@@ -1449,9 +1429,6 @@ msgstr "Tikai abonētie"
 #~ "%2"
 
 #, fuzzy
-#~| msgid ""
-#~| "Cound not connect to the IMAP server.\n"
-#~| "%1"
 #~ msgid ""
 #~ "Could not send client ID to the IMAP server.\n"
 #~ "%1"
@@ -1469,7 +1446,6 @@ msgstr "Tikai abonētie"
 #~ msgstr "Šobrīd nav sesija ar IMAP serveri nav pieejama."
 
 #, fuzzy
-#~| msgid "Username:"
 #~ msgid "&Username:"
 #~ msgstr "Lietotājvārds:"
 
@@ -1554,13 +1530,10 @@ msgstr "Tikai abonētie"
 #~ msgstr "IMAP konts %1"
 
 #, fuzzy
-#~| msgid "Authentication:"
 #~ msgid "Authentification"
 #~ msgstr "Autentifikācija:"
 
 #, fuzzy
-#~| msgid ""
-#~| "Cannot move IMAP folder '%1' to '%2', '%2' does not exist on the server."
 #~ msgid ""
 #~ "Cannot move IMAP folder '%1' to '%2', en error occurred when closing "
 #~ "folder"
@@ -1583,7 +1556,6 @@ msgstr "Tikai abonētie"
 #~ msgstr "Vienreizēja ievade"
 
 #, fuzzy
-#~| msgid "Password:"
 #~ msgid "Password"
 #~ msgstr "Parole:"
 
@@ -1604,8 +1576,6 @@ msgstr "Tikai abonētie"
 #~ msgstr "Neizdevās pārvietot mapi '%1' ārā no '%2' uz IMAP servera."
 
 #, fuzzy
-#~| msgid ""
-#~| "Failed to subcribe to the newly moved folder '%1' on the IMAP server."
 #~ msgid ""
 #~ "Failed to subscribe to the newly moved folder '%1' on the IMAP server."
 #~ msgstr ""

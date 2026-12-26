@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-09-12 00:45+0000\n"
-"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -165,7 +165,7 @@ msgstr "Nederīga „D-Bus“ atbilde no pasta filtra aģenta"
 #, kde-format
 msgid "Sending succeeded, but failed to remove the message from the outbox."
 msgstr ""
-"Sūtīšana notika veiksmīgi, bet neizdevās izņemt vēstuli no izsūtīšanas mapes."
+"Sūtīšana notika veiksmīgi, bet neizdevās noņemt vēstuli no izsūtīšanas mapes."
 
 #: sendjob.cpp:340
 #, kde-format
