@@ -16,6 +16,7 @@
 #include <Akonadi/ItemFetchJob>
 #include <Akonadi/ItemFetchScope>
 #include <Akonadi/ItemModifyJob>
+#include <Akonadi/TransactionSequence>
 
 #include <KGAPI/Tasks/Task>
 #include <KGAPI/Tasks/TaskCreateJob>
@@ -106,20 +107,19 @@ void TaskHandler::retrieveItems(const Collection &collection)
     qCDebug(GOOGLE_TASKS_LOG) << "Retrieving tasks for list" << collection.remoteId();
     // https://bugs.kde.org/show_bug.cgi?id=308122: we can only request changes in
     // max. last 25 days, otherwise we get an error.
-    int lastSyncDelta = -1;
-    if (!collection.remoteRevision().isEmpty()) {
-        lastSyncDelta = QDateTime::currentSecsSinceEpoch() - collection.remoteRevision().toULongLong();
-    }
-
+    const auto now = QDateTime::currentSecsSinceEpoch();
+    const auto lastSync = collection.remoteRevision().toLongLong();
     auto job = new TaskFetchJob(collection.remoteId(), m_settings->accountPtr(), this);
-    if (lastSyncDelta > -1 && lastSyncDelta < 25 * 25 * 3600) {
-        job->setFetchOnlyUpdated(collection.remoteRevision().toULongLong());
-        job->setFetchDeleted(true);
-    } else {
-        // No need to fetch deleted items for non-incremental update
-        job->setFetchDeleted(false);
+    const bool incremental = lastSync > 0 && lastSync <= now && now - lastSync < 25 * 24 * 3600;
+    if (incremental) {
+        job->setFetchOnlyUpdated(lastSync);
     }
-    job->setProperty(COLLECTION_PROPERTY, QVariant::fromValue(collection));
+    job->setFetchDeleted(incremental);
+
+    // Include changes made while this fetch is in progress in the next sync.
+    auto updated = collection;
+    updated.setRemoteRevision(QString::number(now - 1));
+    job->setProperty(COLLECTION_PROPERTY, QVariant::fromValue(updated));
     connect(job, &TaskFetchJob::finished, this, &TaskHandler::slotItemsRetrieved);
 }
 
@@ -158,10 +158,6 @@ void TaskHandler::slotItemsRetrieved(KGAPI2::Job *job)
     } else {
         m_iface->itemsRetrieved(changedItems);
     }
-    const QDateTime local(QDateTime::currentDateTime());
-    const QDateTime UTC(local.toUTC());
-
-    collection.setRemoteRevision(QString::number(UTC.toSecsSinceEpoch()));
     new CollectionModifyJob(collection, this);
 
     emitReadyStatus();
@@ -206,6 +202,7 @@ void TaskHandler::itemChanged(const Item &item, const QSet<QByteArray> & /*partI
             return;
         }
         TaskPtr task(new Task(*todo));
+        task->setUid(item.remoteId());
         auto newJob = new TaskModifyJob(task, item.parentCollection().remoteId(), job->account(), this);
         newJob->setProperty(ITEM_PROPERTY, QVariant::fromValue(item));
         connect(newJob, &TaskModifyJob::finished, this, &TaskHandler::slotGenericJobFinished);
@@ -220,7 +217,8 @@ void TaskHandler::itemsRemoved(const Item::List &items)
      * by default we only remove the item we are given. For this reason we have to first
      * fetch all tasks, find all sub-tasks for the task being removed and detach them
      * from the task. Only then the task can be safely removed. */
-    auto job = new ItemFetchJob(items.first().parentCollection());
+    auto job = new ItemFetchJob(items.first().parentCollection(), this);
+    job->fetchScope().setCacheOnly(true);
     job->fetchScope().fetchFullPayload(true);
     connect(job, &ItemFetchJob::finished, this, [this, items](KJob *job) {
         if (job->error()) {
@@ -229,11 +227,14 @@ void TaskHandler::itemsRemoved(const Item::List &items)
         }
         const Item::List fetchedItems = qobject_cast<ItemFetchJob *>(job)->items();
         Item::List detachItems;
-        TasksList detachTasks;
+        QStringList detachIds;
         for (const Item &fetchedItem : fetchedItems) {
-            auto todo = fetchedItem.payload<KCalendarCore::Todo::Ptr>();
-            TaskPtr task(new Task(*todo));
-            const QString parentId = task->relatedTo(KCalendarCore::Incidence::RelTypeParent);
+            if (!fetchedItem.hasPayload<KCalendarCore::Todo::Ptr>()) {
+                m_iface->cancelTask(i18n("Invalid item."));
+                return;
+            }
+            const auto todo = fetchedItem.payload<KCalendarCore::Todo::Ptr>();
+            const auto parentId = todo->relatedTo(KCalendarCore::Incidence::RelTypeParent);
             if (parentId.isEmpty()) {
                 continue;
             }
@@ -244,30 +245,43 @@ void TaskHandler::itemsRemoved(const Item::List &items)
             if (it != items.cend()) {
                 Item newItem(fetchedItem);
                 qCDebug(GOOGLE_TASKS_LOG) << "Detaching child" << newItem.remoteId() << "from" << parentId;
-                todo->setRelatedTo(QString(), KCalendarCore::Incidence::RelTypeParent);
-                newItem.setPayload<KCalendarCore::Todo::Ptr>(todo);
+                KCalendarCore::Todo::Ptr detached(todo->clone());
+                detached->setRelatedTo(QString(), KCalendarCore::Incidence::RelTypeParent);
+                newItem.setPayload(detached);
                 detachItems << newItem;
-                detachTasks << task;
+                if (!newItem.remoteId().isEmpty()) {
+                    detachIds << newItem.remoteId();
+                }
             }
         }
-        /* If there are no items do detach, then delete the task right now */
         if (detachItems.isEmpty()) {
             doRemoveTasks(items);
             return;
         }
 
-        qCDebug(GOOGLE_TASKS_LOG) << "Reparenting" << detachItems.count() << "children...";
-        auto moveJob = new TaskMoveJob(detachTasks, items.first().parentCollection().remoteId(), QString(), m_settings->accountPtr(), this);
-        connect(moveJob, &TaskMoveJob::finished, this, [this, items, detachItems](KGAPI2::Job *job) {
-            job->deleteLater();
-            if (job->error()) {
-                m_iface->cancelTask(i18n("Failed to reparent subtasks: %1", job->errorString()));
-                return;
+        const auto saveChildren = [this, items, detachItems]() {
+            // A multi-item ItemModifyJob ignores payloads.
+            auto transaction = new TransactionSequence(this);
+            for (const auto &child : detachItems) {
+                new ItemModifyJob(child, transaction);
             }
-            // Update items inside Akonadi DB too
-            new ItemModifyJob(detachItems);
-            // Perform actual removal
-            doRemoveTasks(items);
+            connect(transaction, &KJob::result, this, [this, items](KJob *job) {
+                if (job->error()) {
+                    m_iface->cancelTask(i18n("Failed to reparent subtasks: %1", job->errorString()));
+                    return;
+                }
+                doRemoveTasks(items);
+            });
+        };
+        if (detachIds.isEmpty()) {
+            saveChildren();
+            return;
+        }
+        auto moveJob = new TaskMoveJob(detachIds, items.first().parentCollection().remoteId(), QString(), m_settings->accountPtr(), this);
+        connect(moveJob, &TaskMoveJob::finished, this, [this, saveChildren](KGAPI2::Job *job) {
+            if (m_iface->handleError(job)) {
+                saveChildren();
+            }
         });
     });
 }
