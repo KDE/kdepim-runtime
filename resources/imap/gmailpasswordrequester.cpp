@@ -6,14 +6,12 @@
 
 #include "gmailpasswordrequester.h"
 #include "imapresource.h"
+#include "oauthclients.h"
 #include "settings.h"
 
 #include <KGAPI/Account>
 #include <KGAPI/AccountManager>
 #include <KGAPI/AuthJob>
-
-#define GOOGLE_API_KEY QStringLiteral("554041944266.apps.googleusercontent.com")
-#define GOOGLE_API_SECRET QStringLiteral("mdT1DjzohxN3npUUzkENT0gO")
 
 GmailPasswordRequester::GmailPasswordRequester(ImapResource *resource, QObject *parent)
     : XOAuthPasswordRequester(parent)
@@ -28,13 +26,13 @@ void GmailPasswordRequester::requestPassword(RequestType request, const QString 
     Q_UNUSED(serverError) // we don't get anything useful from XOAUTH2 SASL
 
     if (request == WrongPasswordRequest) {
-        auto promise = KGAPI2::AccountManager::instance()->findAccount(GOOGLE_API_KEY, mResource->settings()->userName());
+        auto promise = KGAPI2::AccountManager::instance()->findAccount(GmailOAuth::apiKey, mResource->settings()->userName());
         connect(promise, &KGAPI2::AccountPromise::finished, this, [this](KGAPI2::AccountPromise *promise) {
             if (promise->account()) {
-                promise = KGAPI2::AccountManager::instance()->refreshTokens(GOOGLE_API_KEY, GOOGLE_API_SECRET, mResource->settings()->userName());
+                promise = KGAPI2::AccountManager::instance()->refreshTokens(GmailOAuth::apiKey, GmailOAuth::apiSecret, mResource->settings()->userName());
             } else {
-                promise = KGAPI2::AccountManager::instance()->getAccount(GOOGLE_API_KEY,
-                                                                         GOOGLE_API_SECRET,
+                promise = KGAPI2::AccountManager::instance()->getAccount(GmailOAuth::apiKey,
+                                                                         GmailOAuth::apiSecret,
                                                                          mResource->settings()->userName(),
                                                                          {KGAPI2::Account::mailScopeUrl()});
             }
@@ -43,8 +41,8 @@ void GmailPasswordRequester::requestPassword(RequestType request, const QString 
         });
         mPendingPromise = promise;
     } else {
-        auto promise = KGAPI2::AccountManager::instance()->getAccount(GOOGLE_API_KEY,
-                                                                      GOOGLE_API_SECRET,
+        auto promise = KGAPI2::AccountManager::instance()->getAccount(GmailOAuth::apiKey,
+                                                                      GmailOAuth::apiSecret,
                                                                       mResource->settings()->userName(),
                                                                       {KGAPI2::Account::mailScopeUrl()});
         connect(promise, &KGAPI2::AccountPromise::finished, this, &GmailPasswordRequester::onTokenRequestFinished);
@@ -56,6 +54,7 @@ void GmailPasswordRequester::cancelPasswordRequests()
 {
     if (mPendingPromise) {
         mPendingPromise->disconnect(this);
+        mPendingPromise->cancel();
     }
 }
 

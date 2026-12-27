@@ -2,9 +2,14 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 
 #include "imapconfigquick.h"
+#include "oauthclients.h"
 #include "oauthprovider.h"
 
+#include <KGAPI/Account>
+#include <KGAPI/AccountManager>
 #include <KLocalizedString>
+
+#include <QRegularExpression>
 
 #include <qt6keychain/keychain.h>
 
@@ -15,6 +20,35 @@ namespace
 {
 // Same order as ImapConfigQuick::SieveLogin
 constexpr QLatin1StringView sieveLogins[] = {"ImapUserPassword"_L1, "CustomUserPassword"_L1, "NoAuthentification"_L1};
+
+ImapConfigQuick::AccountType accountTypeForServer(QStringView server)
+{
+    switch (imapOAuthProvider(server.trimmed())) {
+    case ImapOAuthProvider::Gmail:
+        return ImapConfigQuick::Gmail;
+    case ImapOAuthProvider::Outlook:
+        return ImapConfigQuick::Microsoft;
+    case ImapOAuthProvider::None:
+        break;
+    }
+    return ImapConfigQuick::Other;
+}
+
+ImapConfigQuick::AccountType accountTypeForAddress(const QString &address)
+{
+    static const QRegularExpression gmail(u"@(gmail|googlemail)\\.com$"_s, QRegularExpression::CaseInsensitiveOption);
+    // Includes regional domains like outlook.fr, hotmail.co.uk and live.com.au
+    static const QRegularExpression microsoft(u"@(outlook|hotmail|live|msn)\\.(com|[a-z]{2}|com?\\.[a-z]{2})$"_s, QRegularExpression::CaseInsensitiveOption);
+
+    const auto trimmed = address.trimmed();
+    if (gmail.match(trimmed).hasMatch()) {
+        return ImapConfigQuick::Gmail;
+    }
+    if (microsoft.match(trimmed).hasMatch()) {
+        return ImapConfigQuick::Microsoft;
+    }
+    return ImapConfigQuick::Other;
+}
 }
 
 ImapConfigQuick::ImapConfigQuick(const KSharedConfigPtr &config, const QString &identifier, QObject *parent)
@@ -26,20 +60,26 @@ ImapConfigQuick::ImapConfigQuick(const KSharedConfigPtr &config, const QString &
     });
 }
 
+ImapConfigQuick::~ImapConfigQuick()
+{
+    if (mGooglePromise) {
+        mGooglePromise->disconnect(this);
+        mGooglePromise->cancel();
+    }
+}
+
 void ImapConfigQuick::load()
 {
     AgentConfigurationQuickBase::load();
     mSettings.load();
-    mServer = mSettings.imapServer();
-    const auto safety = mSettings.safety();
-    mEncryption = safety == u"SSL" ? Tls : safety == u"STARTTLS" ? StartTls : None;
-    const auto port = mSettings.imapPort();
-    mPort = port > 0 && port <= 65535 ? port : (mEncryption == Tls ? 993 : 143);
+    loadServerSettings();
+    // Keep the server settings visible when they differ from the provider defaults
+    mAccountType = mEncryption == Tls && mPort == 993 && !mSieveSupport ? accountTypeForServer(mServer) : Other;
     mUsername = mSettings.userName();
+    mAccountTypeChosen = mAccountType != Other;
     mOAuth2Override.reset();
     mPassword.clear();
     mPasswordStored = false;
-    mSieveSupport = mSettings.sieveSupport();
     mSieveReuseConfig = mSettings.sieveReuseConfig();
     mSievePort = mSettings.sievePort();
     mSieveServer = mSettings.sieveAlternateUrl();
@@ -49,20 +89,34 @@ void ImapConfigQuick::load()
     mSievePassword.clear();
     mSievePasswordStored = false;
     mSaveError.clear();
+    mSignedInServer.clear();
+    mSignedInUsername.clear();
+    mOutlookToken.reset();
+    mOutlookTokenStored = false;
     Q_EMIT settingsChanged();
 }
 
-void ImapConfigQuick::storePassword(QKeychain::WritePasswordJob *job, bool &stored)
+void ImapConfigQuick::loadServerSettings()
+{
+    mServer = mSettings.imapServer();
+    const auto safety = mSettings.safety();
+    mEncryption = safety == u"SSL" ? Tls : safety == u"STARTTLS" ? StartTls : None;
+    const auto port = mSettings.imapPort();
+    mPort = port > 0 && port <= 65535 ? port : (mEncryption == Tls ? 993 : 143);
+    mSieveSupport = mSettings.sieveSupport();
+}
+
+void ImapConfigQuick::storeCredentials(QKeychain::WritePasswordJob *job, bool &stored)
 {
     connect(job, &QKeychain::WritePasswordJob::finished, this, [this, job, &stored] {
         mSaving = false;
         stored = job->error() == QKeychain::NoError;
         if (!stored) {
-            mSaveError = i18nc("@info", "Could not save the password in the system keychain: %1", job->errorString());
+            mSaveError = i18nc("@info", "Could not save the account credentials in the system keychain: %1", job->errorString());
         }
         Q_EMIT settingsChanged();
         if (stored) {
-            Q_EMIT passwordStored();
+            Q_EMIT credentialsStored();
         }
     });
     mSaving = true;
@@ -77,26 +131,32 @@ bool ImapConfigQuick::save()
     }
 
     mSaveError.clear();
+    if (mOutlookToken && !mOutlookTokenStored && mServer.trimmed() == mSignedInServer && normalizedUsername() == mSignedInUsername) {
+        storeCredentials(OutlookOAuth::createTokenWriteJob(mSettings.config()->name(), *mOutlookToken, this), mOutlookTokenStored);
+        return false;
+    }
     if (usesPassword() && !mPassword.isEmpty() && !mPasswordStored) {
-        storePassword(mSettings.createPasswordWriteJob(mPassword, this), mPasswordStored);
+        storeCredentials(mSettings.createPasswordWriteJob(mPassword, this), mPasswordStored);
         return false;
     }
     if (usesSievePassword() && !mSievePassword.isEmpty() && !mSievePasswordStored) {
-        storePassword(mSettings.createSievePasswordWriteJob(mSievePassword, this), mSievePasswordStored);
+        storeCredentials(mSettings.createSievePasswordWriteJob(mSievePassword, this), mSievePasswordStored);
         return false;
     }
 
     const auto server = mServer.trimmed();
     const auto username = normalizedUsername();
+    // Depends on the previously saved settings
+    const auto newAuthentication = authentication();
     mSettings.setImapServer(server);
     mSettings.setImapPort(mPort);
     if (mSettings.name().isEmpty()) {
-        mSettings.setName(server);
+        mSettings.setName(mAccountType == Other ? server : username);
     }
     const QString safety[] = {u"SSL"_s, u"STARTTLS"_s, u"None"_s};
     mSettings.setSafety(safety[mEncryption]);
     mSettings.setUserName(username);
-    mSettings.setAuthentication(authentication());
+    mSettings.setAuthentication(newAuthentication);
     mSettings.setSieveSupport(mSieveSupport);
     mSettings.setSieveReuseConfig(mSieveReuseConfig);
     mSettings.setSievePort(mSievePort);
@@ -110,6 +170,49 @@ bool ImapConfigQuick::save()
         return false;
     }
     return AgentConfigurationQuickBase::save();
+}
+
+ImapConfigQuick::AccountType ImapConfigQuick::accountType() const
+{
+    return mAccountType;
+}
+
+void ImapConfigQuick::setAccountType(AccountType type)
+{
+    if (type < Gmail || type > Other || mAccountType == type) {
+        return;
+    }
+    mAccountTypeChosen = true;
+    mAccountType = type;
+    loadServerSettings();
+    if (type != Other) {
+        // Changing between host names of the same provider would needlessly reset the cache
+        if (accountTypeForServer(mServer) != type) {
+            mServer = type == Gmail ? u"imap.gmail.com"_s : u"outlook.office365.com"_s;
+        }
+        mEncryption = Tls;
+        mPort = 993;
+        mSieveSupport = false;
+    }
+    Q_EMIT settingsChanged();
+}
+
+QString ImapConfigQuick::username() const
+{
+    return mUsername;
+}
+
+void ImapConfigQuick::setUsername(const QString &username)
+{
+    mUsername = username;
+    Q_EMIT settingsChanged();
+}
+
+void ImapConfigQuick::detectAccountType()
+{
+    if (!mAccountTypeChosen && mServer.trimmed().isEmpty()) {
+        setAccountType(accountTypeForAddress(mUsername));
+    }
 }
 
 ImapConfigQuick::Encryption ImapConfigQuick::encryption() const
@@ -182,6 +285,102 @@ bool ImapConfigQuick::requiresCacheReset() const
         || (!mSettings.userName().isEmpty() && normalizedUsername() != mSettings.userName());
 }
 
+bool ImapConfigQuick::needsSignIn() const
+{
+    const auto server = mServer.trimmed();
+    const auto username = normalizedUsername();
+    if (!oauth2() || (server == mSignedInServer && username == mSignedInUsername)) {
+        return false;
+    }
+    return mSettings.authentication() != Auth::XOAUTH2 || imapOAuthProvider(server) != imapOAuthProvider(mSettings.imapServer())
+        || username != mSettings.userName();
+}
+
+QString ImapConfigQuick::signedInAccount() const
+{
+    return oauth2() && !needsSignIn() ? normalizedUsername() : QString();
+}
+
+// The browser has to be opened from here, and not from the resource, to be able to get the focus on Wayland
+void ImapConfigQuick::signIn()
+{
+    if (!oauth2() || mSigningIn || mSaving) {
+        return;
+    }
+    mSaveError.clear();
+    mSigningIn = true;
+    Q_EMIT settingsChanged();
+    if (canChooseOAuth2()) {
+        signInWithGoogle();
+    } else {
+        signInWithMicrosoft();
+    }
+}
+
+void ImapConfigQuick::signInWithGoogle()
+{
+    // Without an account name, stored tokens are ignored and the account is chosen in the browser
+    mGooglePromise = KGAPI2::AccountManager::instance()->getAccount(GmailOAuth::apiKey, GmailOAuth::apiSecret, {}, {KGAPI2::Account::mailScopeUrl()});
+    connect(mGooglePromise, &KGAPI2::AccountPromise::finished, this, [this](KGAPI2::AccountPromise *promise) {
+        mGooglePromise = nullptr;
+        if (promise->hasError() || !promise->account() || promise->account()->accountName().isEmpty()) {
+            signInFinished(promise->hasError() ? promise->errorText() : i18nc("@info", "No account was returned."));
+            return;
+        }
+        mOutlookToken.reset();
+        // The resource looks up the account by this exact name
+        mUsername = promise->account()->accountName();
+        signInFinished({});
+    });
+}
+
+void ImapConfigQuick::signInWithMicrosoft()
+{
+    mOutlookRequester = std::make_unique<MailTransport::OutlookOAuthTokenRequester>(OutlookOAuth::clientId, OutlookOAuth::tenantId, OutlookOAuth::scopes());
+    connect(mOutlookRequester.get(), &MailTransport::OutlookOAuthTokenRequester::finished, this, [this](const MailTransport::TokenResult &result) {
+        mOutlookRequester.release()->deleteLater();
+        if (result.hasError()) {
+            signInFinished(result.errorText().isEmpty() ? i18nc("@info", "Unknown error") : result.errorText());
+            return;
+        }
+        mOutlookToken = result;
+        mOutlookTokenStored = false;
+        signInFinished({});
+    });
+    mOutlookRequester->requestToken(normalizedUsername());
+}
+
+void ImapConfigQuick::signInFinished(const QString &error)
+{
+    mSigningIn = false;
+    if (error.isNull()) {
+        mSignedInServer = mServer.trimmed();
+        mSignedInUsername = normalizedUsername();
+    } else {
+        mSaveError = i18nc("@info", "Could not sign in: %1", error);
+    }
+    Q_EMIT settingsChanged();
+}
+
+void ImapConfigQuick::cancelSignIn()
+{
+    if (!mSigningIn) {
+        return;
+    }
+    if (mGooglePromise) {
+        mGooglePromise->disconnect(this);
+        mGooglePromise->cancel();
+    }
+    mOutlookRequester.reset();
+    mSigningIn = false;
+    Q_EMIT settingsChanged();
+}
+
+bool ImapConfigQuick::signingIn() const
+{
+    return mSigningIn;
+}
+
 bool ImapConfigQuick::saving() const
 {
     return mSaving;
@@ -203,8 +402,8 @@ QString ImapConfigQuick::normalizedUsername() const
 
 bool ImapConfigQuick::canSave() const
 {
-    return !mSaving && !mServer.trimmed().isEmpty() && (authentication() == Auth::ANONYMOUS || !mUsername.trimmed().isEmpty()) && mPort > 0 && mPort <= 65535
-        && (!needsPassword() || !mPassword.isEmpty())
+    return !mSaving && !mSigningIn && !needsSignIn() && !mServer.trimmed().isEmpty() && (authentication() == Auth::ANONYMOUS || !mUsername.trimmed().isEmpty())
+        && mPort > 0 && mPort <= 65535 && (!needsPassword() || !mPassword.isEmpty())
         && (!mSieveSupport || mSieveReuseConfig || (!mSieveServer.trimmed().isEmpty() && (mSieveLogin != CustomLogin || !mSieveUsername.trimmed().isEmpty())));
 }
 

@@ -158,6 +158,7 @@ target_sources(
         passwordrequester.cpp
         gmailpasswordrequester.cpp
         outlookpasswordrequester.cpp
+        oauthclients.h
         settingspasswordrequester.h
         passwordrequester.h
         gmailpasswordrequester.h
@@ -286,6 +287,7 @@ target_sources(
     PRIVATE
         imapconfigquick.cpp
         imapconfigquick.h
+        oauthclients.h
         ${imap_common_SRCS}
 )
 
@@ -309,6 +311,7 @@ target_link_libraries(
         KF6::I18n
         KF6::Notifications
         KPim6::AkonadiCore
+        KPim6::GAPICore
         KPim6::IMAP
         KPim6::MailTransport
         qt6keychain

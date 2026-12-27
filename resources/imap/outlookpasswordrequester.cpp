@@ -7,6 +7,7 @@
 #include "outlookpasswordrequester.h"
 #include "imapresource.h"
 #include "imapresource_debug.h"
+#include "oauthclients.h"
 #include "settings.h"
 
 #include <MailTransport/OutlookOAuthTokenRequester>
@@ -15,15 +16,6 @@
 #include <qt6keychain/keychain.h>
 
 using namespace QKeychain;
-
-static constexpr QLatin1StringView clientId{"18da2bc3-146a-4581-8c92-27dc7b9954a0"};
-static constexpr QLatin1StringView tenantId{"common"};
-static const QStringList scopes{
-    QLatin1StringView("https://outlook.office.com/IMAP.AccessAsUser.All"),
-    QLatin1StringView("offline_access"),
-};
-
-static constexpr QLatin1StringView walletFolder = QLatin1StringView("imap");
 
 OutlookPasswordRequester::OutlookPasswordRequester(ImapResource *resource, QObject *parent)
     : XOAuthPasswordRequester(parent)
@@ -42,12 +34,12 @@ void OutlookPasswordRequester::requestPassword(RequestType request, const QStrin
         return;
     }
 
-    mTokenRequester = std::make_unique<MailTransport::OutlookOAuthTokenRequester>(clientId, tenantId, scopes);
+    mTokenRequester = std::make_unique<MailTransport::OutlookOAuthTokenRequester>(OutlookOAuth::clientId, OutlookOAuth::tenantId, OutlookOAuth::scopes());
     connect(mTokenRequester.get(), &MailTransport::OutlookOAuthTokenRequester::finished, this, [this](const auto &result) {
         onTokenRequestFinished(result);
     });
 
-    auto readJob = new ReadPasswordJob(walletFolder);
+    auto readJob = new ReadPasswordJob(OutlookOAuth::walletFolder);
     readJob->setKey(mResource->settings()->config()->name());
     connect(readJob, &ReadPasswordJob::finished, this, [this, readJob, request]() {
         if (!mTokenRequester) {
@@ -115,19 +107,13 @@ void OutlookPasswordRequester::cancelPasswordRequests()
 void OutlookPasswordRequester::storeResultToWallet(const MailTransport::TokenResult &result)
 {
     const auto name = mResource->settings()->config()->name();
-    QByteArray mapData;
-    QDataStream ds(&mapData, QIODeviceBase::WriteOnly);
-    ds << QMap<QString, QString>{{QStringLiteral("accessToken"), result.accessToken()}, {QStringLiteral("refreshToken"), result.refreshToken()}};
-
-    auto writeJob = new WritePasswordJob(walletFolder);
-    writeJob->setKey(mResource->settings()->config()->name());
-    writeJob->setBinaryData(mapData);
+    auto writeJob = OutlookOAuth::createTokenWriteJob(name, result);
     connect(writeJob, &WritePasswordJob::finished, this, [writeJob, name]() {
         if (writeJob->error() != QKeychain::Error::NoError) {
             qCWarning(IMAPRESOURCE_LOG) << "Failed to store Outlook OAuth2 token to password store.";
             return;
         }
-        qCDebug(IMAPRESOURCE_LOG).nospace().noquote() << "Storing Outlook OAuth2 token to password store (" << walletFolder << "/" << name << ")";
+        qCDebug(IMAPRESOURCE_LOG).nospace().noquote() << "Storing Outlook OAuth2 token to password store (" << OutlookOAuth::walletFolder << "/" << name << ")";
     });
     writeJob->start();
 }
