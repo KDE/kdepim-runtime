@@ -34,6 +34,7 @@
 
 #include <KCalendarCore/FreeBusy>
 #include <KCalendarCore/ICalFormat>
+#include <KNotification>
 
 using namespace KGAPI2;
 using namespace Akonadi;
@@ -365,6 +366,12 @@ void CalendarHandler::itemAdded(const Item &item, const Collection &collection)
     job->setSendUpdates(SendUpdatesPolicy::None);
     connect(job, &EventCreateJob::finished, this, [this, item](KGAPI2::Job *job) {
         if (!m_iface->handleError(job)) {
+            if (job->error() == KGAPI2::BadRequest) {
+                KNotification::event(KNotification::Error,
+                                     i18nc("@title", "Could not add event to Google Calendar"),
+                                     job->errorString().toHtmlEscaped(),
+                                     QStringLiteral("account-google"));
+            }
             return;
         }
         Item newItem(item);
