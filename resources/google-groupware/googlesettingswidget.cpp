@@ -51,7 +51,7 @@ GoogleSettingsWidget::GoogleSettingsWidget(GoogleSettings &settings, const QStri
     }
     connect(reloadCalendarsBtn, &QPushButton::clicked, this, &GoogleSettingsWidget::slotReloadCalendars);
     connect(reloadTaskListsBtn, &QPushButton::clicked, this, &GoogleSettingsWidget::slotReloadTaskLists);
-    connect(configureBtn, &QPushButton::clicked, this, &GoogleSettingsWidget::loadSettings);
+    connect(configureBtn, &QPushButton::clicked, this, &GoogleSettingsWidget::configureAccount);
     if (m_settings.isReady()) {
         m_account = m_settings.accountPtr();
     }
@@ -70,11 +70,15 @@ GoogleSettingsWidget::~GoogleSettingsWidget()
 
 bool GoogleSettingsWidget::handleError(KGAPI2::Job *job)
 {
+    if (job->error() != KGAPI2::Unauthorized || job->property("_googleAuthRetried").toBool()) {
+        job->deleteLater();
+    }
     if ((job->error() == KGAPI2::NoError) || (job->error() == KGAPI2::OK)) {
         return true;
     }
 
-    if (job->error() == KGAPI2::Unauthorized) {
+    if (job->error() == KGAPI2::Unauthorized && !job->property("_googleAuthRetried").toBool()) {
+        job->setProperty("_googleAuthRetried", true);
         qWarning() << job << job->errorString();
         const QList<QUrl> resourceScopes = googleScopes();
         for (const QUrl &scope : resourceScopes) {
@@ -111,35 +115,32 @@ void GoogleSettingsWidget::accountChanged()
     slotReloadTaskLists();
 }
 
-void GoogleSettingsWidget::loadSettings()
+void GoogleSettingsWidget::configureAccount()
 {
-    const QString username = m_account && !m_account->accountName().isEmpty() ? m_account->accountName() : QString();
-    m_account = AccountPtr(new Account());
-    const QList<QUrl> resourceScopes = googleScopes();
-    for (const QUrl &scope : resourceScopes) {
-        if (!m_account->scopes().contains(scope)) {
-            m_account->addScope(scope);
-        }
-    }
-    auto authJob = new AuthJob(m_account, m_settings.clientId(), m_settings.clientSecret());
-    authJob->setUsername(username);
+    auto account = AccountPtr::create();
+    account->setScopes(googleScopes());
+    auto authJob = new AuthJob(account, m_settings.clientId(), m_settings.clientSecret(), this);
+    authJob->setUsername(m_account ? m_account->accountName() : QString());
     connect(authJob, &AuthJob::finished, this, &GoogleSettingsWidget::slotAuthJobFinished);
 }
 
 void GoogleSettingsWidget::slotAuthJobFinished(KGAPI2::Job *job)
 {
-    auto authJob = qobject_cast<AuthJob *>(job);
-    m_account = authJob->account();
-    if (authJob->error() != KGAPI2::NoError) {
-        KMessageBox::error(this, authJob->errorString());
+    job->deleteLater();
+    auto otherJob = job->property(JOB_PROPERTY).value<KGAPI2::Job *>();
+    if (job->error() != KGAPI2::NoError) {
+        if (otherJob) {
+            otherJob->deleteLater();
+        }
+        KMessageBox::error(this, job->errorString());
         return;
     }
-    accountChanged();
-
-    auto otherJob = job->property(JOB_PROPERTY).value<KGAPI2::Job *>();
+    m_account = static_cast<AuthJob *>(job)->account();
     if (otherJob) {
         otherJob->setAccount(m_account);
         otherJob->restart();
+    } else {
+        accountChanged();
     }
 }
 

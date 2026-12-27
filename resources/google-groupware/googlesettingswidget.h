@@ -21,7 +21,6 @@ public:
     explicit GoogleSettingsWidget(GoogleSettings &settings, const QString &identifier, QWidget *parent);
     ~GoogleSettingsWidget() override;
 
-    void loadSettings();
     void saveSettings();
 
 Q_SIGNALS:
@@ -32,6 +31,7 @@ protected:
     void accountChanged();
 
 private:
+    void configureAccount();
     void slotAuthJobFinished(KGAPI2::Job *job);
     void slotReloadCalendars();
     void slotReloadTaskLists();
