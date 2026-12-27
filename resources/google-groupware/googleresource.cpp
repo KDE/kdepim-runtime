@@ -29,6 +29,8 @@
 #include <KGAPI/Account>
 #include <KGAPI/AuthJob>
 
+#include <QPointer>
+
 #include <algorithm>
 #include <memory>
 
@@ -149,6 +151,10 @@ void GoogleResource::reloadConfig()
 
 bool GoogleResource::handleError(KGAPI2::Job *job, bool _cancelTask)
 {
+    // A job waiting for a token refresh will be restarted.
+    if (job->error() != KGAPI2::Unauthorized) {
+        job->deleteLater();
+    }
     if ((job->error() == KGAPI2::NoError) || (job->error() == KGAPI2::OK)) {
         return true;
     }
@@ -222,12 +228,17 @@ bool GoogleResource::canPerformTask()
 
 void GoogleResource::slotAuthJobFinished(KGAPI2::Job *job)
 {
+    job->deleteLater();
+    const QPointer<KGAPI2::Job> otherJob = job->property(JOB_PROPERTY).value<KGAPI2::Job *>();
     if (job->error() == KGAPI2::BadRequest) {
         auto account = KGAPI2::AccountPtr::create();
         account->setScopes(scopes());
         requestAuthenticationFromUser(account, job->property(JOB_PROPERTY));
         return;
     } else if (job->error() != KGAPI2::NoError) {
+        if (otherJob) {
+            otherJob->deleteLater();
+        }
         cancelTask(i18n("Failed to refresh tokens"));
         return;
     }
@@ -237,13 +248,15 @@ void GoogleResource::slotAuthJobFinished(KGAPI2::Job *job)
     auto authJob = qobject_cast<AuthJob *>(job);
     AccountPtr account = authJob->account();
     auto writeJob = m_settings.storeAccount(account);
-    connect(writeJob, &WritePasswordJob::finished, this, [job, account, writeJob]() {
+    connect(writeJob, &WritePasswordJob::finished, this, [this, otherJob, account, writeJob]() {
         if (writeJob->error()) {
-            qCWarning(GOOGLE_LOG) << "Failed to store account's password in secret storage" << writeJob->errorString();
+            if (otherJob) {
+                otherJob->deleteLater();
+            }
+            cancelTask(writeJob->errorString());
             return;
         }
 
-        auto otherJob = job->property(JOB_PROPERTY).value<KGAPI2::Job *>();
         if (otherJob) {
             otherJob->setAccount(account);
             otherJob->restart();
