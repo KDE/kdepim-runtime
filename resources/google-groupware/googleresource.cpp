@@ -41,14 +41,13 @@
 
 #include <algorithm>
 #include <memory>
+#include <utility>
 
 #include <qt6keychain/keychain.h>
 using namespace QKeychain;
 
 #define CALENDARS_PROPERTY "_KGAPI2CalendarPtr"
 #define ROOT_COLLECTION_REMOTEID QStringLiteral("RootCollection")
-
-Q_DECLARE_METATYPE(KGAPI2::Job *)
 
 using namespace Qt::Literals;
 
@@ -57,6 +56,8 @@ using namespace Akonadi;
 
 namespace
 {
+constexpr auto authRetried = "_googleAuthRetried";
+
 bool accountIsValid(const KGAPI2::AccountPtr &account)
 {
     return account && !account->accessToken().isEmpty() && !account->refreshToken().isEmpty() && !account->accountName().isEmpty()
@@ -160,28 +161,35 @@ void GoogleResource::reloadConfig()
 bool GoogleResource::handleError(KGAPI2::Job *job, bool _cancelTask)
 {
     // A job waiting for a token refresh will be restarted.
-    if (job->error() != KGAPI2::Unauthorized) {
+    const bool retry = job->error() == KGAPI2::Unauthorized && !job->property(authRetried).toBool() && job->account();
+    if (!retry) {
         job->deleteLater();
     }
     if ((job->error() == KGAPI2::NoError) || (job->error() == KGAPI2::OK)) {
         return true;
     }
     qCWarning(GOOGLE_LOG) << "Got error:" << job << job->errorString();
-    AccountPtr account = job->account();
-    if (job->error() == KGAPI2::Unauthorized) {
-        const QList<QUrl> resourceScopes = scopes();
-        bool scopesChanged = false;
-        for (const QUrl &scope : resourceScopes) {
-            if (!account->scopes().contains(scope)) {
-                account->addScope(scope);
-                scopesChanged = true;
+    if (retry) {
+        const auto account = job->account();
+        if (account->accountName() != m_settings.account()) {
+            job->deleteLater();
+            if (_cancelTask) {
+                cancelTask(job->errorString());
             }
+            return false;
         }
-
-        if (scopesChanged || !accountIsValid(account)) {
-            requestAuthenticationFromUser(account, QVariant::fromValue(job));
+        m_pendingAuthJobs.append(job);
+        if (m_authenticating) {
+            return false;
+        }
+        const auto required = scopes();
+        const auto granted = account->scopes();
+        if (!accountIsValid(account) || std::any_of(required.cbegin(), required.cend(), [&granted](const QUrl &scope) {
+                return !granted.contains(scope);
+            })) {
+            requestAuthenticationFromUser(account);
         } else {
-            runAuthJob(account, QVariant::fromValue(job));
+            runAuthJob(account);
         }
         return false;
     }
@@ -200,15 +208,17 @@ bool GoogleResource::handleError(KGAPI2::Job *job, bool _cancelTask)
     return false;
 }
 
-void GoogleResource::runAuthJob(const KGAPI2::AccountPtr &account, const QVariant &args)
+void GoogleResource::runAuthJob(const KGAPI2::AccountPtr &account)
 {
+    m_authenticating = true;
     auto authJob = new AuthJob(account, m_settings.clientId(), m_settings.clientSecret(), this);
-    authJob->setProperty(JOB_PROPERTY, args);
+    authJob->setUsername(account->accountName());
     connect(authJob, &AuthJob::finished, this, &GoogleResource::slotAuthJobFinished);
 }
 
-void GoogleResource::requestAuthenticationFromUser(const KGAPI2::AccountPtr &account, const QVariant &args)
+void GoogleResource::requestAuthenticationFromUser(const KGAPI2::AccountPtr &account)
 {
+    m_authenticating = true;
     Q_EMIT status(Broken, i18n("Account has been logged out."));
 
     const QString msg = account->accountName().isEmpty()
@@ -223,8 +233,12 @@ void GoogleResource::requestAuthenticationFromUser(const KGAPI2::AccountPtr &acc
                                     KNotification::Persistent | KNotification::SkipGrouping);
     ntf->setComponentName(QStringLiteral("akonadi_google_resource"));
     auto loginAction = ntf->addAction(i18nc("@action", "Log in"));
-    connect(loginAction, &KNotificationAction::activated, this, [this, ntf, account, args]() {
-        runAuthJob(account, args);
+    connect(ntf, &KNotification::closed, this, [this]() {
+        authenticationFailed(i18n("Account has been logged out."));
+    });
+    connect(loginAction, &KNotificationAction::activated, this, [this, ntf, account]() {
+        disconnect(ntf, nullptr, this, nullptr);
+        runAuthJob(AccountPtr::create(account->accountName(), QString(), QString(), scopes()));
         ntf->close();
     });
     connect(ntf, &KNotification::ignored, ntf, &KNotification::close);
@@ -242,40 +256,58 @@ bool GoogleResource::canPerformTask()
     return true;
 }
 
+void GoogleResource::authenticationFailed(const QString &message)
+{
+    m_authenticating = false;
+    const auto pending = std::exchange(m_pendingAuthJobs, {});
+    for (const auto &job : pending) {
+        if (job) {
+            job->deleteLater();
+        }
+    }
+    if (!pending.isEmpty()) {
+        cancelTask(message);
+    }
+    Q_EMIT status(Broken, message);
+}
+
 void GoogleResource::slotAuthJobFinished(KGAPI2::Job *job)
 {
     job->deleteLater();
-    const QPointer<KGAPI2::Job> otherJob = job->property(JOB_PROPERTY).value<KGAPI2::Job *>();
-    if (job->error() == KGAPI2::BadRequest) {
-        auto account = KGAPI2::AccountPtr::create();
-        account->setScopes(scopes());
-        requestAuthenticationFromUser(account, job->property(JOB_PROPERTY));
+    const auto account = static_cast<AuthJob *>(job)->account();
+    if (job->error() == KGAPI2::InvalidGrant && !account->refreshToken().isEmpty()) {
+        requestAuthenticationFromUser(account);
         return;
-    } else if (job->error() != KGAPI2::NoError) {
-        if (otherJob) {
-            otherJob->deleteLater();
-        }
-        cancelTask(i18n("Failed to refresh tokens"));
+    }
+    if (job->error() != KGAPI2::NoError) {
+        authenticationFailed(job->errorString());
+        return;
+    }
+    if (account->accountName() != m_settings.account()) {
+        authenticationFailed(i18n("Please sign in with the configured Google account."));
         return;
     }
 
     Q_EMIT status(Running);
-
-    auto authJob = qobject_cast<AuthJob *>(job);
-    AccountPtr account = authJob->account();
     auto writeJob = m_settings.storeAccount(account);
-    connect(writeJob, &WritePasswordJob::finished, this, [this, otherJob, account, writeJob]() {
+    connect(writeJob, &WritePasswordJob::finished, this, [this, account, writeJob]() {
         if (writeJob->error()) {
-            if (otherJob) {
-                otherJob->deleteLater();
-            }
-            cancelTask(writeJob->errorString());
+            authenticationFailed(writeJob->errorString());
             return;
         }
 
-        if (otherJob) {
-            otherJob->setAccount(account);
-            otherJob->restart();
+        m_authenticating = false;
+        const auto pending = std::exchange(m_pendingAuthJobs, {});
+        if (pending.isEmpty()) {
+            synchronize();
+            return;
+        }
+        for (const auto &otherJob : pending) {
+            if (otherJob) {
+                otherJob->setProperty(authRetried, true);
+                otherJob->setAccount(account);
+                otherJob->restart();
+            }
         }
     });
     writeJob->start();

@@ -335,7 +335,7 @@ void PersonHandler::updatePersonItem(const Item &item, const People::PersonPtr &
 
     // Commit once, with the final revision. Even if the photo fails, the contact already exists.
     connect(photoJob, &ModifyJob::finished, this, [this, updated, photoJob]() mutable {
-        if (m_iface->handleError(photoJob, false)) {
+        if (m_iface->handleError(photoJob, photoJob->error() == KGAPI2::Unauthorized)) {
             const auto result = photoJob->items().value(0).dynamicCast<People::Person>();
             if (result && result->resourceName() == updated.remoteId() && !result->etag().isEmpty()) {
                 updated.setRemoteRevision(result->etag());
