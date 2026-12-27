@@ -14,6 +14,8 @@
 
 #include <KGAPI/Types>
 
+#include <QHash>
+
 namespace QKeychain
 {
 class ReadPasswordJob;
@@ -47,6 +49,7 @@ public:
     QString clientId() const;
     QString clientSecret() const;
 
+    static QHash<QString, QString> calendarDisplayNames(const KGAPI2::ObjectsList &calendars);
     void addCalendar(const QString &calendar);
     void addTaskList(const QString &taskList);
 
