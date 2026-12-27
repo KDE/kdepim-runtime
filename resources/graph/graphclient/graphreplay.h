@@ -11,8 +11,14 @@
 
 class GraphClient;
 
-// One Akonadi notification can involve several independent requests. Retry
-// only the failed step, and charge every delay to this notification.
+// One change can involve several independent requests. Retry only the failed
+// step, and charge every delay to this change.
+//
+// The budget covers one call into the resource, such as itemAdded(), not
+// necessarily a whole notification. When a folder is moved here from another
+// resource, Akonadi adds its subfolders and items one by one, and each of them
+// starts with a fresh budget. That way a large folder can't run out of retries
+// just because of its size.
 class GraphReplay : public QObject
 {
     Q_OBJECT
