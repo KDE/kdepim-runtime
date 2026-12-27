@@ -15,6 +15,8 @@
 #include "generichandler.h"
 #include "googlesettings.h"
 
+#include <QPointer>
+
 namespace KGAPI2
 {
 class Job;
@@ -55,8 +57,9 @@ protected:
     void emitReadyStatus();
     void collectionsRetrievedFromHandler(const Akonadi::Collection::List &collections);
 
-    void requestAuthenticationFromUser(const KGAPI2::AccountPtr &account, const QVariant &args = {});
-    void runAuthJob(const KGAPI2::AccountPtr &account, const QVariant &args);
+    void requestAuthenticationFromUser(const KGAPI2::AccountPtr &account);
+    void runAuthJob(const KGAPI2::AccountPtr &account);
+    void authenticationFailed(const QString &message);
 
 protected Q_SLOTS:
     void retrieveCollections() override;
@@ -84,6 +87,8 @@ private:
     GoogleSettings m_settings;
     Akonadi::Collection::List m_pendingCollections;
     bool m_partialCollectionSync = false;
+    QList<QPointer<KGAPI2::Job>> m_pendingAuthJobs;
+    bool m_authenticating = false;
 
     GoogleResourceState *const m_iface;
 
