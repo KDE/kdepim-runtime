@@ -12,6 +12,7 @@
 #include "settingsadaptor.h"
 
 #include <KGAPI/Account>
+#include <KGAPI/Calendar/Calendar>
 #include <KLocalizedString>
 
 #include <QDBusMessage>
@@ -219,6 +220,33 @@ void GoogleSettings::cleanup()
         deleteJob->setKey(m_account->accountName());
         deleteJob->start();
     }
+}
+
+QHash<QString, QString> GoogleSettings::calendarDisplayNames(const ObjectsList &calendars)
+{
+    QHash<QString, int> titleCounts;
+    QHash<std::pair<QString, QString>, int> ownerCounts;
+    for (const auto &object : calendars) {
+        const auto calendar = object.staticCast<Calendar>();
+        ++titleCounts[calendar->displayTitle()];
+        ++ownerCounts[{calendar->displayTitle(), calendar->dataOwner()}];
+    }
+
+    QHash<QString, QString> names;
+    for (const auto &object : calendars) {
+        const auto calendar = object.staticCast<Calendar>();
+        const auto title = calendar->displayTitle();
+        const auto owner = calendar->dataOwner();
+        if (title.isEmpty()) {
+            names.insert(calendar->uid(), calendar->uid());
+        } else if (titleCounts.value(title) > 1) {
+            const auto suffix = !owner.isEmpty() && ownerCounts.value({title, owner}) == 1 ? owner : calendar->uid();
+            names.insert(calendar->uid(), i18nc("@item:inlistbox Calendar name and owner or identifier", "%1 (%2)", title, suffix));
+        } else {
+            names.insert(calendar->uid(), title);
+        }
+    }
+    return names;
 }
 
 void GoogleSettings::addCalendar(const QString &calendar)

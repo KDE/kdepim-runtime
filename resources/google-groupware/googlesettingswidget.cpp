@@ -221,6 +221,7 @@ void GoogleSettingsWidget::slotReloadCalendars()
 
         const ObjectsList objects = qobject_cast<FetchJob *>(job)->items();
 
+        const auto names = GoogleSettings::calendarDisplayNames(objects);
         const bool reload = calendarsList->count() > 0;
         const bool newAccount = !m_settings.isReady() || m_account->accountName() != m_settings.account();
         const auto selected = reload ? checkedIds(calendarsList) : m_settings.calendars();
@@ -228,7 +229,7 @@ void GoogleSettingsWidget::slotReloadCalendars()
         for (const ObjectPtr &object : objects) {
             const CalendarPtr calendar = object.dynamicCast<Calendar>();
 
-            auto item = new QListWidgetItem(calendar->title());
+            auto item = new QListWidgetItem(names.value(calendar->uid()));
             item->setData(Qt::UserRole, calendar->uid());
             item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable);
             item->setCheckState(((!reload && newAccount) || selected.contains(calendar->uid())) ? Qt::Checked : Qt::Unchecked);

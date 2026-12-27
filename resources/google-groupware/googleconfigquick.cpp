@@ -203,11 +203,13 @@ void GoogleConfigQuick::reloadCollections(CollectionType type, bool reloadBoth)
         const bool allSelected = !collection.loaded && (!mSettings.isReady() || accountName() != mSettings.account());
         QList<GoogleCollection> items;
         QStringList selected;
-        for (const auto &object : job->items()) {
+        const auto objects = job->items();
+        const auto names = type == Calendars ? GoogleSettings::calendarDisplayNames(objects) : QHash<QString, QString>();
+        for (const auto &object : objects) {
             const auto calendar = object.dynamicCast<Calendar>();
             const auto taskList = object.dynamicCast<TaskList>();
             const QString id = calendar ? calendar->uid() : taskList->uid();
-            const QString title = calendar ? calendar->title() : taskList->title();
+            const QString title = calendar ? names.value(id) : taskList->title();
             items.append(GoogleCollection{id, title});
             if (allSelected || collection.selected.contains(id)) {
                 selected.append(id);
