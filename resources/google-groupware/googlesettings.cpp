@@ -223,7 +223,7 @@ void GoogleSettings::cleanup()
 
 void GoogleSettings::addCalendar(const QString &calendar)
 {
-    if (calendars().isEmpty() || calendars().contains(calendar)) {
+    if (calendar.isEmpty() || calendars().contains(calendar)) {
         return;
     }
     setCalendars(calendars() << calendar);
@@ -232,7 +232,7 @@ void GoogleSettings::addCalendar(const QString &calendar)
 
 void GoogleSettings::addTaskList(const QString &taskList)
 {
-    if (calendars().isEmpty() || taskLists().contains(taskList)) {
+    if (taskList.isEmpty() || taskLists().contains(taskList)) {
         return;
     }
     setTaskLists(taskLists() << taskList);

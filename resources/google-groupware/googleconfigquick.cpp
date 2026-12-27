@@ -200,7 +200,7 @@ void GoogleConfigQuick::reloadCollections(CollectionType type, bool reloadBoth)
         }
 
         auto &collection = mCollections[type];
-        const bool allSelected = !collection.loaded && collection.selected.isEmpty();
+        const bool allSelected = !collection.loaded && (!mSettings.isReady() || accountName() != mSettings.account());
         QList<GoogleCollection> items;
         QStringList selected;
         for (const auto &object : job->items()) {
