@@ -26,6 +26,21 @@
 using namespace QKeychain;
 using namespace KGAPI2;
 
+namespace
+{
+QStringList checkedIds(const QListWidget *list)
+{
+    QStringList selected;
+    for (int i = 0; i < list->count(); ++i) {
+        const auto item = list->item(i);
+        if (item->checkState() == Qt::Checked) {
+            selected.append(item->data(Qt::UserRole).toString());
+        }
+    }
+    return selected;
+}
+}
+
 GoogleSettingsWidget::GoogleSettingsWidget(GoogleSettings &settings, const QString &identifier, QWidget *parent)
     : QWidget(parent)
     , m_settings(settings)
@@ -114,6 +129,8 @@ void GoogleSettingsWidget::accountChanged()
         return;
     }
     accountLabel->setText(QStringLiteral("<b>%1</b>").arg(m_account->accountName()));
+    calendarsList->clear();
+    taskListsList->clear();
     slotReloadCalendars();
     slotReloadTaskLists();
 }
@@ -171,17 +188,6 @@ bool GoogleSettingsWidget::saveSettings()
         return false;
     }
 
-    const auto checkedIds = [](QListWidget *list) {
-        QStringList selected;
-        for (int i = 0; i < list->count(); ++i) {
-            const auto item = list->item(i);
-            if (item->checkState() == Qt::Checked) {
-                selected.append(item->data(Qt::UserRole).toString());
-            }
-        }
-        return selected;
-    };
-
     m_settings.setEnableIntervalCheck(enableRefresh->isChecked());
     m_settings.setIntervalCheckTime(refreshSpinBox->value());
     if (calendarsList->isEnabled() || !sameAccount) {
@@ -200,7 +206,6 @@ void GoogleSettingsWidget::slotReloadCalendars()
 {
     calendarsList->setDisabled(true);
     reloadCalendarsBtn->setDisabled(true);
-    calendarsList->clear();
 
     if (!m_account) {
         return;
@@ -216,10 +221,9 @@ void GoogleSettingsWidget::slotReloadCalendars()
 
         const ObjectsList objects = qobject_cast<FetchJob *>(job)->items();
 
-        QStringList activeCalendars;
-        if (m_account->accountName() == m_settings.account()) {
-            activeCalendars = m_settings.calendars();
-        }
+        const bool reload = calendarsList->count() > 0;
+        const bool newAccount = !m_settings.isReady() || m_account->accountName() != m_settings.account();
+        const auto selected = reload ? checkedIds(calendarsList) : m_settings.calendars();
         calendarsList->clear();
         for (const ObjectPtr &object : objects) {
             const CalendarPtr calendar = object.dynamicCast<Calendar>();
@@ -227,7 +231,7 @@ void GoogleSettingsWidget::slotReloadCalendars()
             auto item = new QListWidgetItem(calendar->title());
             item->setData(Qt::UserRole, calendar->uid());
             item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable);
-            item->setCheckState((activeCalendars.isEmpty() || activeCalendars.contains(calendar->uid())) ? Qt::Checked : Qt::Unchecked);
+            item->setCheckState(((!reload && newAccount) || selected.contains(calendar->uid())) ? Qt::Checked : Qt::Unchecked);
             calendarsList->addItem(item);
         }
 
@@ -244,7 +248,6 @@ void GoogleSettingsWidget::slotReloadTaskLists()
 
     taskListsList->setDisabled(true);
     reloadTaskListsBtn->setDisabled(true);
-    taskListsList->clear();
 
     auto job = new TaskListFetchJob(m_account, this);
     connect(job, &TaskListFetchJob::finished, this, [this](KGAPI2::Job *job) {
@@ -256,10 +259,9 @@ void GoogleSettingsWidget::slotReloadTaskLists()
 
         const ObjectsList objects = qobject_cast<FetchJob *>(job)->items();
 
-        QStringList activeTaskLists;
-        if (m_account->accountName() == m_settings.account()) {
-            activeTaskLists = m_settings.taskLists();
-        }
+        const bool reload = taskListsList->count() > 0;
+        const bool newAccount = !m_settings.isReady() || m_account->accountName() != m_settings.account();
+        const auto selected = reload ? checkedIds(taskListsList) : m_settings.taskLists();
         taskListsList->clear();
         for (const ObjectPtr &object : objects) {
             const TaskListPtr taskList = object.dynamicCast<TaskList>();
@@ -267,7 +269,7 @@ void GoogleSettingsWidget::slotReloadTaskLists()
             auto item = new QListWidgetItem(taskList->title());
             item->setData(Qt::UserRole, taskList->uid());
             item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable);
-            item->setCheckState((activeTaskLists.isEmpty() || activeTaskLists.contains(taskList->uid())) ? Qt::Checked : Qt::Unchecked);
+            item->setCheckState(((!reload && newAccount) || selected.contains(taskList->uid())) ? Qt::Checked : Qt::Unchecked);
             taskListsList->addItem(item);
         }
 

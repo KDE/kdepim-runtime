@@ -90,6 +90,10 @@ void CalendarHandler::setupCollection(Collection &collection, const CalendarPtr 
 
 void CalendarHandler::retrieveCollections(const Collection &rootCollection)
 {
+    if (m_settings->calendars().isEmpty()) {
+        m_iface->collectionsRetrievedFromHandler({});
+        return;
+    }
     m_iface->emitStatus(AgentBase::Running, i18nc("@info:status", "Retrieving calendars"));
     qCDebug(GOOGLE_CALENDAR_LOG) << "Retrieving calendars...";
     auto job = new CalendarFetchJob(m_settings->accountPtr(), this);
