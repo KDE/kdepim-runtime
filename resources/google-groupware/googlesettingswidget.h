@@ -21,7 +21,7 @@ public:
     explicit GoogleSettingsWidget(GoogleSettings &settings, const QString &identifier, QWidget *parent);
     ~GoogleSettingsWidget() override;
 
-    void saveSettings();
+    [[nodiscard]] bool saveSettings();
 
 Q_SIGNALS:
     void okEnabled(bool enabled);

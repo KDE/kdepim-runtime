@@ -31,8 +31,7 @@ public:
 
     [[nodiscard]] bool save() const override
     {
-        const_cast<GoogleConfig *>(this)->mWidget.saveSettings();
-        return Akonadi::AgentConfigurationBase::save();
+        return const_cast<GoogleConfig *>(this)->mWidget.saveSettings() && Akonadi::AgentConfigurationBase::save();
     }
 
     GoogleSettings mSettings;

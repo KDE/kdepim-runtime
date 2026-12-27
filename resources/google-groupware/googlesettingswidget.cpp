@@ -21,6 +21,8 @@
 
 #include <qt6keychain/keychain.h>
 
+#include <memory>
+
 using namespace QKeychain;
 using namespace KGAPI2;
 
@@ -100,6 +102,7 @@ bool GoogleSettingsWidget::handleError(KGAPI2::Job *job)
 
 void GoogleSettingsWidget::accountChanged()
 {
+    Q_EMIT okEnabled(m_account && !m_account->accountName().isEmpty());
     if (!m_account) {
         accountLabel->setText(i18n("<b>Not configured</b>"));
         calendarsList->setDisabled(true);
@@ -117,6 +120,8 @@ void GoogleSettingsWidget::accountChanged()
 
 void GoogleSettingsWidget::configureAccount()
 {
+    Q_EMIT okEnabled(false);
+    configureBtn->setEnabled(false);
     auto account = AccountPtr::create();
     account->setScopes(googleScopes());
     auto authJob = new AuthJob(account, m_settings.clientId(), m_settings.clientSecret(), this);
@@ -127,11 +132,13 @@ void GoogleSettingsWidget::configureAccount()
 void GoogleSettingsWidget::slotAuthJobFinished(KGAPI2::Job *job)
 {
     job->deleteLater();
+    configureBtn->setEnabled(true);
     auto otherJob = job->property(JOB_PROPERTY).value<KGAPI2::Job *>();
     if (job->error() != KGAPI2::NoError) {
         if (otherJob) {
             otherJob->deleteLater();
         }
+        Q_EMIT okEnabled(m_account && !m_account->accountName().isEmpty());
         KMessageBox::error(this, job->errorString());
         return;
     }
@@ -144,68 +151,49 @@ void GoogleSettingsWidget::slotAuthJobFinished(KGAPI2::Job *job)
     }
 }
 
-void GoogleSettingsWidget::saveSettings()
+bool GoogleSettingsWidget::saveSettings()
 {
-    auto reset = [this] {
-        m_settings.setAccount({});
-        m_settings.setEnableIntervalCheck(enableRefresh->isChecked());
-        m_settings.setIntervalCheckTime(refreshSpinBox->value());
-        m_settings.setCalendars({});
-        m_settings.setTaskLists({});
-        m_settings.setEventsSince({});
-        m_settings.save();
-    };
-
-    if (!m_account) {
-        reset();
-        return;
+    if (!m_account || m_account->accountName().isEmpty()) {
+        Q_EMIT okEnabled(false);
+        return false;
     }
 
-    auto writeJob = m_settings.storeAccount(m_account);
-    connect(writeJob, &WritePasswordJob::finished, this, [this, reset, writeJob]() {
-        if (writeJob->error()) {
-            qCWarning(GOOGLE_LOG) << "Failed to store account's password in secret storage" << writeJob->errorString();
-            reset();
-            return;
-        }
-
-        m_settings.setAccount(m_account->accountName());
-        m_settings.setEnableIntervalCheck(enableRefresh->isChecked());
-        m_settings.setIntervalCheckTime(refreshSpinBox->value());
-
-        QStringList calendars;
-        for (int i = 0; i < calendarsList->count(); i++) {
-            QListWidgetItem *item = calendarsList->item(i);
-
-            if (item->checkState() == Qt::Checked) {
-                calendars.append(item->data(Qt::UserRole).toString());
-            }
-        }
-        m_settings.setCalendars(calendars);
-
-        if (eventsLimitCombo->isValid()) {
-            m_settings.setEventsSince(eventsLimitCombo->date().toString(Qt::ISODate));
-        }
-
-        QStringList taskLists;
-        for (int i = 0; i < taskListsList->count(); i++) {
-            QListWidgetItem *item = taskListsList->item(i);
-
-            if (item->checkState() == Qt::Checked) {
-                taskLists.append(item->data(Qt::UserRole).toString());
-            }
-        }
-        m_settings.setTaskLists(taskLists);
-        m_settings.save();
-    });
-
-    // Ideally we should have an async API
-    // This ensure the config dialog is not destroyed before the password
-    // is saved;
+    const bool sameAccount = m_account->accountName() == m_settings.account();
+    // AgentConfigurationBase::save() must return the result before the dialog closes.
+    std::unique_ptr<WritePasswordJob> writeJob(m_settings.storeAccount(m_account));
+    writeJob->setAutoDelete(false);
     QEventLoop loop;
-    connect(writeJob, &QKeychain::Job::finished, &loop, &QEventLoop::quit);
+    connect(writeJob.get(), &QKeychain::Job::finished, &loop, &QEventLoop::quit);
     writeJob->start();
-    loop.exec();
+    loop.exec(QEventLoop::ExcludeUserInputEvents);
+    if (writeJob->error()) {
+        KMessageBox::error(this, i18nc("@info", "Could not save the Google account credentials in the system keychain: %1", writeJob->errorString()));
+        return false;
+    }
+
+    const auto checkedIds = [](QListWidget *list) {
+        QStringList selected;
+        for (int i = 0; i < list->count(); ++i) {
+            const auto item = list->item(i);
+            if (item->checkState() == Qt::Checked) {
+                selected.append(item->data(Qt::UserRole).toString());
+            }
+        }
+        return selected;
+    };
+
+    m_settings.setEnableIntervalCheck(enableRefresh->isChecked());
+    m_settings.setIntervalCheckTime(refreshSpinBox->value());
+    if (calendarsList->isEnabled() || !sameAccount) {
+        m_settings.setCalendars(checkedIds(calendarsList));
+    }
+    if (taskListsList->isEnabled() || !sameAccount) {
+        m_settings.setTaskLists(checkedIds(taskListsList));
+    }
+    if (eventsLimitCombo->isValid()) {
+        m_settings.setEventsSince(eventsLimitCombo->date().toString(Qt::ISODate));
+    }
+    return m_settings.save();
 }
 
 void GoogleSettingsWidget::slotReloadCalendars()
