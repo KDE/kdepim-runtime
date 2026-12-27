@@ -80,7 +80,6 @@ Collection PersonHandler::collectionFromContactGroup(const People::ContactGroupP
     collection.setContentMimeTypes({addresseeMimeType()});
     collection.setName(group->name());
     collection.setRemoteId(group->resourceName());
-    collection.setRemoteRevision(group->etag());
 
     const auto isSystemGroup = group->groupType() == People::ContactGroup::GroupType::SYSTEM_CONTACT_GROUP;
     auto realName = group->formattedName();
@@ -100,6 +99,8 @@ Collection PersonHandler::collectionFromContactGroup(const People::ContactGroupP
     if (group->resourceName() == QString::fromUtf8(myContactsResourceName)) {
         collection.setRights(Collection::CanCreateItem | Collection::CanChangeItem | Collection::CanDeleteItem);
     } else {
+        // The non-virtual collection uses its remote revision for the People sync token.
+        collection.setRemoteRevision(group->etag());
         collection.setRights(Collection::CanLinkItem | Collection::CanUnlinkItem | Collection::CanChangeItem);
         collection.setVirtual(true);
         if (!isSystemGroup) {
@@ -192,12 +193,20 @@ void PersonHandler::slotItemsRetrieved(KGAPI2::Job *job)
     QHash<QString, Item::List> groupsMap;
 
     auto fetchJob = qobject_cast<People::PersonFetchJob *>(job);
+    if (fetchJob->receivedSyncToken().isEmpty()) {
+        m_iface->cancelTask(i18n("The contact sync response is incomplete."));
+        return;
+    }
     const auto isIncremental = !fetchJob->syncToken().isEmpty();
     const auto objects = fetchJob->items();
     qCDebug(GOOGLE_PEOPLE_LOG) << "Retrieved" << objects.count() << "contacts";
 
     for (const ObjectPtr &object : objects) {
         const auto person = object.dynamicCast<People::Person>();
+        if (!person || person->resourceName().isEmpty()) {
+            m_iface->cancelTask(i18n("Invalid contact received from Google."));
+            return;
+        }
         const auto addressee = person->toKContactsAddressee();
 
         Item item;
