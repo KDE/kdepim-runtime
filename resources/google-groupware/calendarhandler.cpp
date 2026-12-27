@@ -15,6 +15,8 @@
 #include <Akonadi/CollectionColorAttribute>
 #include <Akonadi/CollectionModifyJob>
 #include <Akonadi/EntityDisplayAttribute>
+#include <Akonadi/ItemFetchJob>
+#include <Akonadi/ItemFetchScope>
 #include <Akonadi/ItemModifyJob>
 
 #include <KGAPI/Account>
@@ -124,11 +126,9 @@ void CalendarHandler::retrieveItems(const Collection &collection)
     if (!syncToken.isEmpty()) {
         qCDebug(GOOGLE_CALENDAR_LOG) << "Using sync token" << syncToken;
         job->setSyncToken(syncToken);
-        job->setFetchDeleted(true);
-    } else {
-        // No need to fetch deleted items for non-incremental update
-        job->setFetchDeleted(false);
     }
+    // Cancelled instances also carry exclusions for recurring events on a full sync.
+    job->setFetchDeleted(true);
     // The date limit only applies to full fetches, including a retry after an expired token.
     if (!m_settings->eventsSince().isEmpty()) {
         const QDate date = QDate::fromString(m_settings->eventsSince(), Qt::ISODate);
@@ -141,64 +141,193 @@ void CalendarHandler::retrieveItems(const Collection &collection)
     m_iface->emitStatus(AgentBase::Running, i18nc("@info:status", "Retrieving events for calendar '%1'", collection.displayName()));
 }
 
+namespace
+{
+// Keep exceptions supplied separately by Google distinct from the master's own EXDATEs.
+constexpr auto cancelledInstances = "CancelledInstances";
+
+bool applyExceptions(const KCalendarCore::Event::Ptr &master, const QString &previous, const EventsList &instances, bool fromCache)
+{
+    auto cancelled = previous.split(QLatin1Char(','), Qt::SkipEmptyParts);
+    auto recurrence = master->recurrence();
+    auto dates = recurrence->exDates();
+    auto times = recurrence->exDateTimes();
+    for (const auto &instance : instances) {
+        const auto start = instance->recurrenceId();
+        const auto key = master->allDay() ? start.date().toString(Qt::ISODate) : start.toUTC().toString(Qt::ISODate);
+        if (instance->deleted()) {
+            const auto alreadyExcluded = master->allDay() ? dates.contains(start.date()) : times.contains(start);
+            if (!alreadyExcluded && !cancelled.contains(key)) {
+                cancelled.append(key);
+            }
+        } else if (cancelled.removeAll(key) && fromCache) {
+            if (master->allDay()) {
+                dates.removeAll(start.date());
+            } else {
+                times.removeAll(start);
+            }
+        }
+    }
+
+    const auto value = cancelled.join(QLatin1Char(','));
+    if (fromCache && value == previous) {
+        return false;
+    }
+    for (const auto &key : std::as_const(cancelled)) {
+        if (master->allDay() == key.contains(QLatin1Char('T'))) {
+            continue;
+        }
+        if (master->allDay()) {
+            const auto date = QDate::fromString(key, Qt::ISODate);
+            if (date.isValid()) {
+                dates.append(date);
+            }
+        } else {
+            const auto time = QDateTime::fromString(key, Qt::ISODate);
+            if (time.isValid()) {
+                times.append(time);
+            }
+        }
+    }
+    recurrence->setExDates(dates);
+    recurrence->setExDateTimes(times);
+    if (value.isEmpty()) {
+        master->removeCustomProperty("LIBKGAPI", cancelledInstances);
+    } else {
+        master->setCustomProperty("LIBKGAPI", cancelledInstances, value);
+    }
+    return true;
+}
+}
+
 void CalendarHandler::slotItemsRetrieved(KGAPI2::Job *job)
 {
     if (!m_iface->handleError(job)) {
         return;
     }
-    Item::List changedItems, removedItems;
-    auto collection = job->property(COLLECTION_PROPERTY).value<Collection>();
-    auto attr = collection.attribute<DefaultReminderAttribute>();
-
     const auto fetchJob = qobject_cast<EventFetchJob *>(job);
     if (fetchJob->syncToken().isEmpty()) {
         m_iface->cancelTask(i18n("The calendar sync response is incomplete."));
         return;
     }
-    const ObjectsList objects = fetchJob->items();
-    qCDebug(GOOGLE_CALENDAR_LOG) << "Retrieved" << objects.count() << "events for calendar" << collection.remoteId();
-    changedItems.reserve(objects.count());
-    for (const ObjectPtr &object : objects) {
-        const EventPtr event = object.dynamicCast<Event>();
-        if (event->useDefaultReminders() && attr) {
-            const KCalendarCore::Alarm::List alarms = attr->alarms(event.data());
-            for (const KCalendarCore::Alarm::Ptr &alarm : alarms) {
-                event->addAlarm(alarm);
+    auto collection = job->property(COLLECTION_PROPERTY).value<Collection>();
+    collection.setRemoteRevision(fetchJob->syncToken());
+    const auto objects = fetchJob->items();
+    const bool incremental = fetchJob->isIncremental();
+    QSet<QString> ids;
+    if (incremental) {
+        for (const auto &object : objects) {
+            const auto event = object.staticCast<Event>();
+            if (!event->recurringEventId().isEmpty() && event->hasRecurrenceId()) {
+                ids.insert(event->recurringEventId());
+                if (event->deleted()) {
+                    ids.insert(event->id());
+                }
+            } else if (event->recurs()) {
+                ids.insert(event->id());
             }
         }
+    }
 
-        auto kcalEvent = event.dynamicCast<KCalendarCore::Event>();
-
+    if (ids.isEmpty()) {
+        processEvents(collection, objects, incremental, {});
+        return;
+    }
+    Item::List requested;
+    requested.reserve(ids.size());
+    for (const auto &id : std::as_const(ids)) {
         Item item;
-        item.setMimeType(mimeType());
+        item.setRemoteId(id);
+        requested.append(item);
+    }
+    auto fetch = new ItemFetchJob(requested, this);
+    fetch->setCollection(collection);
+    fetch->fetchScope().setCacheOnly(true);
+    fetch->fetchScope().setIgnoreRetrievalErrors(true);
+    fetch->fetchScope().fetchFullPayload();
+    connect(fetch, &KJob::result, this, [this, fetch, collection, objects]() {
+        if (fetch->error()) {
+            m_iface->cancelTask(fetch->errorString());
+            return;
+        }
+        processEvents(collection, objects, true, fetch->items());
+    });
+}
+
+void CalendarHandler::processEvents(const Collection &collection, const ObjectsList &objects, bool incremental, const Item::List &cached)
+{
+    QHash<QString, Item> cache;
+    for (const auto &item : cached) {
+        cache.insert(item.remoteId(), item);
+    }
+    QHash<QString, EventsList> exceptions;
+    for (const auto &object : objects) {
+        const auto event = object.staticCast<Event>();
+        if (event->hasRecurrenceId() && !event->recurringEventId().isEmpty()) {
+            exceptions[event->recurringEventId()].append(event);
+        }
+    }
+
+    Item::List changedItems, removedItems;
+    const auto attr = collection.attribute<DefaultReminderAttribute>();
+    changedItems.reserve(objects.count());
+    for (const auto &object : objects) {
+        const auto event = object.staticCast<Event>();
+        const auto instances = exceptions.take(event->id());
+        Item item(mimeType());
         item.setParentCollection(collection);
         item.setRemoteId(event->id());
         item.setRemoteRevision(event->etag());
-        item.setPayload<KCalendarCore::Event::Ptr>(kcalEvent);
-        for (const auto &category : kcalEvent->categories()) {
+        if (event->deleted()) {
+            if (incremental && (event->recurringEventId().isEmpty() || cache.contains(event->id()))) {
+                removedItems.append(item);
+            }
+            continue;
+        }
+        if (event->recurs()) {
+            const auto old = cache.value(event->id());
+            QString previous;
+            if (old.hasPayload<KCalendarCore::Event::Ptr>()) {
+                previous = old.payload<KCalendarCore::Event::Ptr>()->customProperty("LIBKGAPI", cancelledInstances);
+            }
+            if (!previous.isEmpty() || !instances.isEmpty()) {
+                applyExceptions(event, previous, instances, false);
+            }
+        }
+        if (event->useDefaultReminders() && attr) {
+            const auto alarms = attr->alarms(event.data());
+            for (const auto &alarm : alarms) {
+                event->addAlarm(alarm);
+            }
+        }
+        item.setPayload<KCalendarCore::Event::Ptr>(event);
+        for (const auto &category : event->categories()) {
             if (!category.isEmpty()) {
                 item.setTag(Tag(category));
             }
         }
+        changedItems.append(item);
+    }
 
-        if (event->deleted()) {
-            qCDebug(GOOGLE_CALENDAR_LOG) << " - removed" << event->uid();
-            removedItems << item;
-        } else {
-            qCDebug(GOOGLE_CALENDAR_LOG) << " - changed" << event->uid();
-            changedItems << item;
+    // An incremental response may contain just the exception, without its master.
+    for (auto it = exceptions.cbegin(); it != exceptions.cend(); ++it) {
+        auto item = cache.value(it.key());
+        if (!item.hasPayload<KCalendarCore::Event::Ptr>()) {
+            continue;
+        }
+        KCalendarCore::Event::Ptr master(item.payload<KCalendarCore::Event::Ptr>()->clone());
+        if (master->recurs() && applyExceptions(master, master->customProperty("LIBKGAPI", cancelledInstances), it.value(), true)) {
+            item.setPayload(master);
+            changedItems.append(item);
         }
     }
 
-    if (!fetchJob->isIncremental()) {
-        m_iface->itemsRetrieved(changedItems);
-    } else {
+    if (incremental) {
         m_iface->itemsRetrievedIncremental(changedItems, removedItems);
+    } else {
+        m_iface->itemsRetrieved(changedItems);
     }
-    qCDebug(GOOGLE_CALENDAR_LOG) << "Next sync token:" << fetchJob->syncToken();
-    collection.setRemoteRevision(fetchJob->syncToken());
     new CollectionModifyJob(collection, this);
-
     emitReadyStatus();
 }
 
