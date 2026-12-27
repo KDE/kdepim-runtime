@@ -255,6 +255,7 @@ void TaskHandler::itemsRemoved(const Item::List &items)
         qCDebug(GOOGLE_TASKS_LOG) << "Reparenting" << detachItems.count() << "children...";
         auto moveJob = new TaskMoveJob(detachTasks, items.first().parentCollection().remoteId(), QString(), m_settings->accountPtr(), this);
         connect(moveJob, &TaskMoveJob::finished, this, [this, items, detachItems](KGAPI2::Job *job) {
+            job->deleteLater();
             if (job->error()) {
                 m_iface->cancelTask(i18n("Failed to reparent subtasks: %1", job->errorString()));
                 return;
