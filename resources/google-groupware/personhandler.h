@@ -53,5 +53,4 @@ private:
     [[nodiscard]] static QString addresseeMimeType();
 
     QMap<QString, Akonadi::Collection> m_collections;
-    QSet<QString> m_pendingPeoplePhotoUpdate;
 };

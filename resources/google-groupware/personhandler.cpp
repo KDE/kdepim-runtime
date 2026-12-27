@@ -29,6 +29,7 @@
 #include <KGAPI/People/ContactGroupFetchJob>
 #include <KGAPI/People/ContactGroupMembership>
 #include <KGAPI/People/ContactGroupModifyJob>
+#include <KGAPI/People/FieldMetadata>
 #include <KGAPI/People/Membership>
 #include <KGAPI/People/PersonCreateJob>
 #include <KGAPI/People/PersonDeleteJob>
@@ -38,6 +39,7 @@
 #include <KGAPI/People/PersonPhotoDeleteJob>
 #include <KGAPI/People/PersonPhotoUpdateJob>
 #include <KGAPI/People/Photo>
+#include <KGAPI/People/Source>
 
 using namespace KGAPI2;
 using namespace Akonadi;
@@ -265,6 +267,7 @@ void PersonHandler::processUpdatedPeople(KGAPI2::Job *job, const ObjectsList &up
 {
     Q_ASSERT(job);
     if (updatedPeople.isEmpty()) {
+        m_iface->cancelTask(i18n("Invalid contact received from Google."));
         return;
     }
 
@@ -277,7 +280,6 @@ void PersonHandler::processUpdatedPeople(KGAPI2::Job *job, const ObjectsList &up
 
         const auto person = updatedPeople.first().dynamicCast<People::Person>();
         updatePersonItem(originalItem, person);
-        emitReadyStatus();
 
     } else if (job->property(ITEMS_PROPERTY).canConvert<Akonadi::Item::List>()) {
         auto items = job->property(ITEMS_PROPERTY).value<Item::List>();
@@ -299,50 +301,49 @@ void PersonHandler::processUpdatedPeople(KGAPI2::Job *job, const ObjectsList &up
     }
 }
 
-void PersonHandler::updatePersonItem(const Akonadi::Item &originalItem, const People::PersonPtr &person)
+void PersonHandler::updatePersonItem(const Item &item, const People::PersonPtr &person)
 {
-    if (person.isNull()) {
-        qCWarning(GOOGLE_PEOPLE_LOG) << "Received null person ptr, can't update";
-        return;
-    } else if (!originalItem.isValid() || !originalItem.hasPayload<KContacts::Addressee>()) {
-        qCWarning(GOOGLE_PEOPLE_LOG) << "No valid item in received KGAPI job, can't update";
+    if (!person || person->resourceName().isEmpty() || !item.hasPayload<KContacts::Addressee>()) {
+        m_iface->cancelTask(i18n("Invalid contact received from Google."));
         return;
     }
 
-    const auto personResourceName = person->resourceName();
-    if (personResourceName.isEmpty()) {
-        qCWarning(GOOGLE_PEOPLE_LOG) << "Received person with no resource name, can't update";
+    Item updated = item;
+    updated.setRemoteId(person->resourceName());
+    updated.setRemoteRevision(person->etag());
+
+    const auto picture = item.payload<KContacts::Addressee>().photo();
+    const auto photos = person->photos();
+    const bool hasContactPhoto = std::any_of(photos.cbegin(), photos.cend(), [](const People::Photo &photo) {
+        return !photo.isDefault() && photo.metadata().source().type() == People::Source::Type::CONTACT;
+    });
+    ModifyJob *photoJob = nullptr;
+    if (picture.isIntern() && !picture.rawData().isEmpty()) {
+        photoJob = new People::PersonPhotoUpdateJob(person->resourceName(), picture.rawData(), m_settings->accountPtr(), this);
+    } else if (!item.remoteId().isEmpty() && picture.isEmpty() && hasContactPhoto) {
+        photoJob = new People::PersonPhotoDeleteJob(person->resourceName(), m_settings->accountPtr(), this);
+    }
+    if (!photoJob) {
+        m_iface->itemChangeCommitted(updated);
+        emitReadyStatus();
         return;
     }
 
-    if (m_pendingPeoplePhotoUpdate.contains(personResourceName)) {
-        qCDebug(GOOGLE_PEOPLE_LOG) << "Received updated person response from photo update." << personResourceName;
-        m_pendingPeoplePhotoUpdate.remove(personResourceName);
-    } else if (const auto originalAddressee = originalItem.payload<KContacts::Addressee>();
-               !originalAddressee.photo().isEmpty() && !originalAddressee.photo().rawData().isEmpty()) {
-        qCDebug(GOOGLE_PEOPLE_LOG) << "Person to update requires a photo update. Sending off photo update job." << personResourceName;
-
-        m_pendingPeoplePhotoUpdate.insert(personResourceName);
-        const auto addresseePicture = originalAddressee.photo();
-        const auto pictureRawData = originalAddressee.photo().rawData();
-        auto job = new People::PersonPhotoUpdateJob(personResourceName, pictureRawData, m_settings->accountPtr(), this);
-        job->setProperty(ITEM_PROPERTY, QVariant::fromValue(originalItem));
-        connect(job, &People::PersonPhotoUpdateJob::finished, this, &PersonHandler::slotKGAPIModifyJobFinished);
-    } else if (originalAddressee.photo().isEmpty() && !person->photos().isEmpty()) {
-        qCDebug(GOOGLE_PEOPLE_LOG) << "Person to update needs photo deleted. Sending off photo delete job." << personResourceName;
-
-        m_pendingPeoplePhotoUpdate.insert(personResourceName);
-        auto job = new People::PersonPhotoDeleteJob(personResourceName, m_settings->accountPtr(), this);
-        job->setProperty(ITEM_PROPERTY, QVariant::fromValue(originalItem));
-        connect(job, &People::PersonPhotoUpdateJob::finished, this, &PersonHandler::slotKGAPIModifyJobFinished);
-    }
-
-    Item newItem = originalItem;
-    qCDebug(GOOGLE_PEOPLE_LOG) << "Person" << personResourceName << "updated";
-
-    newItem.setRemoteId(personResourceName);
-    newItem.setRemoteRevision(person->etag());
-    m_iface->itemChangeCommitted(newItem);
+    // Commit once, with the final revision. Even if the photo fails, the contact already exists.
+    connect(photoJob, &ModifyJob::finished, this, [this, updated, photoJob]() mutable {
+        if (m_iface->handleError(photoJob, false)) {
+            const auto result = photoJob->items().value(0).dynamicCast<People::Person>();
+            if (result && result->resourceName() == updated.remoteId() && !result->etag().isEmpty()) {
+                updated.setRemoteRevision(result->etag());
+            }
+        } else if (photoJob->error() == KGAPI2::Unauthorized) {
+            return;
+        } else {
+            m_iface->emitError(photoJob->errorString());
+        }
+        m_iface->itemChangeCommitted(updated);
+        emitReadyStatus();
+    });
 }
 
 void PersonHandler::itemAdded(const Item &item, const Collection &collection)
@@ -402,7 +403,6 @@ void PersonHandler::itemChanged(const Item &item, const QSet<QByteArray> & /*par
         });
         if (fields.isEmpty()) {
             updatePersonItem(item, person);
-            emitReadyStatus();
             return;
         }
 
