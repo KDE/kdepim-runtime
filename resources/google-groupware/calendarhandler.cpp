@@ -18,7 +18,6 @@
 #include <Akonadi/EntityDisplayAttribute>
 #include <Akonadi/ItemFetchJob>
 #include <Akonadi/ItemFetchScope>
-#include <Akonadi/ItemModifyJob>
 
 #include <KGAPI/Account>
 #include <KGAPI/Calendar/Calendar>
@@ -337,14 +336,20 @@ void CalendarHandler::processEvents(const Collection &collection, const ObjectsL
 namespace
 {
 
-void copyTagsToCategories(const Tag::List &tags, EventPtr &event)
+EventPtr eventForItem(const Item &item)
 {
+    auto event = EventPtr::create(*item.payload<KCalendarCore::Event::Ptr>());
+    if (!item.remoteId().isEmpty()) {
+        event->setId(item.remoteId());
+    }
+    const auto tags = item.tags();
     QStringList categories;
     categories.reserve(tags.count());
     for (const Tag &tag : tags) {
         categories << tag.name();
     }
     event->setCategories(categories);
+    return event;
 }
 
 } // namespace
@@ -353,8 +358,7 @@ void CalendarHandler::itemAdded(const Item &item, const Collection &collection)
 {
     m_iface->emitStatus(AgentBase::Running, i18nc("@info:status", "Adding event to calendar '%1'", collection.name()));
     qCDebug(GOOGLE_CALENDAR_LOG) << "Event added to calendar" << collection.remoteId();
-    EventPtr event(new Event(*item.payload<KCalendarCore::Event::Ptr>()));
-    copyTagsToCategories(item.tags(), event);
+    const auto event = eventForItem(item);
 
     auto job = new EventCreateJob(event, collection.remoteId(), m_settings->accountPtr(), this);
     job->setSendUpdates(SendUpdatesPolicy::None);
@@ -368,9 +372,8 @@ void CalendarHandler::itemAdded(const Item &item, const Collection &collection)
         newItem.setRemoteId(event->id());
         newItem.setRemoteRevision(event->etag());
         newItem.setGid(event->uid());
+        // The user may already have edited the event while the upload was in flight.
         m_iface->itemChangeCommitted(newItem);
-        newItem.setPayload<KCalendarCore::Event::Ptr>(event.dynamicCast<KCalendarCore::Event>());
-        new ItemModifyJob(newItem, this);
         emitReadyStatus();
     });
 }
@@ -379,8 +382,7 @@ void CalendarHandler::itemChanged(const Item &item, const QSet<QByteArray> & /*p
 {
     m_iface->emitStatus(AgentBase::Running, i18nc("@info:status", "Changing event in calendar '%1'", item.parentCollection().displayName()));
     qCDebug(GOOGLE_CALENDAR_LOG) << "Changing event" << item.remoteId() << item.tags();
-    EventPtr event(new Event(*item.payload<KCalendarCore::Event::Ptr>()));
-    copyTagsToCategories(item.tags(), event);
+    const auto event = eventForItem(item);
     auto job = new EventModifyJob(event, item.parentCollection().remoteId(), m_settings->accountPtr(), this);
     job->setSendUpdates(SendUpdatesPolicy::None);
     job->setProperty(ITEM_PROPERTY, QVariant::fromValue(item));
@@ -434,8 +436,7 @@ public:
     void start() override
     {
         for (const auto &item : std::as_const(mItems)) {
-            EventPtr event(new Event(*item.payload<KCalendarCore::Event::Ptr>()));
-            copyTagsToCategories(item.tags(), event);
+            const auto event = eventForItem(item);
             auto job = new EventModifyJob(event, item.parentCollection().remoteId(), mAccount, this);
             connect(job, &EventModifyJob::finished, this, &BatchTagChangeJob::slotJobFinished);
             mJobs.push_back(job);
