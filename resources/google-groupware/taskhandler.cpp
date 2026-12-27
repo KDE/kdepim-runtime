@@ -65,6 +65,10 @@ void TaskHandler::setupCollection(Collection &collection, const TaskListPtr &tas
 
 void TaskHandler::retrieveCollections(const Collection &rootCollection)
 {
+    if (m_settings->taskLists().isEmpty()) {
+        m_iface->collectionsRetrievedFromHandler({});
+        return;
+    }
     m_iface->emitStatus(AgentBase::Running, i18nc("@info:status", "Retrieving task lists"));
     qCDebug(GOOGLE_TASKS_LOG) << "Retrieving tasks...";
     auto job = new TaskListFetchJob(m_settings->accountPtr(), this);

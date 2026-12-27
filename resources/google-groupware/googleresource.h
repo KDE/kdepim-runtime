@@ -82,7 +82,8 @@ protected Q_SLOTS:
 private:
     bool m_isConfiguring = false;
     GoogleSettings m_settings;
-    Akonadi::Collection m_rootCollection;
+    Akonadi::Collection::List m_pendingCollections;
+    bool m_partialCollectionSync = false;
 
     GoogleResourceState *const m_iface;
 
