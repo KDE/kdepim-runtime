@@ -36,6 +36,7 @@ public:
 
 private:
     void slotItemsRetrieved(KGAPI2::Job *job);
+    void processEvents(const Akonadi::Collection &collection, const KGAPI2::ObjectsList &objects, bool incremental, const Akonadi::Item::List &cached);
     void setupCollection(Akonadi::Collection &collection, const KGAPI2::CalendarPtr &group);
 };
 
