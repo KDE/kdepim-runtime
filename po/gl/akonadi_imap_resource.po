@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 01:10+0000\n"
+"POT-Creation-Date: 2026-12-27 01:04+0000\n"
 "PO-Revision-Date: 2025-05-20 06:49+0200\n"
 "Last-Translator: Adrián Chaves (Gallaecio) <adrian@chaves.gal>\n"
 "Language-Team: Proxecto Trasno (proxecto@trasno.gal)\n"
@@ -296,94 +296,94 @@ msgctxt "@info"
 msgid "Could not save the IMAP account settings."
 msgstr "Configuración da conta de IMAP"
 
-#: imapresource.cpp:227
+#: imapresource.cpp:224
 #, kde-format
 msgid "No server configured yet."
 msgstr "Aínda non se configurou ningún servidor."
 
-#: imapresource.cpp:247
+#: imapresource.cpp:244
 #, kde-format
 msgid "Connection established."
 msgstr "Estabeleceuse a conexión."
 
-#: imapresource.cpp:264
+#: imapresource.cpp:261
 #, kde-format
 msgid "Server is not available."
 msgstr "O servidor non está dispoñíbel."
 
-#: imapresource.cpp:315
+#: imapresource.cpp:312
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding item in '%1'"
 msgstr "Engadindo o elemento en «%1»."
 
-#: imapresource.cpp:322
+#: imapresource.cpp:319
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating item in '%1'"
 msgstr "Actualizando o elemento en «%1»."
 
-#: imapresource.cpp:329
+#: imapresource.cpp:326
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating items"
 msgstr "Actualizando os elementos."
 
-#: imapresource.cpp:343
+#: imapresource.cpp:340
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing items"
 msgstr "Retirando os elementos."
 
-#: imapresource.cpp:359
+#: imapresource.cpp:356
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving items from '%1' to '%2'"
 msgstr "Estanse a mover os elementos de «%1» para «%2»."
 
-#: imapresource.cpp:368
+#: imapresource.cpp:365
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving folders"
 msgstr "Obtendo os cartafoles."
 
-#: imapresource.cpp:375
+#: imapresource.cpp:372
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving extra folder information for '%1'"
 msgstr "Obtendo información adicional do cartafol «%1»."
 
-#: imapresource.cpp:393
+#: imapresource.cpp:390
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating folder '%1'"
 msgstr "Creando o cartafol «%1»."
 
-#: imapresource.cpp:399
+#: imapresource.cpp:396
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating folder '%1'"
 msgstr "Actualizando o cartafol «%1»."
 
-#: imapresource.cpp:412
+#: imapresource.cpp:409
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing folder '%1'"
 msgstr "Retirando o cartafol «%1»."
 
-#: imapresource.cpp:419
+#: imapresource.cpp:416
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving folder '%1' from '%2' to '%3'"
 msgstr "Movendo o cartafol «%1» de «%2» a «%3»."
 
-#: imapresource.cpp:449
+#: imapresource.cpp:446
 #, kde-format
 msgctxt "@info:status"
 msgid "Searching…"
 msgstr "Buscando…"
 
-#: imapresource.cpp:719
+#: imapresource.cpp:716
 #, kde-format
 msgid "IMAP Account"
 msgstr "Conta de IMAP"

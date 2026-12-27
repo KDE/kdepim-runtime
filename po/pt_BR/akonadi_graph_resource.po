@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-26 01:12+0000\n"
-"PO-Revision-Date: 2026-12-24 05:35-0300\n"
+"PO-Revision-Date: 2026-12-26 05:43-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -165,12 +165,10 @@ msgstr ""
 "para a cópia."
 
 #: graphresource.cpp:1315
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not undo the local move. %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move of item %1. %2"
-msgstr "Não é possível desfazer a movimentação local. %1"
+msgstr "Não foi possível desfazer a movimentação local do item %1. %2"
 
 #: graphresource.cpp:1333
 #, kde-format
@@ -179,12 +177,14 @@ msgid ""
 "The meeting \"%1\" cannot be moved to another calendar. Removing the "
 "original would cancel the meeting or decline the invitation."
 msgstr ""
+"A reunião \"%1\" não pode ser movida para outro calendário. A remoção do "
+"item original cancelaria a reunião ou recusaria o convite."
 
 #: graphresource.cpp:1337
 #, kde-format
 msgctxt "@title:notification"
 msgid "Meeting Not Moved"
-msgstr ""
+msgstr "Reunião não movida"
 
 #: graphresource.cpp:1420
 #, kde-format
@@ -269,9 +269,9 @@ msgstr "Falha ao obter o conteúdo da mensagem %1 (HTTP %2)"
 #: jobs/graphmovebackjob.cpp:89
 #, kde-format
 msgid "Another item in the original folder already has this server ID."
-msgstr ""
+msgstr "Outro item na pasta original já possui este ID de servidor."
 
 #: jobs/graphmovebackjob.cpp:118
 #, kde-format
 msgid "The item is no longer in the expected folder."
-msgstr ""
+msgstr "O item não se encontra mais na pasta esperada."

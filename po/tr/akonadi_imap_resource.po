@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 01:10+0000\n"
+"POT-Creation-Date: 2026-12-27 01:04+0000\n"
 "PO-Revision-Date: 2026-12-23 21:07+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -253,94 +253,94 @@ msgctxt "@info"
 msgid "Could not save the IMAP account settings."
 msgstr "IMAP hesabı ayarları kaydedilemedi."
 
-#: imapresource.cpp:227
+#: imapresource.cpp:224
 #, kde-format
 msgid "No server configured yet."
 msgstr "Henüz bir sunucu yapılandırılmadı."
 
-#: imapresource.cpp:247
+#: imapresource.cpp:244
 #, kde-format
 msgid "Connection established."
 msgstr "Bağlantı sağlandı."
 
-#: imapresource.cpp:264
+#: imapresource.cpp:261
 #, kde-format
 msgid "Server is not available."
 msgstr "Sunucu kullanılabilir değil."
 
-#: imapresource.cpp:315
+#: imapresource.cpp:312
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding item in '%1'"
 msgstr "“%1” içerisine öge ekleniyor"
 
-#: imapresource.cpp:322
+#: imapresource.cpp:319
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating item in '%1'"
 msgstr "“%1” konumundaki öge güncelleniyor"
 
-#: imapresource.cpp:329
+#: imapresource.cpp:326
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating items"
 msgstr "Ögeler güncelleniyor"
 
-#: imapresource.cpp:343
+#: imapresource.cpp:340
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing items"
 msgstr "Ögeler kaldırılıyor"
 
-#: imapresource.cpp:359
+#: imapresource.cpp:356
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving items from '%1' to '%2'"
 msgstr "Ögeler “%1” konumundan “%2” konumuna taşınıyor"
 
-#: imapresource.cpp:368
+#: imapresource.cpp:365
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving folders"
 msgstr "Klasörler alınıyor"
 
-#: imapresource.cpp:375
+#: imapresource.cpp:372
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving extra folder information for '%1'"
 msgstr "“%1” için ek klasör bilgisi alınıyor"
 
-#: imapresource.cpp:393
+#: imapresource.cpp:390
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating folder '%1'"
 msgstr "“%1” klasörü oluşturuluyor"
 
-#: imapresource.cpp:399
+#: imapresource.cpp:396
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating folder '%1'"
 msgstr "“%1” klasörü güncelleniyor"
 
-#: imapresource.cpp:412
+#: imapresource.cpp:409
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing folder '%1'"
 msgstr "“%1” klasörü kaldırılıyor"
 
-#: imapresource.cpp:419
+#: imapresource.cpp:416
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving folder '%1' from '%2' to '%3'"
 msgstr "“%1” klasörü “%2” konumundan “%3” konumuna taşınıyor"
 
-#: imapresource.cpp:449
+#: imapresource.cpp:446
 #, kde-format
 msgctxt "@info:status"
 msgid "Searching…"
 msgstr "Aranıyor…"
 
-#: imapresource.cpp:719
+#: imapresource.cpp:716
 #, kde-format
 msgid "IMAP Account"
 msgstr "IMAP Hesabı"

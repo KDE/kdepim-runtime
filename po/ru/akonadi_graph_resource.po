@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: akonadi_graph_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-26 01:12+0000\n"
-"PO-Revision-Date: 2026-12-24 07:49+0200\n"
+"PO-Revision-Date: 2026-12-26 07:48+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -166,12 +166,10 @@ msgstr ""
 "Не удалось удалить исходный объект: сервер не вернул идентификатор копии."
 
 #: graphresource.cpp:1315
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not undo the local move. %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move of item %1. %2"
-msgstr "Не удалось отменить локальное перемещение. %1"
+msgstr "Не удалось отменить локальное перемещение элемента %1. %2"
 
 #: graphresource.cpp:1333
 #, kde-format
@@ -180,12 +178,14 @@ msgid ""
 "The meeting \"%1\" cannot be moved to another calendar. Removing the "
 "original would cancel the meeting or decline the invitation."
 msgstr ""
+"Встречу «%1» нельзя переместить в другой календарь: удаление исходной записи "
+"привело бы к отмене встречи или к отклонению приглашения."
 
 #: graphresource.cpp:1337
 #, kde-format
 msgctxt "@title:notification"
 msgid "Meeting Not Moved"
-msgstr ""
+msgstr "Встреча не перемещена"
 
 #: graphresource.cpp:1420
 #, kde-format
@@ -272,8 +272,9 @@ msgstr "Не удалось получить содержимое сообщен
 #, kde-format
 msgid "Another item in the original folder already has this server ID."
 msgstr ""
+"В исходной папке уже есть другой элемент с этим идентификатором на сервере."
 
 #: jobs/graphmovebackjob.cpp:118
 #, kde-format
 msgid "The item is no longer in the expected folder."
-msgstr ""
+msgstr "Элемента больше нет в ожидаемой папке."

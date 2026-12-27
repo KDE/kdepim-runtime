@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 01:10+0000\n"
+"POT-Creation-Date: 2026-12-27 01:04+0000\n"
 "PO-Revision-Date: 2026-01-06 16:30+0100\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: \n"
@@ -298,94 +298,94 @@ msgctxt "@info"
 msgid "Could not save the IMAP account settings."
 msgstr "Configuration du compte IMAP"
 
-#: imapresource.cpp:227
+#: imapresource.cpp:224
 #, kde-format
 msgid "No server configured yet."
 msgstr "Aucun serveur n'est encore configuré."
 
-#: imapresource.cpp:247
+#: imapresource.cpp:244
 #, kde-format
 msgid "Connection established."
 msgstr "Connexion établie."
 
-#: imapresource.cpp:264
+#: imapresource.cpp:261
 #, kde-format
 msgid "Server is not available."
 msgstr "Le serveur n'est pas disponible."
 
-#: imapresource.cpp:315
+#: imapresource.cpp:312
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding item in '%1'"
 msgstr "Ajout de l'élément dans « %1 »"
 
-#: imapresource.cpp:322
+#: imapresource.cpp:319
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating item in '%1'"
 msgstr "Mise à jour de l'élément dans « %1 »"
 
-#: imapresource.cpp:329
+#: imapresource.cpp:326
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating items"
 msgstr "Mise à jour des éléments"
 
-#: imapresource.cpp:343
+#: imapresource.cpp:340
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing items"
 msgstr "Suppression des éléments"
 
-#: imapresource.cpp:359
+#: imapresource.cpp:356
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving items from '%1' to '%2'"
 msgstr "Déplacement des éléments de « %1 » vers « %2 »"
 
-#: imapresource.cpp:368
+#: imapresource.cpp:365
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving folders"
 msgstr "Chargement des dossiers"
 
-#: imapresource.cpp:375
+#: imapresource.cpp:372
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving extra folder information for '%1'"
 msgstr "Chargement des informations de dossiers supplémentaires pour « %1 »"
 
-#: imapresource.cpp:393
+#: imapresource.cpp:390
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating folder '%1'"
 msgstr "Création du dossier « %1 »"
 
-#: imapresource.cpp:399
+#: imapresource.cpp:396
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating folder '%1'"
 msgstr "Mise à jour du dossier « %1 »"
 
-#: imapresource.cpp:412
+#: imapresource.cpp:409
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing folder '%1'"
 msgstr "Suppression du dossier « %1 »"
 
-#: imapresource.cpp:419
+#: imapresource.cpp:416
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving folder '%1' from '%2' to '%3'"
 msgstr "Déplacement du dossier « %1 » de « %2 » vers « %3 »"
 
-#: imapresource.cpp:449
+#: imapresource.cpp:446
 #, kde-format
 msgctxt "@info:status"
 msgid "Searching…"
 msgstr "Recherche en cours..."
 
-#: imapresource.cpp:719
+#: imapresource.cpp:716
 #, kde-format
 msgid "IMAP Account"
 msgstr "Compte IMAP"

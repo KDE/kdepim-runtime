@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-26 01:12+0000\n"
-"PO-Revision-Date: 2026-12-24 11:27+0100\n"
+"PO-Revision-Date: 2026-12-26 15:12+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -164,12 +164,10 @@ msgstr ""
 "Původní položku nelze odstranit, protože server nevrátil žádné ID kopie."
 
 #: graphresource.cpp:1315
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not undo the local move. %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move of item %1. %2"
-msgstr "Nelze vrátit zpět místní přesun. %1"
+msgstr "Nelze vrátit zpět lokální přesun položky %1. %2"
 
 #: graphresource.cpp:1333
 #, kde-format
@@ -178,12 +176,14 @@ msgid ""
 "The meeting \"%1\" cannot be moved to another calendar. Removing the "
 "original would cancel the meeting or decline the invitation."
 msgstr ""
+"Schůzku \"%1\" nelze přesunout do jiného kalendáře. Odstranění původní "
+"schůzky by vedlo k jejímu zrušení nebo k odmítnutí pozvánky."
 
 #: graphresource.cpp:1337
 #, kde-format
 msgctxt "@title:notification"
 msgid "Meeting Not Moved"
-msgstr ""
+msgstr "Schůzka není přesunuta"
 
 #: graphresource.cpp:1420
 #, kde-format
@@ -268,9 +268,9 @@ msgstr "Nepodařilo se načíst obsah zprávy %1 (HTTP %2)"
 #: jobs/graphmovebackjob.cpp:89
 #, kde-format
 msgid "Another item in the original folder already has this server ID."
-msgstr ""
+msgstr "Další položka v původní složce již toto ID serveru obsahuje."
 
 #: jobs/graphmovebackjob.cpp:118
 #, kde-format
 msgid "The item is no longer in the expected folder."
-msgstr ""
+msgstr "Položka již není v očekávané složce."

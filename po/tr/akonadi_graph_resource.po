@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-26 01:12+0000\n"
-"PO-Revision-Date: 2026-12-24 17:18+0300\n"
+"PO-Revision-Date: 2026-12-26 21:26+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -164,12 +164,10 @@ msgstr ""
 "döndürdü."
 
 #: graphresource.cpp:1315
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not undo the local move. %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move of item %1. %2"
-msgstr "Yerel taşıma geri alınamıyor. %1"
+msgstr "%1 ögesinin yerel taşınması geri alınamıyor. %2"
 
 #: graphresource.cpp:1333
 #, kde-format
@@ -178,12 +176,14 @@ msgid ""
 "The meeting \"%1\" cannot be moved to another calendar. Removing the "
 "original would cancel the meeting or decline the invitation."
 msgstr ""
+"“%1” toplantısı, başka bir takvime taşınamadı. Özgünü kaldırmak toplantıyı "
+"iptal eder veya davetiyeyi reddeder."
 
 #: graphresource.cpp:1337
 #, kde-format
 msgctxt "@title:notification"
 msgid "Meeting Not Moved"
-msgstr ""
+msgstr "Toplantı Taşınmadı"
 
 #: graphresource.cpp:1420
 #, kde-format
@@ -270,9 +270,9 @@ msgstr "%1 iletisinin içeriği getirilemedi (HTTP %2)."
 #: jobs/graphmovebackjob.cpp:89
 #, kde-format
 msgid "Another item in the original folder already has this server ID."
-msgstr ""
+msgstr "Özgün klasördeki başka bir ögede bu sunucu kimliği hâlihazırda var."
 
 #: jobs/graphmovebackjob.cpp:118
 #, kde-format
 msgid "The item is no longer in the expected folder."
-msgstr ""
+msgstr "Öge, artık beklenen klasörde değil."

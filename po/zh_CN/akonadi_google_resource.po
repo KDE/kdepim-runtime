@@ -92,18 +92,16 @@ msgid "Google Groupware Account Configuration"
 msgstr ""
 
 #: ConfigurationPage.qml:46
-#, fuzzy, kde-format
-#| msgid "Configure…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Configure Account…"
-msgstr "配置..."
+msgstr ""
 
 #: ConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Not configured"
+#, kde-format
 msgctxt "@info:status"
 msgid "Not configured"
-msgstr "未配置"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, enableRefresh)
 #: ConfigurationPage.qml:54 googlesettingswidget.ui:52
@@ -112,11 +110,10 @@ msgid "Enable interval refresh"
 msgstr "启用定时刷新"
 
 #: ConfigurationPage.qml:61
-#, fuzzy, kde-format
-#| msgid "Refresh interval:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr "刷新间隔："
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
 #: ConfigurationPage.qml:71 googlesettingswidget.ui:82
@@ -125,32 +122,28 @@ msgid "Fetch only events since:"
 msgstr "只获取此后的日程："
 
 #: ConfigurationPage.qml:81
-#, fuzzy, kde-format
-#| msgid "Enabled Calendars:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Enabled Calendars"
-msgstr "已启用的日历："
+msgstr ""
 
 #: ConfigurationPage.qml:85
-#, fuzzy, kde-format
-#| msgid "Enabled Calendars:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload Calendars"
-msgstr "已启用的日历："
+msgstr ""
 
 #: ConfigurationPage.qml:94
-#, fuzzy, kde-format
-#| msgid "Enabled Tasklists:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Enabled Task Lists"
-msgstr "已启用的任务列表："
+msgstr ""
 
 #: ConfigurationPage.qml:98
-#, fuzzy, kde-format
-#| msgid "Enabled Tasklists:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload Task Lists"
-msgstr "已启用的任务列表："
+msgstr ""
 
 #: generichandler.cpp:24
 #, kde-format

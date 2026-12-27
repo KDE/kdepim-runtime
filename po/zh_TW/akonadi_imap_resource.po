@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 01:10+0000\n"
+"POT-Creation-Date: 2026-12-27 01:04+0000\n"
 "PO-Revision-Date: 2025-04-07 14:23+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -279,94 +279,94 @@ msgctxt "@info"
 msgid "Could not save the IMAP account settings."
 msgstr "IMAP 帳號設定"
 
-#: imapresource.cpp:227
+#: imapresource.cpp:224
 #, kde-format
 msgid "No server configured yet."
 msgstr "還沒設定伺服器。"
 
-#: imapresource.cpp:247
+#: imapresource.cpp:244
 #, kde-format
 msgid "Connection established."
 msgstr "連線已建立。"
 
-#: imapresource.cpp:264
+#: imapresource.cpp:261
 #, kde-format
 msgid "Server is not available."
 msgstr "伺服器無法使用。"
 
-#: imapresource.cpp:315
+#: imapresource.cpp:312
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding item in '%1'"
 msgstr "於 %1 內新增項目"
 
-#: imapresource.cpp:322
+#: imapresource.cpp:319
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating item in '%1'"
 msgstr "於 %1 內更新項目"
 
-#: imapresource.cpp:329
+#: imapresource.cpp:326
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating items"
 msgstr "更新項目中"
 
-#: imapresource.cpp:343
+#: imapresource.cpp:340
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing items"
 msgstr "移除項目中"
 
-#: imapresource.cpp:359
+#: imapresource.cpp:356
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving items from '%1' to '%2'"
 msgstr "將項目從 %1 移到 %2"
 
-#: imapresource.cpp:368
+#: imapresource.cpp:365
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving folders"
 msgstr "取得資料夾中"
 
-#: imapresource.cpp:375
+#: imapresource.cpp:372
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving extra folder information for '%1'"
 msgstr "取得 %1 的額外資料夾資訊中"
 
-#: imapresource.cpp:393
+#: imapresource.cpp:390
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating folder '%1'"
 msgstr "建立資料夾 %1 中"
 
-#: imapresource.cpp:399
+#: imapresource.cpp:396
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating folder '%1'"
 msgstr "更新資料夾 %1 中"
 
-#: imapresource.cpp:412
+#: imapresource.cpp:409
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing folder '%1'"
 msgstr "移除資料夾 %1 中"
 
-#: imapresource.cpp:419
+#: imapresource.cpp:416
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving folder '%1' from '%2' to '%3'"
 msgstr "將資料夾 %1 從 %2 移動到 %3 中"
 
-#: imapresource.cpp:449
+#: imapresource.cpp:446
 #, kde-format
 msgctxt "@info:status"
 msgid "Searching…"
 msgstr "搜尋中…"
 
-#: imapresource.cpp:719
+#: imapresource.cpp:716
 #, kde-format
 msgid "IMAP Account"
 msgstr "IMAP 帳號"

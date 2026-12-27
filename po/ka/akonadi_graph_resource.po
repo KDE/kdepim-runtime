@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-26 01:12+0000\n"
-"PO-Revision-Date: 2026-12-24 05:33+0100\n"
+"PO-Revision-Date: 2026-12-26 06:43+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -165,12 +165,10 @@ msgstr ""
 "დააბრუნა."
 
 #: graphresource.cpp:1315
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not undo the local move. %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move of item %1. %2"
-msgstr "ლოკალური გადაადგილების გაუქმება შეუძლებელია: %1"
+msgstr "ელემენტის %1 ლოკალური გადაადგილების გაუქმება შეუძლებელია. %2"
 
 #: graphresource.cpp:1333
 #, kde-format
@@ -179,12 +177,14 @@ msgid ""
 "The meeting \"%1\" cannot be moved to another calendar. Removing the "
 "original would cancel the meeting or decline the invitation."
 msgstr ""
+"შეხვედრას \"%1\" სხვა კალენდარში ვერ გადაიტანთ. ორიგინალის წაშლამ, შეიძლება, "
+"გააუქმოს შეხვედრა ან უარყოს მოწვევა."
 
 #: graphresource.cpp:1337
 #, kde-format
 msgctxt "@title:notification"
 msgid "Meeting Not Moved"
-msgstr ""
+msgstr "შეხვედრა გადატანილი არაა"
 
 #: graphresource.cpp:1420
 #, kde-format
@@ -267,9 +267,9 @@ msgstr "შეტყობინების %1 შემცველობი�
 #: jobs/graphmovebackjob.cpp:89
 #, kde-format
 msgid "Another item in the original folder already has this server ID."
-msgstr ""
+msgstr "ორიგინალ საქაღალდეში სხვა ელემენტს უკვე აქვს ეს სერვერის ID."
 
 #: jobs/graphmovebackjob.cpp:118
 #, kde-format
 msgid "The item is no longer in the expected folder."
-msgstr ""
+msgstr "ელემენტი მოსალოდნელ საქაღალდეში აღარაა."

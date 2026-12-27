@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-26 01:12+0000\n"
-"PO-Revision-Date: 2026-12-24 07:27+0100\n"
+"PO-Revision-Date: 2026-12-26 08:51+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -164,12 +164,10 @@ msgstr ""
 "kopijo."
 
 #: graphresource.cpp:1315
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not undo the local move. %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move of item %1. %2"
-msgstr "Lokalnega premika ni bilo mogoče razveljaviti. %1"
+msgstr "Ni bilo mogoče razveljaviti lokalnega premika %1. %2"
 
 #: graphresource.cpp:1333
 #, kde-format
@@ -178,12 +176,14 @@ msgid ""
 "The meeting \"%1\" cannot be moved to another calendar. Removing the "
 "original would cancel the meeting or decline the invitation."
 msgstr ""
+"Sestanka \"%1\" ni mogoče premakniti v drug koledar. Odstranitev izvirnika "
+"bi povzročila preklic sestanka ali zavrnitev povabila."
 
 #: graphresource.cpp:1337
 #, kde-format
 msgctxt "@title:notification"
 msgid "Meeting Not Moved"
-msgstr ""
+msgstr "Sestanek ni premaknjen"
 
 #: graphresource.cpp:1420
 #, kde-format
@@ -269,9 +269,9 @@ msgstr "Neuspelo pridobivanje vsebine sporočila %1 (HTTP %2)"
 #: jobs/graphmovebackjob.cpp:89
 #, kde-format
 msgid "Another item in the original folder already has this server ID."
-msgstr ""
+msgstr "Nek drug element v izvorni mapi že ima ta ID strežnika."
 
 #: jobs/graphmovebackjob.cpp:118
 #, kde-format
 msgid "The item is no longer in the expected folder."
-msgstr ""
+msgstr "Elementa ni več v pričakovani mapi."
