@@ -11,6 +11,7 @@
 #include "googlesettings.h"
 
 #include <Akonadi/AgentBase>
+#include <Akonadi/AgentManager>
 #include <Akonadi/BlockAlarmsAttribute>
 #include <Akonadi/CollectionColorAttribute>
 #include <Akonadi/CollectionModifyJob>
@@ -122,14 +123,36 @@ void CalendarHandler::retrieveCollections(const Collection &rootCollection)
     });
 }
 
+namespace
+{
+QString syncTokenPrefix(bool localBirthdays)
+{
+    // Force a full sync when upgrading the event filter or switching birthday providers.
+    return localBirthdays ? QStringLiteral("v2:local:") : QStringLiteral("v2:google:");
+}
+
+bool isContactBirthday(const ObjectPtr &object)
+{
+    const auto event = object.staticCast<Event>();
+    if (event->eventType() != Event::EventType::Birthday) {
+        return false;
+    }
+    const auto properties = event->birthdayProperties();
+    return !properties.value(QStringLiteral("contact")).toString().isEmpty()
+        && properties.value(QStringLiteral("type")).toString(QStringLiteral("birthday")) == u"birthday";
+}
+}
+
 void CalendarHandler::retrieveItems(const Collection &collection)
 {
     qCDebug(GOOGLE_CALENDAR_LOG) << "Retrieving events for calendar" << collection.remoteId();
-    const QString syncToken = collection.remoteRevision();
+    const bool localBirthdays = AgentManager::self()->instance(QStringLiteral("akonadi_birthdays_resource")).isValid();
+    const auto prefix = syncTokenPrefix(localBirthdays);
     auto job = new EventFetchJob(collection.remoteId(), m_settings->accountPtr(), this);
-    if (!syncToken.isEmpty()) {
-        qCDebug(GOOGLE_CALENDAR_LOG) << "Using sync token" << syncToken;
-        job->setSyncToken(syncToken);
+    job->setFetchBirthdays(true);
+    job->setProperty("localBirthdays", localBirthdays);
+    if (collection.remoteRevision().startsWith(prefix)) {
+        job->setSyncToken(collection.remoteRevision().mid(prefix.size()));
     }
     // Cancelled instances also carry exclusions for recurring events on a full sync.
     job->setFetchDeleted(true);
@@ -221,8 +244,12 @@ void CalendarHandler::slotItemsRetrieved(KGAPI2::Job *job)
         return;
     }
     auto collection = job->property(COLLECTION_PROPERTY).value<Collection>();
-    collection.setRemoteRevision(fetchJob->syncToken());
-    const auto objects = fetchJob->items();
+    const bool localBirthdays = job->property("localBirthdays").toBool();
+    collection.setRemoteRevision(syncTokenPrefix(localBirthdays) + fetchJob->syncToken());
+    auto objects = fetchJob->items();
+    if (localBirthdays) {
+        objects.removeIf(isContactBirthday);
+    }
     const bool incremental = fetchJob->isIncremental();
     QSet<QString> ids;
     if (incremental) {
@@ -384,6 +411,10 @@ void CalendarHandler::itemAdded(const Item &item, const Collection &collection)
     qCDebug(GOOGLE_CALENDAR_LOG) << "Event added to calendar" << collection.remoteId();
     const auto event = eventForItem(item);
 
+    if (event->eventType() == Event::EventType::Birthday && !event->birthdayProperties().value(QStringLiteral("contact")).toString().isEmpty()) {
+        m_iface->cancelTask(i18n("Create significant dates for Google contacts in the address book."));
+        return;
+    }
     auto job = new EventCreateJob(event, collection.remoteId(), m_settings->accountPtr(), this);
     job->setSendUpdates(SendUpdatesPolicy::None);
     connect(job, &EventCreateJob::finished, this, [this, item](KGAPI2::Job *job) {
@@ -434,6 +465,12 @@ void CalendarHandler::itemsRemoved(const Item::List &items)
 
 void CalendarHandler::itemsMoved(const Item::List &items, const Collection &collectionSource, const Collection &collectionDestination)
 {
+    if (std::any_of(items.cbegin(), items.cend(), [](const Item &item) {
+            return item.hasPayload<KCalendarCore::Event::Ptr>() && Event(*item.payload<KCalendarCore::Event::Ptr>()).eventType() == Event::EventType::Birthday;
+        })) {
+        m_iface->cancelTask(i18n("Google does not allow moving birthdays or other significant dates between calendars."));
+        return;
+    }
     m_iface->emitStatus(AgentBase::Running,
                         i18ncp("@info:status",
                                "Moving %1 event from calendar '%2' to calendar '%3'",
