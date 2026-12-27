@@ -35,6 +35,7 @@
 #include <KGAPI/AccountInfo>
 #include <KGAPI/AccountInfoFetchJob>
 #include <KGAPI/AuthJob>
+#include <KGAPI/Tasks/TaskListFetchJob>
 
 #include <QPointer>
 
@@ -182,6 +183,14 @@ bool GoogleResource::handleError(KGAPI2::Job *job, bool _cancelTask)
         } else {
             runAuthJob(account, QVariant::fromValue(job));
         }
+        return false;
+    }
+
+    if ((job->error() == KGAPI2::Forbidden || job->error() == KGAPI2::NotFound) && qobject_cast<TaskListFetchJob *>(job)) {
+        // Workspace administrators can disable Tasks independently of Calendar.
+        Q_EMIT warning(job->errorString());
+        m_partialCollectionSync = true;
+        collectionsRetrievedFromHandler({});
         return false;
     }
 
@@ -337,7 +346,6 @@ void GoogleResource::retrieveCollections()
     }
     qCDebug(GOOGLE_LOG) << "Retrieve Collections";
 
-    setCollectionStreamingEnabled(true);
     CachePolicy cachePolicy;
     if (m_settings.enableIntervalCheck()) {
         cachePolicy.setInheritFromParent(false);
@@ -345,36 +353,42 @@ void GoogleResource::retrieveCollections()
     }
 
     // Setting up root collection
-    m_rootCollection = Collection();
-    m_rootCollection.setContentMimeTypes({Collection::mimeType(), Collection::virtualMimeType()});
-    m_rootCollection.setRemoteId(ROOT_COLLECTION_REMOTEID);
-    m_rootCollection.setName(m_settings.accountPtr()->accountName());
-    m_rootCollection.setParentCollection(Collection::root());
-    m_rootCollection.setRights(Collection::CanCreateCollection);
-    m_rootCollection.setCachePolicy(cachePolicy);
+    Collection rootCollection;
+    rootCollection.setContentMimeTypes({Collection::mimeType(), Collection::virtualMimeType()});
+    rootCollection.setRemoteId(ROOT_COLLECTION_REMOTEID);
+    rootCollection.setName(m_settings.accountPtr()->accountName());
+    rootCollection.setParentCollection(Collection::root());
+    rootCollection.setRights(Collection::CanCreateCollection);
+    rootCollection.setCachePolicy(cachePolicy);
 
-    auto attr = m_rootCollection.attribute<EntityDisplayAttribute>(Collection::AddIfMissing);
+    auto attr = rootCollection.attribute<EntityDisplayAttribute>(Collection::AddIfMissing);
     attr->setDisplayName(m_settings.accountPtr()->accountName());
     attr->setIconName(QStringLiteral("account-google"));
 
-    collectionsRetrieved({m_rootCollection});
+    m_pendingCollections = {rootCollection};
+    m_partialCollectionSync = false;
 
     m_jobs = m_handlers.size();
     for (const auto &handler : m_handlers) {
-        handler->retrieveCollections(m_rootCollection);
+        handler->retrieveCollections(rootCollection);
     }
 }
 
 void GoogleResource::collectionsRetrievedFromHandler(const Collection::List &collections)
 {
-    collectionsRetrieved(collections);
-    m_jobs--;
-    if (m_jobs == 0) {
-        qCDebug(GOOGLE_LOG) << "All collections retrieved!";
-        collectionsRetrievalDone();
-        // taskDone(); // ???
-        emitReadyStatus();
+    m_pendingCollections += collections;
+    if (--m_jobs > 0) {
+        return;
     }
+
+    if (m_partialCollectionSync) {
+        // Keep cached lists when the server could not enumerate them.
+        collectionsRetrievedIncremental(m_pendingCollections, {});
+    } else {
+        collectionsRetrieved(m_pendingCollections);
+    }
+    m_pendingCollections.clear();
+    emitReadyStatus();
 }
 
 void GoogleResource::retrieveItems(const Collection &collection)

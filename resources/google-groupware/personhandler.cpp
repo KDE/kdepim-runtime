@@ -130,11 +130,10 @@ void PersonHandler::retrieveCollections(const Collection &rootCollection)
     attr->setDisplayName(i18n("Other Contacts"));
     attr->setIconName(QStringLiteral("view-pim-contacts"));
 
-    m_iface->collectionsRetrieved({otherCollection});
     m_collections[QString::fromUtf8(otherContactsResourceName)] = otherCollection;
 
     auto job = new People::ContactGroupFetchJob(m_settings->accountPtr(), this);
-    connect(job, &People::ContactGroupFetchJob::finished, this, [this, rootCollection](KGAPI2::Job *job) {
+    connect(job, &People::ContactGroupFetchJob::finished, this, [this, rootCollection, otherCollection](KGAPI2::Job *job) {
         if (!m_iface->handleError(job)) {
             return;
         }
@@ -142,8 +141,8 @@ void PersonHandler::retrieveCollections(const Collection &rootCollection)
         const auto objects = qobject_cast<People::ContactGroupFetchJob *>(job)->items();
         qCDebug(GOOGLE_PEOPLE_LOG) << objects.count() << "contact groups retrieved";
 
-        Collection::List collections;
-        collections.reserve(objects.count());
+        Collection::List collections{otherCollection};
+        collections.reserve(objects.count() + 1);
 
         std::transform(objects.cbegin(), objects.cend(), std::back_inserter(collections), [this, &rootCollection](const ObjectPtr &object) {
             const auto group = object.dynamicCast<People::ContactGroup>();
