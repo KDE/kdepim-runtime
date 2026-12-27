@@ -3,8 +3,35 @@
 [Global]
 IconName=akonadi
 Comment=Microsoft 365
+Comment[ca]=Microsoft 365
+Comment[cs]=Microsoft 365
+Comment[ka]=Microsoft 365
+Comment[nl]=Microsoft 365
+Comment[pt_BR]=Microsoft 365
+Comment[ru]=Microsoft 365
+Comment[sl]=Microsoft 365
+Comment[tr]=Microsoft 365
+Comment[uk]=Microsoft 365
 
 [Event/meeting-move-refused]
 Name=Meeting not moved
+Name[ca]=No s'ha mogut la reunió
+Name[cs]=Schůzka není přesunuta
+Name[ka]=შეხვედრა გადატანილი არაა
+Name[nl]=Bijeenkomst niet verplaatst
+Name[pt_BR]=Reunião não movida
+Name[ru]=Встреча не перемещена
+Name[sl]=Sestanek ni premaknjen
+Name[tr]=Toplantı Taşınmadı
+Name[uk]=Зустріч не пересунуто
 Comment=Moving a meeting would cancel it or decline the invitation
+Comment[ca]=Moure una reunió la cancel·laria o rebutjaria la invitació
+Comment[cs]=Přesunutím schůzky by došlo k jejímu zrušení nebo k odmítnutí pozvánky
+Comment[ka]=შეხვედრის გადატანას შეუძლია, გააუქმოს ის ან უარყოს მოსაწვევი
+Comment[nl]=Het verplaatsen van een bijeenkomst zou deze annuleren of de uitnodiging afwijzen.
+Comment[pt_BR]=Mover uma reunião resultaria no cancelamento dela ou na recusa do convite
+Comment[ru]=Перемещение встречи привело бы к её отмене или к отклонению приглашения
+Comment[sl]=Premik sestanka bi povzročil njegov preklic ali zavrnitev povabila
+Comment[tr]=Bir toplantıyı taşımak, onu iptal eder veya davetiyeyi reddeder
+Comment[uk]=Пересування зустрічі призведе до її скасування або відхилення запрошення
 Action=Popup
