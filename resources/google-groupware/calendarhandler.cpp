@@ -131,10 +131,11 @@ void CalendarHandler::retrieveItems(const Collection &collection)
     } else {
         // No need to fetch deleted items for non-incremental update
         job->setFetchDeleted(false);
-        if (!m_settings->eventsSince().isEmpty()) {
-            const QDate date = QDate::fromString(m_settings->eventsSince(), Qt::ISODate);
-            job->setTimeMin(QDateTime(date.startOfDay()).toSecsSinceEpoch());
-        }
+    }
+    // The date limit only applies to full fetches, including a retry after an expired token.
+    if (!m_settings->eventsSince().isEmpty()) {
+        const QDate date = QDate::fromString(m_settings->eventsSince(), Qt::ISODate);
+        job->setTimeMin(QDateTime(date.startOfDay()).toSecsSinceEpoch());
     }
 
     job->setProperty(COLLECTION_PROPERTY, QVariant::fromValue(collection));
@@ -152,9 +153,12 @@ void CalendarHandler::slotItemsRetrieved(KGAPI2::Job *job)
     auto collection = job->property(COLLECTION_PROPERTY).value<Collection>();
     auto attr = collection.attribute<DefaultReminderAttribute>();
 
-    auto fetchJob = qobject_cast<EventFetchJob *>(job);
+    const auto fetchJob = qobject_cast<EventFetchJob *>(job);
+    if (fetchJob->syncToken().isEmpty()) {
+        m_iface->cancelTask(i18n("The calendar sync response is incomplete."));
+        return;
+    }
     const ObjectsList objects = fetchJob->items();
-    bool isIncremental = !fetchJob->syncToken().isEmpty();
     qCDebug(GOOGLE_CALENDAR_LOG) << "Retrieved" << objects.count() << "events for calendar" << collection.remoteId();
     changedItems.reserve(objects.count());
     for (const ObjectPtr &object : objects) {
@@ -189,7 +193,7 @@ void CalendarHandler::slotItemsRetrieved(KGAPI2::Job *job)
         }
     }
 
-    if (!isIncremental) {
+    if (!fetchJob->isIncremental()) {
         m_iface->itemsRetrieved(changedItems);
     } else {
         m_iface->itemsRetrievedIncremental(changedItems, removedItems);
