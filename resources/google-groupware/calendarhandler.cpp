@@ -156,6 +156,12 @@ bool applyExceptions(const KCalendarCore::Event::Ptr &master, const QString &pre
     auto recurrence = master->recurrence();
     auto dates = recurrence->exDates();
     auto times = recurrence->exDateTimes();
+    if (!fromCache) {
+        // An EXDATE now supplied by the master is no longer a local exclusion.
+        cancelled.removeIf([&](const QString &key) {
+            return master->allDay() ? dates.contains(QDate::fromString(key, Qt::ISODate)) : times.contains(QDateTime::fromString(key, Qt::ISODate));
+        });
+    }
     for (const auto &instance : instances) {
         const auto start = instance->recurrenceId();
         const auto key = master->allDay() ? start.date().toString(Qt::ISODate) : start.toUTC().toString(Qt::ISODate);
@@ -343,6 +349,22 @@ EventPtr eventForItem(const Item &item)
     auto event = EventPtr::create(*item.payload<KCalendarCore::Event::Ptr>());
     if (!item.remoteId().isEmpty()) {
         event->setId(item.remoteId());
+        // Google tracks cancelled instances separately from the master recurrence.
+        const auto cancelled = event->customProperty("LIBKGAPI", cancelledInstances).split(QLatin1Char(','), Qt::SkipEmptyParts);
+        if (!cancelled.isEmpty()) {
+            auto recurrence = event->recurrence();
+            auto dates = recurrence->exDates();
+            auto times = recurrence->exDateTimes();
+            for (const auto &key : cancelled) {
+                if (event->allDay()) {
+                    dates.removeAll(QDate::fromString(key, Qt::ISODate));
+                } else {
+                    times.removeAll(QDateTime::fromString(key, Qt::ISODate));
+                }
+            }
+            recurrence->setExDates(dates);
+            recurrence->setExDateTimes(times);
+        }
     }
     const auto tags = item.tags();
     QStringList categories;
