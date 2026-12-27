@@ -9,6 +9,7 @@
 
 #include <Akonadi/AgentBase>
 
+#include <KGAPI/DeleteJob>
 #include <KGAPI/Job>
 
 GenericHandler::GenericHandler(GoogleResourceStateInterface *iface, GoogleSettings *settings)
@@ -39,7 +40,9 @@ void GenericHandler::slotGenericJobFinished(KGAPI2::Job *job)
     if (!m_iface->handleError(job)) {
         return;
     }
-    if (job->property(ITEM_PROPERTY).isValid()) {
+    if (qobject_cast<KGAPI2::DeleteJob *>(job)) {
+        m_iface->changeProcessed();
+    } else if (job->property(ITEM_PROPERTY).isValid()) {
         qCDebug(GOOGLE_LOG) << "Item change committed";
         m_iface->itemChangeCommitted(job->property(ITEM_PROPERTY).value<Akonadi::Item>());
     } else if (job->property(ITEMS_PROPERTY).isValid()) {
