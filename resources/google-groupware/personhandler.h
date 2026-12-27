@@ -38,7 +38,6 @@ public:
 
 private Q_SLOTS:
     void sendModifyJob(const Akonadi::Item::List &items, const KGAPI2::People::PersonList &people);
-    void sendModifyJob(const Akonadi::Item &item, const KGAPI2::People::PersonPtr &person);
 
     void slotItemsRetrieved(KGAPI2::Job *job);
     void slotPersonCreateJobFinished(KGAPI2::Job *job);

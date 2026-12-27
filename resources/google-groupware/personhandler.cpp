@@ -17,13 +17,13 @@
 #include <Akonadi/EntityDisplayAttribute>
 #include <Akonadi/ItemFetchJob>
 #include <Akonadi/ItemFetchScope>
-#include <Akonadi/ItemModifyJob>
 #include <Akonadi/LinkJob>
 #include <Akonadi/VectorHelper>
 
 #include <KContacts/Addressee>
 #include <KContacts/Picture>
 
+#include <QJsonObject>
 #include <kgapicore_export.h>
 
 #include <KGAPI/Account>
@@ -284,30 +284,18 @@ void PersonHandler::processUpdatedPeople(KGAPI2::Job *job, const ObjectsList &up
         emitReadyStatus();
 
     } else if (job->property(ITEMS_PROPERTY).canConvert<Akonadi::Item::List>()) {
-        // Be careful not to send an item list or a multi person create job -- only modify jobs.
-        // At point of creation we do not yet have resource names for the Akonadi items for newly created people.
-        // This means we will not know which Akonadi items correspond to which person.
-        const auto originalItems = job->property(ITEMS_PROPERTY).value<Akonadi::Item::List>();
-        if (originalItems.isEmpty()) {
-            qCWarning(GOOGLE_PEOPLE_LOG) << "No items in items vector in received KGAPI job, can't update";
-            return;
-        }
-
-        for (const auto &personObject : updatedPeople) {
-            const auto person = personObject.dynamicCast<People::Person>();
-            const auto matchingItemIt = std::find_if(originalItems.cbegin(), originalItems.cend(), [&person](const Akonadi::Item &item) {
-                return item.remoteId() == person->resourceName();
+        auto items = job->property(ITEMS_PROPERTY).value<Item::List>();
+        for (auto &item : items) {
+            auto match = std::find_if(updatedPeople.cbegin(), updatedPeople.cend(), [&item](const ObjectPtr &object) {
+                return object.staticCast<People::Person>()->resourceName() == item.remoteId();
             });
-
-            if (matchingItemIt == originalItems.cend()) {
-                qCWarning(GOOGLE_PEOPLE_LOG) << "Could not find matching item for person:" << person->resourceName()
-                                             << "cannot update them properly right now.";
-                continue;
+            if (match == updatedPeople.cend()) {
+                m_iface->cancelTask(i18n("Invalid contact received from Google."));
+                return;
             }
-
-            const auto matchingItem = *matchingItemIt;
-            updatePersonItem(matchingItem, person);
+            item.setRemoteRevision((*match).staticCast<People::Person>()->etag());
         }
+        m_iface->itemsChangesCommitted(items);
         emitReadyStatus();
 
     } else {
@@ -359,9 +347,6 @@ void PersonHandler::updatePersonItem(const Akonadi::Item &originalItem, const Pe
     newItem.setRemoteId(personResourceName);
     newItem.setRemoteRevision(person->etag());
     m_iface->itemChangeCommitted(newItem);
-
-    newItem.setPayload<KContacts::Addressee>(person->toKContactsAddressee());
-    new ItemModifyJob(newItem, this);
 }
 
 void PersonHandler::itemAdded(const Item &item, const Collection &collection)
@@ -387,29 +372,50 @@ void PersonHandler::itemAdded(const Item &item, const Collection &collection)
 void PersonHandler::sendModifyJob(const Akonadi::Item::List &items, const People::PersonList &people)
 {
     auto job = new People::PersonModifyJob(people, m_settings->accountPtr(), this);
+    job->setUpdatePersonFields({QStringLiteral("memberships")});
     job->setProperty(ITEMS_PROPERTY, QVariant::fromValue(items));
-    connect(job, &People::PersonModifyJob::finished, this, &PersonHandler::slotKGAPIModifyJobFinished);
-}
-
-void PersonHandler::sendModifyJob(const Akonadi::Item &item, const People::PersonPtr &person)
-{
-    auto job = new People::PersonModifyJob(person, m_settings->accountPtr(), this);
-    job->setProperty(ITEM_PROPERTY, QVariant::fromValue(item));
     connect(job, &People::PersonModifyJob::finished, this, &PersonHandler::slotKGAPIModifyJobFinished);
 }
 
 void PersonHandler::itemChanged(const Item &item, const QSet<QByteArray> & /*partIdentifiers*/)
 {
     m_iface->emitStatus(AgentBase::Running, i18nc("@info:status", "Changing contact"));
-    qCDebug(GOOGLE_PEOPLE_LOG) << "Changing person" << item.remoteId();
+    auto fetch = new People::PersonFetchJob(item.remoteId(), m_settings->accountPtr(), this);
+    connect(fetch, &People::PersonFetchJob::finished, this, [this, item, fetch]() {
+        if (!m_iface->handleError(fetch)) {
+            return;
+        }
+        const auto person = fetch->items().value(0).dynamicCast<People::Person>();
+        if (!person || person->resourceName() != item.remoteId() || person->metadata().deleted()) {
+            m_iface->cancelTask(i18n("Invalid contact received from Google."));
+            return;
+        }
+        if (!item.remoteRevision().isEmpty() && item.remoteRevision() != person->etag()) {
+            m_iface->cancelTask(i18n("The contact has changed on Google. Synchronize your contacts before editing it again."));
+            return;
+        }
 
-    const auto job = new PeopleConversionJob({item}, this);
-    connect(job, &PeopleConversionJob::finished, this, [this, item, job] {
-        const auto person = job->people().constFirst();
-        sendModifyJob(item, person);
-        job->deleteLater();
+        // Compare only fields that can round-trip through KContacts. Google replaces every field in the mask.
+        const auto contact = item.payload<KContacts::Addressee>();
+        const auto before = People::Person::fromKContactsAddressee(person->toKContactsAddressee())->toJSON().toObject();
+        const auto after = People::Person::fromKContactsAddressee(contact)->toJSON().toObject();
+        auto fields = before.keys() + after.keys();
+        fields.removeDuplicates();
+        fields.removeIf([&](const QString &field) {
+            return before.value(field) == after.value(field);
+        });
+        if (fields.isEmpty()) {
+            updatePersonItem(item, person);
+            emitReadyStatus();
+            return;
+        }
+
+        person->setFromKContactsAddressee(contact);
+        auto job = new People::PersonModifyJob(person, m_settings->accountPtr(), this);
+        job->setUpdatePersonFields(fields);
+        job->setProperty(ITEM_PROPERTY, QVariant::fromValue(item));
+        connect(job, &People::PersonModifyJob::finished, this, &PersonHandler::slotKGAPIModifyJobFinished);
     });
-    job->start();
 }
 
 void PersonHandler::itemsRemoved(const Item::List &items)
