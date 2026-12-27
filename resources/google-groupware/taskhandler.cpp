@@ -286,7 +286,6 @@ void TaskHandler::doRemoveTasks(const Item::List &items)
 
     /* Now finally we can safely remove the task we wanted to */
     auto job = new TaskDeleteJob(taskIds, items.first().parentCollection().remoteId(), m_settings->accountPtr(), this);
-    job->setProperty(ITEMS_PROPERTY, QVariant::fromValue(items));
     connect(job, &TaskDeleteJob::finished, this, &TaskHandler::slotGenericJobFinished);
 }
 
@@ -338,6 +337,5 @@ void TaskHandler::collectionRemoved(const Collection &collection)
     m_iface->emitStatus(AgentBase::Running, i18nc("@info:status", "Removing task list '%1'", collection.displayName()));
     qCDebug(GOOGLE_TASKS_LOG) << "Removing task list" << collection.remoteId();
     auto job = new TaskListDeleteJob(collection.remoteId(), m_settings->accountPtr(), this);
-    job->setProperty(COLLECTION_PROPERTY, QVariant::fromValue(collection));
     connect(job, &TaskListDeleteJob::finished, this, &TaskHandler::slotGenericJobFinished);
 }

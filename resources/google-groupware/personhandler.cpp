@@ -428,7 +428,6 @@ void PersonHandler::itemsRemoved(const Item::List &items)
     });
     qCInfo(GOOGLE_PEOPLE_LOG) << "Removing people" << peopleResourceNames;
     auto job = new People::PersonDeleteJob(peopleResourceNames, m_settings->accountPtr(), this);
-    job->setProperty(ITEMS_PROPERTY, QVariant::fromValue(items));
     connect(job, &People::PersonDeleteJob::finished, this, &PersonHandler::slotGenericJobFinished);
 }
 
@@ -559,7 +558,6 @@ void PersonHandler::collectionRemoved(const Collection &collection)
     m_iface->emitStatus(AgentBase::Running, i18nc("@info:status", "Removing contact group '%1'", collection.displayName()));
     qCDebug(GOOGLE_PEOPLE_LOG) << "Removing contact group" << collection.remoteId();
     auto job = new People::ContactGroupDeleteJob(collection.remoteId(), m_settings->accountPtr(), this);
-    job->setProperty(COLLECTION_PROPERTY, QVariant::fromValue(collection));
     connect(job, &People::ContactGroupDeleteJob::finished, this, &PersonHandler::slotGenericJobFinished);
 }
 

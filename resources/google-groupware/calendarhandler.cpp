@@ -403,7 +403,6 @@ void CalendarHandler::itemsRemoved(const Item::List &items)
     });
     qCDebug(GOOGLE_CALENDAR_LOG) << "Removing events:" << eventIds;
     auto job = new EventDeleteJob(eventIds, items.first().parentCollection().remoteId(), m_settings->accountPtr(), this);
-    job->setProperty(ITEMS_PROPERTY, QVariant::fromValue(items));
     connect(job, &EventDeleteJob::finished, this, &CalendarHandler::slotGenericJobFinished);
 }
 
@@ -537,7 +536,6 @@ void CalendarHandler::collectionRemoved(const Collection &collection)
     m_iface->emitStatus(AgentBase::Running, i18nc("@info:status", "Removing calendar '%1'", collection.displayName()));
     qCDebug(GOOGLE_CALENDAR_LOG) << "Removing calendar" << collection.remoteId();
     auto job = new CalendarDeleteJob(collection.remoteId(), m_settings->accountPtr(), this);
-    job->setProperty(COLLECTION_PROPERTY, QVariant::fromValue(collection));
     connect(job, &CalendarDeleteJob::finished, this, &CalendarHandler::slotGenericJobFinished);
 }
 
