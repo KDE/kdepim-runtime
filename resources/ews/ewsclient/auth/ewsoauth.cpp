@@ -152,7 +152,7 @@ void EwsOAuthUrlSchemeHandler::requestStarted(QWebEngineUrlRequestJob *request)
 void EwsOAuthReplyHandler::networkReplyFinished(QNetworkReply *reply)
 {
     if (reply->error() != QNetworkReply::NoError) {
-        Q_EMIT replyError(reply->errorString());
+        Q_EMIT replyError(QDebug::toString(reply->error()));
         return;
     } else if (reply->header(QNetworkRequest::ContentTypeHeader).isNull()) {
         Q_EMIT replyError(QStringLiteral("Empty or no Content-type header"));
@@ -233,8 +233,6 @@ EwsOAuthRequestInterceptor::EwsOAuthRequestInterceptor(QObject *parent, const QS
 void EwsOAuthRequestInterceptor::interceptRequest(QWebEngineUrlRequestInfo &info)
 {
     const auto url = info.requestUrl();
-
-    qCDebugNC(EWSCLI_LOG) << QStringLiteral("Intercepted browser navigation to ") << url;
 
     if (url.toString(QUrl::RemoveQuery) == pkeyRedirectUri) {
         qCDebugNC(EWSCLI_LOG) << QStringLiteral("Found PKeyAuth URI");
@@ -395,8 +393,6 @@ QVariantMap EwsOAuthPrivate::queryToVarmap(const QUrl &url)
 
 void EwsOAuthPrivate::redirectUriIntercepted(const QUrl &url)
 {
-    qCDebugNC(EWSCLI_LOG) << QStringLiteral("Intercepted redirect URI from browser: ") << url;
-
     mWebView.stop();
     mWebDialog->hide();
 
