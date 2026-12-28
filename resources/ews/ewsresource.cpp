@@ -7,6 +7,7 @@
 #include "ewsresource.h"
 
 #include <QDebug>
+#include <QWebEngineUrlScheme>
 
 #include <Akonadi/AttributeFactory>
 #include <Akonadi/ChangeRecorder>
@@ -1608,6 +1609,13 @@ QString EwsResource::dumpResourceToString() const
     return dump;
 }
 
-AKONADI_RESOURCE_MAIN(EwsResource)
+int main(int argc, char **argv)
+{
+    QWebEngineUrlScheme urnScheme("urn");
+    urnScheme.setSyntax(QWebEngineUrlScheme::Syntax::Path);
+    QWebEngineUrlScheme::registerScheme(urnScheme);
+
+    return Akonadi::ResourceWidgetBase::init<EwsResource>(argc, argv);
+}
 
 #include "moc_ewsresource.cpp"
