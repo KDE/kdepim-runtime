@@ -432,13 +432,13 @@ EwsAbstractAuth *EwsConfigDialog::prepareAuth()
         mAuthMap[pkeyPasswordMapKey] = mUi->pkeyAuthPassword->password();
     }
 
-    connect(auth, &EwsAbstractAuth::requestWalletPassword, this, [&](bool) {
+    connect(auth, &EwsAbstractAuth::requestWalletPassword, this, [this, auth](bool) {
         auth->walletPasswordRequestFinished(mUi->passwordEdit->password());
     });
-    connect(auth, &EwsAbstractAuth::requestWalletMap, this, [&]() {
+    connect(auth, &EwsAbstractAuth::requestWalletMap, this, [this, auth]() {
         auth->walletMapRequestFinished(mAuthMap);
     });
-    connect(auth, &EwsAbstractAuth::setWalletMap, this, [&](const QMap<QString, QString> &map) {
+    connect(auth, &EwsAbstractAuth::setWalletMap, this, [this](const QMap<QString, QString> &map) {
         mAuthMap = map;
     });
 
@@ -447,11 +447,11 @@ EwsAbstractAuth *EwsConfigDialog::prepareAuth()
     QEventLoop loop;
     bool authFinished = false;
 
-    connect(auth, &EwsAbstractAuth::authSucceeded, this, [&]() {
+    connect(auth, &EwsAbstractAuth::authSucceeded, &loop, [&]() {
         authFinished = true;
         loop.exit(0);
     });
-    connect(auth, &EwsAbstractAuth::authFailed, this, [&](const QString &) {
+    connect(auth, &EwsAbstractAuth::authFailed, &loop, [&](const QString &) {
         authFinished = true;
         loop.exit(0);
     });
