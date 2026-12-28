@@ -16,7 +16,6 @@
 
 #include <Akonadi/SentActionAttribute>
 #include <Akonadi/SentBehaviourAttribute>
-#include <Akonadi/ServerManager>
 
 #include "maildispatcher_debug.h"
 #include <KLocalizedString>
@@ -128,12 +127,6 @@ MailDispatcherAgent::MailDispatcherAgent(const QString &id)
     QDBusConnection::sessionBus().registerObject(QStringLiteral("/Settings"), Settings::self(), QDBusConnection::ExportAdaptors);
 
     QDBusConnection::sessionBus().registerObject(QStringLiteral("/MailDispatcherAgent"), this, QDBusConnection::ExportAdaptors);
-    QString service = QStringLiteral("org.freedesktop.Akonadi.MailDispatcherAgent");
-    if (Akonadi::ServerManager::hasInstanceIdentifier()) {
-        service += QLatin1Char('.') + Akonadi::ServerManager::instanceIdentifier();
-    }
-
-    QDBusConnection::sessionBus().registerService(service);
 
     connect(mQueue, &OutboxQueue::newItems, this, &MailDispatcherAgent::dispatch);
     connect(mQueue, &OutboxQueue::itemReady, this, &MailDispatcherAgent::itemFetched);

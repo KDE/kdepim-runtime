@@ -28,7 +28,6 @@
 #include <Akonadi/ItemFetchScope>
 #include <Akonadi/MessageStatus>
 #include <Akonadi/NewMailNotifierAttribute>
-#include <Akonadi/ServerManager>
 #include <Akonadi/Session>
 #include <Akonadi/SpecialMailCollections>
 #include <KLocalizedString>
@@ -58,12 +57,6 @@ NewMailNotifierAgent::NewMailNotifierAgent(const QString &id)
     mDefaultIconName = QStringLiteral("kmail");
 
     QDBusConnection::sessionBus().registerObject(QStringLiteral("/NewMailNotifierAgent"), this, QDBusConnection::ExportAdaptors);
-
-    QString service = QStringLiteral("org.freedesktop.Akonadi.NewMailNotifierAgent");
-    if (Akonadi::ServerManager::hasInstanceIdentifier()) {
-        service += QLatin1Char('.') + Akonadi::ServerManager::instanceIdentifier();
-    }
-    QDBusConnection::sessionBus().registerService(service);
 
     connect(Akonadi::AgentManager::self(), &Akonadi::AgentManager::instanceStatusChanged, this, &NewMailNotifierAgent::slotInstanceStatusChanged);
     connect(Akonadi::AgentManager::self(), &Akonadi::AgentManager::instanceRemoved, this, &NewMailNotifierAgent::slotInstanceRemoved);
