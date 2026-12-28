@@ -160,7 +160,11 @@ void EwsRequest::requestResult(KJob *job)
     }
 
     if (reply->error() != QNetworkReply::NoError) {
-        setErrorMsg(QStringLiteral("Failed to process EWS request: ") + reply->errorString(), reply->error());
+        // The network error string may include the URL with the user's password.
+        const auto error = QDebug::toString(reply->error());
+        setErrorMsg(resp ? QStringLiteral("Failed to process EWS request: %1 (HTTP %2)").arg(error).arg(resp)
+                         : QStringLiteral("Failed to process EWS request: ") + error,
+                    reply->error());
     }
     /* Don't attempt to parse the response in case of a HTTP error. The only exception is
      * 500 (Bad Request) as in such case the server does provide the usual SOAP response. */

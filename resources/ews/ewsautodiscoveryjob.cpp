@@ -131,7 +131,7 @@ void EwsAutodiscoveryJob::autodiscoveryRequestFinished(KJob *job)
             }
             break;
         case EwsPoxAutodiscoverRequest::RedirectUrl:
-            qCDebug(EWSRES_LOG) << "Redirected to URL" << req->redirectUrl();
+            qCDebug(EWSRES_LOG) << "Redirected to" << QUrl(req->redirectUrl()).host();
             mUrlQueue.clear();
             mUrlQueue.enqueue(req->redirectUrl());
             sendNextRequest(false);

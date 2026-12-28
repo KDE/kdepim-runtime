@@ -5,6 +5,7 @@
 */
 
 #include "ewspkeyauthjob.h"
+#include <QDebug>
 
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -102,7 +103,7 @@ void EwsPKeyAuthJob::authRequestFinished()
             setErrorMsg(QStringLiteral("Incorrect or missing redirect URI in PKeyAuth response"));
         }
     } else {
-        setErrorMsg(QStringLiteral("Failed to process PKeyAuth request: %1").arg(mAuthReply->errorString()));
+        setErrorMsg(QStringLiteral("Failed to process PKeyAuth request: %1").arg(QDebug::toString(mAuthReply->error())));
     }
     emitResult();
 }

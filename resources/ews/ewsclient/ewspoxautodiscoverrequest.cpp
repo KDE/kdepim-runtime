@@ -88,7 +88,7 @@ void EwsPoxAutodiscoverRequest::start()
 
     qCDebug(EWSCLI_PROTO_LOG) << reqString;
 
-    qCDebugNC(EWSCLI_REQUEST_LOG) << QStringLiteral("Starting POX Autodiscovery request (url: ") << mUrl << QStringLiteral(", email: ") << mEmail;
+    qCDebugNC(EWSCLI_REQUEST_LOG) << QStringLiteral("Starting POX Autodiscovery request for") << mUrl.host();
     prepare(reqString);
 
     doSend();
@@ -123,8 +123,7 @@ void EwsPoxAutodiscoverRequest::requestResult(KJob *job)
     int resp = trJob->metaData()["responsecode"_L1].toUInt();
 
     if (job->error() != KJob::NoError) {
-        setErrorMsg(QStringLiteral("Failed to process EWS request: ") + job->errorString());
-        setError(job->error());
+        setErrorMsg(QStringLiteral("Failed to process EWS autodiscovery request (KIO error %1)").arg(job->error()), job->error());
     } else if (resp >= 300) {
         setErrorMsg(QStringLiteral("Failed to process EWS request - HTTP code %1").arg(resp));
         setError(resp);
@@ -248,7 +247,7 @@ void EwsPoxAutodiscoverRequest::requestRedirect(KIO::Job *job, const QUrl &url)
 {
     Q_UNUSED(job)
 
-    qCDebugNC(EWSCLI_REQUEST_LOG) << QStringLiteral("Got HTTP redirect to: ") << mUrl;
+    qCDebugNC(EWSCLI_REQUEST_LOG) << QStringLiteral("Got HTTP redirect to") << url.host();
 
     mLastUrl = url;
 }
