@@ -92,6 +92,9 @@ NewMailNotifierAgent::~NewMailNotifierAgent()
 void NewMailNotifierAgent::slotReloadConfiguration()
 {
     NewMailNotifierAgentSettings::self()->load();
+    if (!NewMailNotifierAgentSettings::enabled()) {
+        clearAll();
+    }
 }
 
 void NewMailNotifierAgent::slotIdentitiesChanged()
