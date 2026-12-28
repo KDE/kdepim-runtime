@@ -473,6 +473,7 @@ void NewMailNotifierAgent::slotInstanceStatusChanged(const Akonadi::AgentInstanc
     switch (instance.status()) {
     case Akonadi::AgentInstance::Broken:
     case Akonadi::AgentInstance::Idle:
+    case Akonadi::AgentInstance::NotConfigured:
         mInstanceNameInProgress.removeAll(identifier);
         break;
     case Akonadi::AgentInstance::Running:
@@ -481,9 +482,6 @@ void NewMailNotifierAgent::slotInstanceStatusChanged(const Akonadi::AgentInstanc
                 mInstanceNameInProgress.append(identifier);
             }
         }
-        break;
-    case Akonadi::AgentInstance::NotConfigured:
-        // Nothing
         break;
     }
 }
