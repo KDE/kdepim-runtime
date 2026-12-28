@@ -98,8 +98,9 @@ void SpecialNotifierJob::slotSearchJobFinished(KJob *job)
 void SpecialNotifierJob::emitNotification(const QPixmap &pixmap)
 {
     if (NewMailNotifierAgentSettings::excludeEmailsFromMe()) {
+        const QString fromEmail = KEmailAddress::firstEmailAddress(mFrom);
         for (const QString &email : std::as_const(mSpecialNotificationInfo.listEmails)) {
-            if (mFrom.contains(email, Qt::CaseInsensitive)) {
+            if (!email.isEmpty() && fromEmail.compare(email, Qt::CaseInsensitive) == 0) {
                 // Exclude this notification
                 deleteLater();
                 return;
