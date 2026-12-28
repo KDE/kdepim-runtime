@@ -277,7 +277,15 @@ void SendJob::doPostJob(bool transportSuccess, const QString &transportMessage)
 
 bool SendJob::filterItem(int filterset)
 {
-    const auto service = Akonadi::ServerManager::agentServiceName(Akonadi::ServerManager::Agent, QStringLiteral("akonadi_mailfilter_agent"));
+    const auto agentId = QStringLiteral("akonadi_mailfilter_agent");
+
+    // The filter agent is part of KMail and might not be installed.
+    if (!AgentManager::self()->type(agentId).isValid()) {
+        qCDebug(MAILDISPATCHER_LOG) << "Mail filter agent not installed, skipping filtering.";
+        return true;
+    }
+
+    const auto service = Akonadi::ServerManager::agentServiceName(Akonadi::ServerManager::Agent, agentId);
 
     QDBusInterface iface(service,
                          QStringLiteral("/MailFilterAgent"),
