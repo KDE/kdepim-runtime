@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: akonadi_graph_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-26 01:12+0000\n"
-"PO-Revision-Date: 2026-10-07 17:23+0100\n"
+"PO-Revision-Date: 2026-12-26 14:43+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.1\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: graphclient/auth/graphoauth.cpp:137
 #, kde-format
@@ -157,6 +157,8 @@ msgstr "No se puede mover el evento %1: no hay carga útil"
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
 msgstr ""
+"No se puede mover el elemento porque no está disponible su descripción "
+"completa."
 
 #: graphresource.cpp:1200
 #, kde-format
@@ -164,12 +166,14 @@ msgid ""
 "Cannot remove the original item because the server returned no ID for the "
 "copy."
 msgstr ""
+"No se puede eliminar el elemento original porque el servidor no ha devuelto "
+"un ID para la copia."
 
 #: graphresource.cpp:1315
 #, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move of item %1. %2"
-msgstr ""
+msgstr "No se ha podido deshacer el movimiento local del elemento %1. %2"
 
 #: graphresource.cpp:1333
 #, kde-format
@@ -178,12 +182,14 @@ msgid ""
 "The meeting \"%1\" cannot be moved to another calendar. Removing the "
 "original would cancel the meeting or decline the invitation."
 msgstr ""
+"No se puede mover la reunión «%1» a otro calendario. Si elimina el original, "
+"se cancelará la reunión o se declinará la invitación."
 
 #: graphresource.cpp:1337
 #, kde-format
 msgctxt "@title:notification"
 msgid "Meeting Not Moved"
-msgstr ""
+msgstr "Reunión no movida"
 
 #: graphresource.cpp:1420
 #, kde-format
@@ -270,9 +276,9 @@ msgstr "La obtención del contenido del mensaje %1 ha fallado (HTTP %2)"
 #: jobs/graphmovebackjob.cpp:89
 #, kde-format
 msgid "Another item in the original folder already has this server ID."
-msgstr ""
+msgstr "Otro elemento de la carpeta original ya tiene el ID de este servidor."
 
 #: jobs/graphmovebackjob.cpp:118
 #, kde-format
 msgid "The item is no longer in the expected folder."
-msgstr ""
+msgstr "El elemento ya no está en la carpeta que se esperaba."

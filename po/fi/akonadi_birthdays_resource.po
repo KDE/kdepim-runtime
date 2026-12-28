@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_birthdays_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:02+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2024-10-20 14:30+0300\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
@@ -101,6 +101,34 @@ msgstr "Henkilön %1: vuosipäivä"
 #, kde-format
 msgid "Anniversary"
 msgstr "Vuosipäivä"
+
+#: ConfigurationPage.qml:16
+#, fuzzy, kde-format
+#| msgid "Birthdays & Anniversaries"
+msgctxt "@title:window"
+msgid "Birthdays & Anniversaries Configuration"
+msgstr "Syntymä- ja vuosipäivät"
+
+#: ConfigurationPage.qml:24
+#, fuzzy, kde-format
+#| msgid "Reminder"
+msgctxt "@title:group"
+msgid "Reminder"
+msgstr "Muistutus"
+
+#: ConfigurationPage.qml:31
+#, fuzzy, kde-format
+#| msgid "Set &reminder"
+msgctxt "@option:check"
+msgid "Set reminder"
+msgstr "Aseta &muistutus"
+
+#: ConfigurationPage.qml:38
+#, fuzzy, kde-format
+#| msgid "&Remind prior to event:"
+msgctxt "@label:spinbox"
+msgid "Remind prior to event (days):"
+msgstr "M&uistuta ennen tapahtumaa:"
 
 #~ msgid "Categories"
 #~ msgstr "Luokat"

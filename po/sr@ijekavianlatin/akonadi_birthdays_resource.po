@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_birthdays_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:02+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2016-05-22 23:05+0200\n"
 "Last-Translator: Chusslove Illich <caslav.ilic@gmx.net>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -100,3 +100,31 @@ msgstr "%1 — godišnjica"
 #, kde-format
 msgid "Anniversary"
 msgstr "Godišnjica"
+
+#: ConfigurationPage.qml:16
+#, fuzzy, kde-format
+#| msgid "Birthdays & Anniversaries"
+msgctxt "@title:window"
+msgid "Birthdays & Anniversaries Configuration"
+msgstr "Rođendani i godišnjice"
+
+#: ConfigurationPage.qml:24
+#, fuzzy, kde-format
+#| msgid "Reminder"
+msgctxt "@title:group"
+msgid "Reminder"
+msgstr "Podsjetnik"
+
+#: ConfigurationPage.qml:31
+#, fuzzy, kde-format
+#| msgid "Set &reminder"
+msgctxt "@option:check"
+msgid "Set reminder"
+msgstr "&Postavi podsjetnik"
+
+#: ConfigurationPage.qml:38
+#, fuzzy, kde-format
+#| msgid "&Remind prior to event:"
+msgctxt "@label:spinbox"
+msgid "Remind prior to event (days):"
+msgstr "Podsjeti pred &događaj:"

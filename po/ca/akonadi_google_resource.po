@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 01:00+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2026-12-24 10:32+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -20,31 +20,49 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 25.04.0\n"
 
-#: calendarhandler.cpp:89
+#: calendarhandler.cpp:96
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving calendars"
 msgstr "S'estan recuperant els calendaris"
 
-#: calendarhandler.cpp:140
+#: calendarhandler.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving events for calendar '%1'"
 msgstr "S'estan recuperant els esdeveniments del calendari «%1»"
 
-#: calendarhandler.cpp:218 taskhandler.cpp:168
+#: calendarhandler.cpp:243
+#, kde-format
+msgid "The calendar sync response is incomplete."
+msgstr ""
+
+#: calendarhandler.cpp:410 taskhandler.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding event to calendar '%1'"
 msgstr "S'està afegint l'esdeveniment al calendari «%1»"
 
-#: calendarhandler.cpp:244
+#: calendarhandler.cpp:415
+#, kde-format
+msgid "Create significant dates for Google contacts in the address book."
+msgstr ""
+
+#: calendarhandler.cpp:424
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Could not save the Google account settings."
+msgctxt "@title"
+msgid "Could not add event to Google Calendar"
+msgstr "No s'ha pogut desar la configuració del compte de Google."
+
+#: calendarhandler.cpp:444
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing event in calendar '%1'"
 msgstr "S'està canviant l'esdeveniment al calendari «%1»"
 
-#: calendarhandler.cpp:256
+#: calendarhandler.cpp:455
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing %1 event"
@@ -52,7 +70,14 @@ msgid_plural "Removing %1 events"
 msgstr[0] "S'està eliminant %1 esdeveniment"
 msgstr[1] "S'estan eliminant %1 esdeveniments"
 
-#: calendarhandler.cpp:272
+#: calendarhandler.cpp:471
+#, kde-format
+msgid ""
+"Google does not allow moving birthdays or other significant dates between "
+"calendars."
+msgstr ""
+
+#: calendarhandler.cpp:476
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving %1 event from calendar '%2' to calendar '%3'"
@@ -62,30 +87,30 @@ msgstr[0] ""
 msgstr[1] ""
 "S'estan movent %1 esdeveniments des del calendari «%2» al calendari «%3»"
 
-#: calendarhandler.cpp:339
+#: calendarhandler.cpp:542
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing events tags"
 msgstr "S'estan canviant les etiquetes dels esdeveniments"
 
-#: calendarhandler.cpp:343
+#: calendarhandler.cpp:546
 #, kde-format
 msgid "Failed to change tags on events"
 msgstr "Ha fallat en canviar les etiquetes dels esdeveniments"
 
-#: calendarhandler.cpp:355
+#: calendarhandler.cpp:558
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating calendar '%1'"
 msgstr "S'està creant el calendari «%1»"
 
-#: calendarhandler.cpp:383
+#: calendarhandler.cpp:586
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing calendar '%1'"
 msgstr "S'està canviant el calendari «%1»"
 
-#: calendarhandler.cpp:396
+#: calendarhandler.cpp:599
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing calendar '%1'"
@@ -151,33 +176,33 @@ msgctxt "@action:button"
 msgid "Reload Task Lists"
 msgstr "Torna a carregar les llistes de tasques"
 
-#: generichandler.cpp:24
+#: generichandler.cpp:25
 #, kde-format
 msgid "Cannot handle item linking"
 msgstr "No s'ha pogut gestionar l'enllaçat de l'element"
 
-#: generichandler.cpp:29
+#: generichandler.cpp:30
 #, kde-format
 msgid "Cannot handle item unlinking"
 msgstr "No s'ha pogut gestionar el desenllaçat de l'element"
 
-#: generichandler.cpp:34
+#: generichandler.cpp:35
 #, kde-format
 msgid "Cannot handle item tag changes"
 msgstr "No s'han pogut gestionar els canvis d'etiquetes d'elements"
 
-#: generichandler.cpp:61
+#: generichandler.cpp:64
 #, kde-format
 msgctxt "@status"
 msgid "Ready"
 msgstr "Preparat"
 
-#: generichandler.h:66 generichandler.h:78
+#: generichandler.h:66 generichandler.h:78 taskhandler.cpp:233
 #, kde-format
 msgid "Invalid item."
 msgstr "Element no vàlid."
 
-#: googleconfigquick.cpp:65
+#: googleconfigquick.cpp:65 googlesettingswidget.cpp:187
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -198,34 +223,34 @@ msgctxt "@info"
 msgid "Could not sign in to the Google account."
 msgstr "No s'ha pogut iniciar la sessió al compte de Google."
 
-#: googleresource.cpp:79
+#: googleresource.cpp:83
 #, kde-format
 msgid "Fetching password…"
 msgstr "S'està recuperant la contrasenya…"
 
-#: googleresource.cpp:127
+#: googleresource.cpp:131
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "Preparat"
 
-#: googleresource.cpp:139
+#: googleresource.cpp:143
 #, kde-format
 msgid "Not configured"
 msgstr "Sense configurar"
 
-#: googleresource.cpp:139
+#: googleresource.cpp:143
 #, kde-format
 msgctxt "%1 is account name (user@gmail.com)"
 msgid "Google Groupware (%1)"
 msgstr "Google Groupware (%1)"
 
-#: googleresource.cpp:190
+#: googleresource.cpp:215 googleresource.cpp:230
 #, kde-format
 msgid "Account has been logged out."
 msgstr "S'ha tancat la sessió del compte."
 
-#: googleresource.cpp:193
+#: googleresource.cpp:218
 #, kde-format
 msgid ""
 "Google Groupware has been logged out from your account. Please log in to "
@@ -235,7 +260,7 @@ msgstr ""
 "sessió per a tornar a activar la sincronització dels contactes i calendari "
 "de Google."
 
-#: googleresource.cpp:194
+#: googleresource.cpp:219
 #, kde-format
 msgid ""
 "Google Groupware has been logged out from account %1. Please log in to "
@@ -245,54 +270,62 @@ msgstr ""
 "la sessió per a tornar a activar la sincronització dels contactes i "
 "calendari de Google."
 
-#: googleresource.cpp:198
+#: googleresource.cpp:223
 #, kde-format
 msgctxt "@title"
 msgid "%1 needs your attention."
 msgstr "%1 necessita la vostra atenció."
 
-#: googleresource.cpp:203
+#: googleresource.cpp:228
 #, kde-format
 msgctxt "@action"
 msgid "Log in"
 msgstr "Inici de sessió"
 
-#: googleresource.cpp:215 googleresource.cpp:216
+#: googleresource.cpp:244 googleresource.cpp:245
 #, kde-format
 msgctxt "@info:status"
 msgid "Resource is not configured"
 msgstr "El recurs no està configurat"
 
-#: googleresource.cpp:231
-#, kde-format
-msgid "Failed to refresh tokens"
-msgstr "Ha fallat en actualitzar els testimonis"
+#: googleresource.cpp:280
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Could not sign in to the Google account."
+msgid "Please sign in with the configured Google account."
+msgstr "No s'ha pogut iniciar la sessió al compte de Google."
 
-#: googleresource.cpp:415 googleresource.cpp:429 googleresource.cpp:443
-#: googleresource.cpp:458 googleresource.cpp:472 googleresource.cpp:486
-#: googleresource.cpp:500
+#: googleresource.cpp:474 googleresource.cpp:488 googleresource.cpp:502
+#: googleresource.cpp:517 googleresource.cpp:531 googleresource.cpp:545
+#: googleresource.cpp:559
 #, kde-format
 msgid "Invalid payload type"
 msgstr "Tipus de contingut no vàlid"
 
-#: googleresource.cpp:514 googleresource.cpp:528 googleresource.cpp:542
+#: googleresource.cpp:573 googleresource.cpp:587 googleresource.cpp:601
 #, kde-format
 msgid "Unknown collection mimetype"
 msgstr "Tipus MIME de la col·lecció desconegut"
 
-#: googlesettings.cpp:48
+#: googlesettings.cpp:49
 #, kde-format
 msgctxt "@info:status"
 msgid "No username set"
 msgstr "No s'ha definit cap nom d'usuari"
 
-#: googlesettings.cpp:67
+#: googlesettings.cpp:68
 #, kde-format
 msgctxt "@info:status"
 msgid "Unable to read password: %1"
 msgstr "No s'ha pogut llegir la contrasenya: %1"
 
-#: googlesettingswidget.cpp:38
+#: googlesettings.cpp:244
+#, kde-format
+msgctxt "@item:inlistbox Calendar name and owner or identifier"
+msgid "%1 (%2)"
+msgstr ""
+
+#: googlesettingswidget.cpp:55
 #, kde-format
 msgid "%v minute"
 msgid_plural "%v minutes"
@@ -300,7 +333,7 @@ msgstr[0] "%v minut"
 msgstr[1] "%v minuts"
 
 #. i18n: ectx: property (text), widget (QLabel, accountLabel)
-#: googlesettingswidget.cpp:100 googlesettingswidget.ui:30
+#: googlesettingswidget.cpp:122 googlesettingswidget.ui:30
 #, kde-format
 msgid "<b>Not configured</b>"
 msgstr "<b>Sense configurar</b>"
@@ -342,60 +375,78 @@ msgstr "Torna a carregar"
 msgid "Enabled Tasklists:"
 msgstr "Llistes de tasques habilitades:"
 
-#: personhandler.cpp:82
+#: personhandler.cpp:84
 #, kde-format
 msgctxt "Name of a group of contacts"
 msgid "Coworkers"
 msgstr "Companys de la feina"
 
-#: personhandler.cpp:84
+#: personhandler.cpp:86
 #, kde-format
 msgctxt "Name of a group of contacts"
 msgid "Friends"
 msgstr "Amics"
 
-#: personhandler.cpp:86
+#: personhandler.cpp:88
 #, kde-format
 msgctxt "Name of a group of contacts"
 msgid "Family"
 msgstr "Família"
 
-#: personhandler.cpp:88
+#: personhandler.cpp:90
 #, kde-format
 msgctxt "Name of a group of contacts"
 msgid "My Contacts"
 msgstr "Els meus contactes"
 
-#: personhandler.cpp:112
+#: personhandler.cpp:116
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving contacts groups"
 msgstr "S'estan recuperant els grups de contactes"
 
-#: personhandler.cpp:119 personhandler.cpp:125
+#: personhandler.cpp:123 personhandler.cpp:129
 #, kde-format
 msgid "Other Contacts"
 msgstr "Altres contactes"
 
-#: personhandler.cpp:165
+#: personhandler.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving contacts for group '%1'"
 msgstr "S'estan recuperant els contactes del grup «%1»"
 
-#: personhandler.cpp:365
+#: personhandler.cpp:193
+#, kde-format
+msgid "The contact sync response is incomplete."
+msgstr ""
+
+#: personhandler.cpp:203 personhandler.cpp:279 personhandler.cpp:300
+#: personhandler.cpp:316 personhandler.cpp:396
+#, kde-format
+msgid "Invalid contact received from Google."
+msgstr ""
+
+#: personhandler.cpp:360
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding contact to group '%1'"
 msgstr "S'està afegint el contacte al grup «%1»"
 
-#: personhandler.cpp:399
+#: personhandler.cpp:388
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing contact"
 msgstr "S'està canviant el contacte"
 
-#: personhandler.cpp:413
+#: personhandler.cpp:400
+#, kde-format
+msgid ""
+"The contact has changed on Google. Synchronize your contacts before editing "
+"it again."
+msgstr ""
+
+#: personhandler.cpp:428
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing %1 contact"
@@ -403,12 +454,12 @@ msgid_plural "Removing %1 contacts"
 msgstr[0] "S'està eliminant %1 contacte"
 msgstr[1] "S'estan eliminant %1 contactes"
 
-#: personhandler.cpp:433
+#: personhandler.cpp:447
 #, kde-format
 msgid "Invalid source or destination collection"
 msgstr "Origen o destinació de la col·lecció no vàlids"
 
-#: personhandler.cpp:439
+#: personhandler.cpp:453
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving %1 contact from group '%2' to '%3'"
@@ -416,7 +467,7 @@ msgid_plural "Moving %1 contacts from group '%2' to '%3'"
 msgstr[0] "S'està movent %1 contacte des del grup «%2» al «%3»"
 msgstr[1] "S'estan movent %1 contactes des del grup «%2» al «%3»"
 
-#: personhandler.cpp:456
+#: personhandler.cpp:470
 #, kde-format
 msgctxt "@info:status"
 msgid "Linking %1 contact"
@@ -424,7 +475,7 @@ msgid_plural "Linking %1 contacts"
 msgstr[0] "S'està enllaçant %1 contacte"
 msgstr[1] "S'estan enllaçant %1 contactes"
 
-#: personhandler.cpp:470
+#: personhandler.cpp:484
 #, kde-format
 msgctxt "@info:status"
 msgid "Unlinking %1 contact"
@@ -432,19 +483,19 @@ msgid_plural "Unlinking %1 contacts"
 msgstr[0] "S'està desenllaçant %1 contacte"
 msgstr[1] "S'estan desenllaçant %1 contactes"
 
-#: personhandler.cpp:503
+#: personhandler.cpp:517
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating new contact group '%1'"
 msgstr "S'està creant el grup nou de contactes «%1»"
 
-#: personhandler.cpp:524
+#: personhandler.cpp:538
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing contact group '%1'"
 msgstr "S'està canviant el grup de contactes «%1»"
 
-#: personhandler.cpp:549
+#: personhandler.cpp:563
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing contact group '%1'"
@@ -462,13 +513,13 @@ msgstr "ID dels calendaris a la col·lecció"
 msgid "IDs of task lists in collection"
 msgstr "ID de les llistes de tasques a la col·lecció"
 
-#: taskhandler.cpp:68
+#: taskhandler.cpp:73
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving task lists"
 msgstr "S'estan recuperant les llistes de tasques"
 
-#: taskhandler.cpp:101
+#: taskhandler.cpp:106
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving tasks for list '%1'"
@@ -480,7 +531,7 @@ msgctxt "@info:status"
 msgid "Changing task in list '%1'"
 msgstr "S'està canviant la tasca a la llista «%1»"
 
-#: taskhandler.cpp:213
+#: taskhandler.cpp:214
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing %1 task"
@@ -488,38 +539,41 @@ msgid_plural "Removing %1 tasks"
 msgstr[0] "S'està eliminant %1 tasca"
 msgstr[1] "S'estan eliminant %1 tasques"
 
-#: taskhandler.cpp:223
+#: taskhandler.cpp:225
 #, kde-format
 msgid "Failed to delete task: %1"
 msgstr "Ha fallat en suprimir la tasca: %1"
 
-#: taskhandler.cpp:259
+#: taskhandler.cpp:270
 #, kde-format
 msgid "Failed to reparent subtasks: %1"
 msgstr "Ha fallat en canviar els pares de les subtasques: %1"
 
-#: taskhandler.cpp:290
+#: taskhandler.cpp:308
 #, kde-format
 msgid "Moving tasks between task lists is not supported"
 msgstr "No es permet moure les tasques entre les llistes de tasques"
 
-#: taskhandler.cpp:295
+#: taskhandler.cpp:313
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating new task list '%1'"
 msgstr "S'està creant la llista de tasques nova «%1»"
 
-#: taskhandler.cpp:320
+#: taskhandler.cpp:338
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing task list '%1'"
 msgstr "S'està canviant la llista de tasques «%1»"
 
-#: taskhandler.cpp:333
+#: taskhandler.cpp:351
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing task list '%1'"
 msgstr "S'està eliminant la llista de tasques «%1»"
+
+#~ msgid "Failed to refresh tokens"
+#~ msgstr "Ha fallat en actualitzar els testimonis"
 
 #~ msgid "Can't fetch password"
 #~ msgstr "No s'ha pogut recuperar la contrasenya"

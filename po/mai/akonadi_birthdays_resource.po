@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_birthdays_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:02+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2010-09-24 16:25+0530\n"
 "Last-Translator: Rajesh Ranjan <rajesh672@gmail.com>\n"
 "Language-Team: Maithili <bhashaghar@googlegroups.com>\n"
@@ -99,6 +99,32 @@ msgstr ""
 #, kde-format
 msgid "Anniversary"
 msgstr "वर्षगांठ"
+
+#: ConfigurationPage.qml:16
+#, kde-format
+msgctxt "@title:window"
+msgid "Birthdays & Anniversaries Configuration"
+msgstr ""
+
+#: ConfigurationPage.qml:24
+#, fuzzy, kde-format
+#| msgid "Reminder"
+msgctxt "@title:group"
+msgid "Reminder"
+msgstr "याद देलाबैबला"
+
+#: ConfigurationPage.qml:31
+#, fuzzy, kde-format
+#| msgid "Reminder"
+msgctxt "@option:check"
+msgid "Set reminder"
+msgstr "याद देलाबैबला"
+
+#: ConfigurationPage.qml:38
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Remind prior to event (days):"
+msgstr ""
 
 #~ msgid "Categories"
 #~ msgstr "श्रेणिसभ"

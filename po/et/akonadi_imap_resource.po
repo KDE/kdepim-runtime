@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:04+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2019-12-18 18:36+0200\n"
 "Last-Translator: Marek Laane <qiilaq69@gmail.com>\n"
 "Language-Team: Estonian <kde-et@lists.linux.ee>\n"
@@ -82,14 +82,14 @@ msgstr ""
 msgid "Failed to write some ACLs for '%1' on the IMAP server. %2"
 msgstr "\"%1\" mõne pääsuloendi kirjutamine IMAP serveris nurjus. %2"
 
-#: ConfigurationPage.qml:25
+#: ConfigurationPage.qml:26
 #, fuzzy, kde-format
 #| msgid "Account Information"
 msgctxt "@title:window"
 msgid "IMAP Account Configuration"
 msgstr "Konto teave"
 
-#: ConfigurationPage.qml:57
+#: ConfigurationPage.qml:58
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "IMAP Account Settings"
@@ -97,7 +97,7 @@ msgctxt "@title:dialog"
 msgid "Confirm IMAP Account Changes"
 msgstr "IMAP konto seadistused"
 
-#: ConfigurationPage.qml:58
+#: ConfigurationPage.qml:59
 #, fuzzy, kde-format
 #| msgid ""
 #| "You have changed the user name. Even if this is a user name for the same "
@@ -112,165 +112,250 @@ msgstr ""
 "varem, tuleb sul kõik oma kirjad sellelt kontolt uuesti alla laadida. Kas "
 "kindlasti jätkata?"
 
-#: ConfigurationPage.qml:72
+#: ConfigurationPage.qml:76
 #, fuzzy, kde-format
-#| msgid "IMAP server:"
-msgctxt "@label:textbox"
-msgid "IMAP server:"
-msgstr "IMAP server:"
+#| msgid "Account Name:"
+msgctxt "@label:listbox"
+msgid "Account type:"
+msgstr "Konto nimi:"
+
+#: ConfigurationPage.qml:80
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Gmail or Google Workspace"
+msgstr ""
 
 #: ConfigurationPage.qml:81
-#, fuzzy, kde-format
-#| msgid "Encryption:"
-msgctxt "@label:listbox"
-msgid "Encryption:"
-msgstr "Krüptimine:"
-
-#: ConfigurationPage.qml:85
-#, fuzzy, kde-format
-#| msgid "SSL/TLS"
+#, kde-format
 msgctxt "@item:inlistbox"
-msgid "SSL/TLS"
-msgstr "SSL/TLS"
+msgid "Outlook.com or Microsoft 365"
+msgstr ""
 
-#: ConfigurationPage.qml:86
+#: ConfigurationPage.qml:82
 #, fuzzy, kde-format
-#| msgid "STARTTLS"
+#| msgid "IMAP server"
 msgctxt "@item:inlistbox"
-msgid "STARTTLS"
-msgstr "STARTTLS"
+msgid "Other IMAP server"
+msgstr "IMAP server"
 
-#: ConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "None"
-msgctxt "@item:inlistbox"
-msgid "None"
-msgstr "Puudub"
-
-#: ConfigurationPage.qml:94
-#, fuzzy, kde-format
-#| msgid "Port:"
+#: ConfigurationPage.qml:92
+#, kde-format
 msgctxt "@label:textbox"
-msgid "Port:"
-msgstr "Port:"
+msgid "Email address:"
+msgstr ""
 
-#: ConfigurationPage.qml:102
+#: ConfigurationPage.qml:92
 #, fuzzy, kde-format
 #| msgid "Username:"
 msgctxt "@label:textbox"
 msgid "Username:"
 msgstr "Kasutajanimi:"
 
-#: ConfigurationPage.qml:110
-#, kde-format
-msgctxt "@option:check"
-msgid "Use OAuth2"
-msgstr ""
+#: ConfigurationPage.qml:102
+#, fuzzy, kde-format
+#| msgid "IMAP server:"
+msgctxt "@label:textbox"
+msgid "IMAP server:"
+msgstr "IMAP server:"
 
-#: ConfigurationPage.qml:111
-#, kde-format
-msgctxt "@info"
-msgid "Turn this off to use a Google app password."
-msgstr ""
+#: ConfigurationPage.qml:112
+#, fuzzy, kde-format
+#| msgid "Encryption:"
+msgctxt "@label:listbox"
+msgid "Encryption:"
+msgstr "Krüptimine:"
+
+#: ConfigurationPage.qml:116
+#, fuzzy, kde-format
+#| msgid "SSL/TLS"
+msgctxt "@item:inlistbox"
+msgid "SSL/TLS"
+msgstr "SSL/TLS"
 
 #: ConfigurationPage.qml:117
+#, fuzzy, kde-format
+#| msgid "STARTTLS"
+msgctxt "@item:inlistbox"
+msgid "STARTTLS"
+msgstr "STARTTLS"
+
+#: ConfigurationPage.qml:118
+#, fuzzy, kde-format
+#| msgid "None"
+msgctxt "@item:inlistbox"
+msgid "None"
+msgstr "Puudub"
+
+#: ConfigurationPage.qml:126
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label:textbox"
+msgid "Port:"
+msgstr "Port:"
+
+#: ConfigurationPage.qml:136
+#, kde-format
+msgctxt "@option:check"
+msgid "Sign in with Google"
+msgstr ""
+
+#: ConfigurationPage.qml:137
+#, kde-format
+msgctxt "@info"
+msgid "Turn this off to use an app password instead."
+msgstr ""
+
+#: ConfigurationPage.qml:145
+#, fuzzy, kde-format
+#| msgid "Cancel connection"
+msgctxt "@action:button"
+msgid "Cancel Sign-in"
+msgstr "Ühendusest loobumine"
+
+#: ConfigurationPage.qml:145
+#, kde-format
+msgctxt "@action:button"
+msgid "Configure Account…"
+msgstr ""
+
+#: ConfigurationPage.qml:146
+#, kde-format
+msgctxt "@info:status"
+msgid "Continue in your web browser"
+msgstr ""
+
+#: ConfigurationPage.qml:146
+#, fuzzy, kde-format
+#| msgid "No server configured yet."
+msgctxt "@info:status"
+msgid "Not configured"
+msgstr "Serverit pole veel seadistatud."
+
+#: ConfigurationPage.qml:153
+#, kde-format
+msgctxt "@info"
+msgid "IMAP access must be turned on in your Outlook settings."
+msgstr ""
+
+#: ConfigurationPage.qml:157
 #, fuzzy, kde-format
 #| msgid "Password:"
 msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "Parool:"
 
-#: ConfigurationPage.qml:118 ConfigurationPage.qml:197
+#: ConfigurationPage.qml:158 ConfigurationPage.qml:239
 #, kde-format
 msgid "Leave blank to keep the saved password."
 msgstr ""
 
-#: ConfigurationPage.qml:126
+#: ConfigurationPage.qml:167
 #, kde-format
 msgctxt "@title:group"
 msgid "Server Filters"
 msgstr ""
 
-#: ConfigurationPage.qml:139
+#: ConfigurationPage.qml:181
 #, fuzzy, kde-format
 #| msgid "Server supports Sieve"
 msgctxt "@option:check"
 msgid "Server supports Sieve filters"
 msgstr "Server toetab Sievet"
 
-#: ConfigurationPage.qml:146
+#: ConfigurationPage.qml:188
 #, fuzzy, kde-format
 #| msgid "Managesieve port:"
 msgctxt "@label:spinbox"
 msgid "ManageSieve port:"
 msgstr "Managesieve port:"
 
-#: ConfigurationPage.qml:157
+#: ConfigurationPage.qml:199
 #, kde-format
 msgctxt "@option:check"
 msgid "Use the IMAP server and login"
 msgstr ""
 
-#: ConfigurationPage.qml:164
+#: ConfigurationPage.qml:206
 #, fuzzy, kde-format
 #| msgid "Managesieve port:"
 msgctxt "@label:textbox"
 msgid "ManageSieve server:"
 msgstr "Managesieve port:"
 
-#: ConfigurationPage.qml:174
+#: ConfigurationPage.qml:216
 #, fuzzy, kde-format
 #| msgid "Managesieve port:"
 msgctxt "@label:listbox"
 msgid "ManageSieve login:"
 msgstr "Managesieve port:"
 
-#: ConfigurationPage.qml:178
+#: ConfigurationPage.qml:220
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Same as IMAP"
 msgstr ""
 
-#: ConfigurationPage.qml:179
+#: ConfigurationPage.qml:221
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Separate login"
 msgstr ""
 
-#: ConfigurationPage.qml:180
+#: ConfigurationPage.qml:222
 #, fuzzy, kde-format
 #| msgid "Anonymous"
 msgctxt "@item:inlistbox"
 msgid "Anonymous"
 msgstr "Anonüümne"
 
-#: ConfigurationPage.qml:188
+#: ConfigurationPage.qml:230
 #, fuzzy, kde-format
 #| msgid "Managesieve port:"
 msgctxt "@label:textbox"
 msgid "ManageSieve username:"
 msgstr "Managesieve port:"
 
-#: ConfigurationPage.qml:196
+#: ConfigurationPage.qml:238
 #, fuzzy, kde-format
 #| msgid "Managesieve port:"
 msgctxt "@label:textbox"
 msgid "ManageSieve password:"
 msgstr "Managesieve port:"
 
-#: imapconfigquick.cpp:61
-#, kde-format
+#: imapconfigquick.cpp:115
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "IMAP Account Settings"
 msgctxt "@info"
-msgid "Could not save the password in the system keychain: %1"
-msgstr ""
+msgid "Could not save the account credentials in the system keychain: %1"
+msgstr "IMAP konto seadistused"
 
-#: imapconfigquick.cpp:108
+#: imapconfigquick.cpp:168
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "IMAP Account Settings"
 msgctxt "@info"
 msgid "Could not save the IMAP account settings."
 msgstr "IMAP konto seadistused"
+
+#: imapconfigquick.cpp:327
+#, kde-format
+msgctxt "@info"
+msgid "No account was returned."
+msgstr ""
+
+#: imapconfigquick.cpp:343
+#, kde-format
+msgctxt "@info"
+msgid "Unknown error"
+msgstr ""
+
+#: imapconfigquick.cpp:360
+#, fuzzy, kde-format
+#| msgid "Could Not Log In"
+msgctxt "@info"
+msgid "Could not sign in: %1"
+msgstr "Sisselogimine nurjus"
 
 #: imapresource.cpp:224
 #, kde-format
@@ -601,7 +686,7 @@ msgstr ""
 "\"%1\" kirja märkimine kustutamiseks IMAP serveris nurjus. See ilmub uuesti "
 "järgmisel sünkroniseerimisel."
 
-#: outlookpasswordrequester.cpp:65 outlookpasswordrequester.cpp:74
+#: outlookpasswordrequester.cpp:57 outlookpasswordrequester.cpp:66
 #, kde-format
 msgctxt "@status"
 msgid "Failed to read password from keychain."
@@ -1704,9 +1789,6 @@ msgstr "Ainult tellitud"
 #~ msgid "Form"
 #~ msgstr "Vorm"
 
-#~ msgid "Could Not Log In"
-#~ msgstr "Sisselogimine nurjus"
-
 #~ msgid "Safety:"
 #~ msgstr "Turvalisus:"
 
@@ -1757,6 +1839,3 @@ msgstr "Ainult tellitud"
 
 #~ msgid "Ignore these errors this time"
 #~ msgstr "Nende vigade seekordne eiramine"
-
-#~ msgid "Cancel connection"
-#~ msgstr "Ühendusest loobumine"

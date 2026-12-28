@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:02+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2013-03-20 14:29+0530\n"
 "Last-Translator: Chetan Khona <chetan@kompkin.com>\n"
 "Language-Team: Marathi <kde-i18n-doc@kde.org>\n"
@@ -98,3 +98,31 @@ msgstr "%1 स्मृतीदिन आहे"
 #, kde-format
 msgid "Anniversary"
 msgstr "स्मृतीदिन"
+
+#: ConfigurationPage.qml:16
+#, fuzzy, kde-format
+#| msgid "Birthdays & Anniversaries"
+msgctxt "@title:window"
+msgid "Birthdays & Anniversaries Configuration"
+msgstr "वाढदिवस व स्मृतीदिन"
+
+#: ConfigurationPage.qml:24
+#, fuzzy, kde-format
+#| msgid "Reminder"
+msgctxt "@title:group"
+msgid "Reminder"
+msgstr "आठवण देणारा"
+
+#: ConfigurationPage.qml:31
+#, fuzzy, kde-format
+#| msgid "Set &reminder"
+msgctxt "@option:check"
+msgid "Set reminder"
+msgstr "आठवण देणारा निश्चित करा (&R)"
+
+#: ConfigurationPage.qml:38
+#, fuzzy, kde-format
+#| msgid "R&emind prior to event:"
+msgctxt "@label:spinbox"
+msgid "Remind prior to event (days):"
+msgstr "घटनेपूर्वी आठवण करून द्या (&E):"

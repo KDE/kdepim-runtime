@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_birthdays_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:02+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2010-02-28 10:23+0700\n"
 "Last-Translator: Thanomsub Noppaburana <donga.nb@gmail.com>\n"
 "Language-Team: Thai <thai-l10n@googlegroups.com>\n"
@@ -98,6 +98,34 @@ msgstr "วันครบรอบปีของ %1"
 #, kde-format
 msgid "Anniversary"
 msgstr "วันครบรอบปี"
+
+#: ConfigurationPage.qml:16
+#, fuzzy, kde-format
+#| msgid "Birthdays & Anniversaries"
+msgctxt "@title:window"
+msgid "Birthdays & Anniversaries Configuration"
+msgstr "วันครบรอบวันเกิดและวันครบรอบปี"
+
+#: ConfigurationPage.qml:24
+#, fuzzy, kde-format
+#| msgid "Reminder"
+msgctxt "@title:group"
+msgid "Reminder"
+msgstr "เตือนความจำ"
+
+#: ConfigurationPage.qml:31
+#, fuzzy, kde-format
+#| msgid "Set &reminder"
+msgctxt "@option:check"
+msgid "Set reminder"
+msgstr "ตั้งค่า&ตัวเตือนความจำ"
+
+#: ConfigurationPage.qml:38
+#, fuzzy, kde-format
+#| msgid "R&emind prior to event:"
+msgctxt "@label:spinbox"
+msgid "Remind prior to event (days):"
+msgstr "แ&จ้งเตือนความจำก่อนถึงเหตุการณ์:"
 
 #~ msgid "Categories"
 #~ msgstr "หมวดหมู่"

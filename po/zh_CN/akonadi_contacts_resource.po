@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:08+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2024-04-22 15:58\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -17,6 +17,35 @@ msgstr ""
 "X-Crowdin-File: /kf6-trunk/messages/kdepim-runtime/akonadi_contacts_resource."
 "pot\n"
 "X-Crowdin-File-ID: 45275\n"
+
+#: ConfigurationPage.qml:24
+#, fuzzy, kde-format
+#| msgid "Personal Contacts"
+msgctxt "@title:window"
+msgid "Personal Contacts Configuration"
+msgstr "联系人"
+
+#: ConfigurationPage.qml:40
+#, fuzzy, kde-format
+#| msgid "Di&rectory:"
+msgctxt "@label:textbox"
+msgid "Directory:"
+msgstr "目录(&R)："
+
+#: ConfigurationPage.qml:47
+#, fuzzy, kde-format
+#| msgctxt "if the access is limited to read-only"
+#| msgid "Read only"
+msgctxt "@option:check"
+msgid "Read only"
+msgstr "只读"
+
+#: ConfigurationPage.qml:48
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Read-only mode is enabled automatically for folders you cannot write to."
+msgstr ""
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab_3)
 #: contactsagentsettingswidget.ui:27
@@ -68,89 +97,108 @@ msgstr ""
 "如果启用了只读模式，将不会对上面所选的目录写入任何更改。如果您对某个目录没有"
 "写权限，程序会对其自动启用只读模式。"
 
+#: contactsconfigquick.cpp:37
+#, kde-format
+msgctxt "@info"
+msgid "Could not save the Personal Contacts settings."
+msgstr ""
+
+#: contactsconfigquick.cpp:98
+#, kde-format
+msgctxt "@info"
+msgid "Select an existing folder you can open."
+msgstr ""
+
+#: contactsconfigquick.cpp:101
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Select a writable folder. Read-only mode is disabled by the configuration."
+msgstr ""
+
 #: contactsresource.cpp:51
 #, kde-format
 msgid "Personal Contacts"
 msgstr "联系人"
 
-#: contactsresource.cpp:132
+#: contactsresource.cpp:129
 #, kde-format
 msgid "Directory '%1' does not exists"
 msgstr "目录“%1”不存在"
 
-#: contactsresource.cpp:156 contactsresource.cpp:231
+#: contactsresource.cpp:153 contactsresource.cpp:228
 #, kde-format
 msgid "Found file of unknown format: '%1'"
 msgstr "找到未知格式的文件：“%1”"
 
-#: contactsresource.cpp:205
+#: contactsresource.cpp:202
 #, kde-format
 msgid "Unable to open file '%1'"
 msgstr "无法打开文件“%1”"
 
-#: contactsresource.cpp:215
+#: contactsresource.cpp:212
 #, kde-format
 msgid "Found invalid contact in file '%1'"
 msgstr "在文件“%1”中找到了无效的联系人"
 
-#: contactsresource.cpp:225
+#: contactsresource.cpp:222
 #, kde-format
 msgid "Found invalid contact group in file '%1': %2"
 msgstr "在文件“%1”中找到了无效的联系人组：%2"
 
-#: contactsresource.cpp:241 contactsresource.cpp:366 contactsresource.cpp:387
-#: contactsresource.cpp:420
+#: contactsresource.cpp:238 contactsresource.cpp:363 contactsresource.cpp:384
+#: contactsresource.cpp:417
 #, kde-format
 msgid "Trying to write to a read-only directory: '%1'"
 msgstr "尝试向只读目录写入：“%1”"
 
-#: contactsresource.cpp:259 contactsresource.cpp:274 contactsresource.cpp:309
-#: contactsresource.cpp:321
+#: contactsresource.cpp:256 contactsresource.cpp:271 contactsresource.cpp:306
+#: contactsresource.cpp:318
 #, kde-format
 msgid "Unable to write to file '%1': %2"
 msgstr "无法写入文件“%1”：%2"
 
-#: contactsresource.cpp:293 contactsresource.cpp:341
+#: contactsresource.cpp:290 contactsresource.cpp:338
 #, kde-format
 msgid "Trying to write to a read-only file: '%1'"
 msgstr "尝试向只读文件写入：“%1”"
 
-#: contactsresource.cpp:331
+#: contactsresource.cpp:328
 #, kde-format
 msgid "Received item with unknown payload %1"
 msgstr "收到包含不明资料 %1 的项目"
 
-#: contactsresource.cpp:356
+#: contactsresource.cpp:353
 #, kde-format
 msgid "Unable to remove file '%1'"
 msgstr "无法删除文件“%1”"
 
-#: contactsresource.cpp:373
+#: contactsresource.cpp:370
 #, kde-format
 msgid "Unable to create folder '%1'."
 msgstr "无法创建文件夹“%1”。"
 
-#: contactsresource.cpp:408
+#: contactsresource.cpp:405
 #, kde-format
 msgid "Unable to rename folder '%1'."
 msgstr "无法重命名文件夹“%1”。"
 
-#: contactsresource.cpp:426
+#: contactsresource.cpp:423
 #, kde-format
 msgid "Unknown folder to delete."
 msgstr "删除失败，未知文件夹。"
 
-#: contactsresource.cpp:430
+#: contactsresource.cpp:427
 #, kde-format
 msgid "Unable to delete folder '%1'."
 msgstr "无法删除文件夹“%1”。"
 
-#: contactsresource.cpp:445
+#: contactsresource.cpp:442
 #, kde-format
 msgid "Unable to move file '%1' to '%2', '%2' already exists."
 msgstr "无法将文件“%1”移至“%2”。“%2”已经存在。"
 
-#: contactsresource.cpp:459
+#: contactsresource.cpp:456
 #, kde-format
 msgid "Unable to move directory '%1' to '%2', '%2' already exists."
 msgstr "无法将目录“%1”移至“%2”。“%2”已经存在。"
@@ -167,7 +215,7 @@ msgstr "联系人目录的路径"
 msgid "Do not change the actual backend data."
 msgstr "不改变实际后端数据。"
 
-#: contactssettingswidget.cpp:36
+#: contactssettingswidget.cpp:34
 #, kde-format
 msgid "Activities"
 msgstr "活动"

@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: akonadi_graph_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-26 01:12+0000\n"
-"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"PO-Revision-Date: 2026-12-27 17:20+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -80,7 +80,7 @@ msgstr "Pārbaudīt jaunu pastu ik pēc:"
 #, kde-format
 msgctxt "@info"
 msgid "Changing the tenant or client id requires signing in again."
-msgstr "Mainot nomnieku vai klienta ID, ir jāpiesakās vēlreiz."
+msgstr "Mainot nomnieku vai klienta ID, ir jāpierakstās vēlreiz."
 
 #: graphmtaresource.cpp:84
 #, kde-format
@@ -151,20 +151,20 @@ msgstr "Nevar pārvietot notikumu %1: nav satura"
 #: graphresource.cpp:1171
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
-msgstr ""
+msgstr "Nevar pārvietot notikumu, jo nav pieejams tā pilnais apraksts."
 
 #: graphresource.cpp:1200
 #, kde-format
 msgid ""
 "Cannot remove the original item because the server returned no ID for the "
 "copy."
-msgstr ""
+msgstr "Nevar noņemt sākotnējo vienumu, jo serveris neatgrieza kopijas ID."
 
 #: graphresource.cpp:1315
 #, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move of item %1. %2"
-msgstr ""
+msgstr "Neizdevās atsaukt vienuma %1 lokālo pārvietošanu. %2"
 
 #: graphresource.cpp:1333
 #, kde-format
@@ -173,12 +173,14 @@ msgid ""
 "The meeting \"%1\" cannot be moved to another calendar. Removing the "
 "original would cancel the meeting or decline the invitation."
 msgstr ""
+"Sapulci „%1“ nevar pārvietot uz citu kalendāru. Noņemot oriģinālu, sapulce "
+"tiktu atcelta vai ielūgums noraidīts."
 
 #: graphresource.cpp:1337
 #, kde-format
 msgctxt "@title:notification"
 msgid "Meeting Not Moved"
-msgstr ""
+msgstr "Sapulce nav pārvietota"
 
 #: graphresource.cpp:1420
 #, kde-format
@@ -261,9 +263,9 @@ msgstr "Neizdevās izgūt vēstules %1 saturu (HTTP %2)"
 #: jobs/graphmovebackjob.cpp:89
 #, kde-format
 msgid "Another item in the original folder already has this server ID."
-msgstr ""
+msgstr "Citam vienumam sākotnējā mapē jau ir šis servera ID."
 
 #: jobs/graphmovebackjob.cpp:118
 #, kde-format
 msgid "The item is no longer in the expected folder."
-msgstr ""
+msgstr "Vienums vairs neatrodas paredzētajā mapē."

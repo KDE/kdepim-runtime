@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:02+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2024-08-21 00:36+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -94,3 +94,31 @@ msgstr "%1의 기념일"
 #, kde-format
 msgid "Anniversary"
 msgstr "기념일"
+
+#: ConfigurationPage.qml:16
+#, fuzzy, kde-format
+#| msgid "Birthdays & Anniversaries"
+msgctxt "@title:window"
+msgid "Birthdays & Anniversaries Configuration"
+msgstr "생일과 기념일"
+
+#: ConfigurationPage.qml:24
+#, fuzzy, kde-format
+#| msgid "Reminder"
+msgctxt "@title:group"
+msgid "Reminder"
+msgstr "알림"
+
+#: ConfigurationPage.qml:31
+#, fuzzy, kde-format
+#| msgid "Set &reminder"
+msgctxt "@option:check"
+msgid "Set reminder"
+msgstr "알림 설정하기(&R)"
+
+#: ConfigurationPage.qml:38
+#, fuzzy, kde-format
+#| msgid "&Remind prior to event:"
+msgctxt "@label:spinbox"
+msgid "Remind prior to event (days):"
+msgstr "기념일 이전에 알려줄 시기(&R):"

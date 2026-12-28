@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:02+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2026-10-04 12:28+0200\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-l10n-ta@kde.org>\n"
@@ -94,4 +94,30 @@ msgstr ""
 #: birthdaysresource.cpp:373
 #, kde-format
 msgid "Anniversary"
+msgstr ""
+
+#: ConfigurationPage.qml:16
+#, kde-format
+msgctxt "@title:window"
+msgid "Birthdays & Anniversaries Configuration"
+msgstr ""
+
+#: ConfigurationPage.qml:24
+#, fuzzy, kde-format
+#| msgid "Reminder"
+msgctxt "@title:group"
+msgid "Reminder"
+msgstr "நினைவூட்டல்"
+
+#: ConfigurationPage.qml:31
+#, fuzzy, kde-format
+#| msgid "Reminder"
+msgctxt "@option:check"
+msgid "Set reminder"
+msgstr "நினைவூட்டல்"
+
+#: ConfigurationPage.qml:38
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Remind prior to event (days):"
 msgstr ""

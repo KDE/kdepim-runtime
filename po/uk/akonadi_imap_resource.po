@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:04+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2026-12-25 14:41+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -88,19 +88,19 @@ msgid "Failed to write some ACLs for '%1' on the IMAP server. %2"
 msgstr ""
 "Спроба запису деяких ACL для «%1» на сервері IMAP завершилася невдало. %2"
 
-#: ConfigurationPage.qml:25
+#: ConfigurationPage.qml:26
 #, kde-format
 msgctxt "@title:window"
 msgid "IMAP Account Configuration"
 msgstr "Налаштування облікового запису IMAP"
 
-#: ConfigurationPage.qml:57
+#: ConfigurationPage.qml:58
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Confirm IMAP Account Changes"
 msgstr "Підтвердження змін в обліковому записі IMAP"
 
-#: ConfigurationPage.qml:58
+#: ConfigurationPage.qml:59
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -111,148 +111,235 @@ msgstr ""
 "кешу пошти та повторного завантаження всієї пошти для цього облікового "
 "запису. Бажаєте продовжити?"
 
-#: ConfigurationPage.qml:72
+#: ConfigurationPage.qml:76
+#, fuzzy, kde-format
+#| msgid "Account Name:"
+msgctxt "@label:listbox"
+msgid "Account type:"
+msgstr "Назва облікового запису:"
+
+#: ConfigurationPage.qml:80
 #, kde-format
-msgctxt "@label:textbox"
-msgid "IMAP server:"
-msgstr "Сервер IMAP:"
+msgctxt "@item:inlistbox"
+msgid "Gmail or Google Workspace"
+msgstr ""
 
 #: ConfigurationPage.qml:81
 #, kde-format
-msgctxt "@label:listbox"
-msgid "Encryption:"
-msgstr "Шифрування:"
-
-#: ConfigurationPage.qml:85
-#, kde-format
 msgctxt "@item:inlistbox"
-msgid "SSL/TLS"
-msgstr "SSL/TLS"
+msgid "Outlook.com or Microsoft 365"
+msgstr ""
 
-#: ConfigurationPage.qml:86
-#, kde-format
+#: ConfigurationPage.qml:82
+#, fuzzy, kde-format
+#| msgid "IMAP server"
 msgctxt "@item:inlistbox"
-msgid "STARTTLS"
-msgstr "STARTTLS"
+msgid "Other IMAP server"
+msgstr "Сервер IMAP"
 
-#: ConfigurationPage.qml:87
-#, kde-format
-msgctxt "@item:inlistbox"
-msgid "None"
-msgstr "Немає"
-
-#: ConfigurationPage.qml:94
+#: ConfigurationPage.qml:92
 #, kde-format
 msgctxt "@label:textbox"
-msgid "Port:"
-msgstr "Порт:"
+msgid "Email address:"
+msgstr ""
 
-#: ConfigurationPage.qml:102
+#: ConfigurationPage.qml:92
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Username:"
 msgstr "Користувач:"
 
-#: ConfigurationPage.qml:110
+#: ConfigurationPage.qml:102
 #, kde-format
-msgctxt "@option:check"
-msgid "Use OAuth2"
-msgstr "Використати OAuth2"
+msgctxt "@label:textbox"
+msgid "IMAP server:"
+msgstr "Сервер IMAP:"
 
-#: ConfigurationPage.qml:111
+#: ConfigurationPage.qml:112
 #, kde-format
-msgctxt "@info"
-msgid "Turn this off to use a Google app password."
-msgstr "Вимкніть, щоб використати пароль програми Google."
+msgctxt "@label:listbox"
+msgid "Encryption:"
+msgstr "Шифрування:"
+
+#: ConfigurationPage.qml:116
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "SSL/TLS"
+msgstr "SSL/TLS"
 
 #: ConfigurationPage.qml:117
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "STARTTLS"
+msgstr "STARTTLS"
+
+#: ConfigurationPage.qml:118
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "None"
+msgstr "Немає"
+
+#: ConfigurationPage.qml:126
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Port:"
+msgstr "Порт:"
+
+#: ConfigurationPage.qml:136
+#, kde-format
+msgctxt "@option:check"
+msgid "Sign in with Google"
+msgstr ""
+
+#: ConfigurationPage.qml:137
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Turn this off to use a Google app password."
+msgctxt "@info"
+msgid "Turn this off to use an app password instead."
+msgstr "Вимкніть, щоб використати пароль програми Google."
+
+#: ConfigurationPage.qml:145
+#, fuzzy, kde-format
+#| msgid "Cancel connection"
+msgctxt "@action:button"
+msgid "Cancel Sign-in"
+msgstr "Скасувати з’єднання"
+
+#: ConfigurationPage.qml:145
+#, kde-format
+msgctxt "@action:button"
+msgid "Configure Account…"
+msgstr ""
+
+#: ConfigurationPage.qml:146
+#, kde-format
+msgctxt "@info:status"
+msgid "Continue in your web browser"
+msgstr ""
+
+#: ConfigurationPage.qml:146
+#, fuzzy, kde-format
+#| msgid "No server configured yet."
+msgctxt "@info:status"
+msgid "Not configured"
+msgstr "Жодного сервера ще не налаштовано."
+
+#: ConfigurationPage.qml:153
+#, kde-format
+msgctxt "@info"
+msgid "IMAP access must be turned on in your Outlook settings."
+msgstr ""
+
+#: ConfigurationPage.qml:157
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "Пароль:"
 
-#: ConfigurationPage.qml:118 ConfigurationPage.qml:197
+#: ConfigurationPage.qml:158 ConfigurationPage.qml:239
 #, kde-format
 msgid "Leave blank to keep the saved password."
 msgstr "Не заповнюйте, щоб використати збережений пароль."
 
-#: ConfigurationPage.qml:126
+#: ConfigurationPage.qml:167
 #, kde-format
 msgctxt "@title:group"
 msgid "Server Filters"
 msgstr "Фільтри сервера"
 
-#: ConfigurationPage.qml:139
+#: ConfigurationPage.qml:181
 #, kde-format
 msgctxt "@option:check"
 msgid "Server supports Sieve filters"
 msgstr "На сервері передбачено підтримку фільтрів Sieve"
 
-#: ConfigurationPage.qml:146
+#: ConfigurationPage.qml:188
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "ManageSieve port:"
 msgstr "Порт ManageSieve:"
 
-#: ConfigurationPage.qml:157
+#: ConfigurationPage.qml:199
 #, kde-format
 msgctxt "@option:check"
 msgid "Use the IMAP server and login"
 msgstr "Використати сервер і обліковий запис IMAP"
 
-#: ConfigurationPage.qml:164
+#: ConfigurationPage.qml:206
 #, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve server:"
 msgstr "Сервер ManageSieve:"
 
-#: ConfigurationPage.qml:174
+#: ConfigurationPage.qml:216
 #, kde-format
 msgctxt "@label:listbox"
 msgid "ManageSieve login:"
 msgstr "Обліковий запис ManageSieve:"
 
-#: ConfigurationPage.qml:178
+#: ConfigurationPage.qml:220
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Same as IMAP"
 msgstr "Той самий, що і IMAP"
 
-#: ConfigurationPage.qml:179
+#: ConfigurationPage.qml:221
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Separate login"
 msgstr "Окремий обліковий запис"
 
-#: ConfigurationPage.qml:180
+#: ConfigurationPage.qml:222
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Anonymous"
 msgstr "Анонімний"
 
-#: ConfigurationPage.qml:188
+#: ConfigurationPage.qml:230
 #, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve username:"
 msgstr "Користувач ManageSieve:"
 
-#: ConfigurationPage.qml:196
+#: ConfigurationPage.qml:238
 #, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve password:"
 msgstr "Пароль ManageSieve:"
 
-#: imapconfigquick.cpp:61
-#, kde-format
+#: imapconfigquick.cpp:115
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Could not save the password in the system keychain: %1"
 msgctxt "@info"
-msgid "Could not save the password in the system keychain: %1"
+msgid "Could not save the account credentials in the system keychain: %1"
 msgstr "Не вдалося зберегти пароль у сховищі ключів системи: «%1»"
 
-#: imapconfigquick.cpp:108
+#: imapconfigquick.cpp:168
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the IMAP account settings."
 msgstr "Не вдалося зберегти параметри облікового запису IMAP."
+
+#: imapconfigquick.cpp:327
+#, kde-format
+msgctxt "@info"
+msgid "No account was returned."
+msgstr ""
+
+#: imapconfigquick.cpp:343
+#, kde-format
+msgctxt "@info"
+msgid "Unknown error"
+msgstr ""
+
+#: imapconfigquick.cpp:360
+#, fuzzy, kde-format
+#| msgid "Could Not Log In"
+msgctxt "@info"
+msgid "Could not sign in: %1"
+msgstr "Не вдалося увійти"
 
 #: imapresource.cpp:224
 #, kde-format
@@ -593,7 +680,7 @@ msgstr ""
 "Не вдалося позначити для вилучення повідомлення від «%1» на сервері IMAP. Це "
 "повідомлення знову з’явиться під час наступної синхронізації."
 
-#: outlookpasswordrequester.cpp:65 outlookpasswordrequester.cpp:74
+#: outlookpasswordrequester.cpp:57 outlookpasswordrequester.cpp:66
 #, kde-format
 msgctxt "@status"
 msgid "Failed to read password from keychain."
@@ -1390,6 +1477,10 @@ msgctxt "@option:check"
 msgid "Subscribed only"
 msgstr "Тільки підписані"
 
+#~ msgctxt "@option:check"
+#~ msgid "Use OAuth2"
+#~ msgstr "Використати OAuth2"
+
 #~ msgid "Whether the activities support of the agent is enabled"
 #~ msgstr "Визначає, чи увімкнено підтримку просторів дій в агенті"
 
@@ -1710,9 +1801,6 @@ msgstr "Тільки підписані"
 #~ msgid "Form"
 #~ msgstr "Форма"
 
-#~ msgid "Could Not Log In"
-#~ msgstr "Не вдалося увійти"
-
 #~ msgid "Safety:"
 #~ msgstr "Безпека:"
 
@@ -1764,6 +1852,3 @@ msgstr "Тільки підписані"
 
 #~ msgid "Ignore these errors this time"
 #~ msgstr "Ігнорувати ці помилки лише цього разу"
-
-#~ msgid "Cancel connection"
-#~ msgstr "Скасувати з’єднання"

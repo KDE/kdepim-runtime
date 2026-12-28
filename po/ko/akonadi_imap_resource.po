@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:04+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2025-04-06 23:03+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -78,14 +78,14 @@ msgstr ""
 msgid "Failed to write some ACLs for '%1' on the IMAP server. %2"
 msgstr "IMAP 서버의 '%1'에 일부 ACL을 추가할 수 없습니다. %2"
 
-#: ConfigurationPage.qml:25
+#: ConfigurationPage.qml:26
 #, fuzzy, kde-format
 #| msgid "Account Information"
 msgctxt "@title:window"
 msgid "IMAP Account Configuration"
 msgstr "계정 정보"
 
-#: ConfigurationPage.qml:57
+#: ConfigurationPage.qml:58
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "IMAP Account Settings"
@@ -93,7 +93,7 @@ msgctxt "@title:dialog"
 msgid "Confirm IMAP Account Changes"
 msgstr "IMAP 계정 설정"
 
-#: ConfigurationPage.qml:58
+#: ConfigurationPage.qml:59
 #, fuzzy, kde-format
 #| msgid ""
 #| "You have changed the user name. Even if this is a user name for the same "
@@ -107,171 +107,250 @@ msgstr ""
 "사용자 이름을 변경했습니다. 이전 사용자 이름과 같은 사용자여도 이 계정의 모"
 "든 이메일을 다시 다운로드해야 합니다. 계속 진행하시겠습니까?"
 
-#: ConfigurationPage.qml:72
+#: ConfigurationPage.qml:76
 #, fuzzy, kde-format
-#| msgid "IMAP server:"
-msgctxt "@label:textbox"
-msgid "IMAP server:"
-msgstr "IMAP 서버:"
+#| msgid "Account Name:"
+msgctxt "@label:listbox"
+msgid "Account type:"
+msgstr "계정 이름:"
+
+#: ConfigurationPage.qml:80
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Gmail or Google Workspace"
+msgstr ""
 
 #: ConfigurationPage.qml:81
-#, fuzzy, kde-format
-#| msgid "Encryption:"
-msgctxt "@label:listbox"
-msgid "Encryption:"
-msgstr "암호화:"
-
-#: ConfigurationPage.qml:85
-#, fuzzy, kde-format
-#| msgid "SSL/TLS"
+#, kde-format
 msgctxt "@item:inlistbox"
-msgid "SSL/TLS"
-msgstr "SSL/TLS"
+msgid "Outlook.com or Microsoft 365"
+msgstr ""
 
-#: ConfigurationPage.qml:86
+#: ConfigurationPage.qml:82
 #, fuzzy, kde-format
-#| msgid "STARTTLS"
+#| msgid "IMAP server"
 msgctxt "@item:inlistbox"
-msgid "STARTTLS"
-msgstr "STARTTLS"
+msgid "Other IMAP server"
+msgstr "IMAP 서버"
 
-#: ConfigurationPage.qml:87
-#, fuzzy, kde-format
-#| msgid "None"
-msgctxt "@item:inlistbox"
-msgid "None"
-msgstr "없음"
-
-#: ConfigurationPage.qml:94
-#, fuzzy, kde-format
-#| msgid "Port:"
+#: ConfigurationPage.qml:92
+#, kde-format
 msgctxt "@label:textbox"
-msgid "Port:"
-msgstr "포트:"
+msgid "Email address:"
+msgstr ""
 
-#: ConfigurationPage.qml:102
+#: ConfigurationPage.qml:92
 #, fuzzy, kde-format
 #| msgid "Username:"
 msgctxt "@label:textbox"
 msgid "Username:"
 msgstr "사용자 이름:"
 
-#: ConfigurationPage.qml:110
+#: ConfigurationPage.qml:102
 #, fuzzy, kde-format
-#| msgctxt "Authentication method"
-#| msgid "XOAuth"
-msgctxt "@option:check"
-msgid "Use OAuth2"
-msgstr "XOAuth"
+#| msgid "IMAP server:"
+msgctxt "@label:textbox"
+msgid "IMAP server:"
+msgstr "IMAP 서버:"
 
-#: ConfigurationPage.qml:111
-#, kde-format
-msgctxt "@info"
-msgid "Turn this off to use a Google app password."
-msgstr ""
+#: ConfigurationPage.qml:112
+#, fuzzy, kde-format
+#| msgid "Encryption:"
+msgctxt "@label:listbox"
+msgid "Encryption:"
+msgstr "암호화:"
+
+#: ConfigurationPage.qml:116
+#, fuzzy, kde-format
+#| msgid "SSL/TLS"
+msgctxt "@item:inlistbox"
+msgid "SSL/TLS"
+msgstr "SSL/TLS"
 
 #: ConfigurationPage.qml:117
+#, fuzzy, kde-format
+#| msgid "STARTTLS"
+msgctxt "@item:inlistbox"
+msgid "STARTTLS"
+msgstr "STARTTLS"
+
+#: ConfigurationPage.qml:118
+#, fuzzy, kde-format
+#| msgid "None"
+msgctxt "@item:inlistbox"
+msgid "None"
+msgstr "없음"
+
+#: ConfigurationPage.qml:126
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label:textbox"
+msgid "Port:"
+msgstr "포트:"
+
+#: ConfigurationPage.qml:136
+#, kde-format
+msgctxt "@option:check"
+msgid "Sign in with Google"
+msgstr ""
+
+#: ConfigurationPage.qml:137
+#, kde-format
+msgctxt "@info"
+msgid "Turn this off to use an app password instead."
+msgstr ""
+
+#: ConfigurationPage.qml:145
+#, kde-format
+msgctxt "@action:button"
+msgid "Cancel Sign-in"
+msgstr ""
+
+#: ConfigurationPage.qml:145
+#, kde-format
+msgctxt "@action:button"
+msgid "Configure Account…"
+msgstr ""
+
+#: ConfigurationPage.qml:146
+#, kde-format
+msgctxt "@info:status"
+msgid "Continue in your web browser"
+msgstr ""
+
+#: ConfigurationPage.qml:146
+#, fuzzy, kde-format
+#| msgid "No server configured yet."
+msgctxt "@info:status"
+msgid "Not configured"
+msgstr "서버가 설정되지 않았습니다."
+
+#: ConfigurationPage.qml:153
+#, kde-format
+msgctxt "@info"
+msgid "IMAP access must be turned on in your Outlook settings."
+msgstr ""
+
+#: ConfigurationPage.qml:157
 #, fuzzy, kde-format
 #| msgid "Password:"
 msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "암호:"
 
-#: ConfigurationPage.qml:118 ConfigurationPage.qml:197
+#: ConfigurationPage.qml:158 ConfigurationPage.qml:239
 #, kde-format
 msgid "Leave blank to keep the saved password."
 msgstr ""
 
-#: ConfigurationPage.qml:126
+#: ConfigurationPage.qml:167
 #, kde-format
 msgctxt "@title:group"
 msgid "Server Filters"
 msgstr ""
 
-#: ConfigurationPage.qml:139
+#: ConfigurationPage.qml:181
 #, fuzzy, kde-format
 #| msgid "Server supports Sieve"
 msgctxt "@option:check"
 msgid "Server supports Sieve filters"
 msgstr "서버에서 Sieve를 지원함"
 
-#: ConfigurationPage.qml:146
+#: ConfigurationPage.qml:188
 #, fuzzy, kde-format
 #| msgid "Managesieve port:"
 msgctxt "@label:spinbox"
 msgid "ManageSieve port:"
 msgstr "Managesieve 포트:"
 
-#: ConfigurationPage.qml:157
+#: ConfigurationPage.qml:199
 #, kde-format
 msgctxt "@option:check"
 msgid "Use the IMAP server and login"
 msgstr ""
 
-#: ConfigurationPage.qml:164
+#: ConfigurationPage.qml:206
 #, fuzzy, kde-format
 #| msgid "Managesieve port:"
 msgctxt "@label:textbox"
 msgid "ManageSieve server:"
 msgstr "Managesieve 포트:"
 
-#: ConfigurationPage.qml:174
+#: ConfigurationPage.qml:216
 #, fuzzy, kde-format
 #| msgid "Managesieve port:"
 msgctxt "@label:listbox"
 msgid "ManageSieve login:"
 msgstr "Managesieve 포트:"
 
-#: ConfigurationPage.qml:178
+#: ConfigurationPage.qml:220
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Same as IMAP"
 msgstr ""
 
-#: ConfigurationPage.qml:179
+#: ConfigurationPage.qml:221
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Separate login"
 msgstr ""
 
-#: ConfigurationPage.qml:180
+#: ConfigurationPage.qml:222
 #, fuzzy, kde-format
 #| msgid "Anonymous"
 msgctxt "@item:inlistbox"
 msgid "Anonymous"
 msgstr "익명"
 
-#: ConfigurationPage.qml:188
+#: ConfigurationPage.qml:230
 #, fuzzy, kde-format
 #| msgid "Managesieve port:"
 msgctxt "@label:textbox"
 msgid "ManageSieve username:"
 msgstr "Managesieve 포트:"
 
-#: ConfigurationPage.qml:196
+#: ConfigurationPage.qml:238
 #, fuzzy, kde-format
 #| msgid "Managesieve port:"
 msgctxt "@label:textbox"
 msgid "ManageSieve password:"
 msgstr "Managesieve 포트:"
 
-#: imapconfigquick.cpp:61
+#: imapconfigquick.cpp:115
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid ""
 #| "An error occurred when saving the IMAP password in the system keychain: "
 #| "\"%1\""
 msgctxt "@info"
-msgid "Could not save the password in the system keychain: %1"
+msgid "Could not save the account credentials in the system keychain: %1"
 msgstr "시스템 키체인에 IMAP 암호를 저장하는 중 오류 발생: \"%1\""
 
-#: imapconfigquick.cpp:108
+#: imapconfigquick.cpp:168
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "IMAP Account Settings"
 msgctxt "@info"
 msgid "Could not save the IMAP account settings."
 msgstr "IMAP 계정 설정"
+
+#: imapconfigquick.cpp:327
+#, kde-format
+msgctxt "@info"
+msgid "No account was returned."
+msgstr ""
+
+#: imapconfigquick.cpp:343
+#, kde-format
+msgctxt "@info"
+msgid "Unknown error"
+msgstr ""
+
+#: imapconfigquick.cpp:360
+#, kde-format
+msgctxt "@info"
+msgid "Could not sign in: %1"
+msgstr ""
 
 #: imapresource.cpp:224
 #, kde-format
@@ -594,7 +673,7 @@ msgstr ""
 "메시지 '%1'을(를) IMAP 서버에서 삭제하도록 표시할 수 없습니다. 다음 동기화에"
 "서 표시됩니다."
 
-#: outlookpasswordrequester.cpp:65 outlookpasswordrequester.cpp:74
+#: outlookpasswordrequester.cpp:57 outlookpasswordrequester.cpp:66
 #, kde-format
 msgctxt "@status"
 msgid "Failed to read password from keychain."
@@ -1365,6 +1444,13 @@ msgstr "찾기:"
 msgctxt "@option:check"
 msgid "Subscribed only"
 msgstr "구독 중인 항목만"
+
+#, fuzzy
+#~| msgctxt "Authentication method"
+#~| msgid "XOAuth"
+#~ msgctxt "@option:check"
+#~ msgid "Use OAuth2"
+#~ msgstr "XOAuth"
 
 #~ msgid "Whether the activities support of the agent is enabled"
 #~ msgstr "에이전트의 활동 지원이 활성화되어 있는지 여부"

@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:04+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2026-12-23 21:07+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -87,19 +87,19 @@ msgstr ""
 msgid "Failed to write some ACLs for '%1' on the IMAP server. %2"
 msgstr "IMAP sunucusundaki “%1” için bazı ACL’ler yazılamadı. %2"
 
-#: ConfigurationPage.qml:25
+#: ConfigurationPage.qml:26
 #, kde-format
 msgctxt "@title:window"
 msgid "IMAP Account Configuration"
 msgstr "IMAP Hesabı Yapılandırması"
 
-#: ConfigurationPage.qml:57
+#: ConfigurationPage.qml:58
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Confirm IMAP Account Changes"
 msgstr "IMAP Hesabı Değişikliklerini Onayla"
 
-#: ConfigurationPage.qml:58
+#: ConfigurationPage.qml:59
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -110,148 +110,233 @@ msgstr ""
 "temizleyecek ve bu hesaba ait tüm postaları yeniden indirecektir. Sürdürmek "
 "istiyor musunuz?"
 
-#: ConfigurationPage.qml:72
+#: ConfigurationPage.qml:76
+#, fuzzy, kde-format
+#| msgid "Account Name:"
+msgctxt "@label:listbox"
+msgid "Account type:"
+msgstr "Hesap adı:"
+
+#: ConfigurationPage.qml:80
 #, kde-format
-msgctxt "@label:textbox"
-msgid "IMAP server:"
-msgstr "IMAP sunucusu:"
+msgctxt "@item:inlistbox"
+msgid "Gmail or Google Workspace"
+msgstr ""
 
 #: ConfigurationPage.qml:81
 #, kde-format
-msgctxt "@label:listbox"
-msgid "Encryption:"
-msgstr "Şifreleme:"
-
-#: ConfigurationPage.qml:85
-#, kde-format
 msgctxt "@item:inlistbox"
-msgid "SSL/TLS"
-msgstr "SSL/TLS"
+msgid "Outlook.com or Microsoft 365"
+msgstr ""
 
-#: ConfigurationPage.qml:86
-#, kde-format
+#: ConfigurationPage.qml:82
+#, fuzzy, kde-format
+#| msgid "IMAP server"
 msgctxt "@item:inlistbox"
-msgid "STARTTLS"
-msgstr "STARTTLS"
+msgid "Other IMAP server"
+msgstr "IMAP sunucusu"
 
-#: ConfigurationPage.qml:87
-#, kde-format
-msgctxt "@item:inlistbox"
-msgid "None"
-msgstr "Yok"
-
-#: ConfigurationPage.qml:94
+#: ConfigurationPage.qml:92
 #, kde-format
 msgctxt "@label:textbox"
-msgid "Port:"
-msgstr "Kapı:"
+msgid "Email address:"
+msgstr ""
 
-#: ConfigurationPage.qml:102
+#: ConfigurationPage.qml:92
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Username:"
 msgstr "Kullanıcı adı:"
 
-#: ConfigurationPage.qml:110
+#: ConfigurationPage.qml:102
 #, kde-format
-msgctxt "@option:check"
-msgid "Use OAuth2"
-msgstr "OAuth2 kullan"
+msgctxt "@label:textbox"
+msgid "IMAP server:"
+msgstr "IMAP sunucusu:"
 
-#: ConfigurationPage.qml:111
+#: ConfigurationPage.qml:112
 #, kde-format
-msgctxt "@info"
-msgid "Turn this off to use a Google app password."
-msgstr "Bir Google uygulama parolası kullanmak için bunu kapatın."
+msgctxt "@label:listbox"
+msgid "Encryption:"
+msgstr "Şifreleme:"
+
+#: ConfigurationPage.qml:116
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "SSL/TLS"
+msgstr "SSL/TLS"
 
 #: ConfigurationPage.qml:117
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "STARTTLS"
+msgstr "STARTTLS"
+
+#: ConfigurationPage.qml:118
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "None"
+msgstr "Yok"
+
+#: ConfigurationPage.qml:126
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Port:"
+msgstr "Kapı:"
+
+#: ConfigurationPage.qml:136
+#, kde-format
+msgctxt "@option:check"
+msgid "Sign in with Google"
+msgstr ""
+
+#: ConfigurationPage.qml:137
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Turn this off to use a Google app password."
+msgctxt "@info"
+msgid "Turn this off to use an app password instead."
+msgstr "Bir Google uygulama parolası kullanmak için bunu kapatın."
+
+#: ConfigurationPage.qml:145
+#, kde-format
+msgctxt "@action:button"
+msgid "Cancel Sign-in"
+msgstr ""
+
+#: ConfigurationPage.qml:145
+#, kde-format
+msgctxt "@action:button"
+msgid "Configure Account…"
+msgstr ""
+
+#: ConfigurationPage.qml:146
+#, kde-format
+msgctxt "@info:status"
+msgid "Continue in your web browser"
+msgstr ""
+
+#: ConfigurationPage.qml:146
+#, fuzzy, kde-format
+#| msgid "No server configured yet."
+msgctxt "@info:status"
+msgid "Not configured"
+msgstr "Henüz bir sunucu yapılandırılmadı."
+
+#: ConfigurationPage.qml:153
+#, kde-format
+msgctxt "@info"
+msgid "IMAP access must be turned on in your Outlook settings."
+msgstr ""
+
+#: ConfigurationPage.qml:157
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Password:"
 msgstr "Parola:"
 
-#: ConfigurationPage.qml:118 ConfigurationPage.qml:197
+#: ConfigurationPage.qml:158 ConfigurationPage.qml:239
 #, kde-format
 msgid "Leave blank to keep the saved password."
 msgstr "Kaydedilen parolayı tutmak için boş bırakın."
 
-#: ConfigurationPage.qml:126
+#: ConfigurationPage.qml:167
 #, kde-format
 msgctxt "@title:group"
 msgid "Server Filters"
 msgstr "Sunucu Süzgeçleri"
 
-#: ConfigurationPage.qml:139
+#: ConfigurationPage.qml:181
 #, kde-format
 msgctxt "@option:check"
 msgid "Server supports Sieve filters"
 msgstr "Sunucu, Sieve süzgeçlerini destekliyor"
 
-#: ConfigurationPage.qml:146
+#: ConfigurationPage.qml:188
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "ManageSieve port:"
 msgstr "ManageSieve kapısı:"
 
-#: ConfigurationPage.qml:157
+#: ConfigurationPage.qml:199
 #, kde-format
 msgctxt "@option:check"
 msgid "Use the IMAP server and login"
 msgstr "IMAP sunucusunu ve oturum açma bilgilerini kullan"
 
-#: ConfigurationPage.qml:164
+#: ConfigurationPage.qml:206
 #, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve server:"
 msgstr "ManageSieve sunucusu:"
 
-#: ConfigurationPage.qml:174
+#: ConfigurationPage.qml:216
 #, kde-format
 msgctxt "@label:listbox"
 msgid "ManageSieve login:"
 msgstr "ManageSieve ile oturum aç:"
 
-#: ConfigurationPage.qml:178
+#: ConfigurationPage.qml:220
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Same as IMAP"
 msgstr "IMAP ile aynı"
 
-#: ConfigurationPage.qml:179
+#: ConfigurationPage.qml:221
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Separate login"
 msgstr "Ayrı oturum açma bilgileri"
 
-#: ConfigurationPage.qml:180
+#: ConfigurationPage.qml:222
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Anonymous"
 msgstr "Anonim"
 
-#: ConfigurationPage.qml:188
+#: ConfigurationPage.qml:230
 #, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve username:"
 msgstr "ManageSieve kullanıcı adı:"
 
-#: ConfigurationPage.qml:196
+#: ConfigurationPage.qml:238
 #, kde-format
 msgctxt "@label:textbox"
 msgid "ManageSieve password:"
 msgstr "ManageSieve parolası:"
 
-#: imapconfigquick.cpp:61
-#, kde-format
+#: imapconfigquick.cpp:115
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Could not save the password in the system keychain: %1"
 msgctxt "@info"
-msgid "Could not save the password in the system keychain: %1"
+msgid "Could not save the account credentials in the system keychain: %1"
 msgstr "Parola, sistem anahtar zincirine kaydedilemedi: %1"
 
-#: imapconfigquick.cpp:108
+#: imapconfigquick.cpp:168
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the IMAP account settings."
 msgstr "IMAP hesabı ayarları kaydedilemedi."
+
+#: imapconfigquick.cpp:327
+#, kde-format
+msgctxt "@info"
+msgid "No account was returned."
+msgstr ""
+
+#: imapconfigquick.cpp:343
+#, kde-format
+msgctxt "@info"
+msgid "Unknown error"
+msgstr ""
+
+#: imapconfigquick.cpp:360
+#, kde-format
+msgctxt "@info"
+msgid "Could not sign in: %1"
+msgstr ""
 
 #: imapresource.cpp:224
 #, kde-format
@@ -577,7 +662,7 @@ msgstr ""
 "IMAP sunucusu üzerinde “%1” konumundan iletiyi silme için imleme işlemi "
 "başarısız. İmleme, bir sonraki eşzamanlamada yeniden görünecek."
 
-#: outlookpasswordrequester.cpp:65 outlookpasswordrequester.cpp:74
+#: outlookpasswordrequester.cpp:57 outlookpasswordrequester.cpp:66
 #, kde-format
 msgctxt "@status"
 msgid "Failed to read password from keychain."
@@ -1358,6 +1443,10 @@ msgstr "Ara:"
 msgctxt "@option:check"
 msgid "Subscribed only"
 msgstr "Yalnızca abone olunanlar"
+
+#~ msgctxt "@option:check"
+#~ msgid "Use OAuth2"
+#~ msgstr "OAuth2 kullan"
 
 #~ msgid "Whether the activities support of the agent is enabled"
 #~ msgstr "Aracının etkinlikler desteğinin etkin olup olmadığı"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:08+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2026-10-31 18:56+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -18,6 +18,35 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 "X-Generator: Lokalize 26.08.1\n"
+
+#: ConfigurationPage.qml:24
+#, fuzzy, kde-format
+#| msgid "Personal Contacts"
+msgctxt "@title:window"
+msgid "Personal Contacts Configuration"
+msgstr "المتراسلون الشّخصيّون"
+
+#: ConfigurationPage.qml:40
+#, fuzzy, kde-format
+#| msgid "Di&rectory:"
+msgctxt "@label:textbox"
+msgid "Directory:"
+msgstr "ال&دّليل:"
+
+#: ConfigurationPage.qml:47
+#, fuzzy, kde-format
+#| msgctxt "if the access is limited to read-only"
+#| msgid "Read only"
+msgctxt "@option:check"
+msgid "Read only"
+msgstr "للقراءة فقط"
+
+#: ConfigurationPage.qml:48
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Read-only mode is enabled automatically for folders you cannot write to."
+msgstr ""
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab_3)
 #: contactsagentsettingswidget.ui:27
@@ -70,89 +99,108 @@ msgstr ""
 "إن كان وضع القراءة فقط ممكّنًا، فلن تُحفظ أيّة تغييرات إلى الدّليل المحدّد أعلاه. "
 "سيُمكّن وضع القراءة آليًّا إن لم يكن لديك إذْن الكتابة في الدّليل."
 
+#: contactsconfigquick.cpp:37
+#, kde-format
+msgctxt "@info"
+msgid "Could not save the Personal Contacts settings."
+msgstr ""
+
+#: contactsconfigquick.cpp:98
+#, kde-format
+msgctxt "@info"
+msgid "Select an existing folder you can open."
+msgstr ""
+
+#: contactsconfigquick.cpp:101
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Select a writable folder. Read-only mode is disabled by the configuration."
+msgstr ""
+
 #: contactsresource.cpp:51
 #, kde-format
 msgid "Personal Contacts"
 msgstr "المتراسلون الشّخصيّون"
 
-#: contactsresource.cpp:132
+#: contactsresource.cpp:129
 #, kde-format
 msgid "Directory '%1' does not exists"
 msgstr "الدّليل ’%1‘ غير موجود"
 
-#: contactsresource.cpp:156 contactsresource.cpp:231
+#: contactsresource.cpp:153 contactsresource.cpp:228
 #, kde-format
 msgid "Found file of unknown format: '%1'"
 msgstr "عُثر على ملفّ بنسق مجهول: ’%1‘"
 
-#: contactsresource.cpp:205
+#: contactsresource.cpp:202
 #, kde-format
 msgid "Unable to open file '%1'"
 msgstr "تعذّر فتح الملفّ ’%1‘"
 
-#: contactsresource.cpp:215
+#: contactsresource.cpp:212
 #, kde-format
 msgid "Found invalid contact in file '%1'"
 msgstr "عثُر على متراسل غير صالح في الملفّ ’%1‘"
 
-#: contactsresource.cpp:225
+#: contactsresource.cpp:222
 #, kde-format
 msgid "Found invalid contact group in file '%1': %2"
 msgstr "عثُر على مجموعة متراسلين غير صالحة في الملفّ ’%1‘: %2"
 
-#: contactsresource.cpp:241 contactsresource.cpp:366 contactsresource.cpp:387
-#: contactsresource.cpp:420
+#: contactsresource.cpp:238 contactsresource.cpp:363 contactsresource.cpp:384
+#: contactsresource.cpp:417
 #, kde-format
 msgid "Trying to write to a read-only directory: '%1'"
 msgstr "يحاول الكتابة في دليل للقراءة فقط: ’%1‘"
 
-#: contactsresource.cpp:259 contactsresource.cpp:274 contactsresource.cpp:309
-#: contactsresource.cpp:321
+#: contactsresource.cpp:256 contactsresource.cpp:271 contactsresource.cpp:306
+#: contactsresource.cpp:318
 #, kde-format
 msgid "Unable to write to file '%1': %2"
 msgstr "تعذّرت الكتابة إلى الملفّ ’%1‘: %2"
 
-#: contactsresource.cpp:293 contactsresource.cpp:341
+#: contactsresource.cpp:290 contactsresource.cpp:338
 #, kde-format
 msgid "Trying to write to a read-only file: '%1'"
 msgstr "يحاول الكتابة في ملفّ للقراءة فقط: ’%1‘"
 
-#: contactsresource.cpp:331
+#: contactsresource.cpp:328
 #, kde-format
 msgid "Received item with unknown payload %1"
 msgstr "استُلم عنصر بحمولة %1 مجهولة"
 
-#: contactsresource.cpp:356
+#: contactsresource.cpp:353
 #, kde-format
 msgid "Unable to remove file '%1'"
 msgstr "تعذّرت إزالة الملفّ ’%1‘"
 
-#: contactsresource.cpp:373
+#: contactsresource.cpp:370
 #, kde-format
 msgid "Unable to create folder '%1'."
 msgstr "تعذّر إنشاء المجلّد ’%1‘."
 
-#: contactsresource.cpp:408
+#: contactsresource.cpp:405
 #, kde-format
 msgid "Unable to rename folder '%1'."
 msgstr "تعذّرت إعادة تسمية المجلّد ’%1‘."
 
-#: contactsresource.cpp:426
+#: contactsresource.cpp:423
 #, kde-format
 msgid "Unknown folder to delete."
 msgstr "مجلد مجهول للحذف"
 
-#: contactsresource.cpp:430
+#: contactsresource.cpp:427
 #, kde-format
 msgid "Unable to delete folder '%1'."
 msgstr "تعذّر حذف المجلّد ’%1‘."
 
-#: contactsresource.cpp:445
+#: contactsresource.cpp:442
 #, kde-format
 msgid "Unable to move file '%1' to '%2', '%2' already exists."
 msgstr "تعذّ نقل الملفّ ’%1‘ إلى ’%2‘، ف‍’%2‘ موجود فعلًا."
 
-#: contactsresource.cpp:459
+#: contactsresource.cpp:456
 #, kde-format
 msgid "Unable to move directory '%1' to '%2', '%2' already exists."
 msgstr "تعذّ نقل الدّليل ’%1‘ إلى ’%2‘، ف‍’%2‘ موجود فعلًا."
@@ -169,7 +217,7 @@ msgstr "مسار دليل المتراسلين"
 msgid "Do not change the actual backend data."
 msgstr "لا تغيّر بيانات السّند الفعليّة."
 
-#: contactssettingswidget.cpp:36
+#: contactssettingswidget.cpp:34
 #, kde-format
 msgid "Activities"
 msgstr "الأنشطة"

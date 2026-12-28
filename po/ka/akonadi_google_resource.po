@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 01:00+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2026-12-24 05:32+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -18,31 +18,49 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.10\n"
 
-#: calendarhandler.cpp:89
+#: calendarhandler.cpp:96
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving calendars"
 msgstr "კალენდრების მიღება"
 
-#: calendarhandler.cpp:140
+#: calendarhandler.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving events for calendar '%1'"
 msgstr "მოვლენების მიღება კალენდრისთვის: %1"
 
-#: calendarhandler.cpp:218 taskhandler.cpp:168
+#: calendarhandler.cpp:243
+#, kde-format
+msgid "The calendar sync response is incomplete."
+msgstr ""
+
+#: calendarhandler.cpp:410 taskhandler.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding event to calendar '%1'"
 msgstr "მოვლენის დამატება კალენდარში %1"
 
-#: calendarhandler.cpp:244
+#: calendarhandler.cpp:415
+#, kde-format
+msgid "Create significant dates for Google contacts in the address book."
+msgstr ""
+
+#: calendarhandler.cpp:424
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Could not save the Google account settings."
+msgctxt "@title"
+msgid "Could not add event to Google Calendar"
+msgstr "Google-ის ანგარიშის პარამეტრების შენახვა შეუძლებელია."
+
+#: calendarhandler.cpp:444
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing event in calendar '%1'"
 msgstr "მოვლენის შეცვლა კალენდარში %1"
 
-#: calendarhandler.cpp:256
+#: calendarhandler.cpp:455
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing %1 event"
@@ -50,7 +68,14 @@ msgid_plural "Removing %1 events"
 msgstr[0] "%1 მოვლენის წაშლა"
 msgstr[1] "%1 მოვლენის წაშლა"
 
-#: calendarhandler.cpp:272
+#: calendarhandler.cpp:471
+#, kde-format
+msgid ""
+"Google does not allow moving birthdays or other significant dates between "
+"calendars."
+msgstr ""
+
+#: calendarhandler.cpp:476
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving %1 event from calendar '%2' to calendar '%3'"
@@ -58,30 +83,30 @@ msgid_plural "Moving %1 events from calendar '%2' to calendar '%3'"
 msgstr[0] "%1 მოვლენის კალენდარი %2-დან %3-ში გადატანა"
 msgstr[1] "%1 მოვლენის კალენდარი %2-დან %3-ში გადატანა"
 
-#: calendarhandler.cpp:339
+#: calendarhandler.cpp:542
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing events tags"
 msgstr "მოვლენის ჭდეების შეცვლა"
 
-#: calendarhandler.cpp:343
+#: calendarhandler.cpp:546
 #, kde-format
 msgid "Failed to change tags on events"
 msgstr "მოვლენებზე ჭდეების შეცვლა ჩავარდა"
 
-#: calendarhandler.cpp:355
+#: calendarhandler.cpp:558
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating calendar '%1'"
 msgstr "კალენდრის შექმნა: %1"
 
-#: calendarhandler.cpp:383
+#: calendarhandler.cpp:586
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing calendar '%1'"
 msgstr "კალენდრის შეცვლა: %1"
 
-#: calendarhandler.cpp:396
+#: calendarhandler.cpp:599
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing calendar '%1'"
@@ -147,33 +172,33 @@ msgctxt "@action:button"
 msgid "Reload Task Lists"
 msgstr "ამოცანის სიები თავიდან ჩატვირთვა"
 
-#: generichandler.cpp:24
+#: generichandler.cpp:25
 #, kde-format
 msgid "Cannot handle item linking"
 msgstr "ელემენტების მიბმის დამუშავება შეუძლებელია"
 
-#: generichandler.cpp:29
+#: generichandler.cpp:30
 #, kde-format
 msgid "Cannot handle item unlinking"
 msgstr "ელემენტის მიბმის მოხსნა შეუძლებელია"
 
-#: generichandler.cpp:34
+#: generichandler.cpp:35
 #, kde-format
 msgid "Cannot handle item tag changes"
 msgstr "ელემენტის ჭდეების ცვლილებების დამუშავება შეუძლებელია"
 
-#: generichandler.cpp:61
+#: generichandler.cpp:64
 #, kde-format
 msgctxt "@status"
 msgid "Ready"
 msgstr "მზადაა"
 
-#: generichandler.h:66 generichandler.h:78
+#: generichandler.h:66 generichandler.h:78 taskhandler.cpp:233
 #, kde-format
 msgid "Invalid item."
 msgstr "არასწორი ელემენტი."
 
-#: googleconfigquick.cpp:65
+#: googleconfigquick.cpp:65 googlesettingswidget.cpp:187
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -194,34 +219,34 @@ msgctxt "@info"
 msgid "Could not sign in to the Google account."
 msgstr "Google-ის ანგარიშში შესვლა შეუძლებელია."
 
-#: googleresource.cpp:79
+#: googleresource.cpp:83
 #, kde-format
 msgid "Fetching password…"
 msgstr "პაროლის გამოთხოვა…"
 
-#: googleresource.cpp:127
+#: googleresource.cpp:131
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "მზადაა"
 
-#: googleresource.cpp:139
+#: googleresource.cpp:143
 #, kde-format
 msgid "Not configured"
 msgstr "მორგებული არაა"
 
-#: googleresource.cpp:139
+#: googleresource.cpp:143
 #, kde-format
 msgctxt "%1 is account name (user@gmail.com)"
 msgid "Google Groupware (%1)"
 msgstr "Google Groupware (%1)"
 
-#: googleresource.cpp:190
+#: googleresource.cpp:215 googleresource.cpp:230
 #, kde-format
 msgid "Account has been logged out."
 msgstr "ანგარიშისდან გამოხვედით."
 
-#: googleresource.cpp:193
+#: googleresource.cpp:218
 #, kde-format
 msgid ""
 "Google Groupware has been logged out from your account. Please log in to "
@@ -230,7 +255,7 @@ msgstr ""
 "გამოხვედით Google Groupware -დან. Google-ის კონტაქტებისა და კონტაქტების "
 "სინქისთვის საჭიროა, თავიდან შეხვიდეთ."
 
-#: googleresource.cpp:194
+#: googleresource.cpp:219
 #, kde-format
 msgid ""
 "Google Groupware has been logged out from account %1. Please log in to "
@@ -239,54 +264,62 @@ msgstr ""
 "Google Groupware გამოვიდან ანგარიშიდან '%1'. Google-ის კონტაქტებისა და "
 "კონტაქტების სინქისთვის საჭიროა, თავიდან შეხვიდეთ."
 
-#: googleresource.cpp:198
+#: googleresource.cpp:223
 #, kde-format
 msgctxt "@title"
 msgid "%1 needs your attention."
 msgstr "%1 საჭიროებს ყურადღებას საჭიროებს."
 
-#: googleresource.cpp:203
+#: googleresource.cpp:228
 #, kde-format
 msgctxt "@action"
 msgid "Log in"
 msgstr "შესვლა"
 
-#: googleresource.cpp:215 googleresource.cpp:216
+#: googleresource.cpp:244 googleresource.cpp:245
 #, kde-format
 msgctxt "@info:status"
 msgid "Resource is not configured"
 msgstr "რესურსი ჯერ მორგებული არაა"
 
-#: googleresource.cpp:231
-#, kde-format
-msgid "Failed to refresh tokens"
-msgstr "კოდების განახლების შეცდომა"
+#: googleresource.cpp:280
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Could not sign in to the Google account."
+msgid "Please sign in with the configured Google account."
+msgstr "Google-ის ანგარიშში შესვლა შეუძლებელია."
 
-#: googleresource.cpp:415 googleresource.cpp:429 googleresource.cpp:443
-#: googleresource.cpp:458 googleresource.cpp:472 googleresource.cpp:486
-#: googleresource.cpp:500
+#: googleresource.cpp:474 googleresource.cpp:488 googleresource.cpp:502
+#: googleresource.cpp:517 googleresource.cpp:531 googleresource.cpp:545
+#: googleresource.cpp:559
 #, kde-format
 msgid "Invalid payload type"
 msgstr "სასარგებლო დატვირთვის არასწორი ტიპი"
 
-#: googleresource.cpp:514 googleresource.cpp:528 googleresource.cpp:542
+#: googleresource.cpp:573 googleresource.cpp:587 googleresource.cpp:601
 #, kde-format
 msgid "Unknown collection mimetype"
 msgstr "კოლექციის უცნობი mimetype"
 
-#: googlesettings.cpp:48
+#: googlesettings.cpp:49
 #, kde-format
 msgctxt "@info:status"
 msgid "No username set"
 msgstr "მომხმარებლის სახელი დაყენებული არაა"
 
-#: googlesettings.cpp:67
+#: googlesettings.cpp:68
 #, kde-format
 msgctxt "@info:status"
 msgid "Unable to read password: %1"
 msgstr "პაროლის წაკითხვის შეცდომა: %1"
 
-#: googlesettingswidget.cpp:38
+#: googlesettings.cpp:244
+#, kde-format
+msgctxt "@item:inlistbox Calendar name and owner or identifier"
+msgid "%1 (%2)"
+msgstr ""
+
+#: googlesettingswidget.cpp:55
 #, kde-format
 msgid "%v minute"
 msgid_plural "%v minutes"
@@ -294,7 +327,7 @@ msgstr[0] "%v წუთი"
 msgstr[1] "%v წუთი"
 
 #. i18n: ectx: property (text), widget (QLabel, accountLabel)
-#: googlesettingswidget.cpp:100 googlesettingswidget.ui:30
+#: googlesettingswidget.cpp:122 googlesettingswidget.ui:30
 #, kde-format
 msgid "<b>Not configured</b>"
 msgstr "<b>მორგებული არაა</b>"
@@ -336,60 +369,78 @@ msgstr "თავიდან ჩატვირთვა"
 msgid "Enabled Tasklists:"
 msgstr "ჩართული ამოცანების სიები:"
 
-#: personhandler.cpp:82
+#: personhandler.cpp:84
 #, kde-format
 msgctxt "Name of a group of contacts"
 msgid "Coworkers"
 msgstr "თანამშრომლები"
 
-#: personhandler.cpp:84
+#: personhandler.cpp:86
 #, kde-format
 msgctxt "Name of a group of contacts"
 msgid "Friends"
 msgstr "მეგობრები"
 
-#: personhandler.cpp:86
+#: personhandler.cpp:88
 #, kde-format
 msgctxt "Name of a group of contacts"
 msgid "Family"
 msgstr "ოჯახი"
 
-#: personhandler.cpp:88
+#: personhandler.cpp:90
 #, kde-format
 msgctxt "Name of a group of contacts"
 msgid "My Contacts"
 msgstr "ჩემი კონტაქტები"
 
-#: personhandler.cpp:112
+#: personhandler.cpp:116
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving contacts groups"
 msgstr "კონტაქტის ჯგუფების მიღება"
 
-#: personhandler.cpp:119 personhandler.cpp:125
+#: personhandler.cpp:123 personhandler.cpp:129
 #, kde-format
 msgid "Other Contacts"
 msgstr "სხვა კონტაქტები"
 
-#: personhandler.cpp:165
+#: personhandler.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving contacts for group '%1'"
 msgstr "კონტაქტების მიღება ჯგუფისთვის: %1"
 
-#: personhandler.cpp:365
+#: personhandler.cpp:193
+#, kde-format
+msgid "The contact sync response is incomplete."
+msgstr ""
+
+#: personhandler.cpp:203 personhandler.cpp:279 personhandler.cpp:300
+#: personhandler.cpp:316 personhandler.cpp:396
+#, kde-format
+msgid "Invalid contact received from Google."
+msgstr ""
+
+#: personhandler.cpp:360
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding contact to group '%1'"
 msgstr "კონტაქტის დამატება ჯგუფში \"%1\""
 
-#: personhandler.cpp:399
+#: personhandler.cpp:388
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing contact"
 msgstr "კონტაქტის შეცვლა"
 
-#: personhandler.cpp:413
+#: personhandler.cpp:400
+#, kde-format
+msgid ""
+"The contact has changed on Google. Synchronize your contacts before editing "
+"it again."
+msgstr ""
+
+#: personhandler.cpp:428
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing %1 contact"
@@ -397,12 +448,12 @@ msgid_plural "Removing %1 contacts"
 msgstr[0] "%1 კონტაქტის წაშლა"
 msgstr[1] "%1 კონტაქტის წაშლა"
 
-#: personhandler.cpp:433
+#: personhandler.cpp:447
 #, kde-format
 msgid "Invalid source or destination collection"
 msgstr "არასწორი საწყისი ან საბოლოო კოლექცია"
 
-#: personhandler.cpp:439
+#: personhandler.cpp:453
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving %1 contact from group '%2' to '%3'"
@@ -410,7 +461,7 @@ msgid_plural "Moving %1 contacts from group '%2' to '%3'"
 msgstr[0] "%1 მოვლენის ჯგუფიდან %2 %3-ში გადატანა"
 msgstr[1] "%1 მოვლენის ჯგუფიდან %2 %3-ში გადატანა"
 
-#: personhandler.cpp:456
+#: personhandler.cpp:470
 #, kde-format
 msgctxt "@info:status"
 msgid "Linking %1 contact"
@@ -418,7 +469,7 @@ msgid_plural "Linking %1 contacts"
 msgstr[0] "%1 კონტაქტის მიბმა"
 msgstr[1] "%1 კონტაქტის მიბმა"
 
-#: personhandler.cpp:470
+#: personhandler.cpp:484
 #, kde-format
 msgctxt "@info:status"
 msgid "Unlinking %1 contact"
@@ -426,19 +477,19 @@ msgid_plural "Unlinking %1 contacts"
 msgstr[0] "%1 კონტაქტის მიბმის მოხსნა"
 msgstr[1] "%1 კონტაქტის მიბმის მოხსნა"
 
-#: personhandler.cpp:503
+#: personhandler.cpp:517
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating new contact group '%1'"
 msgstr "იქმნება კონტაქტების ახალი ჯგუფი: '%1'"
 
-#: personhandler.cpp:524
+#: personhandler.cpp:538
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing contact group '%1'"
 msgstr "იცვლება კონტაქტების ახალი ჯგუფი: '%1'"
 
-#: personhandler.cpp:549
+#: personhandler.cpp:563
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing contact group '%1'"
@@ -456,13 +507,13 @@ msgstr "კოლექციების კალენდრების ID-�
 msgid "IDs of task lists in collection"
 msgstr "ამოცანების სიების ID-ები კოლექციებში"
 
-#: taskhandler.cpp:68
+#: taskhandler.cpp:73
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving task lists"
 msgstr "ამოცანების სიების მიღება"
 
-#: taskhandler.cpp:101
+#: taskhandler.cpp:106
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving tasks for list '%1'"
@@ -474,7 +525,7 @@ msgctxt "@info:status"
 msgid "Changing task in list '%1'"
 msgstr "ამოცანების სიების შეცვლა %1-სთვის"
 
-#: taskhandler.cpp:213
+#: taskhandler.cpp:214
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing %1 task"
@@ -482,38 +533,41 @@ msgid_plural "Removing %1 tasks"
 msgstr[0] "%1 ამოცანის წაშლა"
 msgstr[1] "%1 ამოცანის წაშლა"
 
-#: taskhandler.cpp:223
+#: taskhandler.cpp:225
 #, kde-format
 msgid "Failed to delete task: %1"
 msgstr "ამოცანის წაშლის შეცდომა: %1"
 
-#: taskhandler.cpp:259
+#: taskhandler.cpp:270
 #, kde-format
 msgid "Failed to reparent subtasks: %1"
 msgstr "ქვეამოცანების მშობლის ადგილას დაყენების შეცდომა: %1"
 
-#: taskhandler.cpp:290
+#: taskhandler.cpp:308
 #, kde-format
 msgid "Moving tasks between task lists is not supported"
 msgstr "ამოცანების სიებს შორის გადატანა მხარდაუჭერელია"
 
-#: taskhandler.cpp:295
+#: taskhandler.cpp:313
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating new task list '%1'"
 msgstr "ამოცანების ახალი სიის შექმნა: '%1'"
 
-#: taskhandler.cpp:320
+#: taskhandler.cpp:338
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing task list '%1'"
 msgstr "ამოცანების სიის შექმნა: '%1'"
 
-#: taskhandler.cpp:333
+#: taskhandler.cpp:351
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing task list '%1'"
 msgstr "ამოცანების სიის წაშლა: '%1'"
+
+#~ msgid "Failed to refresh tokens"
+#~ msgstr "კოდების განახლების შეცდომა"
 
 #~ msgid "Can't fetch password"
 #~ msgstr "პაროლის გამოთხოვის შეცდომა"

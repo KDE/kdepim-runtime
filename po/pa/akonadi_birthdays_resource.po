@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:02+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2010-01-16 08:36+0530\n"
 "Last-Translator: A S Alam <aalam@users.sf.net>\n"
 "Language-Team: ਪੰਜਾਬੀ <punjabi-users@lists.sf.net>\n"
@@ -97,6 +97,33 @@ msgstr "%1 ਦੀ ਵਰ੍ਹੇਗੰਢ"
 #, kde-format
 msgid "Anniversary"
 msgstr "ਵਰ੍ਹੇਗੰਢ"
+
+#: ConfigurationPage.qml:16
+#, fuzzy, kde-format
+#| msgid "Birthdays & Anniversaries"
+msgctxt "@title:window"
+msgid "Birthdays & Anniversaries Configuration"
+msgstr "ਜਨਮਦਿਨ ਅਤੇ ਵਰ੍ਹੇਗੰਢਾਂ"
+
+#: ConfigurationPage.qml:24
+#, fuzzy, kde-format
+#| msgid "Reminder"
+msgctxt "@title:group"
+msgid "Reminder"
+msgstr "ਰਿਮਾਇਡਰ"
+
+#: ConfigurationPage.qml:31
+#, fuzzy, kde-format
+#| msgid "Set &reminder"
+msgctxt "@option:check"
+msgid "Set reminder"
+msgstr "ਰਿਮਾਇਡਰ ਸੈੱਟ ਕਰੋ(&r)"
+
+#: ConfigurationPage.qml:38
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Remind prior to event (days):"
+msgstr ""
 
 #~ msgid "Categories"
 #~ msgstr "ਕੈਟਾਗਰੀਆਂ"

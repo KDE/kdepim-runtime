@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2026-12-23 10:47+0200\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
+"PO-Revision-Date: 2026-12-27 17:20+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -20,31 +20,49 @@ msgstr ""
 "2);\n"
 "X-Generator: Lokalize 25.08.0\n"
 
-#: calendarhandler.cpp:89
+#: calendarhandler.cpp:96
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving calendars"
 msgstr "Izgūst kalendārus"
 
-#: calendarhandler.cpp:140
+#: calendarhandler.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving events for calendar '%1'"
 msgstr "Izgūst notikumus kalendāram „%1“"
 
-#: calendarhandler.cpp:218 taskhandler.cpp:168
+#: calendarhandler.cpp:243
+#, kde-format
+msgid "The calendar sync response is incomplete."
+msgstr ""
+
+#: calendarhandler.cpp:410 taskhandler.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding event to calendar '%1'"
 msgstr "Pievieno notikumu kalendārā „%1“"
 
-#: calendarhandler.cpp:244
+#: calendarhandler.cpp:415
+#, kde-format
+msgid "Create significant dates for Google contacts in the address book."
+msgstr ""
+
+#: calendarhandler.cpp:424
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Could not save the Google account settings."
+msgctxt "@title"
+msgid "Could not add event to Google Calendar"
+msgstr "Neizdevās saglabāt „Google“ konta iestatījumus."
+
+#: calendarhandler.cpp:444
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing event in calendar '%1'"
 msgstr "Maina notikumu kalendārā „%1“"
 
-#: calendarhandler.cpp:256
+#: calendarhandler.cpp:455
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing %1 event"
@@ -53,7 +71,14 @@ msgstr[0] "Noņem %1 notikumu"
 msgstr[1] "Noņem %1 notikumus"
 msgstr[2] "Noņem %1 notikumu"
 
-#: calendarhandler.cpp:272
+#: calendarhandler.cpp:471
+#, kde-format
+msgid ""
+"Google does not allow moving birthdays or other significant dates between "
+"calendars."
+msgstr ""
+
+#: calendarhandler.cpp:476
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving %1 event from calendar '%2' to calendar '%3'"
@@ -62,30 +87,30 @@ msgstr[0] "Pārvieto %1 notikumu no „%2“ kalendāra uz „%3“ kalendāru"
 msgstr[1] "Pārvieto %1 notikumus no „%2“ kalendāra uz „%3“ kalendāru"
 msgstr[2] "Pārvieto %1 notikumu no „%2“ kalendāra uz „%3“ kalendāru"
 
-#: calendarhandler.cpp:339
+#: calendarhandler.cpp:542
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing events tags"
 msgstr "Maina notikumu birkas"
 
-#: calendarhandler.cpp:343
+#: calendarhandler.cpp:546
 #, kde-format
 msgid "Failed to change tags on events"
 msgstr "Neizdevās mainīt notikumu birkas"
 
-#: calendarhandler.cpp:355
+#: calendarhandler.cpp:558
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating calendar '%1'"
 msgstr "Izveido kalendāru „%1“"
 
-#: calendarhandler.cpp:383
+#: calendarhandler.cpp:586
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing calendar '%1'"
 msgstr "Maina kalendāru „%1“"
 
-#: calendarhandler.cpp:396
+#: calendarhandler.cpp:599
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing calendar '%1'"
@@ -95,18 +120,16 @@ msgstr "Noņem kalendāru „%1“"
 #, kde-format
 msgctxt "@title:window"
 msgid "Google Groupware Account Configuration"
-msgstr ""
+msgstr "„Google“ grupprogrammatūras konta konfigurācija"
 
 #: ConfigurationPage.qml:46
-#, fuzzy, kde-format
-#| msgid "Configure…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Configure Account…"
-msgstr "Konfigurēt…"
+msgstr "Konfigurēt kontu…"
 
 #: ConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Not configured"
+#, kde-format
 msgctxt "@info:status"
 msgid "Not configured"
 msgstr "Nav konfigurēts"
@@ -118,11 +141,10 @@ msgid "Enable interval refresh"
 msgstr "Ieslēgt periodisku atsvaidzināšanu"
 
 #: ConfigurationPage.qml:61
-#, fuzzy, kde-format
-#| msgid "Refresh interval:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr "Atsvaidzināšanas intervāls:"
+msgstr "Atsvaidzināšanas intervāls (minūtēs):"
 
 #. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
 #: ConfigurationPage.qml:71 googlesettingswidget.ui:82
@@ -131,171 +153,177 @@ msgid "Fetch only events since:"
 msgstr "Izgūt tikai notikumus kopš:"
 
 #: ConfigurationPage.qml:81
-#, fuzzy, kde-format
-#| msgid "Enabled Calendars:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Enabled Calendars"
-msgstr "Ieslēgtie kalendāri:"
+msgstr "Ieslēgtie kalendāri"
 
 #: ConfigurationPage.qml:85
-#, fuzzy, kde-format
-#| msgid "Enabled Calendars:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload Calendars"
-msgstr "Ieslēgtie kalendāri:"
+msgstr "Pārlādēt kalendārus"
 
 #: ConfigurationPage.qml:94
-#, fuzzy, kde-format
-#| msgid "Enabled Tasklists:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Enabled Task Lists"
-msgstr "Ieslēgtie uzdevumu saraksti:"
+msgstr "Ieslēgtie uzdevumu saraksti"
 
 #: ConfigurationPage.qml:98
-#, fuzzy, kde-format
-#| msgid "Enabled Tasklists:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload Task Lists"
-msgstr "Ieslēgtie uzdevumu saraksti:"
+msgstr "Pārlādēt uzdevumu sarakstus"
 
-#: generichandler.cpp:24
+#: generichandler.cpp:25
 #, kde-format
 msgid "Cannot handle item linking"
 msgstr "Nevar apstrādāt vienuma sasaistīšanu"
 
-#: generichandler.cpp:29
+#: generichandler.cpp:30
 #, kde-format
 msgid "Cannot handle item unlinking"
 msgstr "Nevar apstrādāt vienuma atsaistīšanu"
 
-#: generichandler.cpp:34
+#: generichandler.cpp:35
 #, kde-format
 msgid "Cannot handle item tag changes"
 msgstr "Nevar apstrādāt vienuma birkas izmaiņas"
 
-#: generichandler.cpp:61
+#: generichandler.cpp:64
 #, kde-format
 msgctxt "@status"
 msgid "Ready"
 msgstr "Gatavs"
 
-#: generichandler.h:66 generichandler.h:78
+#: generichandler.h:66 generichandler.h:78 taskhandler.cpp:233
 #, kde-format
 msgid "Invalid item."
 msgstr "Nederīgs vienums."
 
-#: googleconfigquick.cpp:65
+#: googleconfigquick.cpp:65 googlesettingswidget.cpp:187
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Could not save the Google account credentials in the system keychain: %1"
 msgstr ""
+"Neizdevās saglabāt „Google“ konta akreditācijas datus sistēmas atslēgu "
+"saišķī: %1"
 
 #: googleconfigquick.cpp:86
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the Google account settings."
-msgstr ""
+msgstr "Neizdevās saglabāt „Google“ konta iestatījumus."
 
 #: googleconfigquick.cpp:150
 #, kde-format
 msgctxt "@info"
 msgid "Could not sign in to the Google account."
-msgstr ""
+msgstr "Neizdevās pierakstīties „Google“ kontā."
 
-#: googleresource.cpp:79
+#: googleresource.cpp:83
 #, kde-format
 msgid "Fetching password…"
 msgstr "Izgūst paroli…"
 
-#: googleresource.cpp:127
+#: googleresource.cpp:131
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "Gatavs"
 
-#: googleresource.cpp:139
+#: googleresource.cpp:143
 #, kde-format
 msgid "Not configured"
 msgstr "Nav konfigurēts"
 
-#: googleresource.cpp:139
+#: googleresource.cpp:143
 #, kde-format
 msgctxt "%1 is account name (user@gmail.com)"
 msgid "Google Groupware (%1)"
 msgstr "„Google“ grupprogrammatūra (%1)"
 
-#: googleresource.cpp:190
+#: googleresource.cpp:215 googleresource.cpp:230
 #, kde-format
 msgid "Account has been logged out."
 msgstr "Konts ir izrakstījies."
 
-#: googleresource.cpp:193
+#: googleresource.cpp:218
 #, kde-format
 msgid ""
 "Google Groupware has been logged out from your account. Please log in to "
 "enable Google Contacts and Calendar sync again."
 msgstr ""
-"„Google“ grupprogrammatūra ir izrakstīta no jūsu konta. Ierakstieties, lai "
+"„Google“ grupprogrammatūra ir izrakstīta no jūsu konta. Pierakstieties, lai "
 "atkal ieslēgtu „Google“ kontaktu un kalendāru sinhronizāciju."
 
-#: googleresource.cpp:194
+#: googleresource.cpp:219
 #, kde-format
 msgid ""
 "Google Groupware has been logged out from account %1. Please log in to "
 "enable Google Contacts and Calendar sync again."
 msgstr ""
-"„Google“ grupprogrammatūra ir izrakstīta no „%1“ konta. Ierakstieties, lai "
+"„Google“ grupprogrammatūra ir izrakstīta no „%1“ konta. Pierakstieties, lai "
 "atkal ieslēgtu „Google“ kontaktu un kalendāra sinhronizāciju."
 
-#: googleresource.cpp:198
+#: googleresource.cpp:223
 #, kde-format
 msgctxt "@title"
 msgid "%1 needs your attention."
 msgstr "„%1“ vajadzīga jūsu uzmanība."
 
-#: googleresource.cpp:203
+#: googleresource.cpp:228
 #, kde-format
 msgctxt "@action"
 msgid "Log in"
 msgstr "Pierakstīties"
 
-#: googleresource.cpp:215 googleresource.cpp:216
+#: googleresource.cpp:244 googleresource.cpp:245
 #, kde-format
 msgctxt "@info:status"
 msgid "Resource is not configured"
 msgstr "Resurss nav konfigurēts"
 
-#: googleresource.cpp:231
-#, kde-format
-msgid "Failed to refresh tokens"
-msgstr "Neizdevās atsvaidzināt pilnvaras"
+#: googleresource.cpp:280
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Could not sign in to the Google account."
+msgid "Please sign in with the configured Google account."
+msgstr "Neizdevās pierakstīties „Google“ kontā."
 
-#: googleresource.cpp:415 googleresource.cpp:429 googleresource.cpp:443
-#: googleresource.cpp:458 googleresource.cpp:472 googleresource.cpp:486
-#: googleresource.cpp:500
+#: googleresource.cpp:474 googleresource.cpp:488 googleresource.cpp:502
+#: googleresource.cpp:517 googleresource.cpp:531 googleresource.cpp:545
+#: googleresource.cpp:559
 #, kde-format
 msgid "Invalid payload type"
 msgstr "Nederīgs satura tips"
 
-#: googleresource.cpp:514 googleresource.cpp:528 googleresource.cpp:542
+#: googleresource.cpp:573 googleresource.cpp:587 googleresource.cpp:601
 #, kde-format
 msgid "Unknown collection mimetype"
 msgstr "Nezināms kolekcijas MIME tips"
 
-#: googlesettings.cpp:48
+#: googlesettings.cpp:49
 #, kde-format
 msgctxt "@info:status"
 msgid "No username set"
 msgstr "Nav iestatīts lietotājvārds"
 
-#: googlesettings.cpp:67
+#: googlesettings.cpp:68
 #, kde-format
 msgctxt "@info:status"
 msgid "Unable to read password: %1"
 msgstr "Neizdodas nolasīt paroli: %1"
 
-#: googlesettingswidget.cpp:38
+#: googlesettings.cpp:244
+#, kde-format
+msgctxt "@item:inlistbox Calendar name and owner or identifier"
+msgid "%1 (%2)"
+msgstr ""
+
+#: googlesettingswidget.cpp:55
 #, kde-format
 msgid "%v minute"
 msgid_plural "%v minutes"
@@ -304,7 +332,7 @@ msgstr[1] "%v minūtes"
 msgstr[2] "%v minūšu"
 
 #. i18n: ectx: property (text), widget (QLabel, accountLabel)
-#: googlesettingswidget.cpp:100 googlesettingswidget.ui:30
+#: googlesettingswidget.cpp:122 googlesettingswidget.ui:30
 #, kde-format
 msgid "<b>Not configured</b>"
 msgstr "<b>Nav konfigurēts</b>"
@@ -346,60 +374,78 @@ msgstr "Pārlādēt"
 msgid "Enabled Tasklists:"
 msgstr "Ieslēgtie uzdevumu saraksti:"
 
-#: personhandler.cpp:82
+#: personhandler.cpp:84
 #, kde-format
 msgctxt "Name of a group of contacts"
 msgid "Coworkers"
 msgstr "Kolēģi"
 
-#: personhandler.cpp:84
+#: personhandler.cpp:86
 #, kde-format
 msgctxt "Name of a group of contacts"
 msgid "Friends"
 msgstr "Draugi"
 
-#: personhandler.cpp:86
+#: personhandler.cpp:88
 #, kde-format
 msgctxt "Name of a group of contacts"
 msgid "Family"
 msgstr "Ģimene"
 
-#: personhandler.cpp:88
+#: personhandler.cpp:90
 #, kde-format
 msgctxt "Name of a group of contacts"
 msgid "My Contacts"
 msgstr "Mani kontakti"
 
-#: personhandler.cpp:112
+#: personhandler.cpp:116
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving contacts groups"
 msgstr "Izgūst kontaktu grupas"
 
-#: personhandler.cpp:119 personhandler.cpp:125
+#: personhandler.cpp:123 personhandler.cpp:129
 #, kde-format
 msgid "Other Contacts"
 msgstr "Citi kontakti"
 
-#: personhandler.cpp:165
+#: personhandler.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving contacts for group '%1'"
 msgstr "Izgūst kontaktus grupai „%1“"
 
-#: personhandler.cpp:365
+#: personhandler.cpp:193
+#, kde-format
+msgid "The contact sync response is incomplete."
+msgstr ""
+
+#: personhandler.cpp:203 personhandler.cpp:279 personhandler.cpp:300
+#: personhandler.cpp:316 personhandler.cpp:396
+#, kde-format
+msgid "Invalid contact received from Google."
+msgstr ""
+
+#: personhandler.cpp:360
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding contact to group '%1'"
 msgstr "Pievieno kontaktu grupai „%1“"
 
-#: personhandler.cpp:399
+#: personhandler.cpp:388
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing contact"
 msgstr "Maina kontaktu"
 
-#: personhandler.cpp:413
+#: personhandler.cpp:400
+#, kde-format
+msgid ""
+"The contact has changed on Google. Synchronize your contacts before editing "
+"it again."
+msgstr ""
+
+#: personhandler.cpp:428
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing %1 contact"
@@ -408,12 +454,12 @@ msgstr[0] "Noņem %1 kontaktu"
 msgstr[1] "Noņem %1 kontaktus"
 msgstr[2] "Noņem %1 kontaktu"
 
-#: personhandler.cpp:433
+#: personhandler.cpp:447
 #, kde-format
 msgid "Invalid source or destination collection"
 msgstr "Nederīga avota vai galamērķa kolekcija"
 
-#: personhandler.cpp:439
+#: personhandler.cpp:453
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving %1 contact from group '%2' to '%3'"
@@ -422,7 +468,7 @@ msgstr[0] "Pārvieto %1 kontaktu no „%2“ grupas uz „%3“"
 msgstr[1] "Pārvieto %1 kontaktus no „%2“ grupas uz „%3“"
 msgstr[2] "Pārvieto %1 kontaktu no „%2“ grupas uz „%3“"
 
-#: personhandler.cpp:456
+#: personhandler.cpp:470
 #, kde-format
 msgctxt "@info:status"
 msgid "Linking %1 contact"
@@ -431,7 +477,7 @@ msgstr[0] "Sasaista %1 kontaktu"
 msgstr[1] "Sasaista %1 kontaktus"
 msgstr[2] "Sasaista %1 kontaktu"
 
-#: personhandler.cpp:470
+#: personhandler.cpp:484
 #, kde-format
 msgctxt "@info:status"
 msgid "Unlinking %1 contact"
@@ -440,19 +486,19 @@ msgstr[0] "Atsaista %1 kontaktu"
 msgstr[1] "Atsaista %1 kontaktus"
 msgstr[2] "Atsaista %1 kontaktu"
 
-#: personhandler.cpp:503
+#: personhandler.cpp:517
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating new contact group '%1'"
 msgstr "Izveido jaunu kontaktu grupu: „%1“"
 
-#: personhandler.cpp:524
+#: personhandler.cpp:538
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing contact group '%1'"
 msgstr "Maina kontaktu grupu: „%1“"
 
-#: personhandler.cpp:549
+#: personhandler.cpp:563
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing contact group '%1'"
@@ -470,13 +516,13 @@ msgstr "Kolekcijā esošo kalendāru ID"
 msgid "IDs of task lists in collection"
 msgstr "Kolekcijā esošo uzdevumu sarakstu ID"
 
-#: taskhandler.cpp:68
+#: taskhandler.cpp:73
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving task lists"
 msgstr "Izgūst uzdevumu sarakstus"
 
-#: taskhandler.cpp:101
+#: taskhandler.cpp:106
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving tasks for list '%1'"
@@ -488,7 +534,7 @@ msgctxt "@info:status"
 msgid "Changing task in list '%1'"
 msgstr "Maina uzdevumu „%1“ sarakstā"
 
-#: taskhandler.cpp:213
+#: taskhandler.cpp:214
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing %1 task"
@@ -497,38 +543,41 @@ msgstr[0] "Noņem %1 uzdevumu"
 msgstr[1] "Noņem %1 uzdevumus"
 msgstr[2] "Noņem %1 uzdevumu"
 
-#: taskhandler.cpp:223
+#: taskhandler.cpp:225
 #, kde-format
 msgid "Failed to delete task: %1"
 msgstr "Neizdevās dzēst uzdevumu: %1"
 
-#: taskhandler.cpp:259
+#: taskhandler.cpp:270
 #, kde-format
 msgid "Failed to reparent subtasks: %1"
 msgstr "Neizdevās mainīt apakšuzdevumu vecākuzdevumu: %1"
 
-#: taskhandler.cpp:290
+#: taskhandler.cpp:308
 #, kde-format
 msgid "Moving tasks between task lists is not supported"
 msgstr "Programma neatbalsta uzdevumu pārvietošanu starp uzdevumu sarakstiem"
 
-#: taskhandler.cpp:295
+#: taskhandler.cpp:313
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating new task list '%1'"
 msgstr "Izveido jaunu uzdevumu sarakstu: „%1“"
 
-#: taskhandler.cpp:320
+#: taskhandler.cpp:338
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing task list '%1'"
 msgstr "Maina uzdevumu sarakstu: „%1“"
 
-#: taskhandler.cpp:333
+#: taskhandler.cpp:351
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing task list '%1'"
 msgstr "Noņem uzdevumu sarakstu: „%1“"
+
+#~ msgid "Failed to refresh tokens"
+#~ msgstr "Neizdevās atsvaidzināt pilnvaras"
 
 #~ msgid "Can't fetch password"
 #~ msgstr "Nevar izgūt paroli"
