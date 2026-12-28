@@ -11,6 +11,7 @@
 #include "ewsmtaconfigdialog.h"
 #include "ewsmtasettings.h"
 #include "ewsresourceinterface.h"
+#include <Akonadi/ServerManager>
 #include <KLocalizedString>
 #include <KMime/Message>
 
@@ -28,7 +29,10 @@ bool EwsMtaResource::connectEws()
     if (mEwsResource) {
         return true;
     }
-    mEwsResource = new OrgKdeAkonadiEwsResourceInterface(QStringLiteral("org.freedesktop.Akonadi.Resource.") + EwsMtaSettings::ewsResource(),
+    if (EwsMtaSettings::ewsResource().isEmpty()) {
+        return false;
+    }
+    mEwsResource = new OrgKdeAkonadiEwsResourceInterface(ServerManager::agentServiceName(ServerManager::Resource, EwsMtaSettings::ewsResource()),
                                                          QStringLiteral("/"),
                                                          QDBusConnection::sessionBus(),
                                                          this);

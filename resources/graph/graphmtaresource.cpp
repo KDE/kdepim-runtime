@@ -8,6 +8,8 @@
 #include "graph_debug.h"
 #include "graphresourceinterface.h"
 
+#include <Akonadi/AgentManager>
+#include <Akonadi/ServerManager>
 #include <KConfigGroup>
 #include <KLocalizedString>
 #include <KMime/Message>
@@ -16,8 +18,7 @@
 #include <kconfig_version.h>
 
 using namespace Akonadi;
-
-static const auto kResourceServicePrefix = QLatin1String("org.freedesktop.Akonadi.Resource.akonadi_graph_resource");
+using namespace Qt::Literals::StringLiterals;
 
 GraphMtaResource::GraphMtaResource(const QString &id)
     : Akonadi::ResourceWidgetBase(id)
@@ -35,28 +36,30 @@ bool GraphMtaResource::connectToMasterResource()
     // Which receive resource owns the account this transport sends through. Pinned in
     // the config; with a single Graph account the instance is adopted automatically.
     KConfigGroup group(config(), QStringLiteral("General"));
-    const QString pinned = group.readEntry("MasterResource", QString());
+    // Older versions also stored the Akonadi instance, separated by a dot
+    const QString pinned = group.readEntry("MasterResource", QString()).section(u'.', 0, 0);
 
     QStringList candidates;
-    const QStringList services = QDBusConnection::sessionBus().interface()->registeredServiceNames().value();
-    for (const QString &service : services) {
-        if (service.startsWith(kResourceServicePrefix)) {
-            candidates.append(service);
+    const auto instances = AgentManager::self()->instances();
+    for (const AgentInstance &instance : instances) {
+        if (instance.type().identifier() == "akonadi_graph_resource"_L1
+            && QDBusConnection::sessionBus().interface()->isServiceRegistered(
+                ServerManager::agentServiceName(ServerManager::Resource, instance.identifier()))) {
+            candidates.append(instance.identifier());
         }
     }
-    const QLatin1String serviceBase("org.freedesktop.Akonadi.Resource.");
-    QString service;
+    QString identifier;
     if (!pinned.isEmpty()) {
-        service = serviceBase + pinned;
-        if (!candidates.contains(service)) {
+        identifier = pinned;
+        if (!candidates.contains(identifier)) {
             qCWarning(GRAPH_LOG) << "configured master resource" << pinned << "is not running";
             return false;
         }
     } else if (candidates.size() == 1) {
-        service = candidates.constFirst();
+        identifier = candidates.constFirst();
         // Remember the choice so a second account added later cannot silently
         // re-route this transport to the wrong mailbox.
-        group.writeEntry("MasterResource", service.mid(serviceBase.size()));
+        group.writeEntry("MasterResource", identifier);
 #if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
         group.syncNow();
 #else
@@ -68,7 +71,10 @@ bool GraphMtaResource::connectToMasterResource()
         return false;
     }
 
-    auto iface = new OrgKdeAkonadiGraphResourceInterface(service, QStringLiteral("/"), QDBusConnection::sessionBus(), this);
+    auto iface = new OrgKdeAkonadiGraphResourceInterface(ServerManager::agentServiceName(ServerManager::Resource, identifier),
+                                                         QStringLiteral("/"),
+                                                         QDBusConnection::sessionBus(),
+                                                         this);
     if (!iface->isValid()) {
         delete iface;
         return false;
