@@ -44,16 +44,6 @@ static constexpr auto userAgents = std::to_array<StringPair>(
 
 static constexpr auto pkeyPasswordMapKey = QLatin1StringView("pkey-password");
 
-static bool execJob(KJob *job)
-{
-    QEventLoop loop;
-    QObject::connect(job, &KJob::finished, &loop, [&](KJob *j) {
-        loop.exit(j->error());
-    });
-    job->start();
-    return loop.exec() == 0;
-}
-
 EwsConfigDialog::EwsConfigDialog(EwsResource *parentResource, EwsClient &client, WId wId, EwsSettings *settings)
     : QDialog()
     , mParentResource(parentResource)
@@ -274,34 +264,10 @@ void EwsConfigDialog::autoDiscoveryFinished(KJob *job)
     mProgressDialog = nullptr;
 }
 
-void EwsConfigDialog::tryConnectFinished(KJob *job)
-{
-    if (job->error() || job != mTryConnectJob) {
-        KMessageBox::error(this, job->errorText(), i18nc("Exchange server connection", "Connection failed"));
-        mUi->serverStatusText->setText(i18nc("Exchange server status", "Failed"));
-        mUi->serverVersionText->setText(i18nc("Exchange server version", "Unknown"));
-    } else {
-        mUi->serverStatusText->setText(i18nc("Exchange server status", "OK"));
-        mUi->serverVersionText->setText(mTryConnectJob->serverVersion().toString());
-    }
-    mTryConnectJob = nullptr;
-    mProgressDialog->hide();
-    mProgressDialog->deleteLater();
-    mProgressDialog = nullptr;
-}
-
 void EwsConfigDialog::autoDiscoveryCancelled()
 {
     mAutoDiscoveryJob->kill();
     mAutoDiscoveryJob = nullptr;
-    mProgressDialog->deleteLater();
-    mProgressDialog = nullptr;
-}
-
-void EwsConfigDialog::tryConnectCancelled()
-{
-    mTryConnectJob->kill();
-    mTryConnectJobCancelled = true;
     mProgressDialog->deleteLater();
     mProgressDialog = nullptr;
 }
@@ -352,42 +318,23 @@ void EwsConfigDialog::dialogAccepted()
     }
 
     if (mTryConnectNeeded) {
-        EwsClient cli;
-        cli.setUrl(mUi->kcfg_BaseUrl->text());
-        const auto auth = prepareAuth();
-        cli.setAuth(auth);
-        if (mUi->userAgentGroupBox->isChecked()) {
-            cli.setUserAgent(mUi->userAgentEdit->text());
-        }
-        cli.setEnableNTLMv2(mUi->kcfg_EnableNTLMv2->isChecked());
-        mTryConnectJob = new EwsGetFolderRequest(cli, this);
-        mTryConnectJob->setFolderShape(EwsFolderShape(EwsShapeIdOnly));
-        mTryConnectJob->setFolderIds(EwsId::List() << EwsId(EwsDIdInbox));
-        connect(mTryConnectJob, &EwsGetFolderRequest::result, this, &EwsConfigDialog::tryConnectFinished);
-        mProgressDialog = new EwsProgressDialog(this, EwsProgressDialog::TryConnect);
-        connect(mProgressDialog, &QDialog::rejected, this, &EwsConfigDialog::tryConnectCancelled);
-        mTryConnectJob->start();
-        if (!execJob(mTryConnectJob)) {
-            if (!mTryConnectJobCancelled) {
-                if (KMessageBox::questionTwoActions(
-                        this,
-                        i18n("Connecting to Exchange failed. This can be caused by incorrect parameters. Do you still want to save your settings?"),
-                        i18nc("@title:window", "Exchange server connection"),
-                        KStandardGuiItem::save(),
-                        KStandardGuiItem::cancel())
-                    == KMessageBox::ButtonCode::PrimaryAction) {
-                    accept();
-                }
-            }
+        const auto result = checkConnection();
+        if (result == ConnectionResult::Cancelled) {
             return;
-        } else {
-            accept();
+        }
+        if (result == ConnectionResult::Failed
+            && KMessageBox::questionTwoActions(
+                   this,
+                   i18n("Connecting to Exchange failed. This can be caused by incorrect parameters. Do you still want to save your settings?"),
+                   i18nc("@title:window", "Exchange server connection"),
+                   KStandardGuiItem::save(),
+                   KStandardGuiItem::cancel())
+                != KMessageBox::ButtonCode::PrimaryAction) {
+            return;
         }
     }
 
-    if (!mTryConnectNeeded && !mAutoDiscoveryNeeded) {
-        accept();
-    }
+    accept();
 }
 
 void EwsConfigDialog::enableTryConnect()
@@ -409,33 +356,50 @@ void EwsConfigDialog::updateConnectionButtons()
 
 void EwsConfigDialog::tryConnect()
 {
+    QString errorText;
+    if (checkConnection(&errorText) == ConnectionResult::Failed) {
+        KMessageBox::error(this, errorText, i18n("Connection failed"));
+    }
+}
+
+EwsConfigDialog::ConnectionResult EwsConfigDialog::checkConnection(QString *errorText)
+{
     EwsClient cli;
     cli.setUrl(mUi->kcfg_BaseUrl->text());
-    const auto auth = prepareAuth();
-    cli.setAuth(auth);
+    cli.setAuth(prepareAuth());
     if (mUi->userAgentGroupBox->isChecked()) {
         cli.setUserAgent(mUi->userAgentEdit->text());
     }
     cli.setEnableNTLMv2(mUi->kcfg_EnableNTLMv2->isChecked());
-    mTryConnectJob = new EwsGetFolderRequest(cli, this);
-    mTryConnectJob->setFolderShape(EwsFolderShape(EwsShapeIdOnly));
-    mTryConnectJob->setFolderIds(EwsId::List() << EwsId(EwsDIdInbox));
-    mTryConnectJobCancelled = false;
-    mProgressDialog = new EwsProgressDialog(this, EwsProgressDialog::TryConnect);
-    connect(mProgressDialog, &QDialog::rejected, this, &EwsConfigDialog::tryConnectCancelled);
-    mProgressDialog->show();
-    if (!execJob(mTryConnectJob)) {
-        if (!mTryConnectJobCancelled) {
-            mUi->serverStatusText->setText(i18nc("Exchange server status", "Failed"));
-            mUi->serverVersionText->setText(i18nc("Exchange server version", "Unknown"));
-            KMessageBox::error(this, mTryConnectJob->errorText(), i18n("Connection failed"));
-        }
-    } else {
-        mUi->serverStatusText->setText(i18nc("Exchange server status", "OK"));
-        mUi->serverVersionText->setText(mTryConnectJob->serverVersion().toString());
+
+    EwsGetFolderRequest request(cli, this);
+    request.setAutoDelete(false);
+    request.setFolderShape(EwsFolderShape(EwsShapeIdOnly));
+    request.setFolderIds(EwsId::List() << EwsId(EwsDIdInbox));
+
+    EwsProgressDialog progress(this, EwsProgressDialog::TryConnect);
+    bool finished = false;
+    connect(&request, &KJob::finished, &progress, [&] {
+        finished = true;
+        progress.accept();
+    });
+    request.start();
+    if (!finished && progress.exec() == QDialog::Rejected) {
+        return ConnectionResult::Cancelled;
     }
-    mProgressDialog->hide();
-    mTryConnectJob = nullptr;
+
+    if (request.error()) {
+        mUi->serverStatusText->setText(i18nc("Exchange server status", "Failed"));
+        mUi->serverVersionText->setText(i18nc("Exchange server version", "Unknown"));
+        if (errorText) {
+            *errorText = request.errorText();
+        }
+        return ConnectionResult::Failed;
+    }
+
+    mUi->serverStatusText->setText(i18nc("Exchange server status", "OK"));
+    mUi->serverVersionText->setText(request.serverVersion().toString());
+    return ConnectionResult::Success;
 }
 
 void EwsConfigDialog::userAgentChanged(int)
@@ -470,13 +434,13 @@ EwsAbstractAuth *EwsConfigDialog::prepareAuth()
         mAuthMap[pkeyPasswordMapKey] = mUi->pkeyAuthPassword->password();
     }
 
-    connect(auth, &EwsAbstractAuth::requestWalletPassword, this, [&](bool) {
+    connect(auth, &EwsAbstractAuth::requestWalletPassword, this, [this, auth](bool) {
         auth->walletPasswordRequestFinished(mUi->passwordEdit->password());
     });
-    connect(auth, &EwsAbstractAuth::requestWalletMap, this, [&]() {
+    connect(auth, &EwsAbstractAuth::requestWalletMap, this, [this, auth]() {
         auth->walletMapRequestFinished(mAuthMap);
     });
-    connect(auth, &EwsAbstractAuth::setWalletMap, this, [&](const QMap<QString, QString> &map) {
+    connect(auth, &EwsAbstractAuth::setWalletMap, this, [this](const QMap<QString, QString> &map) {
         mAuthMap = map;
     });
 
@@ -485,11 +449,11 @@ EwsAbstractAuth *EwsConfigDialog::prepareAuth()
     QEventLoop loop;
     bool authFinished = false;
 
-    connect(auth, &EwsAbstractAuth::authSucceeded, this, [&]() {
+    connect(auth, &EwsAbstractAuth::authSucceeded, &loop, [&]() {
         authFinished = true;
         loop.exit(0);
     });
-    connect(auth, &EwsAbstractAuth::authFailed, this, [&](const QString &) {
+    connect(auth, &EwsAbstractAuth::authFailed, &loop, [&](const QString &) {
         authFinished = true;
         loop.exit(0);
     });
