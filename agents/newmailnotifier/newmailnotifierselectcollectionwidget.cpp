@@ -60,7 +60,9 @@ bool NewMailNotifierCollectionProxyModel::setData(const QModelIndex &index, cons
     if (role == Qt::CheckStateRole) {
         if (index.isValid()) {
             const auto collection = data(index, Akonadi::EntityTreeModel::CollectionRole).value<Akonadi::Collection>();
-            mNotificationCollection[collection] = (value == Qt::Checked);
+            // QHash keeps the existing key, whose attributes may be outdated
+            mNotificationCollection.remove(collection);
+            mNotificationCollection.insert(collection, value == Qt::Checked);
             Q_EMIT dataChanged(index, index);
             return true;
         }
