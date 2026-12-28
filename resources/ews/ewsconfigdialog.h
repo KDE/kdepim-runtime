@@ -43,6 +43,7 @@ private:
     void setAutoDiscoveryNeeded();
     void dialogAccepted();
     void enableTryConnect();
+    void updateConnectionButtons();
     void tryConnect();
     void userAgentChanged(int index);
     EwsAbstractAuth *prepareAuth();

@@ -106,9 +106,7 @@ EwsConfigDialog::EwsConfigDialog(EwsResource *parentResource, EwsClient &client,
         mUi->serverVersionText->setText(serverVer.toString());
     }
 
-    bool baseUrlEmpty = mUi->kcfg_BaseUrl->text().isEmpty();
-    mUi->tryConnectButton->setEnabled(!baseUrlEmpty);
-    mTryConnectNeeded = baseUrlEmpty;
+    mTryConnectNeeded = mUi->kcfg_BaseUrl->text().isEmpty();
 
     connect(mSettings.data(), &EwsSettings::passwordRequestFinished, mUi->passwordEdit, &KPasswordLineEdit::setPassword);
     mSettings->requestPassword();
@@ -181,13 +179,13 @@ EwsConfigDialog::EwsConfigDialog(EwsResource *parentResource, EwsClient &client,
     connect(mUi->authUsernameRadioButton, &QRadioButton::toggled, this, &EwsConfigDialog::setAutoDiscoveryNeeded);
     connect(mUi->authOAuth2RadioButton, &QRadioButton::toggled, this, &EwsConfigDialog::setAutoDiscoveryNeeded);
     connect(mUi->authInTuneRadioButton, &QRadioButton::toggled, this, &EwsConfigDialog::setAutoDiscoveryNeeded);
+    connect(mUi->kcfg_AutoDiscovery, &QCheckBox::toggled, this, &EwsConfigDialog::setAutoDiscoveryNeeded);
     connect(mUi->kcfg_BaseUrl, &QLineEdit::textChanged, this, &EwsConfigDialog::enableTryConnect);
     connect(mUi->tryConnectButton, &QPushButton::clicked, this, &EwsConfigDialog::tryConnect);
     connect(mUi->userAgentCombo, &QComboBox::currentIndexChanged, this, &EwsConfigDialog::userAgentChanged);
     connect(mUi->clearFolderTreeSyncStateButton, &QPushButton::clicked, mParentResource, &EwsResource::clearFolderTreeSyncState);
 
-    mButtonBox->button(QDialogButtonBox::Ok)
-        ->setEnabled(!baseUrlEmpty && !mAutoDiscoveryNeeded && (!mUi->kcfg_Email->text().isEmpty() || !mUi->kcfg_Username->text().isEmpty()));
+    updateConnectionButtons();
 }
 
 EwsConfigDialog::~EwsConfigDialog()
@@ -310,23 +308,10 @@ void EwsConfigDialog::tryConnectCancelled()
 
 void EwsConfigDialog::setAutoDiscoveryNeeded()
 {
-    // When using OAuth2 autodiscovery is not needed, unless the user customized the base URL.
-    if (mUi->authOAuth2RadioButton->isChecked() && mUi->kcfg_AutoDiscovery->isChecked()) {
-        mAutoDiscoveryNeeded = false;
-    } else {
-        mAutoDiscoveryNeeded = true;
-    }
+    mAutoDiscoveryNeeded = mUi->kcfg_AutoDiscovery->isChecked() && !mUi->authOAuth2RadioButton->isChecked();
     mTryConnectNeeded = true;
     mAuthMap.clear();
-
-    /* Enable the OK button when at least the e-mail and username fields are set. Additionally if
-     * autodiscovery is disabled, enable the OK button only if the base URL is set. */
-    bool okEnabled = !mUi->kcfg_Username->text().isEmpty() || !mUi->kcfg_Email->text().isEmpty();
-    if (!mUi->kcfg_AutoDiscovery->isChecked() && mUi->kcfg_BaseUrl->text().isEmpty()) {
-        okEnabled = false;
-    }
-    mButtonBox->button(QDialogButtonBox::Ok)->setEnabled(okEnabled);
-
+    updateConnectionButtons();
     mUi->pkeyAuthGroupBox->setEnabled(mUi->authOAuth2RadioButton->isChecked());
 }
 
@@ -408,16 +393,18 @@ void EwsConfigDialog::dialogAccepted()
 void EwsConfigDialog::enableTryConnect()
 {
     mTryConnectNeeded = true;
-    bool baseUrlEmpty = mUi->kcfg_BaseUrl->text().isEmpty();
+    updateConnectionButtons();
+}
 
-    /* Enable the OK button when at least the e-mail and username fields are set. Additionally if
-     * autodiscovery is disabled, enable the OK button only if the base URL is set. */
-    bool okEnabled = !mUi->kcfg_Username->text().isEmpty() && !mUi->kcfg_Email->text().isEmpty();
-    if (!mUi->kcfg_AutoDiscovery->isChecked() && baseUrlEmpty) {
-        okEnabled = false;
-    }
-    mButtonBox->button(QDialogButtonBox::Ok)->setEnabled(okEnabled);
-    mUi->tryConnectButton->setEnabled(!baseUrlEmpty);
+void EwsConfigDialog::updateConnectionButtons()
+{
+    const bool hasUrl = !mUi->kcfg_BaseUrl->text().isEmpty();
+    const bool hasEmail = !mUi->kcfg_Email->text().isEmpty();
+    const bool hasUsername = mUi->authUsernameRadioButton->isChecked() && !mUi->kcfg_Username->text().isEmpty();
+    const bool oauth = mUi->authOAuth2RadioButton->isChecked();
+    const bool canDiscover = mUi->kcfg_AutoDiscovery->isChecked() && !oauth && hasEmail;
+    mButtonBox->button(QDialogButtonBox::Ok)->setEnabled(canDiscover || (hasUrl && (oauth || hasEmail || hasUsername)));
+    mUi->tryConnectButton->setEnabled(hasUrl);
 }
 
 void EwsConfigDialog::tryConnect()
