@@ -54,7 +54,6 @@ endif()
 
 add_subdirectory(maildir)
 
-add_subdirectory(openxchange)
 add_subdirectory(pop3)
 
 add_subdirectory(google-groupware)
