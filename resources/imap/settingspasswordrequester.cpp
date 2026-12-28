@@ -90,13 +90,13 @@ void SettingsPasswordRequester::askUserInput(const QString &serverError)
 
     auto tryAgainAction = notification->addAction(i18nc("@action:button", "Try again"));
     connect(tryAgainAction, &KNotificationAction::activated, this, [this, notification]() {
-        disconnect(notification, &KNotification::closed, nullptr, nullptr);
+        disconnect(notification, &KNotification::closed, this, nullptr);
         slotTryAgainClicked();
     });
 
     auto openSettingsAction = notification->addAction(i18nc("@action:button", "Open settings"));
     connect(openSettingsAction, &KNotificationAction::activated, this, [this, notification]() {
-        disconnect(notification, &KNotification::closed, nullptr, nullptr);
+        disconnect(notification, &KNotification::closed, this, nullptr);
         slotOpenSettingsClicked();
     });
 
