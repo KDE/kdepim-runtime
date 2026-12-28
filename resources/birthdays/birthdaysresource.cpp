@@ -53,6 +53,7 @@ BirthdaysResource::~BirthdaysResource() = default;
 
 void BirthdaysResource::slotReloadConfig()
 {
+    Settings::self()->load();
     doFullSearch();
     synchronizeCollectionTree();
 }
