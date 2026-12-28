@@ -557,27 +557,36 @@ private Q_SLOTS:
                  << "S: * 0 RECENT"
                  << "S: * OK [ UIDVALIDITY 1149151135  ]"
                  << "S: A000005 OK select done"
-                 << "C: A000006 STATUS \"INBOX/Foo\" (UIDNEXT)"
-                 << "S: * STATUS \"INBOX/Foo\" (UIDNEXT 10)"
+                 << "C: A000006 STATUS \"INBOX/Foo\" (UIDNEXT)";
+        auto invalidUidNextScenario = scenario;
+        scenario << "S: * STATUS \"INBOX/Foo\" (UIDNEXT 10)"
                  << "S: A000006 OK status done"
-                 << "C: A000007 UID SEARCH UID 1:10"
-                 << "S: * SEARCH 1 2 3 4 5 6 7 8 9"
-                 << "S: A000007 OK search done"
-                 << "C: A000008 UID FETCH 1:9 (RFC822.SIZE INTERNALDATE BODY.PEEK[] FLAGS UID)"
-                 << "S: * 1 FETCH ( FLAGS (\\Seen) UID 2321 INTERNALDATE \"29-Jun-2010 15:26:42 +0200\" "
-                    "RFC822.SIZE 75 BODY[] {75}\r\n"
-                    "From: Foo <foo@kde.org>\r\n"
-                    "To: Bar <bar@kde.org>\r\n"
-                    "Subject: Test Mail\r\n"
-                    "\r\n"
-                    "Test\r\n"
-                    " )"
-                 << "S: A000008 OK fetch done";
+                 << "C: A000007 UID SEARCH UID 1:10";
+        invalidUidNextScenario << "S: * STATUS \"INBOX/Foo\" (UIDNEXT 1)"
+                               << "S: A000006 OK status done"
+                               << "C: A000007 UID SEARCH UID 1:*";
+        const QList<QByteArray> searchAndFetch{
+            "S: * SEARCH 7",
+            "S: A000007 OK search done",
+            "C: A000008 UID FETCH 7 (RFC822.SIZE INTERNALDATE BODY.PEEK[] FLAGS UID)",
+            "S: * 1 FETCH ( FLAGS (\\Seen) UID 7 INTERNALDATE \"29-Jun-2010 15:26:42 +0200\" "
+            "RFC822.SIZE 75 BODY[] {75}\r\n"
+            "From: Foo <foo@kde.org>\r\n"
+            "To: Bar <bar@kde.org>\r\n"
+            "Subject: Test Mail\r\n"
+            "\r\n"
+            "Test\r\n"
+            " )",
+            "S: A000008 OK fetch done",
+        };
 
         callNames.clear();
         callNames << QStringLiteral("itemsRetrieved") << QStringLiteral("applyCollectionChanges") << QStringLiteral("itemsRetrievalDone");
 
-        QTest::newRow("missing uidnext") << collection << scenario << callNames;
+        QTest::newRow("missing uidnext") << collection << (scenario + searchAndFetch) << callNames;
+
+        collection.attribute<UidNextAttribute>()->setUidNext(1);
+        QTest::newRow("uidnext 1 in a non-empty mailbox") << collection << (invalidUidNextScenario + searchAndFetch) << callNames;
 
         // QRESYNC TESTS
         collection = createCollectionChain(QStringLiteral("/INBOX/Foo"));

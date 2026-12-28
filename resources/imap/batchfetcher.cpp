@@ -71,16 +71,12 @@ void BatchFetcher::start()
     } else if (m_searchUidInterval.size()) {
         // Search in chunks also Exchange can handle
         const KIMAP::ImapInterval::Id firstUidToSearch = m_searchUidInterval.begin();
-        const KIMAP::ImapInterval::Id lastUidToSearch =
-            m_searchInChunks ? qMin(firstUidToSearch + maxAmountOfUidToSearchInOneTime - 1, m_searchUidInterval.end()) : m_searchUidInterval.end();
-
-        // Prepare next chunk
-        const KIMAP::ImapInterval::Id intervalBegin = lastUidToSearch + 1;
-        // Or are we already done?
-        if (intervalBegin > m_searchUidInterval.end()) {
-            m_searchUidInterval = KIMAP::ImapInterval();
+        KIMAP::ImapInterval::Id lastUidToSearch = m_searchUidInterval.hasDefinedEnd() ? m_searchUidInterval.end() : 0;
+        if (m_searchInChunks && m_searchUidInterval.hasDefinedEnd() && m_searchUidInterval.size() > maxAmountOfUidToSearchInOneTime) {
+            lastUidToSearch = firstUidToSearch + maxAmountOfUidToSearchInOneTime - 1;
+            m_searchUidInterval.setBegin(lastUidToSearch + 1);
         } else {
-            m_searchUidInterval.setBegin(intervalBegin);
+            m_searchUidInterval = KIMAP::ImapInterval();
         }
 
         // Resolve the uid to sequence numbers

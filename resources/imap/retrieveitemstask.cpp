@@ -242,8 +242,8 @@ void RetrieveItemsTask::onStatusDone(KJob *job)
 
 void RetrieveItemsTask::prepareRetrieval()
 {
-    // Handle invalid UIDNEXT in case even STATUS is not able to retrieve it
-    if (m_nextUid < 0) {
+    // UIDs start at 1, so UIDNEXT must exceed the number of messages.
+    if (m_nextUid < 0 || (m_messageCount > 0 && m_nextUid <= m_messageCount)) {
         qCWarning(IMAPRESOURCE_LOG) << "Server bug: Your IMAP Server delivered an invalid UIDNEXT value.";
         m_nextUid = 0;
     }
