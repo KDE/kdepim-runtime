@@ -121,9 +121,9 @@ void SpecialNotifierJob::emitNotification(const QPixmap &pixmap)
     }
     if (NewMailNotifierAgentSettings::showFolder()) {
         if (mSpecialNotificationInfo.resourceName.isEmpty()) {
-            result << i18n("In: %1", mSpecialNotificationInfo.path);
+            result << i18n("In: %1", mSpecialNotificationInfo.path.toHtmlEscaped());
         } else {
-            result << i18n("In: %1 (%2)", mSpecialNotificationInfo.path, mSpecialNotificationInfo.resourceName);
+            result << i18n("In: %1 (%2)", mSpecialNotificationInfo.path.toHtmlEscaped(), mSpecialNotificationInfo.resourceName.toHtmlEscaped());
         }
     }
 

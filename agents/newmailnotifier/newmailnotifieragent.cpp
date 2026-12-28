@@ -368,8 +368,8 @@ void NewMailNotifierAgent::slotShowNotifications()
                                             "One new email in %2 from \"%3\"",
                                             "%1 new emails in %2 from \"%3\"",
                                             numberOfEmails,
-                                            displayName,
-                                            resourceName);
+                                            displayName.toHtmlEscaped(),
+                                            resourceName.toHtmlEscaped());
                 texts.append(text);
                 if (!hasUniqMessage) {
                     NewMailNotificationHistoryManager::HistoryFolderInfo info;
