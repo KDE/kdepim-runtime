@@ -21,7 +21,6 @@ class SetupServerView;
 class KJob;
 class EwsAbstractAuth;
 class EwsAutodiscoveryJob;
-class EwsGetFolderRequest;
 class EwsProgressDialog;
 class EwsSubscriptionWidget;
 class EwsSettings;
@@ -36,15 +35,19 @@ public:
 private:
     void save();
     void autoDiscoveryFinished(KJob *job);
-    void tryConnectFinished(KJob *job);
     void performAutoDiscovery();
     void autoDiscoveryCancelled();
-    void tryConnectCancelled();
     void setAutoDiscoveryNeeded();
     void dialogAccepted();
     void enableTryConnect();
     void updateConnectionButtons();
+    enum class ConnectionResult {
+        Success,
+        Failed,
+        Cancelled,
+    };
     void tryConnect();
+    ConnectionResult checkConnection(QString *errorText = nullptr);
     void userAgentChanged(int index);
     EwsAbstractAuth *prepareAuth();
 
@@ -55,8 +58,6 @@ private:
 
     QDialogButtonBox *mButtonBox = nullptr;
     EwsAutodiscoveryJob *mAutoDiscoveryJob = nullptr;
-    EwsGetFolderRequest *mTryConnectJob = nullptr;
-    bool mTryConnectJobCancelled = false;
     bool mAutoDiscoveryNeeded = false;
     bool mTryConnectNeeded = false;
     EwsProgressDialog *mProgressDialog = nullptr;
