@@ -148,11 +148,11 @@ bool ImapConfigQuick::save()
     const auto username = normalizedUsername();
     // Depends on the previously saved settings
     const auto newAuthentication = authentication();
-    mSettings.setImapServer(server);
-    mSettings.setImapPort(mPort);
-    if (mSettings.name().isEmpty()) {
+    if (mSettings.name().isEmpty() || (mSettings.imapServer().isEmpty() && mSettings.name() == Settings::defaultName())) {
         mSettings.setName(mAccountType == Other ? server : username);
     }
+    mSettings.setImapServer(server);
+    mSettings.setImapPort(mPort);
     const QString safety[] = {u"SSL"_s, u"STARTTLS"_s, u"None"_s};
     mSettings.setSafety(safety[mEncryption]);
     mSettings.setUserName(username);

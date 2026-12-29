@@ -33,6 +33,7 @@ public:
     };
 
     Q_DECLARE_FLAGS(Options, Option)
+    [[nodiscard]] static QString defaultName();
     static KIMAP::LoginJob::AuthenticationMode mapTransportAuthToKimap(MailTransport::Transport::EnumAuthenticationType authType);
 
     explicit Settings(WId = 0);

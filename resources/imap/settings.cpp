@@ -24,6 +24,11 @@
 
 using namespace QKeychain;
 
+QString Settings::defaultName()
+{
+    return i18n("IMAP Account");
+}
+
 /**
  * Maps the enum used to represent authentication in MailTransport (kdepimlibs)
  * to the one used by the imap resource.

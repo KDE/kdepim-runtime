@@ -91,7 +91,6 @@ protected:
     void aboutToQuit() override;
 
     ResourceStateInterface::Ptr createResourceState(const TaskArguments &);
-    QString defaultName() const;
     QByteArray clientId() const;
 
     void init();

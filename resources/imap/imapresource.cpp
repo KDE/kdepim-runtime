@@ -145,7 +145,7 @@ void ImapResource::init()
 {
     if (settings()->name().isEmpty()) {
         if (name() == identifier()) {
-            settings()->setName(defaultName());
+            settings()->setName(Settings::defaultName());
         } else {
             settings()->setName(name());
         }
@@ -208,9 +208,9 @@ void ImapResource::updateResourceName()
         const int instanceCounter = agentsrc.value(QStringLiteral("InstanceCounters/%1/InstanceCounter").arg(agentType), -1).toInt();
 
         if (instanceCounter > 0) {
-            setName(QStringLiteral("%1 %2").arg(defaultName()).arg(instanceCounter));
+            setName(QStringLiteral("%1 %2").arg(Settings::defaultName()).arg(instanceCounter));
         } else {
-            setName(defaultName());
+            setName(Settings::defaultName());
         }
     }
 }
@@ -709,11 +709,6 @@ void ImapResource::slotConfigurationChanged()
     setName(settings()->name());
 
     reconnect();
-}
-
-QString ImapResource::defaultName() const
-{
-    return i18n("IMAP Account");
 }
 
 QByteArray ImapResource::clientId() const
