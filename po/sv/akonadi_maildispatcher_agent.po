@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-09-12 00:45+0000\n"
+"POT-Creation-Date: 2026-12-29 01:00+0000\n"
 "PO-Revision-Date: 2026-07-05 19:28+0200\n"
 "Last-Translator: Stefan Asserhäll <stefan.asserhall@gmail.com>\n"
 "Language-Team: Swedish <kde-i18n-doc@kde.org>\n"
@@ -18,63 +18,63 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 26.04.2\n"
 
-#: maildispatcheragent.cpp:79 maildispatcheragent.cpp:224
+#: maildispatcheragent.cpp:78 maildispatcheragent.cpp:217
 #, kde-format
 msgid "Sending messages (1 item in queue)…"
 msgid_plural "Sending messages (%1 items in queue)..."
 msgstr[0] "Skickar brev (1 objekt i kö)…"
 msgstr[1] "Skickar brev (%1 objekt i kö)…"
 
-#: maildispatcheragent.cpp:89
+#: maildispatcheragent.cpp:88
 #, kde-format
 msgid "Sending canceled."
 msgstr "Sändning avbruten."
 
-#: maildispatcheragent.cpp:96
+#: maildispatcheragent.cpp:95
 #, kde-format
 msgid "Finished sending messages."
 msgstr "Sändning av brev klar."
 
-#: maildispatcheragent.cpp:102
+#: maildispatcheragent.cpp:101
 #, kde-format
 msgctxt "Notification title when email was sent"
 msgid "E-Mail Successfully Sent"
 msgstr "E-post skickad med lyckat resultat"
 
-#: maildispatcheragent.cpp:103
+#: maildispatcheragent.cpp:102
 #, kde-format
 msgctxt "Notification when the email was sent"
 msgid "Your E-Mail has been sent successfully."
 msgstr "E-posten har skickats med lyckat resultat."
 
-#: maildispatcheragent.cpp:109
+#: maildispatcheragent.cpp:108
 #, kde-format
 msgid "No items in queue."
 msgstr "Inga objekt i kö."
 
-#: maildispatcheragent.cpp:154
+#: maildispatcheragent.cpp:147
 #, kde-format
 msgid "Online, sending messages in queue."
 msgstr "Uppkopplad, skickar brev i kö."
 
-#: maildispatcheragent.cpp:158
+#: maildispatcheragent.cpp:151
 #, kde-format
 msgid "Offline, message sending suspended."
 msgstr "Nerkopplad, brevsändning tillfälligt stoppad."
 
-#: maildispatcheragent.cpp:184
+#: maildispatcheragent.cpp:177
 #, kde-format
 msgctxt "Message with given subject is being sent."
 msgid "Sending: %1"
 msgstr "Skickar: %1"
 
-#: maildispatcheragent.cpp:249
+#: maildispatcheragent.cpp:242
 #, kde-format
 msgctxt "Notification title when email sending failed"
 msgid "E-Mail Sending Failed"
 msgstr "Misslyckades skicka e-post"
 
-#: maildispatcheragent.cpp:282
+#: maildispatcheragent.cpp:275
 #, kde-format
 msgid "Ready to dispatch messages."
 msgstr "Klar att skicka brev."
@@ -146,22 +146,22 @@ msgstr ""
 "Möjlig lösning: granska inställningar för att skicka e-post "
 "(behörighetskontroll, port, krypteringstyp, etc.)"
 
-#: sendjob.cpp:288
+#: sendjob.cpp:296
 #, kde-format
 msgid "Failed to get D-Bus interface of mailfilteragent."
 msgstr "Misslyckades erhålla D-Bus gränssnitt för e-postfiltreringsmodulen."
 
-#: sendjob.cpp:295
+#: sendjob.cpp:303
 #, kde-format
 msgid "Invalid D-Bus reply from mailfilteragent"
 msgstr "Ogiltigt D-Bus svar från e-postfiltreringsmodulen."
 
-#: sendjob.cpp:337
+#: sendjob.cpp:345
 #, kde-format
 msgid "Sending succeeded, but failed to remove the message from the outbox."
 msgstr "Lyckades skicka, men misslyckades ta bort brevet från utkorgen."
 
-#: sendjob.cpp:340
+#: sendjob.cpp:348
 #, kde-format
 msgid ""
 "Sending succeeded, but failed to move the message to the sent-mail folder."
@@ -169,7 +169,7 @@ msgstr ""
 "Lyckades skicka, men misslyckades flytta brevet till korgen för skickade "
 "brev."
 
-#: sendjob.cpp:376
+#: sendjob.cpp:384
 #, kde-format
 msgid "Failed to store result in item."
 msgstr "Misslyckades lagra resultat i objekt."

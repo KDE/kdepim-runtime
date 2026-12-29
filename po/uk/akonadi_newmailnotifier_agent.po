@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_newmailnotifier_agent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"POT-Creation-Date: 2026-12-29 01:00+0000\n"
 "PO-Revision-Date: 2026-08-17 08:44+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -48,7 +48,7 @@ msgctxt "@option:check"
 msgid "Enabled"
 msgstr "Увімкнено"
 
-#: newmailnotifieragent.cpp:368
+#: newmailnotifieragent.cpp:364
 #, kde-format
 msgctxt ""
 "%2 = name of mail folder; %3 = name of Akonadi POP3/IMAP/etc resource (as "
@@ -60,7 +60,7 @@ msgstr[1] "%1 нових повідомлення від «%3» у %2"
 msgstr[2] "%1 нових повідомлень від «%3» у %2"
 msgstr[3] "Одне нове повідомлення від «%3» у %2"
 
-#: newmailnotifieragent.cpp:405
+#: newmailnotifieragent.cpp:401
 #, kde-format
 msgid "New mail arrived"
 msgstr "Надійшла пошта"
@@ -76,7 +76,7 @@ msgstr "Не вдалося запустити програму KMail."
 msgid "Impossible to access the DBus interface."
 msgstr "Неможливо отримати доступ до інтерфейсу DBus."
 
-#: newmailnotifierselectcollectionwidget.cpp:96
+#: newmailnotifierselectcollectionwidget.cpp:98
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Select which folders to monitor for new message notifications:"
@@ -84,19 +84,19 @@ msgstr ""
 "Позначте теки, за якими слід спостерігати для створення сповіщень щодо нових "
 "повідомлень:"
 
-#: newmailnotifierselectcollectionwidget.cpp:125
+#: newmailnotifierselectcollectionwidget.cpp:127
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search…"
 msgstr "Шукати…"
 
-#: newmailnotifierselectcollectionwidget.cpp:140
+#: newmailnotifierselectcollectionwidget.cpp:142
 #, kde-format
 msgctxt "@action:button"
 msgid "&Select All"
 msgstr "&Позначити все"
 
-#: newmailnotifierselectcollectionwidget.cpp:144
+#: newmailnotifierselectcollectionwidget.cpp:146
 #, kde-format
 msgctxt "@action:button"
 msgid "&Unselect All"
@@ -164,12 +164,12 @@ msgctxt "@option:check"
 msgid "Reply Mail"
 msgstr "Відповісти на повідомлення"
 
-#: newmailnotifiersettingswidget.cpp:98 specialnotifierjob.cpp:164
+#: newmailnotifiersettingswidget.cpp:98 specialnotifierjob.cpp:165
 #, kde-format
 msgid "Reply to Author"
 msgstr "Відповісти автору"
 
-#: newmailnotifiersettingswidget.cpp:98 specialnotifierjob.cpp:167
+#: newmailnotifiersettingswidget.cpp:98 specialnotifierjob.cpp:168
 #, kde-format
 msgid "Reply to All"
 msgstr "Відповісти всім"
@@ -206,37 +206,37 @@ msgstr "Сповіщення"
 msgid "Folders"
 msgstr "Теки"
 
-#: specialnotifierjob.cpp:112
+#: specialnotifierjob.cpp:113
 #, kde-format
 msgid "From: %1"
 msgstr "Від %1"
 
-#: specialnotifierjob.cpp:120
+#: specialnotifierjob.cpp:121
 #, kde-format
 msgid "Subject: %1"
 msgstr "Тема: %1"
 
-#: specialnotifierjob.cpp:124
+#: specialnotifierjob.cpp:125
 #, kde-format
 msgid "In: %1"
 msgstr "У %1"
 
-#: specialnotifierjob.cpp:126
+#: specialnotifierjob.cpp:127
 #, kde-format
 msgid "In: %1 (%2)"
 msgstr "У %1 (%2)"
 
-#: specialnotifierjob.cpp:151
+#: specialnotifierjob.cpp:152
 #, kde-format
 msgid "Show mail…"
 msgstr "Показати пошту…"
 
-#: specialnotifierjob.cpp:154
+#: specialnotifierjob.cpp:155
 #, kde-format
 msgid "Mark As Read"
 msgstr "Позначити як прочитане"
 
-#: specialnotifierjob.cpp:157
+#: specialnotifierjob.cpp:158
 #, kde-format
 msgid "Delete"
 msgstr "Вилучити"

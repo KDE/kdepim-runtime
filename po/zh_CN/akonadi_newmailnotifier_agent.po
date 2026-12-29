@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"POT-Creation-Date: 2026-12-29 01:00+0000\n"
 "PO-Revision-Date: 2024-04-22 15:58\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -46,7 +46,7 @@ msgctxt "@option:check"
 msgid "Enabled"
 msgstr "启用"
 
-#: newmailnotifieragent.cpp:368
+#: newmailnotifieragent.cpp:364
 #, kde-format
 msgctxt ""
 "%2 = name of mail folder; %3 = name of Akonadi POP3/IMAP/etc resource (as "
@@ -55,7 +55,7 @@ msgid "One new email in %2 from \"%3\""
 msgid_plural "%1 new emails in %2 from \"%3\""
 msgstr[0] "%2 中有 %1 封来自“%3”的新邮件"
 
-#: newmailnotifieragent.cpp:405
+#: newmailnotifieragent.cpp:401
 #, kde-format
 msgid "New mail arrived"
 msgstr "新邮件到达"
@@ -71,25 +71,25 @@ msgstr "无法启动 KMail 应用程序。"
 msgid "Impossible to access the DBus interface."
 msgstr "无法访问 DBus 界面。"
 
-#: newmailnotifierselectcollectionwidget.cpp:96
+#: newmailnotifierselectcollectionwidget.cpp:98
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Select which folders to monitor for new message notifications:"
 msgstr "选择新信件提醒要监视的文件夹"
 
-#: newmailnotifierselectcollectionwidget.cpp:125
+#: newmailnotifierselectcollectionwidget.cpp:127
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search…"
 msgstr "搜索…"
 
-#: newmailnotifierselectcollectionwidget.cpp:140
+#: newmailnotifierselectcollectionwidget.cpp:142
 #, kde-format
 msgctxt "@action:button"
 msgid "&Select All"
 msgstr "全部选择(&S)"
 
-#: newmailnotifierselectcollectionwidget.cpp:144
+#: newmailnotifierselectcollectionwidget.cpp:146
 #, kde-format
 msgctxt "@action:button"
 msgid "&Unselect All"
@@ -157,12 +157,12 @@ msgctxt "@option:check"
 msgid "Reply Mail"
 msgstr "回复邮件"
 
-#: newmailnotifiersettingswidget.cpp:98 specialnotifierjob.cpp:164
+#: newmailnotifiersettingswidget.cpp:98 specialnotifierjob.cpp:165
 #, kde-format
 msgid "Reply to Author"
 msgstr "回复作者"
 
-#: newmailnotifiersettingswidget.cpp:98 specialnotifierjob.cpp:167
+#: newmailnotifiersettingswidget.cpp:98 specialnotifierjob.cpp:168
 #, kde-format
 msgid "Reply to All"
 msgstr "回复所有人"
@@ -199,37 +199,37 @@ msgstr "通知"
 msgid "Folders"
 msgstr "文件夹"
 
-#: specialnotifierjob.cpp:112
+#: specialnotifierjob.cpp:113
 #, kde-format
 msgid "From: %1"
 msgstr "来自：%1"
 
-#: specialnotifierjob.cpp:120
+#: specialnotifierjob.cpp:121
 #, kde-format
 msgid "Subject: %1"
 msgstr "主题：%1"
 
-#: specialnotifierjob.cpp:124
+#: specialnotifierjob.cpp:125
 #, kde-format
 msgid "In: %1"
 msgstr "于：%1"
 
-#: specialnotifierjob.cpp:126
+#: specialnotifierjob.cpp:127
 #, kde-format
 msgid "In: %1 (%2)"
 msgstr "位于：%1 (%2)"
 
-#: specialnotifierjob.cpp:151
+#: specialnotifierjob.cpp:152
 #, kde-format
 msgid "Show mail…"
 msgstr "显示邮件…"
 
-#: specialnotifierjob.cpp:154
+#: specialnotifierjob.cpp:155
 #, kde-format
 msgid "Mark As Read"
 msgstr "标记为已读"
 
-#: specialnotifierjob.cpp:157
+#: specialnotifierjob.cpp:158
 #, kde-format
 msgid "Delete"
 msgstr "删除"

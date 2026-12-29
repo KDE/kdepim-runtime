@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:06+0000\n"
-"PO-Revision-Date: 2026-12-24 07:31+0100\n"
+"PO-Revision-Date: 2026-12-28 07:29+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -32,37 +32,35 @@ msgstr "Pridobivanje koledarjev"
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving events for calendar '%1'"
-msgstr "Pridobivanje dogodkov za koledar »%1«"
+msgstr "Pridobivanje dogodkov za koledar '%1'"
 
 #: calendarhandler.cpp:243
 #, kde-format
 msgid "The calendar sync response is incomplete."
-msgstr ""
+msgstr "Odgovor sinhronizacije koledarja je nepopoln."
 
 #: calendarhandler.cpp:410 taskhandler.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding event to calendar '%1'"
-msgstr "Dodajanje dogodka v koledar »%1«"
+msgstr "Dodajanje dogodka v koledar '%1'"
 
 #: calendarhandler.cpp:415
 #, kde-format
 msgid "Create significant dates for Google contacts in the address book."
-msgstr ""
+msgstr "V imeniku ustvarite pomembne datume za stike v Googlovem adresarju."
 
 #: calendarhandler.cpp:424
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not save the Google account settings."
+#, kde-format
 msgctxt "@title"
 msgid "Could not add event to Google Calendar"
-msgstr "Nastavitev Google računa ni bilo mogoče shraniti."
+msgstr "Dogodka ni bilo mogoče dodati v Google Calendar"
 
 #: calendarhandler.cpp:444
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing event in calendar '%1'"
-msgstr "Spreminjanje dogodka v koledarju »%1«"
+msgstr "Spreminjanje dogodka v koledarju '%1'"
 
 #: calendarhandler.cpp:455
 #, kde-format
@@ -80,6 +78,8 @@ msgid ""
 "Google does not allow moving birthdays or other significant dates between "
 "calendars."
 msgstr ""
+"Google ne dovoli premikanja rojstnih dni ali drugih pomembnih datumov med "
+"koledarji."
 
 #: calendarhandler.cpp:476
 #, kde-format
@@ -106,19 +106,19 @@ msgstr "Sprememba oznak dogodkov ni uspela"
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating calendar '%1'"
-msgstr "Ustvarjanje koledarja »%1«"
+msgstr "Ustvarjanje koledarja '%1'"
 
 #: calendarhandler.cpp:586
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing calendar '%1'"
-msgstr "Spreminjanje koledarja »%1«"
+msgstr "Spreminjanje koledarja '%1'"
 
 #: calendarhandler.cpp:599
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing calendar '%1'"
-msgstr "Odstranjevanje koledarja »%1«"
+msgstr "Odstranjevanje koledarja '%1'"
 
 #: ConfigurationPage.qml:18
 #, kde-format
@@ -291,11 +291,9 @@ msgid "Resource is not configured"
 msgstr "Vir ni nastavljen"
 
 #: googleresource.cpp:280
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not sign in to the Google account."
+#, kde-format
 msgid "Please sign in with the configured Google account."
-msgstr "V Google račun se ni bilo mogoče prijaviti."
+msgstr "Prijavite se v konfiguriran Googlov račun."
 
 #: googleresource.cpp:474 googleresource.cpp:488 googleresource.cpp:502
 #: googleresource.cpp:517 googleresource.cpp:531 googleresource.cpp:545
@@ -325,7 +323,7 @@ msgstr "Ni mogoče prebrati gesla: %1"
 #, kde-format
 msgctxt "@item:inlistbox Calendar name and owner or identifier"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: googlesettingswidget.cpp:55
 #, kde-format
@@ -423,13 +421,13 @@ msgstr "Pridobivanje stikov za skupino »%1«"
 #: personhandler.cpp:193
 #, kde-format
 msgid "The contact sync response is incomplete."
-msgstr ""
+msgstr "Odgovor sinhronizacije stikov je nepopoln."
 
 #: personhandler.cpp:203 personhandler.cpp:279 personhandler.cpp:300
 #: personhandler.cpp:316 personhandler.cpp:396
 #, kde-format
 msgid "Invalid contact received from Google."
-msgstr ""
+msgstr "Prejet neveljaven stik od Googla."
 
 #: personhandler.cpp:360
 #, kde-format
@@ -449,6 +447,8 @@ msgid ""
 "The contact has changed on Google. Synchronize your contacts before editing "
 "it again."
 msgstr ""
+"Stik se je v Googlu spremenil. Sinhronizirajte svoje stike pred ponovnim "
+"urejanjem."
 
 #: personhandler.cpp:428
 #, kde-format

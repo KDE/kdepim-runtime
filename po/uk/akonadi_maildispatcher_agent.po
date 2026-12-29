@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_maildispatcher_agent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-09-12 00:45+0000\n"
+"POT-Creation-Date: 2026-12-29 01:00+0000\n"
 "PO-Revision-Date: 2026-05-21 12:43+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -20,7 +20,7 @@ msgstr ""
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Lokalize 23.04.3\n"
 
-#: maildispatcheragent.cpp:79 maildispatcheragent.cpp:224
+#: maildispatcheragent.cpp:78 maildispatcheragent.cpp:217
 #, kde-format
 msgid "Sending messages (1 item in queue)…"
 msgid_plural "Sending messages (%1 items in queue)..."
@@ -29,56 +29,56 @@ msgstr[1] "Надсилання повідомлень (%1 пункти у че�
 msgstr[2] "Надсилання повідомлень (%1 пунктів у черзі)…"
 msgstr[3] "Надсилання повідомлень (%1 пункт у черзі)…"
 
-#: maildispatcheragent.cpp:89
+#: maildispatcheragent.cpp:88
 #, kde-format
 msgid "Sending canceled."
 msgstr "Надсилання скасовано."
 
-#: maildispatcheragent.cpp:96
+#: maildispatcheragent.cpp:95
 #, kde-format
 msgid "Finished sending messages."
 msgstr "Надсилання повідомлень завершено."
 
-#: maildispatcheragent.cpp:102
+#: maildispatcheragent.cpp:101
 #, kde-format
 msgctxt "Notification title when email was sent"
 msgid "E-Mail Successfully Sent"
 msgstr "Пошту успішно надіслано"
 
-#: maildispatcheragent.cpp:103
+#: maildispatcheragent.cpp:102
 #, kde-format
 msgctxt "Notification when the email was sent"
 msgid "Your E-Mail has been sent successfully."
 msgstr "Вашу пошту успішно надіслано."
 
-#: maildispatcheragent.cpp:109
+#: maildispatcheragent.cpp:108
 #, kde-format
 msgid "No items in queue."
 msgstr "У черзі немає пунктів."
 
-#: maildispatcheragent.cpp:154
+#: maildispatcheragent.cpp:147
 #, kde-format
 msgid "Online, sending messages in queue."
 msgstr "У мережі, надсилання повідомлень з черги."
 
-#: maildispatcheragent.cpp:158
+#: maildispatcheragent.cpp:151
 #, kde-format
 msgid "Offline, message sending suspended."
 msgstr "Поза мережею, надсилання повідомлень призупинено"
 
-#: maildispatcheragent.cpp:184
+#: maildispatcheragent.cpp:177
 #, kde-format
 msgctxt "Message with given subject is being sent."
 msgid "Sending: %1"
 msgstr "Надсилання: %1"
 
-#: maildispatcheragent.cpp:249
+#: maildispatcheragent.cpp:242
 #, kde-format
 msgctxt "Notification title when email sending failed"
 msgid "E-Mail Sending Failed"
 msgstr "Спроба надсилання пошти зазнала невдачі"
 
-#: maildispatcheragent.cpp:282
+#: maildispatcheragent.cpp:275
 #, kde-format
 msgid "Ready to dispatch messages."
 msgstr "Готовий до розподілу повідомлень."
@@ -153,27 +153,27 @@ msgstr ""
 "Можливе вирішення: перегляньте ваші параметри надсилання пошти "
 "(розпізнавання, порт, тип шифрування тощо)"
 
-#: sendjob.cpp:288
+#: sendjob.cpp:296
 #, kde-format
 msgid "Failed to get D-Bus interface of mailfilteragent."
 msgstr ""
 "Не вдалося отримати інтерфейс D-Bus агента фільтрування пошти "
 "(mailfilteragent)."
 
-#: sendjob.cpp:295
+#: sendjob.cpp:303
 #, kde-format
 msgid "Invalid D-Bus reply from mailfilteragent"
 msgstr ""
 "Некоректна відповідь D-Bus від агента фільтрування пошти (mailfilteragent)."
 
-#: sendjob.cpp:337
+#: sendjob.cpp:345
 #, kde-format
 msgid "Sending succeeded, but failed to remove the message from the outbox."
 msgstr ""
 "Надсилання виконано успішно, але вилучити повідомлення з теки «Вихідні» не "
 "вдалося."
 
-#: sendjob.cpp:340
+#: sendjob.cpp:348
 #, kde-format
 msgid ""
 "Sending succeeded, but failed to move the message to the sent-mail folder."
@@ -181,7 +181,7 @@ msgstr ""
 "Надсилання виконано успішно, але пересунути повідомлення до теки «Надіслані» "
 "не вдалося."
 
-#: sendjob.cpp:376
+#: sendjob.cpp:384
 #, kde-format
 msgid "Failed to store result in item."
 msgstr "Не вдалося зберегти результат у записі."

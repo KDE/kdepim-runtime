@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-26 01:12+0000\n"
+"POT-Creation-Date: 2026-12-29 01:00+0000\n"
 "PO-Revision-Date: 2026-12-26 05:43-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
@@ -17,22 +17,27 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Lokalize 26.12.0\n"
 
-#: graphclient/auth/graphoauth.cpp:137
+#: graphclient/auth/graphoauth.cpp:157
+#, kde-format
+msgid "The sign-in in the web browser was not completed"
+msgstr ""
+
+#: graphclient/auth/graphoauth.cpp:170
 #, kde-format
 msgid "OAuth2: cannot listen on localhost (no free port?)"
 msgstr "OAuth2: não é possível escutar no localhost (nenhuma porta livre?)"
 
-#: graphclient/auth/graphoauth.cpp:166
+#: graphclient/auth/graphoauth.cpp:226
 #, kde-format
 msgid "OAuth2 request failed"
 msgstr "A requisição OAuth2 falhou"
 
-#: graphclient/graphrequest.cpp:70
+#: graphclient/graphrequest.cpp:96
 #, kde-format
 msgid "Not authenticated with Microsoft 365 yet"
 msgstr "Ainda não autenticado no Microsoft 365"
 
-#: graphclient/graphrequest.cpp:198
+#: graphclient/graphrequest.cpp:256
 #, kde-format
 msgctxt ""
 "%1 is the server error message, %2 the HTTP status code, %3 the server error "
@@ -82,80 +87,86 @@ msgctxt "@info"
 msgid "Changing the tenant or client id requires signing in again."
 msgstr "Alterar o ID do locatário ou do cliente exige fazer login novamente."
 
-#: graphmtaresource.cpp:84
+#: graphmtaresource.cpp:90
 #, kde-format
 msgid "Unable to connect to master Microsoft 365 (Graph) resource"
 msgstr "Não foi possível conectar ao recurso mestre do Microsoft 365 (Graph)"
 
-#: graphmtaresource.cpp:93
+#: graphmtaresource.cpp:99
 #, kde-format
 msgid "Message to be sent has no MIME payload"
 msgstr "A mensagem a ser enviada não possui conteúdo MIME"
 
-#: graphresource.cpp:186
+#: graphresource.cpp:199
 #, kde-format
 msgctxt "@info:status"
 msgid "Authenticating with Microsoft 365"
 msgstr "Autenticando com o Microsoft 365"
 
-#: graphresource.cpp:200
+#: graphresource.cpp:216
 #, kde-format
 msgctxt "@info:status"
 msgid "Migrating item identifiers"
 msgstr "Migração de identificadores de itens"
 
-#: graphresource.cpp:205
+#: graphresource.cpp:223
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to migrate item identifiers: %1"
 msgstr "Falha ao migrar identificadores de item: %1"
 
-#: graphresource.cpp:223
+#: graphresource.cpp:250
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "Pronto"
 
-#: graphresource.cpp:241
+#: graphresource.cpp:278
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed: %1"
 msgstr "Falha na autenticação: %1"
 
-#: graphresource.cpp:313 graphresource.cpp:570
+#: graphresource.cpp:288
+#, kde-format
+msgctxt "@info:status"
+msgid "Microsoft 365 is not reachable, trying again shortly"
+msgstr ""
+
+#: graphresource.cpp:423 graphresource.cpp:680
 #, kde-format
 msgid "Waiting for the item identifier migration to finish"
 msgstr "Aguardando a conclusão da migração do identificador de item"
 
-#: graphresource.cpp:399
+#: graphresource.cpp:509
 #, kde-format
 msgctxt "@item mail folder"
 msgid "Contacts"
 msgstr "Contatos"
 
-#: graphresource.cpp:764 graphresource.cpp:794
+#: graphresource.cpp:876 graphresource.cpp:906
 #, kde-format
 msgid "The requested items no longer exist"
 msgstr "Os itens solicitados não existem mais"
 
-#: graphresource.cpp:1139
+#: graphresource.cpp:1256
 #, kde-format
 msgid "Cannot move task %1: no payload"
 msgstr "Não é possível mover a tarefa %1: sem conteúdo"
 
-#: graphresource.cpp:1146
+#: graphresource.cpp:1263
 #, kde-format
 msgid "Cannot move event %1: no payload"
 msgstr "Não é possível mover o evento %1: sem conteúdo"
 
-#: graphresource.cpp:1171
+#: graphresource.cpp:1288
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
 msgstr ""
 "Não é possível mover o evento, pois sua descrição completa não está "
 "disponível."
 
-#: graphresource.cpp:1200
+#: graphresource.cpp:1317
 #, kde-format
 msgid ""
 "Cannot remove the original item because the server returned no ID for the "
@@ -164,13 +175,13 @@ msgstr ""
 "Não é possível remover o item original, pois o servidor não retornou um ID "
 "para a cópia."
 
-#: graphresource.cpp:1315
+#: graphresource.cpp:1432
 #, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move of item %1. %2"
 msgstr "Não foi possível desfazer a movimentação local do item %1. %2"
 
-#: graphresource.cpp:1333
+#: graphresource.cpp:1450
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -180,13 +191,13 @@ msgstr ""
 "A reunião \"%1\" não pode ser movida para outro calendário. A remoção do "
 "item original cancelaria a reunião ou recusaria o convite."
 
-#: graphresource.cpp:1337
+#: graphresource.cpp:1454
 #, kde-format
 msgctxt "@title:notification"
 msgid "Meeting Not Moved"
 msgstr "Reunião não movida"
 
-#: graphresource.cpp:1420
+#: graphresource.cpp:1538
 #, kde-format
 msgid "Moving contacts between folders is not supported"
 msgstr "Não há suporte para mover contatos entre pastas"
@@ -240,17 +251,17 @@ msgid "Whether stored remoteIds have been migrated to Graph immutable ids."
 msgstr ""
 "Se os remoteIds armazenados foram migrados para IDs imutáveis ​​do Graph."
 
-#: jobs/graphbatchjob.cpp:136
+#: jobs/graphbatchjob.cpp:201
 #, kde-format
 msgid "The server did not answer this request"
 msgstr "O servidor não respondeu a esta solicitação."
 
-#: jobs/graphbatchjob.cpp:169
+#: jobs/graphbatchjob.cpp:205
 #, kde-format
 msgid "HTTP %1"
 msgstr "HTTP %1"
 
-#: jobs/graphbatchjob.cpp:191
+#: jobs/graphbatchjob.cpp:228
 #, kde-format
 msgctxt "%1 and %2 are counts, %3 the server error message"
 msgid "%1 of %2 requests failed, first error: %3"

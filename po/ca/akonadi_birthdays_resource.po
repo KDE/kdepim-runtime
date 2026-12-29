@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
-"PO-Revision-Date: 2026-12-04 09:39+0100\n"
+"POT-Creation-Date: 2026-12-29 01:00+0000\n"
+"PO-Revision-Date: 2026-12-28 10:56+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -74,57 +74,53 @@ msgstr "&Filtra per categories"
 msgid "Birthdays & Anniversaries"
 msgstr "Dates de naixement i aniversaris"
 
-#: birthdaysresource.cpp:310
+#: birthdaysresource.cpp:311
 #, kde-format
 msgid "%1's birthday"
 msgstr "Data de naixement de %1"
 
-#: birthdaysresource.cpp:321
+#: birthdaysresource.cpp:322
 #, kde-format
 msgid "Birthday"
 msgstr "Data de naixement"
 
-#: birthdaysresource.cpp:359
+#: birthdaysresource.cpp:360
 #, kde-format
 msgctxt "insert names of both spouses"
 msgid "%1's & %2's anniversary"
 msgstr "L'aniversari de casament de %1 i %2"
 
-#: birthdaysresource.cpp:361
+#: birthdaysresource.cpp:362
 #, kde-format
 msgctxt "only one spouse in addressbook, insert the name"
 msgid "%1's anniversary"
 msgstr "Aniversari de casament de %1"
 
-#: birthdaysresource.cpp:373
+#: birthdaysresource.cpp:374
 #, kde-format
 msgid "Anniversary"
 msgstr "Aniversari"
 
 #: ConfigurationPage.qml:16
-#, fuzzy, kde-format
-#| msgid "Birthdays & Anniversaries"
+#, kde-format
 msgctxt "@title:window"
 msgid "Birthdays & Anniversaries Configuration"
-msgstr "Dates de naixement i aniversaris"
+msgstr "Configuració de dates de naixement i aniversaris"
 
 #: ConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Reminder"
+#, kde-format
 msgctxt "@title:group"
 msgid "Reminder"
 msgstr "Recordatori"
 
 #: ConfigurationPage.qml:31
-#, fuzzy, kde-format
-#| msgid "Set &reminder"
+#, kde-format
 msgctxt "@option:check"
 msgid "Set reminder"
-msgstr "Estableix el &recordatori"
+msgstr "Estableix un recordatori"
 
 #: ConfigurationPage.qml:38
-#, fuzzy, kde-format
-#| msgid "&Remind prior to event:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Remind prior to event (days):"
-msgstr "&Recorda abans de l'esdeveniment:"
+msgstr "Recorda abans de l'esdeveniment (dies):"

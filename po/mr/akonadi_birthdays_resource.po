@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
+"POT-Creation-Date: 2026-12-29 01:00+0000\n"
 "PO-Revision-Date: 2013-03-20 14:29+0530\n"
 "Last-Translator: Chetan Khona <chetan@kompkin.com>\n"
 "Language-Team: Marathi <kde-i18n-doc@kde.org>\n"
@@ -72,29 +72,29 @@ msgstr "विभागा प्रमाणे गाळणी (&F)"
 msgid "Birthdays & Anniversaries"
 msgstr "वाढदिवस व स्मृतीदिन"
 
-#: birthdaysresource.cpp:310
+#: birthdaysresource.cpp:311
 #, kde-format
 msgid "%1's birthday"
 msgstr "%1 वाढदिवस आहे"
 
-#: birthdaysresource.cpp:321
+#: birthdaysresource.cpp:322
 #, kde-format
 msgid "Birthday"
 msgstr "वाढदिवस"
 
-#: birthdaysresource.cpp:359
+#: birthdaysresource.cpp:360
 #, kde-format
 msgctxt "insert names of both spouses"
 msgid "%1's & %2's anniversary"
 msgstr "%1 व %2 स्मृतीदिन आहे"
 
-#: birthdaysresource.cpp:361
+#: birthdaysresource.cpp:362
 #, kde-format
 msgctxt "only one spouse in addressbook, insert the name"
 msgid "%1's anniversary"
 msgstr "%1 स्मृतीदिन आहे"
 
-#: birthdaysresource.cpp:373
+#: birthdaysresource.cpp:374
 #, kde-format
 msgid "Anniversary"
 msgstr "स्मृतीदिन"

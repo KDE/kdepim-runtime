@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"POT-Creation-Date: 2026-12-29 01:00+0000\n"
 "PO-Revision-Date: 2026-08-17 09:12+0200\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -49,7 +49,7 @@ msgctxt "@option:check"
 msgid "Enabled"
 msgstr "Activada"
 
-#: newmailnotifieragent.cpp:368
+#: newmailnotifieragent.cpp:364
 #, kde-format
 msgctxt ""
 "%2 = name of mail folder; %3 = name of Akonadi POP3/IMAP/etc resource (as "
@@ -59,7 +59,7 @@ msgid_plural "%1 new emails in %2 from \"%3\""
 msgstr[0] "Un correu electrònic nou en %2 des de «%3»"
 msgstr[1] "%1 correus electrònics nous en %2 des de «%3»"
 
-#: newmailnotifieragent.cpp:405
+#: newmailnotifieragent.cpp:401
 #, kde-format
 msgid "New mail arrived"
 msgstr "Ha arribat correu nou"
@@ -75,26 +75,26 @@ msgstr "No s'ha pogut iniciar l'aplicació KMail."
 msgid "Impossible to access the DBus interface."
 msgstr "No s'ha pogut accedir a la interfície del DBus."
 
-#: newmailnotifierselectcollectionwidget.cpp:96
+#: newmailnotifierselectcollectionwidget.cpp:98
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Select which folders to monitor for new message notifications:"
 msgstr ""
 "Seleccioneu quines carpetes vigilar per a les notificacions de missatge nou:"
 
-#: newmailnotifierselectcollectionwidget.cpp:125
+#: newmailnotifierselectcollectionwidget.cpp:127
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search…"
 msgstr "Cerca…"
 
-#: newmailnotifierselectcollectionwidget.cpp:140
+#: newmailnotifierselectcollectionwidget.cpp:142
 #, kde-format
 msgctxt "@action:button"
 msgid "&Select All"
 msgstr "&Selecciona-ho tot"
 
-#: newmailnotifierselectcollectionwidget.cpp:144
+#: newmailnotifierselectcollectionwidget.cpp:146
 #, kde-format
 msgctxt "@action:button"
 msgid "&Unselect All"
@@ -162,12 +162,12 @@ msgctxt "@option:check"
 msgid "Reply Mail"
 msgstr "Respon el correu"
 
-#: newmailnotifiersettingswidget.cpp:98 specialnotifierjob.cpp:164
+#: newmailnotifiersettingswidget.cpp:98 specialnotifierjob.cpp:165
 #, kde-format
 msgid "Reply to Author"
 msgstr "Respon a l'autor"
 
-#: newmailnotifiersettingswidget.cpp:98 specialnotifierjob.cpp:167
+#: newmailnotifiersettingswidget.cpp:98 specialnotifierjob.cpp:168
 #, kde-format
 msgid "Reply to All"
 msgstr "Respon a tots"
@@ -204,37 +204,37 @@ msgstr "Notifica"
 msgid "Folders"
 msgstr "Carpetes"
 
-#: specialnotifierjob.cpp:112
+#: specialnotifierjob.cpp:113
 #, kde-format
 msgid "From: %1"
 msgstr "Des de: %1"
 
-#: specialnotifierjob.cpp:120
+#: specialnotifierjob.cpp:121
 #, kde-format
 msgid "Subject: %1"
 msgstr "Assumpte: %1"
 
-#: specialnotifierjob.cpp:124
+#: specialnotifierjob.cpp:125
 #, kde-format
 msgid "In: %1"
 msgstr "A: %1"
 
-#: specialnotifierjob.cpp:126
+#: specialnotifierjob.cpp:127
 #, kde-format
 msgid "In: %1 (%2)"
 msgstr "A: %1 (%2)"
 
-#: specialnotifierjob.cpp:151
+#: specialnotifierjob.cpp:152
 #, kde-format
 msgid "Show mail…"
 msgstr "Mostra el correu…"
 
-#: specialnotifierjob.cpp:154
+#: specialnotifierjob.cpp:155
 #, kde-format
 msgid "Mark As Read"
 msgstr "Marca com a llegit"
 
-#: specialnotifierjob.cpp:157
+#: specialnotifierjob.cpp:158
 #, kde-format
 msgid "Delete"
 msgstr "Suprimeix"

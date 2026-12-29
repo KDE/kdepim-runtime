@@ -575,5 +575,7 @@ msgctxt "@info:status"
 msgid "Removing task list '%1'"
 msgstr "Odstraňování seznamu úkolů '%1'"
 
+#, fuzzy
+#~| msgid "Failed to refresh tokens"
 #~ msgid "Failed to refresh tokens"
 #~ msgstr "Obnovení tokenů se nezdařilo"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-26 01:12+0000\n"
+"POT-Creation-Date: 2026-12-29 01:00+0000\n"
 "PO-Revision-Date: 2026-11-21 23:58+0100\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -17,22 +17,27 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Lokalize 25.12.3\n"
 
-#: graphclient/auth/graphoauth.cpp:137
+#: graphclient/auth/graphoauth.cpp:157
+#, kde-format
+msgid "The sign-in in the web browser was not completed"
+msgstr ""
+
+#: graphclient/auth/graphoauth.cpp:170
 #, kde-format
 msgid "OAuth2: cannot listen on localhost (no free port?)"
 msgstr "OAuth2: localhost에서 들을 수 없음(사용 가능한 포트가 없음?)"
 
-#: graphclient/auth/graphoauth.cpp:166
+#: graphclient/auth/graphoauth.cpp:226
 #, kde-format
 msgid "OAuth2 request failed"
 msgstr "OAuth2 요청 실패"
 
-#: graphclient/graphrequest.cpp:70
+#: graphclient/graphrequest.cpp:96
 #, kde-format
 msgid "Not authenticated with Microsoft 365 yet"
 msgstr "Microsoft 365에 인증되지 않았음"
 
-#: graphclient/graphrequest.cpp:198
+#: graphclient/graphrequest.cpp:256
 #, kde-format
 msgctxt ""
 "%1 is the server error message, %2 the HTTP status code, %3 the server error "
@@ -82,91 +87,97 @@ msgctxt "@info"
 msgid "Changing the tenant or client id requires signing in again."
 msgstr "테넌트나 클라이언트 ID를 변경하면 다시 로그인해야 합니다."
 
-#: graphmtaresource.cpp:84
+#: graphmtaresource.cpp:90
 #, kde-format
 msgid "Unable to connect to master Microsoft 365 (Graph) resource"
 msgstr "Microsoft 365(Graph) 리소스에 연결할 수 없음"
 
-#: graphmtaresource.cpp:93
+#: graphmtaresource.cpp:99
 #, kde-format
 msgid "Message to be sent has no MIME payload"
 msgstr "전송할 메시지에 MIME 페이로드가 없음"
 
-#: graphresource.cpp:186
+#: graphresource.cpp:199
 #, kde-format
 msgctxt "@info:status"
 msgid "Authenticating with Microsoft 365"
 msgstr "Microsoft 365에 인증하는 중"
 
-#: graphresource.cpp:200
+#: graphresource.cpp:216
 #, kde-format
 msgctxt "@info:status"
 msgid "Migrating item identifiers"
 msgstr "항목 식별자 이전 중"
 
-#: graphresource.cpp:205
+#: graphresource.cpp:223
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to migrate item identifiers: %1"
 msgstr "항목 식별자를 이전할 수 없음: %1"
 
-#: graphresource.cpp:223
+#: graphresource.cpp:250
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "준비"
 
-#: graphresource.cpp:241
+#: graphresource.cpp:278
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed: %1"
 msgstr "인증 실패: %1"
 
-#: graphresource.cpp:313 graphresource.cpp:570
+#: graphresource.cpp:288
+#, kde-format
+msgctxt "@info:status"
+msgid "Microsoft 365 is not reachable, trying again shortly"
+msgstr ""
+
+#: graphresource.cpp:423 graphresource.cpp:680
 #, kde-format
 msgid "Waiting for the item identifier migration to finish"
 msgstr "항목 식별자 이전 완료 대기 중"
 
-#: graphresource.cpp:399
+#: graphresource.cpp:509
 #, kde-format
 msgctxt "@item mail folder"
 msgid "Contacts"
 msgstr "연락처"
 
-#: graphresource.cpp:764 graphresource.cpp:794
+#: graphresource.cpp:876 graphresource.cpp:906
 #, kde-format
 msgid "The requested items no longer exist"
 msgstr "요청한 항목이 더 이상 없음"
 
-#: graphresource.cpp:1139
+#: graphresource.cpp:1256
 #, kde-format
 msgid "Cannot move task %1: no payload"
 msgstr "%1 할 일을 이동할 수 없음: 페이로드가 없음"
 
-#: graphresource.cpp:1146
+#: graphresource.cpp:1263
 #, kde-format
 msgid "Cannot move event %1: no payload"
 msgstr "%1 이벤트를 이동할 수 없음: 페이로드가 없음"
 
-#: graphresource.cpp:1171
+#: graphresource.cpp:1288
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
 msgstr ""
 
-#: graphresource.cpp:1200
+#: graphresource.cpp:1317
 #, kde-format
 msgid ""
 "Cannot remove the original item because the server returned no ID for the "
 "copy."
 msgstr ""
 
-#: graphresource.cpp:1315
+#: graphresource.cpp:1432
 #, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move of item %1. %2"
 msgstr ""
 
-#: graphresource.cpp:1333
+#: graphresource.cpp:1450
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -174,13 +185,13 @@ msgid ""
 "original would cancel the meeting or decline the invitation."
 msgstr ""
 
-#: graphresource.cpp:1337
+#: graphresource.cpp:1454
 #, kde-format
 msgctxt "@title:notification"
 msgid "Meeting Not Moved"
 msgstr ""
 
-#: graphresource.cpp:1420
+#: graphresource.cpp:1538
 #, kde-format
 msgid "Moving contacts between folders is not supported"
 msgstr "폴더간 연락처 이동은 지원하지 않음"
@@ -229,17 +240,17 @@ msgstr "분 단위의 델타 폴링 간격입니다(Graph for Desktop에 푸시�
 msgid "Whether stored remoteIds have been migrated to Graph immutable ids."
 msgstr "저장된 remoteId가 Graph 불변 ID로 이전되었는지 여부입니다."
 
-#: jobs/graphbatchjob.cpp:136
+#: jobs/graphbatchjob.cpp:201
 #, kde-format
 msgid "The server did not answer this request"
 msgstr "서버에서 이 요청을 응답하지 않음"
 
-#: jobs/graphbatchjob.cpp:169
+#: jobs/graphbatchjob.cpp:205
 #, kde-format
 msgid "HTTP %1"
 msgstr "HTTP %1"
 
-#: jobs/graphbatchjob.cpp:191
+#: jobs/graphbatchjob.cpp:228
 #, kde-format
 msgctxt "%1 and %2 are counts, %3 the server error message"
 msgid "%1 of %2 requests failed, first error: %3"

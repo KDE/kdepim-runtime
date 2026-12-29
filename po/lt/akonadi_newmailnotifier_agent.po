@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: newmailnotifieragent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"POT-Creation-Date: 2026-12-29 01:00+0000\n"
 "PO-Revision-Date: 2015-12-29 20:26+0200\n"
 "Last-Translator: Mindaugas Baranauskas <opensuse.lietuviu.kalba@gmail.com>\n"
 "Language-Team: lt <kde-i18n-lt@kde.org>\n"
@@ -52,7 +52,7 @@ msgctxt "@option:check"
 msgid "Enabled"
 msgstr "Įgalinta"
 
-#: newmailnotifieragent.cpp:368
+#: newmailnotifieragent.cpp:364
 #, fuzzy, kde-format
 #| msgid "One new email in %2 from \"%3\""
 #| msgid_plural "%1 new emails in %2 from \"%3\""
@@ -66,7 +66,7 @@ msgstr[1] "%1 nauji laiškai į %2 nuo „%3“"
 msgstr[2] "%1 naujų el. laiškų į %2 nuo „%3“"
 msgstr[3] "%1 naujas el. laiškas į %2 nuo „%3“"
 
-#: newmailnotifieragent.cpp:405
+#: newmailnotifieragent.cpp:401
 #, kde-format
 msgid "New mail arrived"
 msgstr "Atėjo naujas paštas"
@@ -82,7 +82,7 @@ msgstr ""
 msgid "Impossible to access the DBus interface."
 msgstr ""
 
-#: newmailnotifierselectcollectionwidget.cpp:96
+#: newmailnotifierselectcollectionwidget.cpp:98
 #, fuzzy, kde-format
 #| msgid "Select which folders to monitor for new message notifications:"
 msgctxt "@label:textbox"
@@ -90,21 +90,21 @@ msgid "Select which folders to monitor for new message notifications:"
 msgstr ""
 "Pasirinkti, kuriuos aplankus stebėti, kad pranešti apie naujus laiškus:"
 
-#: newmailnotifierselectcollectionwidget.cpp:125
+#: newmailnotifierselectcollectionwidget.cpp:127
 #, fuzzy, kde-format
 #| msgid "Search..."
 msgctxt "@info:placeholder"
 msgid "Search…"
 msgstr "Ieškoti..."
 
-#: newmailnotifierselectcollectionwidget.cpp:140
+#: newmailnotifierselectcollectionwidget.cpp:142
 #, fuzzy, kde-format
 #| msgid "&Select All"
 msgctxt "@action:button"
 msgid "&Select All"
 msgstr "&Pažymėti viską"
 
-#: newmailnotifierselectcollectionwidget.cpp:144
+#: newmailnotifierselectcollectionwidget.cpp:146
 #, fuzzy, kde-format
 #| msgid "&Unselect All"
 msgctxt "@action:button"
@@ -179,12 +179,12 @@ msgctxt "@option:check"
 msgid "Reply Mail"
 msgstr "&Pažymėti viską"
 
-#: newmailnotifiersettingswidget.cpp:98 specialnotifierjob.cpp:164
+#: newmailnotifiersettingswidget.cpp:98 specialnotifierjob.cpp:165
 #, kde-format
 msgid "Reply to Author"
 msgstr ""
 
-#: newmailnotifiersettingswidget.cpp:98 specialnotifierjob.cpp:167
+#: newmailnotifiersettingswidget.cpp:98 specialnotifierjob.cpp:168
 #, fuzzy, kde-format
 #| msgid "&Select All"
 msgid "Reply to All"
@@ -224,38 +224,38 @@ msgstr "Perspėti"
 msgid "Folders"
 msgstr "Aplankai"
 
-#: specialnotifierjob.cpp:112
+#: specialnotifierjob.cpp:113
 #, kde-format
 msgid "From: %1"
 msgstr "Nuo: %1"
 
-#: specialnotifierjob.cpp:120
+#: specialnotifierjob.cpp:121
 #, kde-format
 msgid "Subject: %1"
 msgstr "Tema: %1"
 
-#: specialnotifierjob.cpp:124
+#: specialnotifierjob.cpp:125
 #, kde-format
 msgid "In: %1"
 msgstr "Aplanke: %1"
 
-#: specialnotifierjob.cpp:126
+#: specialnotifierjob.cpp:127
 #, fuzzy, kde-format
 #| msgid "In: %1"
 msgid "In: %1 (%2)"
 msgstr "Aplanke: %1"
 
-#: specialnotifierjob.cpp:151
+#: specialnotifierjob.cpp:152
 #, kde-format
 msgid "Show mail…"
 msgstr ""
 
-#: specialnotifierjob.cpp:154
+#: specialnotifierjob.cpp:155
 #, kde-format
 msgid "Mark As Read"
 msgstr ""
 
-#: specialnotifierjob.cpp:157
+#: specialnotifierjob.cpp:158
 #, kde-format
 msgid "Delete"
 msgstr ""

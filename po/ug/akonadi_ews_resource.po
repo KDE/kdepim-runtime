@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"POT-Creation-Date: 2026-12-29 01:00+0000\n"
 "PO-Revision-Date: 2026-09-23 06:56+0900\n"
 "Last-Translator: Abduqadir Abliz <sahranbay@gmail.com>\n"
 "Language-Team: Uyghur <kde-i18n-doc@kde.org>\n"
@@ -28,7 +28,7 @@ msgstr ""
 msgid "Exchange protocol information not found"
 msgstr ""
 
-#: ewsclient/auth/ewsintuneauth.cpp:303
+#: ewsclient/auth/ewsintuneauth.cpp:299
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -36,7 +36,7 @@ msgid ""
 "longer valid. You need to authenticate in order to continue using it."
 msgstr ""
 
-#: ewsclient/auth/ewsintuneauth.cpp:312
+#: ewsclient/auth/ewsintuneauth.cpp:308
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -44,7 +44,7 @@ msgid ""
 "b>. Please update it in the account settings page."
 msgstr ""
 
-#: ewsclient/auth/ewsoauth.cpp:513
+#: ewsclient/auth/ewsoauth.cpp:509
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -52,7 +52,7 @@ msgid ""
 "valid. You need to authenticate in order to continue using it."
 msgstr ""
 
-#: ewsclient/auth/ewsoauth.cpp:522
+#: ewsclient/auth/ewsoauth.cpp:518
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -68,48 +68,48 @@ msgid ""
 "not valid. Please update it in the account settings page."
 msgstr ""
 
-#: ewsconfigdialog.cpp:79
+#: ewsconfigdialog.cpp:69
 #, kde-format
 msgctxt "@title:window"
 msgid "Microsoft Exchange Configuration"
 msgstr ""
 
-#: ewsconfigdialog.cpp:105
+#: ewsconfigdialog.cpp:95
 #, kde-format
 msgctxt "Server status"
 msgid "OK"
 msgstr "جەزملە"
 
-#: ewsconfigdialog.cpp:131 ewsconfigdialog.cpp:133
+#: ewsconfigdialog.cpp:119 ewsconfigdialog.cpp:121
 #, kde-format
 msgid "PEM file"
 msgstr ""
 
-#: ewsconfigdialog.cpp:151
+#: ewsconfigdialog.cpp:139
 #, kde-format
 msgctxt "User Agent"
 msgid "Custom"
 msgstr "ئىختىيارى"
 
-#: ewsconfigdialog.cpp:162
+#: ewsconfigdialog.cpp:150
 #, kde-format
 msgctxt "@info"
 msgid "Akonadi Resource for Microsoft Exchange Web Services (EWS)"
 msgstr ""
 
-#: ewsconfigdialog.cpp:163
+#: ewsconfigdialog.cpp:151
 #, kde-format
 msgctxt "@info"
 msgid "Copyright (c) Krzysztof Nowicki 2015-2020"
 msgstr ""
 
-#: ewsconfigdialog.cpp:164
+#: ewsconfigdialog.cpp:152
 #, kde-format
 msgctxt "@info"
 msgid "Version %1"
 msgstr "نەشرى  %1"
 
-#: ewsconfigdialog.cpp:165
+#: ewsconfigdialog.cpp:153
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -117,66 +117,60 @@ msgid ""
 "later."
 msgstr ""
 
-#: ewsconfigdialog.cpp:269
+#: ewsconfigdialog.cpp:257
 #, kde-format
 msgctxt "Exchange server autodiscovery"
 msgid "Autodiscovery failed"
 msgstr ""
 
-#: ewsconfigdialog.cpp:282
-#, kde-format
-msgctxt "Exchange server connection"
-msgid "Connection failed"
-msgstr ""
-
-#: ewsconfigdialog.cpp:283 ewsconfigdialog.cpp:442
-#, kde-format
-msgctxt "Exchange server status"
-msgid "Failed"
-msgstr "مەغلۇپ بولدى"
-
-#: ewsconfigdialog.cpp:284 ewsconfigdialog.cpp:443
-#, kde-format
-msgctxt "Exchange server version"
-msgid "Unknown"
-msgstr "يوچۇن"
-
-#: ewsconfigdialog.cpp:286 ewsconfigdialog.cpp:447
-#, kde-format
-msgctxt "Exchange server status"
-msgid "OK"
-msgstr "جەزملە"
-
-#: ewsconfigdialog.cpp:358
+#: ewsconfigdialog.cpp:309
 #, kde-format
 msgid ""
 "Autodiscovery failed. This can be caused by incorrect parameters. Do you "
 "still want to save your settings?"
 msgstr ""
 
-#: ewsconfigdialog.cpp:359 ewsprogressdialog.cpp:48
+#: ewsconfigdialog.cpp:310 ewsprogressdialog.cpp:48
 #, kde-format
 msgctxt "@title:window"
 msgid "Exchange server autodiscovery"
 msgstr ""
 
-#: ewsconfigdialog.cpp:389
+#: ewsconfigdialog.cpp:328
 #, kde-format
 msgid ""
 "Connecting to Exchange failed. This can be caused by incorrect parameters. "
 "Do you still want to save your settings?"
 msgstr ""
 
-#: ewsconfigdialog.cpp:390
+#: ewsconfigdialog.cpp:329
 #, kde-format
 msgctxt "@title:window"
 msgid "Exchange server connection"
 msgstr ""
 
-#: ewsconfigdialog.cpp:444
+#: ewsconfigdialog.cpp:361
 #, kde-format
 msgid "Connection failed"
 msgstr ""
+
+#: ewsconfigdialog.cpp:392
+#, kde-format
+msgctxt "Exchange server status"
+msgid "Failed"
+msgstr "مەغلۇپ بولدى"
+
+#: ewsconfigdialog.cpp:393
+#, kde-format
+msgctxt "Exchange server version"
+msgid "Unknown"
+msgstr "يوچۇن"
+
+#: ewsconfigdialog.cpp:400
+#, kde-format
+msgctxt "Exchange server status"
+msgid "OK"
+msgstr "جەزملە"
 
 #. i18n: ectx: property (windowTitle), widget (QWidget, SetupServerView)
 #: ewsconfigdialog.ui:14
@@ -609,8 +603,8 @@ msgctxt "@info:status"
 msgid "Failed to process items retrieval request"
 msgstr ""
 
-#: ewsfetchitempayloadjob.cpp:91 ewsresource.cpp:361 ewsresource.cpp:366
-#: ewsresource.cpp:564
+#: ewsfetchitempayloadjob.cpp:91 ewsresource.cpp:362 ewsresource.cpp:367
+#: ewsresource.cpp:565
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to retrieve items"
@@ -670,7 +664,7 @@ msgstr ""
 msgid "Parent Exchange account:"
 msgstr ""
 
-#: ewsmtaresource.cpp:57
+#: ewsmtaresource.cpp:61
 #, kde-format
 msgid "Unable to connect to master EWS resource"
 msgstr ""
@@ -709,305 +703,305 @@ msgstr ""
 msgid "Connecting to Microsoft Exchange server…"
 msgstr ""
 
-#: ewsresource.cpp:162
+#: ewsresource.cpp:163
 #, kde-format
 msgctxt "@info:status"
 msgid "Connecting to Exchange server"
 msgstr ""
 
-#: ewsresource.cpp:180 ewsresource.cpp:187 ewsresource.cpp:194
-#: ewsresource.cpp:332
+#: ewsresource.cpp:181 ewsresource.cpp:188 ewsresource.cpp:195
+#: ewsresource.cpp:333
 #, kde-format
 msgctxt "@info:status"
 msgid "Unable to connect to Exchange server"
 msgstr ""
 
-#: ewsresource.cpp:272
+#: ewsresource.cpp:273
 #, kde-format
 msgctxt "@info:status"
 msgid "Root folder id not known."
 msgstr ""
 
-#: ewsresource.cpp:276
+#: ewsresource.cpp:277
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving collection tree"
 msgstr ""
 
-#: ewsresource.cpp:441
+#: ewsresource.cpp:442
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving items"
 msgstr ""
 
-#: ewsresource.cpp:463 ewsresource.cpp:549
+#: ewsresource.cpp:464 ewsresource.cpp:550
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to retrieve items - internal error"
 msgstr ""
 
-#: ewsresource.cpp:497
+#: ewsresource.cpp:498
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to retrieve folders - internal error"
 msgstr ""
 
-#: ewsresource.cpp:503
+#: ewsresource.cpp:504
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process folders retrieval request"
 msgstr ""
 
-#: ewsresource.cpp:520
+#: ewsresource.cpp:521
 #, kde-format
 msgctxt "@info:status"
 msgid "Invalid incremental folders retrieval request job object"
 msgstr ""
 
-#: ewsresource.cpp:583
+#: ewsresource.cpp:584
 #, kde-format
 msgctxt "@info:status"
 msgid "Item type not supported for changing"
 msgstr ""
 
-#: ewsresource.cpp:596
+#: ewsresource.cpp:597
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating item flags"
 msgstr ""
 
-#: ewsresource.cpp:611
+#: ewsresource.cpp:612
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process item flags update request"
 msgstr ""
 
-#: ewsresource.cpp:618
+#: ewsresource.cpp:619
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to update item flags - internal error"
 msgstr ""
 
-#: ewsresource.cpp:635
+#: ewsresource.cpp:636
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process item update request"
 msgstr ""
 
-#: ewsresource.cpp:642
+#: ewsresource.cpp:643
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to update item - internal error"
 msgstr ""
 
-#: ewsresource.cpp:680
+#: ewsresource.cpp:681
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process item move request"
 msgstr ""
 
-#: ewsresource.cpp:687
+#: ewsresource.cpp:688
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to move item - internal error"
 msgstr ""
 
-#: ewsresource.cpp:694
+#: ewsresource.cpp:695
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to move item - invalid number of responses received from server"
 msgstr ""
 
-#: ewsresource.cpp:790
+#: ewsresource.cpp:791
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process item delete request"
 msgstr ""
 
-#: ewsresource.cpp:797
+#: ewsresource.cpp:798
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to delete item - internal error"
 msgstr ""
 
-#: ewsresource.cpp:804
+#: ewsresource.cpp:805
 #, kde-format
 msgctxt "@info:status"
 msgid ""
 "Failed to delete item - invalid number of responses received from server"
 msgstr ""
 
-#: ewsresource.cpp:849 ewsresource.cpp:1077
+#: ewsresource.cpp:850 ewsresource.cpp:1078
 #, kde-format
 msgctxt "@info:status"
 msgid "Item type not supported for creation"
 msgstr ""
 
-#: ewsresource.cpp:863
+#: ewsresource.cpp:864
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process item create request"
 msgstr ""
 
-#: ewsresource.cpp:869
+#: ewsresource.cpp:870
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to create item - internal error"
 msgstr ""
 
-#: ewsresource.cpp:890
+#: ewsresource.cpp:891
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to add collection - cannot determine EWS folder type"
 msgstr ""
 
-#: ewsresource.cpp:912
+#: ewsresource.cpp:913
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process folder create request"
 msgstr ""
 
-#: ewsresource.cpp:918
+#: ewsresource.cpp:919
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to create folder - internal error"
 msgstr ""
 
-#: ewsresource.cpp:930
+#: ewsresource.cpp:931
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to create folder"
 msgstr ""
 
-#: ewsresource.cpp:956
+#: ewsresource.cpp:957
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process folder move request"
 msgstr ""
 
-#: ewsresource.cpp:962
+#: ewsresource.cpp:963
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to move folder - internal error"
 msgstr ""
 
-#: ewsresource.cpp:968
+#: ewsresource.cpp:969
 #, kde-format
 msgctxt "@info:status"
 msgid ""
 "Failed to move folder - invalid number of responses received from server"
 msgstr ""
 
-#: ewsresource.cpp:979
+#: ewsresource.cpp:980
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to move folder"
 msgstr ""
 
-#: ewsresource.cpp:1010
+#: ewsresource.cpp:1011
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process folder update request"
 msgstr ""
 
-#: ewsresource.cpp:1016
+#: ewsresource.cpp:1017
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to update folder - internal error"
 msgstr ""
 
-#: ewsresource.cpp:1022
+#: ewsresource.cpp:1023
 #, kde-format
 msgctxt "@info:status"
 msgid ""
 "Failed to update folder - invalid number of responses received from server"
 msgstr ""
 
-#: ewsresource.cpp:1033
+#: ewsresource.cpp:1034
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to update folder"
 msgstr ""
 
-#: ewsresource.cpp:1053
+#: ewsresource.cpp:1054
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process folder delete request"
 msgstr ""
 
-#: ewsresource.cpp:1059
+#: ewsresource.cpp:1060
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to delete folder - internal error"
 msgstr ""
 
-#: ewsresource.cpp:1067
+#: ewsresource.cpp:1068
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to delete folder"
 msgstr ""
 
-#: ewsresource.cpp:1091 ewsresource.cpp:1125
+#: ewsresource.cpp:1092 ewsresource.cpp:1126
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process item send request"
 msgstr ""
 
-#: ewsresource.cpp:1097 ewsresource.cpp:1131
+#: ewsresource.cpp:1098 ewsresource.cpp:1132
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to send item - internal error"
 msgstr ""
 
-#: ewsresource.cpp:1136
+#: ewsresource.cpp:1137
 #, kde-format
 msgctxt "@info:status"
 msgid "Invalid number of responses received from server"
 msgstr ""
 
-#: ewsresource.cpp:1349
+#: ewsresource.cpp:1350
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating item tags"
 msgstr ""
 
-#: ewsresource.cpp:1365
+#: ewsresource.cpp:1366
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process item tags update request"
 msgstr ""
 
-#: ewsresource.cpp:1371
+#: ewsresource.cpp:1372
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to update item tags - internal error"
 msgstr ""
 
-#: ewsresource.cpp:1411
+#: ewsresource.cpp:1412
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process global tag update request"
 msgstr ""
 
-#: ewsresource.cpp:1427
+#: ewsresource.cpp:1428
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process global tags retrieval request"
 msgstr ""
 
-#: ewsresource.cpp:1521
+#: ewsresource.cpp:1522
 #, kde-format
 msgctxt "@action:button"
 msgid "Authenticate"
 msgstr "كىملىك دەلىللەش"
 
-#: ewsresource.cpp:1533 ewsresource.cpp:1548
+#: ewsresource.cpp:1534 ewsresource.cpp:1549
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed"
 msgstr ""
 
-#: ewsresource.cpp:1556
+#: ewsresource.cpp:1557
 #, kde-format
 msgctxt "@info:status Resource is ready"
 msgid "Ready"

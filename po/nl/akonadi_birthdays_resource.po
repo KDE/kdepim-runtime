@@ -2,21 +2,21 @@
 # Copyright (C) YEAR This_file_is_part_of_KDE
 # This file is distributed under the same license as the PACKAGE package.
 #
-# SPDX-FileCopyrightText: 2009, 2024 Freek de Kruijf <f.de.kruijf@hetnet.nl>
+# SPDX-FileCopyrightText: 2009, 2024, 2026 Freek de Kruijf <f.de.kruijf@hetnet.nl>
 # SPDX-FileCopyrightText: 2010, 2016, 2026 Freek de Kruijf <freekdekruijf@kde.nl>
 msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_birthdays_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
-"PO-Revision-Date: 2026-12-05 15:12+0100\n"
-"Last-Translator: freek <freekdekruijf@kde.nl>\n"
+"POT-Creation-Date: 2026-12-29 01:00+0000\n"
+"PO-Revision-Date: 2026-12-28 10:18+0100\n"
+"Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.04.1\n"
+"X-Generator: Lokalize 26.12.0\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: birthdaysconfigagentwidget.cpp:36
@@ -71,60 +71,56 @@ msgstr "Op categorieën &filteren"
 msgid "Birthdays & Anniversaries"
 msgstr "Verjaardagen & trouwdagen"
 
-#: birthdaysresource.cpp:310
+#: birthdaysresource.cpp:311
 #, kde-format
 msgid "%1's birthday"
 msgstr "Verjaardag van %1"
 
-#: birthdaysresource.cpp:321
+#: birthdaysresource.cpp:322
 #, kde-format
 msgid "Birthday"
 msgstr "Verjaardag"
 
-#: birthdaysresource.cpp:359
+#: birthdaysresource.cpp:360
 #, kde-format
 msgctxt "insert names of both spouses"
 msgid "%1's & %2's anniversary"
 msgstr "Trouwdag van %1 & %2"
 
-#: birthdaysresource.cpp:361
+#: birthdaysresource.cpp:362
 #, kde-format
 msgctxt "only one spouse in addressbook, insert the name"
 msgid "%1's anniversary"
 msgstr "Trouwdag van %1"
 
-#: birthdaysresource.cpp:373
+#: birthdaysresource.cpp:374
 #, kde-format
 msgid "Anniversary"
 msgstr "Trouwdag"
 
 #: ConfigurationPage.qml:16
-#, fuzzy, kde-format
-#| msgid "Birthdays & Anniversaries"
+#, kde-format
 msgctxt "@title:window"
 msgid "Birthdays & Anniversaries Configuration"
-msgstr "Verjaardagen & trouwdagen"
+msgstr "Configuratie van verjaardagen & trouwdagen"
 
 #: ConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Reminder"
+#, kde-format
 msgctxt "@title:group"
 msgid "Reminder"
 msgstr "Herinnering"
 
 #: ConfigurationPage.qml:31
-#, fuzzy, kde-format
-#| msgid "Set &reminder"
+#, kde-format
 msgctxt "@option:check"
 msgid "Set reminder"
-msgstr "He&rinnering instellen"
+msgstr "Herinnering instellen"
 
 #: ConfigurationPage.qml:38
-#, fuzzy, kde-format
-#| msgid "&Remind prior to event:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Remind prior to event (days):"
-msgstr "Voor gebeurtenis he&rinneren:"
+msgstr "Voor gebeurtenis herinneren (dagen):"
 
 #~ msgid "Categories"
 #~ msgstr "Categorieën"

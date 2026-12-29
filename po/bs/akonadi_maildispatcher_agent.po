@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-09-12 00:45+0000\n"
+"POT-Creation-Date: 2026-12-29 01:00+0000\n"
 "PO-Revision-Date: 2013-01-14 19:17+0000\n"
 "Last-Translator: Samir Ribić <Unknown>\n"
 "Language-Team: Bosnian <bs@li.org>\n"
@@ -20,7 +20,7 @@ msgstr ""
 "X-Launchpad-Export-Date: 2013-10-19 05:16+0000\n"
 "X-Generator: Launchpad (build 16807)\n"
 
-#: maildispatcheragent.cpp:79 maildispatcheragent.cpp:224
+#: maildispatcheragent.cpp:78 maildispatcheragent.cpp:217
 #, fuzzy, kde-format
 #| msgid "Sending messages (1 item in queue)..."
 #| msgid_plural "Sending messages (%1 items in queue)..."
@@ -30,56 +30,56 @@ msgstr[0] "Slanje poruka (%1 stavka u redu)..."
 msgstr[1] "Slanje poruka (%1 stavke u redu)..."
 msgstr[2] "Slanje poruka (%1 stavki u redu)..."
 
-#: maildispatcheragent.cpp:89
+#: maildispatcheragent.cpp:88
 #, kde-format
 msgid "Sending canceled."
 msgstr "Slanje obustavljeno."
 
-#: maildispatcheragent.cpp:96
+#: maildispatcheragent.cpp:95
 #, kde-format
 msgid "Finished sending messages."
 msgstr "Završeno slanje poruka."
 
-#: maildispatcheragent.cpp:102
+#: maildispatcheragent.cpp:101
 #, kde-format
 msgctxt "Notification title when email was sent"
 msgid "E-Mail Successfully Sent"
 msgstr "E-mail uspješno poslan"
 
-#: maildispatcheragent.cpp:103
+#: maildispatcheragent.cpp:102
 #, kde-format
 msgctxt "Notification when the email was sent"
 msgid "Your E-Mail has been sent successfully."
 msgstr "Vaša elektronska pošta je uspješno poslana."
 
-#: maildispatcheragent.cpp:109
+#: maildispatcheragent.cpp:108
 #, kde-format
 msgid "No items in queue."
 msgstr "Nema stavki u redu."
 
-#: maildispatcheragent.cpp:154
+#: maildispatcheragent.cpp:147
 #, kde-format
 msgid "Online, sending messages in queue."
 msgstr "Prijavljen, slanje poruka u redu."
 
-#: maildispatcheragent.cpp:158
+#: maildispatcheragent.cpp:151
 #, kde-format
 msgid "Offline, message sending suspended."
 msgstr "Odjavljen, slanje poruka zaustalvjeno."
 
-#: maildispatcheragent.cpp:184
+#: maildispatcheragent.cpp:177
 #, kde-format
 msgctxt "Message with given subject is being sent."
 msgid "Sending: %1"
 msgstr "Šaljem: %1"
 
-#: maildispatcheragent.cpp:249
+#: maildispatcheragent.cpp:242
 #, kde-format
 msgctxt "Notification title when email sending failed"
 msgid "E-Mail Sending Failed"
 msgstr "Slanje pošte neuspjelo"
 
-#: maildispatcheragent.cpp:282
+#: maildispatcheragent.cpp:275
 #, kde-format
 msgid "Ready to dispatch messages."
 msgstr "Sprema za otpremu poruka."
@@ -150,29 +150,29 @@ msgid ""
 "encryption type, etc.)"
 msgstr ""
 
-#: sendjob.cpp:288
+#: sendjob.cpp:296
 #, kde-format
 msgid "Failed to get D-Bus interface of mailfilteragent."
 msgstr "Neuspjelo dobavljanje D-Bus interfejsa za mailfilteragent."
 
-#: sendjob.cpp:295
+#: sendjob.cpp:303
 #, kde-format
 msgid "Invalid D-Bus reply from mailfilteragent"
 msgstr "Loš D-Bus odgovor mailfilteragent"
 
-#: sendjob.cpp:337
+#: sendjob.cpp:345
 #, kde-format
 msgid "Sending succeeded, but failed to remove the message from the outbox."
 msgstr "Slanje uspjelo, ali nije uspjelo da uklonite poruku iz Outbok-a."
 
-#: sendjob.cpp:340
+#: sendjob.cpp:348
 #, kde-format
 msgid ""
 "Sending succeeded, but failed to move the message to the sent-mail folder."
 msgstr ""
 "Slanje uspjelo, ali nije uspjelo da premjestite poruku u poslati mail-folder."
 
-#: sendjob.cpp:376
+#: sendjob.cpp:384
 #, kde-format
 msgid "Failed to store result in item."
 msgstr "Neuspješno pohranjen rezultat u objekt."

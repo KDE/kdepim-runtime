@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_birthdays_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
+"POT-Creation-Date: 2026-12-29 01:00+0000\n"
 "PO-Revision-Date: 2010-03-09 22:30+0900\n"
 "Last-Translator: Yukiko Bando <ybando@k6.dion.ne.jp>\n"
 "Language-Team: Japanese <kde-jp@kde.org>\n"
@@ -70,29 +70,29 @@ msgstr "カテゴリでフィルタする(&F)"
 msgid "Birthdays & Anniversaries"
 msgstr "誕生日と記念日"
 
-#: birthdaysresource.cpp:310
+#: birthdaysresource.cpp:311
 #, kde-format
 msgid "%1's birthday"
 msgstr "%1 の誕生日"
 
-#: birthdaysresource.cpp:321
+#: birthdaysresource.cpp:322
 #, kde-format
 msgid "Birthday"
 msgstr "誕生日"
 
-#: birthdaysresource.cpp:359
+#: birthdaysresource.cpp:360
 #, kde-format
 msgctxt "insert names of both spouses"
 msgid "%1's & %2's anniversary"
 msgstr "%1 と %2 の記念日"
 
-#: birthdaysresource.cpp:361
+#: birthdaysresource.cpp:362
 #, kde-format
 msgctxt "only one spouse in addressbook, insert the name"
 msgid "%1's anniversary"
 msgstr "%1 の記念日"
 
-#: birthdaysresource.cpp:373
+#: birthdaysresource.cpp:374
 #, kde-format
 msgid "Anniversary"
 msgstr "記念日"

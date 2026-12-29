@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:06+0000\n"
-"PO-Revision-Date: 2026-12-23 07:39+0100\n"
+"PO-Revision-Date: 2026-12-28 07:39+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -107,36 +107,34 @@ msgstr ""
 "გააგრძელებთ?"
 
 #: ConfigurationPage.qml:76
-#, fuzzy, kde-format
-#| msgid "Account Name:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Account type:"
-msgstr "ანგარიშის სახელი:"
+msgstr "ანგარიშის ტიპი:"
 
 #: ConfigurationPage.qml:80
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Gmail or Google Workspace"
-msgstr ""
+msgstr "Gmail ან Google Workspace"
 
 #: ConfigurationPage.qml:81
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Outlook.com or Microsoft 365"
-msgstr ""
+msgstr "Outlook.com ან Microsoft 365"
 
 #: ConfigurationPage.qml:82
-#, fuzzy, kde-format
-#| msgid "IMAP server"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Other IMAP server"
-msgstr "IMAP სერვერი"
+msgstr "სხვა IMAP სერვერი"
 
 #: ConfigurationPage.qml:92
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Email address:"
-msgstr ""
+msgstr "ელფოსტის მისამართი:"
 
 #: ConfigurationPage.qml:92
 #, kde-format
@@ -184,46 +182,43 @@ msgstr "პორტი:"
 #, kde-format
 msgctxt "@option:check"
 msgid "Sign in with Google"
-msgstr ""
+msgstr "შესვლა Google-ით"
 
 #: ConfigurationPage.qml:137
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Turn this off to use a Google app password."
+#, kde-format
 msgctxt "@info"
 msgid "Turn this off to use an app password instead."
-msgstr "Google-ის აპის პაროლის გამოსაყენებლად გამორთეთ ეს."
+msgstr "აპის პაროლის გამოსაყენებლად გამორთეთ ეს."
 
 #: ConfigurationPage.qml:145
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel Sign-in"
-msgstr ""
+msgstr "შესვლის გაუქმება"
 
 #: ConfigurationPage.qml:145
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Account…"
-msgstr ""
+msgstr "ანგარიშის მორგება…"
 
 #: ConfigurationPage.qml:146
 #, kde-format
 msgctxt "@info:status"
 msgid "Continue in your web browser"
-msgstr ""
+msgstr "გააგრძელეთ თქვენს ბრაუზერში"
 
 #: ConfigurationPage.qml:146
-#, fuzzy, kde-format
-#| msgid "No server configured yet."
+#, kde-format
 msgctxt "@info:status"
 msgid "Not configured"
-msgstr "სერვერი ჯერ მორგებული არაა."
+msgstr "მორგებული არაა"
 
 #: ConfigurationPage.qml:153
 #, kde-format
 msgctxt "@info"
 msgid "IMAP access must be turned on in your Outlook settings."
-msgstr ""
+msgstr "IMAP-ზე ჩართული უნდა იყოს თქვენი Outlook-ის მორგების ფანჯარაში."
 
 #: ConfigurationPage.qml:157
 #, kde-format
@@ -303,12 +298,11 @@ msgid "ManageSieve password:"
 msgstr "ManageSieve-ის პაროლი:"
 
 #: imapconfigquick.cpp:115
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not save the password in the system keychain: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the account credentials in the system keychain: %1"
-msgstr "პაროლის სისტემურ ბრელოკში შენახვა შეუძლებელია: %1"
+msgstr ""
+"ანგარიშის ავტორიზაციის დეტალების სისტემურ ბრელოკში შენახვა შეუძლებელია: %1"
 
 #: imapconfigquick.cpp:168
 #, kde-format
@@ -320,19 +314,19 @@ msgstr "IMAP ანგარიშის პარამეტრების �
 #, kde-format
 msgctxt "@info"
 msgid "No account was returned."
-msgstr ""
+msgstr "ანგარიში არ დაბრუნებულა."
 
 #: imapconfigquick.cpp:343
 #, kde-format
 msgctxt "@info"
 msgid "Unknown error"
-msgstr ""
+msgstr "უცნობი შეცდომა"
 
 #: imapconfigquick.cpp:360
 #, kde-format
 msgctxt "@info"
 msgid "Could not sign in: %1"
-msgstr ""
+msgstr "შესვლა შეუძლებელია: %1"
 
 #: imapresource.cpp:224
 #, kde-format

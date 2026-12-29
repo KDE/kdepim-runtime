@@ -10,34 +10,30 @@ msgstr ""
 "Project-Id-Version: akonadi_contacts_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:06+0000\n"
-"PO-Revision-Date: 2026-10-26 08:51-0300\n"
+"PO-Revision-Date: 2026-12-28 09:21-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: ConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Personal Contacts"
+#, kde-format
 msgctxt "@title:window"
 msgid "Personal Contacts Configuration"
-msgstr "Contatos pessoais"
+msgstr "Configuração de contatos pessoais"
 
 #: ConfigurationPage.qml:40
-#, fuzzy, kde-format
-#| msgid "Di&rectory:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Directory:"
-msgstr "Pas&ta:"
+msgstr "Diretório:"
 
 #: ConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgctxt "if the access is limited to read-only"
-#| msgid "Read only"
+#, kde-format
 msgctxt "@option:check"
 msgid "Read only"
 msgstr "Somente leitura"
@@ -48,6 +44,8 @@ msgctxt "@info"
 msgid ""
 "Read-only mode is enabled automatically for folders you cannot write to."
 msgstr ""
+"O modo somente leitura é ativado automaticamente para pastas nas quais você "
+"não tem permissão de escrita."
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab_3)
 #: contactsagentsettingswidget.ui:27
@@ -107,13 +105,13 @@ msgstr ""
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the Personal Contacts settings."
-msgstr ""
+msgstr "Não foi possível salvar as configurações de Contatos Pessoais."
 
 #: contactsconfigquick.cpp:98
 #, kde-format
 msgctxt "@info"
 msgid "Select an existing folder you can open."
-msgstr ""
+msgstr "Selecione uma pasta existente que você possa abrir."
 
 #: contactsconfigquick.cpp:101
 #, kde-format
@@ -121,6 +119,8 @@ msgctxt "@info"
 msgid ""
 "Select a writable folder. Read-only mode is disabled by the configuration."
 msgstr ""
+"Selecione uma pasta com permissão de escrita. O modo somente leitura está "
+"desativado pela configuração."
 
 #: contactsresource.cpp:51
 #, kde-format

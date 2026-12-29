@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
+"POT-Creation-Date: 2026-12-29 01:00+0000\n"
 "PO-Revision-Date: 2024-04-22 15:58\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -69,29 +69,29 @@ msgstr "按分类过滤"
 msgid "Birthdays & Anniversaries"
 msgstr "生日和纪念日"
 
-#: birthdaysresource.cpp:310
+#: birthdaysresource.cpp:311
 #, kde-format
 msgid "%1's birthday"
 msgstr "%1 的生日"
 
-#: birthdaysresource.cpp:321
+#: birthdaysresource.cpp:322
 #, kde-format
 msgid "Birthday"
 msgstr "生日"
 
-#: birthdaysresource.cpp:359
+#: birthdaysresource.cpp:360
 #, kde-format
 msgctxt "insert names of both spouses"
 msgid "%1's & %2's anniversary"
 msgstr "%1 与 %2 的纪念日"
 
-#: birthdaysresource.cpp:361
+#: birthdaysresource.cpp:362
 #, kde-format
 msgctxt "only one spouse in addressbook, insert the name"
 msgid "%1's anniversary"
 msgstr "%1 的纪念日"
 
-#: birthdaysresource.cpp:373
+#: birthdaysresource.cpp:374
 #, kde-format
 msgid "Anniversary"
 msgstr "纪念日"

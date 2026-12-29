@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-09-12 00:45+0000\n"
+"POT-Creation-Date: 2026-12-29 01:00+0000\n"
 "PO-Revision-Date: 2026-05-25 19:21+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -17,62 +17,62 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Lokalize 25.12.3\n"
 
-#: maildispatcheragent.cpp:79 maildispatcheragent.cpp:224
+#: maildispatcheragent.cpp:78 maildispatcheragent.cpp:217
 #, kde-format
 msgid "Sending messages (1 item in queue)…"
 msgid_plural "Sending messages (%1 items in queue)..."
 msgstr[0] "메시지 보내는 중(항목 %1개 대기 중)..."
 
-#: maildispatcheragent.cpp:89
+#: maildispatcheragent.cpp:88
 #, kde-format
 msgid "Sending canceled."
 msgstr "전송이 취소되었습니다."
 
-#: maildispatcheragent.cpp:96
+#: maildispatcheragent.cpp:95
 #, kde-format
 msgid "Finished sending messages."
 msgstr "전송이 완료되었습니다."
 
-#: maildispatcheragent.cpp:102
+#: maildispatcheragent.cpp:101
 #, kde-format
 msgctxt "Notification title when email was sent"
 msgid "E-Mail Successfully Sent"
 msgstr "이메일을 성공적으로 전송함"
 
-#: maildispatcheragent.cpp:103
+#: maildispatcheragent.cpp:102
 #, kde-format
 msgctxt "Notification when the email was sent"
 msgid "Your E-Mail has been sent successfully."
 msgstr "이메일을 성공적으로 전송했습니다."
 
-#: maildispatcheragent.cpp:109
+#: maildispatcheragent.cpp:108
 #, kde-format
 msgid "No items in queue."
 msgstr "대기 중인 항목이 없습니다."
 
-#: maildispatcheragent.cpp:154
+#: maildispatcheragent.cpp:147
 #, kde-format
 msgid "Online, sending messages in queue."
 msgstr "온라인, 대기열에 있는 메시지를 보내는 중입니다."
 
-#: maildispatcheragent.cpp:158
+#: maildispatcheragent.cpp:151
 #, kde-format
 msgid "Offline, message sending suspended."
 msgstr "오프라인, 메시지 전송이 중단되었습니다."
 
-#: maildispatcheragent.cpp:184
+#: maildispatcheragent.cpp:177
 #, kde-format
 msgctxt "Message with given subject is being sent."
 msgid "Sending: %1"
 msgstr "보내는 중: %1"
 
-#: maildispatcheragent.cpp:249
+#: maildispatcheragent.cpp:242
 #, kde-format
 msgctxt "Notification title when email sending failed"
 msgid "E-Mail Sending Failed"
 msgstr "이메일 전송 실패"
 
-#: maildispatcheragent.cpp:282
+#: maildispatcheragent.cpp:275
 #, kde-format
 msgid "Ready to dispatch messages."
 msgstr "메시지를 가져올 준비가 되었습니다."
@@ -142,28 +142,28 @@ msgid ""
 msgstr ""
 "가능한 해결 방법: 메일 전송 설정을 확인하십시오(인증, 포트, 암호화 형식 등)"
 
-#: sendjob.cpp:288
+#: sendjob.cpp:296
 #, kde-format
 msgid "Failed to get D-Bus interface of mailfilteragent."
 msgstr "mailfilteragent의 D-Bus 인터페이스를 가져올 수 없습니다."
 
-#: sendjob.cpp:295
+#: sendjob.cpp:303
 #, kde-format
 msgid "Invalid D-Bus reply from mailfilteragent"
 msgstr "mailfilteragent에서 잘못된 D-Bus 응답이 돌아왔습니다."
 
-#: sendjob.cpp:337
+#: sendjob.cpp:345
 #, kde-format
 msgid "Sending succeeded, but failed to remove the message from the outbox."
 msgstr "전송이 완료되었으나 보낼 편지함에서 메시지를 지울 수 없습니다."
 
-#: sendjob.cpp:340
+#: sendjob.cpp:348
 #, kde-format
 msgid ""
 "Sending succeeded, but failed to move the message to the sent-mail folder."
 msgstr "전송이 완료되었으나 보낸 편지함에 메시지를 보관할 수 없습니다."
 
-#: sendjob.cpp:376
+#: sendjob.cpp:384
 #, kde-format
 msgid "Failed to store result in item."
 msgstr "결과를 항목으로 저장할 수 없습니다."

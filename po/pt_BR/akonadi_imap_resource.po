@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:06+0000\n"
-"PO-Revision-Date: 2026-12-23 05:40-0300\n"
+"PO-Revision-Date: 2026-12-28 09:17-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -113,36 +113,34 @@ msgstr ""
 "continuar?"
 
 #: ConfigurationPage.qml:76
-#, fuzzy, kde-format
-#| msgid "Account Name:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Account type:"
-msgstr "Nome da conta:"
+msgstr "Tipo de conta:"
 
 #: ConfigurationPage.qml:80
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Gmail or Google Workspace"
-msgstr ""
+msgstr "Gmail ou Google Workspace"
 
 #: ConfigurationPage.qml:81
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Outlook.com or Microsoft 365"
-msgstr ""
+msgstr "Outlook.com ou Microsoft 365"
 
 #: ConfigurationPage.qml:82
-#, fuzzy, kde-format
-#| msgid "IMAP server"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Other IMAP server"
-msgstr "Servidor IMAP"
+msgstr "Outro servidor IMAP"
 
 #: ConfigurationPage.qml:92
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Email address:"
-msgstr ""
+msgstr "Endereço de e-mail:"
 
 #: ConfigurationPage.qml:92
 #, kde-format
@@ -190,46 +188,43 @@ msgstr "Porta:"
 #, kde-format
 msgctxt "@option:check"
 msgid "Sign in with Google"
-msgstr ""
+msgstr "Entrar com o Google"
 
 #: ConfigurationPage.qml:137
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Turn this off to use a Google app password."
+#, kde-format
 msgctxt "@info"
 msgid "Turn this off to use an app password instead."
-msgstr "Desative isso para usar uma senha de aplicativo do Google."
+msgstr "Desative isso para usar, em vez disso, uma senha de aplicativo."
 
 #: ConfigurationPage.qml:145
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel Sign-in"
-msgstr ""
+msgstr "Cancelar login"
 
 #: ConfigurationPage.qml:145
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Account…"
-msgstr ""
+msgstr "Configurar conta…"
 
 #: ConfigurationPage.qml:146
 #, kde-format
 msgctxt "@info:status"
 msgid "Continue in your web browser"
-msgstr ""
+msgstr "Continuar no seu navegador"
 
 #: ConfigurationPage.qml:146
-#, fuzzy, kde-format
-#| msgid "No server configured yet."
+#, kde-format
 msgctxt "@info:status"
 msgid "Not configured"
-msgstr "Nenhum servidor configurado."
+msgstr "Não configurado"
 
 #: ConfigurationPage.qml:153
 #, kde-format
 msgctxt "@info"
 msgid "IMAP access must be turned on in your Outlook settings."
-msgstr ""
+msgstr "O acesso IMAP deve ser ativado nas configurações do seu Outlook."
 
 #: ConfigurationPage.qml:157
 #, kde-format
@@ -309,12 +304,11 @@ msgid "ManageSieve password:"
 msgstr "Senha do ManageSieve:"
 
 #: imapconfigquick.cpp:115
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not save the password in the system keychain: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the account credentials in the system keychain: %1"
-msgstr "Não foi possível salvar a senha no chaveiro do sistema: %1"
+msgstr ""
+"Não foi possível salvar as credenciais da conta no chaveiro do sistema: %1"
 
 #: imapconfigquick.cpp:168
 #, kde-format
@@ -326,19 +320,19 @@ msgstr "Não foi possível salvar as configurações da conta IMAP."
 #, kde-format
 msgctxt "@info"
 msgid "No account was returned."
-msgstr ""
+msgstr "Nenhuma conta foi retornada."
 
 #: imapconfigquick.cpp:343
 #, kde-format
 msgctxt "@info"
 msgid "Unknown error"
-msgstr ""
+msgstr "Erro desconhecido"
 
 #: imapconfigquick.cpp:360
 #, kde-format
 msgctxt "@info"
 msgid "Could not sign in: %1"
-msgstr ""
+msgstr "Não foi possível efetuar o login: %1"
 
 #: imapresource.cpp:224
 #, kde-format

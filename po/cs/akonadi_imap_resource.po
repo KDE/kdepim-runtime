@@ -1433,6 +1433,9 @@ msgctxt "@option:check"
 msgid "Subscribed only"
 msgstr "Pouze přihlášené"
 
+#, fuzzy
+#~| msgctxt "@option:check"
+#~| msgid "Use OAuth2"
 #~ msgctxt "@option:check"
 #~ msgid "Use OAuth2"
 #~ msgstr "Použít OAuth2"
