@@ -49,7 +49,7 @@ public:
     /// user asks for it after signInRequired().
     void signIn();
 
-    /// Drop persisted tokens (reconfigure/logout).
+    /// Remove the previous registration’s token before authenticating.
     void forgetTokens();
 
     /// Current bearer token, or empty if not yet authenticated.
@@ -80,6 +80,7 @@ Q_SIGNALS:
     /// revoked, unused for too long). Nothing opens by itself: a browser window
     /// appearing out of the background goes unnoticed. signIn() when the user asks.
     void signInRequired();
+    void tokensForgotten();
 
 private:
     friend class GraphOAuthTest;

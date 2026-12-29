@@ -214,13 +214,31 @@ void GraphResource::setUpAuth()
     // request would otherwise dereference the just-destroyed auth object in
     // GraphRequest::issue(). With the fresh (token-less) auth it gets a 401 instead.
     reconfigureClient();
-    if (std::exchange(mBrowserSignInRequested, false)) {
-        Q_EMIT status(Running, i18nc("@info:status", "Waiting for the sign-in in the web browser"));
-        mAuth->signIn();
-        return;
+    const auto authenticate = [this, firstSetUp, browser = std::exchange(mBrowserSignInRequested, false)] {
+        if (!isOnline()) {
+            mAuthPending = false;
+            return;
+        }
+        if (browser) {
+            Q_EMIT status(Running, i18nc("@info:status", "Waiting for the sign-in in the web browser"));
+            mAuth->signIn();
+        } else {
+            Q_EMIT status(Running, i18nc("@info:status", "Authenticating with Microsoft 365"));
+            mAuth->authenticate(firstSetUp);
+        }
+    };
+    if (mSettings->discardStoredToken() && !qEnvironmentVariableIsSet("GRAPH_ACCESS_TOKEN")) {
+        // The new auth object owns the delete job. Never read the old token
+        // or overwrite it while its removal is still in flight.
+        connect(mAuth.data(), &GraphOAuth::tokensForgotten, this, [this, authenticate] {
+            mSettings->setDiscardStoredToken(false);
+            mSettings->save();
+            authenticate();
+        });
+        mAuth->forgetTokens();
+    } else {
+        authenticate();
     }
-    Q_EMIT status(Running, i18nc("@info:status", "Authenticating with Microsoft 365"));
-    mAuth->authenticate(firstSetUp);
 }
 
 void GraphResource::onAuthReady()
@@ -465,16 +483,17 @@ void GraphResource::reloadConfig()
 
     // A different tenant/client id invalidates the stored token — sign in again.
     if (mSettings->tenantId() != oldTenant || mSettings->clientId() != oldClient) {
-        if (mAuth) {
-            mAuth->forgetTokens();
-        }
+        mClient.setAuth(nullptr);
+        mAuth.reset();
         mSyncStarted = false;
         mAuthPending = false;
         mBrowserSignInRequested = false;
+        // The account may be offline, even across a restart.
+        mSettings->setDiscardStoredToken(true);
         if (mSettings->signInState() != GraphSettings::SignInPending) {
             mSettings->setSignInState(GraphSettings::FirstSetUp);
-            mSettings->save();
         }
+        mSettings->save();
         signInAgain();
     } else if (mPollTimer && isOnline() && !mAuthPending) {
         if (mSettings->pollInterval() > 0) {

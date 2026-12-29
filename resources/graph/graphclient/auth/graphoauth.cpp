@@ -281,14 +281,16 @@ void GraphOAuth::persistRefreshToken()
 
 void GraphOAuth::forgetTokens()
 {
-    mWasReady = false;
-    if (mFlow) {
-        mFlow->setToken(QString());
-        mFlow->setRefreshToken(QString());
-    }
     auto job = new QKeychain::DeletePasswordJob(kKeychainService, this);
     job->setKey(mWalletKey);
-    connect(job, &QKeychain::Job::finished, job, &QObject::deleteLater);
+    connect(job, &QKeychain::Job::finished, this, [this, job] {
+        job->deleteLater();
+        if (job->error() != QKeychain::NoError && job->error() != QKeychain::EntryNotFound) {
+            Q_EMIT failed(i18n("Could not remove the previous account credentials"));
+            return;
+        }
+        Q_EMIT tokensForgotten();
+    });
     job->start();
 }
 

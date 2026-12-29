@@ -27,6 +27,10 @@
       <label>Whether stored remoteIds have been migrated to Graph immutable ids.</label>
       <default>false</default>
     </entry>
+    <entry name="DiscardStoredToken" type="Bool">
+      <label>Remove the previous registration’s credentials before signing in.</label>
+      <default>false</default>
+    </entry>
     <entry name="SignInState" type="Enum">
       <label>How to resume Microsoft 365 authentication.</label>
       <choices>
