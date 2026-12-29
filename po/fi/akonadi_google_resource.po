@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_google_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 03:15+0000\n"
+"POT-Creation-Date: 2026-12-29 02:59+0000\n"
 "PO-Revision-Date: 2025-07-14 11:12+0300\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
@@ -18,42 +18,47 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Lokalize 23.08.5\n"
 
-#: calendarhandler.cpp:98
+#: calendarhandler.cpp:99
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving calendars"
 msgstr "Noudetaan kalentereja"
 
-#: calendarhandler.cpp:148
+#: calendarhandler.cpp:171
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving events for calendar '%1'"
 msgstr "Noudetaan tapahtumia kalenterille ”%1”"
 
-#: calendarhandler.cpp:223
+#: calendarhandler.cpp:246
 #, kde-format
 msgid "The calendar sync response is incomplete."
 msgstr ""
 
-#: calendarhandler.cpp:386 taskhandler.cpp:168
+#: calendarhandler.cpp:413 taskhandler.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding event to calendar '%1'"
 msgstr "Lisätään tapahtuma kalenteriin ”%1”"
 
-#: calendarhandler.cpp:396
+#: calendarhandler.cpp:418
+#, kde-format
+msgid "Create significant dates for Google contacts in the address book."
+msgstr ""
+
+#: calendarhandler.cpp:427
 #, kde-format
 msgctxt "@title"
 msgid "Could not add event to Google Calendar"
 msgstr ""
 
-#: calendarhandler.cpp:416
+#: calendarhandler.cpp:447
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing event in calendar '%1'"
 msgstr "Muutetaan tapahtumaa kalenterissa ”%1”"
 
-#: calendarhandler.cpp:427
+#: calendarhandler.cpp:458
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing %1 event"
@@ -61,7 +66,14 @@ msgid_plural "Removing %1 events"
 msgstr[0] "Poistetaan %1 tapahtuma"
 msgstr[1] "Poistetaan %1 tapahtumaa"
 
-#: calendarhandler.cpp:442
+#: calendarhandler.cpp:474
+#, kde-format
+msgid ""
+"Google does not allow moving birthdays or other significant dates between "
+"calendars."
+msgstr ""
+
+#: calendarhandler.cpp:479
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving %1 event from calendar '%2' to calendar '%3'"
@@ -69,30 +81,30 @@ msgid_plural "Moving %1 events from calendar '%2' to calendar '%3'"
 msgstr[0] "Siirretään %1 tapahtuma kalenterista ”%2” kalenteriin ”%3”"
 msgstr[1] "Siirretään %1 tapahtumaa kalenterista ”%2” kalenteriin ”%3”"
 
-#: calendarhandler.cpp:508
+#: calendarhandler.cpp:545
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing events tags"
 msgstr "Muutetaan tapahtumien luokituksia"
 
-#: calendarhandler.cpp:512
+#: calendarhandler.cpp:549
 #, kde-format
 msgid "Failed to change tags on events"
 msgstr "Tapahtumien luokitusten muuttaminen epäonnistui"
 
-#: calendarhandler.cpp:524
+#: calendarhandler.cpp:561
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating calendar '%1'"
 msgstr "Luodaan kalenteri ”%1”"
 
-#: calendarhandler.cpp:552
+#: calendarhandler.cpp:589
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing calendar '%1'"
 msgstr "Muutetaan kalenteria ”%1”"
 
-#: calendarhandler.cpp:565
+#: calendarhandler.cpp:602
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing calendar '%1'"

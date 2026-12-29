@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 03:15+0000\n"
-"PO-Revision-Date: 2025-06-27 06:12+0200\n"
+"POT-Creation-Date: 2026-12-29 02:59+0000\n"
+"PO-Revision-Date: 2026-12-28 06:57+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -20,44 +20,49 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
 "%100==4 ? 3 : 0);\n"
 "Translator: Andrej Mernik <andrejm@ubuntu.si>\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.10\n"
 
-#: calendarhandler.cpp:98
+#: calendarhandler.cpp:99
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving calendars"
 msgstr "Pridobivanje koledarjev"
 
-#: calendarhandler.cpp:148
+#: calendarhandler.cpp:171
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving events for calendar '%1'"
 msgstr "Pridobivanje dogodkov za koledar »%1«"
 
-#: calendarhandler.cpp:223
+#: calendarhandler.cpp:246
 #, kde-format
 msgid "The calendar sync response is incomplete."
-msgstr ""
+msgstr "Odgovor o sinhronizaciji koledarja je nepopoln."
 
-#: calendarhandler.cpp:386 taskhandler.cpp:168
+#: calendarhandler.cpp:413 taskhandler.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding event to calendar '%1'"
 msgstr "Dodajanje dogodka v koledar »%1«"
 
-#: calendarhandler.cpp:396
+#: calendarhandler.cpp:418
+#, kde-format
+msgid "Create significant dates for Google contacts in the address book."
+msgstr ""
+
+#: calendarhandler.cpp:427
 #, kde-format
 msgctxt "@title"
 msgid "Could not add event to Google Calendar"
-msgstr ""
+msgstr "Dogodka ni bilo mogoče dodati v Google Calendar"
 
-#: calendarhandler.cpp:416
+#: calendarhandler.cpp:447
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing event in calendar '%1'"
 msgstr "Spreminjanje dogodka v koledarju »%1«"
 
-#: calendarhandler.cpp:427
+#: calendarhandler.cpp:458
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing %1 event"
@@ -67,7 +72,14 @@ msgstr[1] "Odstranjevanje %1 dogodka"
 msgstr[2] "Odstranjevanje %1 dogodkov"
 msgstr[3] "Odstranjevanje %1 dogodkov"
 
-#: calendarhandler.cpp:442
+#: calendarhandler.cpp:474
+#, kde-format
+msgid ""
+"Google does not allow moving birthdays or other significant dates between "
+"calendars."
+msgstr ""
+
+#: calendarhandler.cpp:479
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving %1 event from calendar '%2' to calendar '%3'"
@@ -77,30 +89,30 @@ msgstr[1] "Premikanje %1 dogodka iz koledarja »%2« v koledar »%3«"
 msgstr[2] "Premikanje %1 dogodkov iz koledarja »%2« v koledar »%3«"
 msgstr[3] "Premikanje %1 dogodkov iz koledarja »%2« v koledar »%3«"
 
-#: calendarhandler.cpp:508
+#: calendarhandler.cpp:545
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing events tags"
 msgstr "Spreminjanje oznak dogodka"
 
-#: calendarhandler.cpp:512
+#: calendarhandler.cpp:549
 #, kde-format
 msgid "Failed to change tags on events"
 msgstr "Sprememba oznak dogodkov ni uspela"
 
-#: calendarhandler.cpp:524
+#: calendarhandler.cpp:561
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating calendar '%1'"
 msgstr "Ustvarjanje koledarja »%1«"
 
-#: calendarhandler.cpp:552
+#: calendarhandler.cpp:589
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing calendar '%1'"
 msgstr "Spreminjanje koledarja »%1«"
 
-#: calendarhandler.cpp:565
+#: calendarhandler.cpp:602
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing calendar '%1'"
@@ -198,7 +210,7 @@ msgstr "Vir ni nastavljen"
 #: googleresource.cpp:287
 #, kde-format
 msgid "Please sign in with the configured Google account."
-msgstr ""
+msgstr "Prijavite se s konfiguriranim Google računom."
 
 #: googleresource.cpp:481 googleresource.cpp:495 googleresource.cpp:509
 #: googleresource.cpp:524 googleresource.cpp:538 googleresource.cpp:552
@@ -228,7 +240,7 @@ msgstr "Ni mogoče prebrati gesla: %1"
 #, kde-format
 msgctxt "@item:inlistbox Calendar name and owner or identifier"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: googlesettingswidget.cpp:55
 #, kde-format
@@ -251,6 +263,8 @@ msgctxt "@info"
 msgid ""
 "Could not save the Google account credentials in the system keychain: %1"
 msgstr ""
+"Podatkov za prijavo v Google račun ni bilo mogoče shraniti v sistemsko "
+"zbirko ključev: %1"
 
 #. i18n: ectx: property (text), widget (QLabel, accountTextLabel)
 #: googlesettingswidget.ui:23
@@ -345,13 +359,13 @@ msgstr "Pridobivanje stikov za skupino »%1«"
 #: personhandler.cpp:197
 #, kde-format
 msgid "The contact sync response is incomplete."
-msgstr ""
+msgstr "Odgovor sinhronizacije stikov je nepopoln."
 
 #: personhandler.cpp:207 personhandler.cpp:283 personhandler.cpp:304
 #: personhandler.cpp:320 personhandler.cpp:400
 #, kde-format
 msgid "Invalid contact received from Google."
-msgstr ""
+msgstr "Prejet neveljaven stik od Googla."
 
 #: personhandler.cpp:364
 #, kde-format
@@ -371,6 +385,8 @@ msgid ""
 "The contact has changed on Google. Synchronize your contacts before editing "
 "it again."
 msgstr ""
+"Stik se je v Googlu spremenil. Sinhronizirajte svoje stike pred ponovnim "
+"urejanjem."
 
 #: personhandler.cpp:432
 #, kde-format

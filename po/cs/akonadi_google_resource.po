@@ -8,9 +8,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 03:15+0000\n"
-"PO-Revision-Date: 2026-02-05 16:10+0100\n"
-"Last-Translator:  Vít Pelčák <vit@pelcak.org>\n"
+"POT-Creation-Date: 2026-12-29 02:59+0000\n"
+"PO-Revision-Date: 2026-12-24 11:29+0100\n"
+"Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
@@ -19,42 +19,47 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: Lokalize 26.12.0\n"
 
-#: calendarhandler.cpp:98
+#: calendarhandler.cpp:99
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving calendars"
 msgstr "Načítání kalendářů"
 
-#: calendarhandler.cpp:148
+#: calendarhandler.cpp:171
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving events for calendar '%1'"
 msgstr "Načítání událostí pro kalendář '%1'"
 
-#: calendarhandler.cpp:223
+#: calendarhandler.cpp:246
 #, kde-format
 msgid "The calendar sync response is incomplete."
 msgstr ""
 
-#: calendarhandler.cpp:386 taskhandler.cpp:168
+#: calendarhandler.cpp:413 taskhandler.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding event to calendar '%1'"
 msgstr "Přidávání události do kalendáře '%1'"
 
-#: calendarhandler.cpp:396
+#: calendarhandler.cpp:418
+#, kde-format
+msgid "Create significant dates for Google contacts in the address book."
+msgstr ""
+
+#: calendarhandler.cpp:427
 #, kde-format
 msgctxt "@title"
 msgid "Could not add event to Google Calendar"
 msgstr ""
 
-#: calendarhandler.cpp:416
+#: calendarhandler.cpp:447
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing event in calendar '%1'"
 msgstr "Změna události v kalendáři '%1'"
 
-#: calendarhandler.cpp:427
+#: calendarhandler.cpp:458
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing %1 event"
@@ -63,7 +68,14 @@ msgstr[0] "Odstraňování %1 události"
 msgstr[1] "Odstraňování %1 událostí"
 msgstr[2] "Odstraňování %1 událostí"
 
-#: calendarhandler.cpp:442
+#: calendarhandler.cpp:474
+#, kde-format
+msgid ""
+"Google does not allow moving birthdays or other significant dates between "
+"calendars."
+msgstr ""
+
+#: calendarhandler.cpp:479
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving %1 event from calendar '%2' to calendar '%3'"
@@ -72,30 +84,30 @@ msgstr[0] "Přesun %1 události z kalendáře '%2' do kalendáře '%3'"
 msgstr[1] "Přesun %1 událostí z kalendáře '%2' do kalendáře '%3'"
 msgstr[2] "Přesun %1 událostí z kalendáře '%2' do kalendáře '%3'"
 
-#: calendarhandler.cpp:508
+#: calendarhandler.cpp:545
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing events tags"
 msgstr "Změna značek událostí"
 
-#: calendarhandler.cpp:512
+#: calendarhandler.cpp:549
 #, kde-format
 msgid "Failed to change tags on events"
 msgstr "Nepodařilo se změnit značky událostí"
 
-#: calendarhandler.cpp:524
+#: calendarhandler.cpp:561
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating calendar '%1'"
 msgstr "Vytváření kalendáře '%1'"
 
-#: calendarhandler.cpp:552
+#: calendarhandler.cpp:589
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing calendar '%1'"
 msgstr "Změna kalendáře '%1'"
 
-#: calendarhandler.cpp:565
+#: calendarhandler.cpp:602
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing calendar '%1'"
@@ -497,5 +509,7 @@ msgctxt "@info:status"
 msgid "Removing task list '%1'"
 msgstr "Odstraňování seznamu úkolů '%1'"
 
+#, fuzzy
+#~| msgid "Failed to refresh tokens"
 #~ msgid "Failed to refresh tokens"
 #~ msgstr "Obnovení tokenů se nezdařilo"

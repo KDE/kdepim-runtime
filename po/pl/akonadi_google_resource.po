@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 03:15+0000\n"
+"POT-Creation-Date: 2026-12-29 02:59+0000\n"
 "PO-Revision-Date: 2025-09-06 06:03+0200\n"
 "Last-Translator: Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>\n"
 "Language-Team: pl\n"
@@ -19,42 +19,47 @@ msgstr ""
 "|| n%100>=20) ? 1 : 2);\n"
 "X-Generator: Lokalize 25.08.0\n"
 
-#: calendarhandler.cpp:98
+#: calendarhandler.cpp:99
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving calendars"
 msgstr "Pobieranie kalendarzy"
 
-#: calendarhandler.cpp:148
+#: calendarhandler.cpp:171
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving events for calendar '%1'"
 msgstr "Pobieranie wydarzeń dla kalendarza '%1'"
 
-#: calendarhandler.cpp:223
+#: calendarhandler.cpp:246
 #, kde-format
 msgid "The calendar sync response is incomplete."
 msgstr ""
 
-#: calendarhandler.cpp:386 taskhandler.cpp:168
+#: calendarhandler.cpp:413 taskhandler.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding event to calendar '%1'"
 msgstr "Dodawanie wydarzenia do kalendarza '%1'"
 
-#: calendarhandler.cpp:396
+#: calendarhandler.cpp:418
+#, kde-format
+msgid "Create significant dates for Google contacts in the address book."
+msgstr ""
+
+#: calendarhandler.cpp:427
 #, kde-format
 msgctxt "@title"
 msgid "Could not add event to Google Calendar"
 msgstr ""
 
-#: calendarhandler.cpp:416
+#: calendarhandler.cpp:447
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing event in calendar '%1'"
 msgstr "Zmienianie wydarzenia w kalendarzu '%1'"
 
-#: calendarhandler.cpp:427
+#: calendarhandler.cpp:458
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing %1 event"
@@ -63,7 +68,14 @@ msgstr[0] "Usuwanie %1 wydarzenia"
 msgstr[1] "Usuwanie %1 wydarzeń"
 msgstr[2] "Usuwanie %1 wydarzeń"
 
-#: calendarhandler.cpp:442
+#: calendarhandler.cpp:474
+#, kde-format
+msgid ""
+"Google does not allow moving birthdays or other significant dates between "
+"calendars."
+msgstr ""
+
+#: calendarhandler.cpp:479
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving %1 event from calendar '%2' to calendar '%3'"
@@ -72,30 +84,30 @@ msgstr[0] "Przenoszenie %1 wydarzenia z kalendarza '%2' do kalendarza '%3'"
 msgstr[1] "Przenoszenie %1 wydarzeń z kalendarza '%2' do kalendarza '%3'"
 msgstr[2] "Przenoszenie %1 wydarzeń z kalendarza '%2' do kalendarza '%3'"
 
-#: calendarhandler.cpp:508
+#: calendarhandler.cpp:545
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing events tags"
 msgstr "Zmienianie znaczników wydarzeń"
 
-#: calendarhandler.cpp:512
+#: calendarhandler.cpp:549
 #, kde-format
 msgid "Failed to change tags on events"
 msgstr "Nie udało się zmienić znaczników wydarzeń"
 
-#: calendarhandler.cpp:524
+#: calendarhandler.cpp:561
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating calendar '%1'"
 msgstr "Tworzenie kalendarza '%1'"
 
-#: calendarhandler.cpp:552
+#: calendarhandler.cpp:589
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing calendar '%1'"
 msgstr "Zmienianie kalendarza '%1'"
 
-#: calendarhandler.cpp:565
+#: calendarhandler.cpp:602
 #, kde-format
 msgctxt "@info:status"
 msgid "Removing calendar '%1'"

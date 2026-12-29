@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-26 03:15+0000\n"
+"POT-Creation-Date: 2026-12-29 02:59+0000\n"
 "PO-Revision-Date: 2025-09-26 16:26+0300\n"
 "Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
@@ -28,7 +28,7 @@ msgstr "Nepareiza e-pasta adrese"
 msgid "Exchange protocol information not found"
 msgstr "„Exchange“ protokola informācija nav atrasta"
 
-#: ewsclient/auth/ewsintuneauth.cpp:303
+#: ewsclient/auth/ewsintuneauth.cpp:299
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -38,7 +38,7 @@ msgstr ""
 "„InTune“ ierakstīšanās dati „Microsoft Exchange“ kontam <b>%1</b> vairs nav "
 "derīgi. Lai turpinātu kontu lietot, jums ir jāautentificējas."
 
-#: ewsclient/auth/ewsintuneauth.cpp:312
+#: ewsclient/auth/ewsintuneauth.cpp:308
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -48,7 +48,7 @@ msgstr ""
 "Neizdevās iegūt „InTune“ ierakstīšanās datus „Microsoft Exchange“ kontam <b>"
 "%1</b>. Atjauniniet tos konta iestatījumu lapā."
 
-#: ewsclient/auth/ewsoauth.cpp:512
+#: ewsclient/auth/ewsoauth.cpp:508
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -58,7 +58,7 @@ msgstr ""
 "„Microsoft Exchange“ konta <b>%1</b> ierakstīšanās dati vairs nav derīgi. "
 "Lai turpinātu kontu lietot, jums ir jāautentificējas."
 
-#: ewsclient/auth/ewsoauth.cpp:521
+#: ewsclient/auth/ewsoauth.cpp:517
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -78,48 +78,48 @@ msgstr ""
 "„Microsoft Exchange“ EWS konta <b>%1</b> lietotājvārds vai parole nav "
 "derīga. Atjauniniet to konta iestatījumu lapā."
 
-#: ewsconfigdialog.cpp:77
+#: ewsconfigdialog.cpp:67
 #, kde-format
 msgctxt "@title:window"
 msgid "Microsoft Exchange Configuration"
 msgstr "„Microsoft Exchange“ konfigurācija"
 
-#: ewsconfigdialog.cpp:103
+#: ewsconfigdialog.cpp:93
 #, kde-format
 msgctxt "Server status"
 msgid "OK"
 msgstr "Labi"
 
-#: ewsconfigdialog.cpp:129 ewsconfigdialog.cpp:131
+#: ewsconfigdialog.cpp:117 ewsconfigdialog.cpp:119
 #, kde-format
 msgid "PEM file"
 msgstr "PEM datne"
 
-#: ewsconfigdialog.cpp:149
+#: ewsconfigdialog.cpp:137
 #, kde-format
 msgctxt "User Agent"
 msgid "Custom"
 msgstr "Pielāgots"
 
-#: ewsconfigdialog.cpp:160
+#: ewsconfigdialog.cpp:148
 #, kde-format
 msgctxt "@info"
 msgid "Akonadi Resource for Microsoft Exchange Web Services (EWS)"
 msgstr "„Microsoft Exchange Web Services“ (EWS) „Akonadi“ resurss"
 
-#: ewsconfigdialog.cpp:161
+#: ewsconfigdialog.cpp:149
 #, kde-format
 msgctxt "@info"
 msgid "Copyright (c) Krzysztof Nowicki 2015-2020"
 msgstr "Autortiesības (c) Krzysztof Nowicki 2015—2020"
 
-#: ewsconfigdialog.cpp:162
+#: ewsconfigdialog.cpp:150
 #, kde-format
 msgctxt "@info"
 msgid "Version %1"
 msgstr "Versija %1"
 
-#: ewsconfigdialog.cpp:163
+#: ewsconfigdialog.cpp:151
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -129,37 +129,13 @@ msgstr ""
 "Izplatīts ar GNU bibliotēkas vispārējo publisko licenci, versija 2.0 vai "
 "vēlāka."
 
-#: ewsconfigdialog.cpp:267
+#: ewsconfigdialog.cpp:255
 #, kde-format
 msgctxt "Exchange server autodiscovery"
 msgid "Autodiscovery failed"
 msgstr "Automātiskā atklāšana neizdevās"
 
-#: ewsconfigdialog.cpp:280
-#, kde-format
-msgctxt "Exchange server connection"
-msgid "Connection failed"
-msgstr "Savienojuma kļūme"
-
-#: ewsconfigdialog.cpp:281 ewsconfigdialog.cpp:440
-#, kde-format
-msgctxt "Exchange server status"
-msgid "Failed"
-msgstr "Neizdevās"
-
-#: ewsconfigdialog.cpp:282 ewsconfigdialog.cpp:441
-#, kde-format
-msgctxt "Exchange server version"
-msgid "Unknown"
-msgstr "Nezināma"
-
-#: ewsconfigdialog.cpp:284 ewsconfigdialog.cpp:445
-#, kde-format
-msgctxt "Exchange server status"
-msgid "OK"
-msgstr "Labi"
-
-#: ewsconfigdialog.cpp:356
+#: ewsconfigdialog.cpp:307
 #, kde-format
 msgid ""
 "Autodiscovery failed. This can be caused by incorrect parameters. Do you "
@@ -168,13 +144,13 @@ msgstr ""
 "Automātiskā atklāšana neizdevās. Tam iemesls var būt nepareizi parametri. "
 "Vai joprojām vēlaties mainīt savus iestatījumus."
 
-#: ewsconfigdialog.cpp:357 ewsprogressdialog.cpp:48
+#: ewsconfigdialog.cpp:308 ewsprogressdialog.cpp:48
 #, kde-format
 msgctxt "@title:window"
 msgid "Exchange server autodiscovery"
 msgstr "„Exchange“ servera automātiska atklāšana"
 
-#: ewsconfigdialog.cpp:387
+#: ewsconfigdialog.cpp:326
 #, kde-format
 msgid ""
 "Connecting to Exchange failed. This can be caused by incorrect parameters. "
@@ -183,16 +159,34 @@ msgstr ""
 "Savienojums ar „Exchange“ neizdevās. Tam iemesls var būt nepareizi "
 "parametri. Vai tik un tā vēlaties saglabāt iestatījumus."
 
-#: ewsconfigdialog.cpp:388
+#: ewsconfigdialog.cpp:327
 #, kde-format
 msgctxt "@title:window"
 msgid "Exchange server connection"
 msgstr "„Exchange“ servera savienojums"
 
-#: ewsconfigdialog.cpp:442
+#: ewsconfigdialog.cpp:359
 #, kde-format
 msgid "Connection failed"
 msgstr "Savienojums neizdevās"
+
+#: ewsconfigdialog.cpp:390
+#, kde-format
+msgctxt "Exchange server status"
+msgid "Failed"
+msgstr "Neizdevās"
+
+#: ewsconfigdialog.cpp:391
+#, kde-format
+msgctxt "Exchange server version"
+msgid "Unknown"
+msgstr "Nezināma"
+
+#: ewsconfigdialog.cpp:398
+#, kde-format
+msgctxt "Exchange server status"
+msgid "OK"
+msgstr "Labi"
 
 #. i18n: ectx: property (windowTitle), widget (QWidget, SetupServerView)
 #: ewsconfigdialog.ui:14
@@ -693,8 +687,8 @@ msgctxt "@info:status"
 msgid "Failed to process items retrieval request"
 msgstr "Neizdevās apstrādāt vienumu izgūšanas pieprasījumu"
 
-#: ewsfetchitempayloadjob.cpp:91 ewsresource.cpp:361 ewsresource.cpp:366
-#: ewsresource.cpp:564
+#: ewsfetchitempayloadjob.cpp:91 ewsresource.cpp:362 ewsresource.cpp:367
+#: ewsresource.cpp:565
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to retrieve items"
@@ -793,306 +787,306 @@ msgstr "Savienojas ar „Exchange“"
 msgid "Connecting to Microsoft Exchange server…"
 msgstr "Savienojas ar „Microsoft Exchange“ serveri…"
 
-#: ewsresource.cpp:162
+#: ewsresource.cpp:163
 #, kde-format
 msgctxt "@info:status"
 msgid "Connecting to Exchange server"
 msgstr "Savienojas ar „Exchange“ serveri"
 
-#: ewsresource.cpp:180 ewsresource.cpp:187 ewsresource.cpp:194
-#: ewsresource.cpp:332
+#: ewsresource.cpp:181 ewsresource.cpp:188 ewsresource.cpp:195
+#: ewsresource.cpp:333
 #, kde-format
 msgctxt "@info:status"
 msgid "Unable to connect to Exchange server"
 msgstr "Neizdodas savienoties ar „Exchange“ serveri"
 
-#: ewsresource.cpp:272
+#: ewsresource.cpp:273
 #, kde-format
 msgctxt "@info:status"
 msgid "Root folder id not known."
 msgstr "Saknes mapes ID nav zināms."
 
-#: ewsresource.cpp:276
+#: ewsresource.cpp:277
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving collection tree"
 msgstr "Izgūst kolekcijas koku"
 
-#: ewsresource.cpp:441
+#: ewsresource.cpp:442
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving items"
 msgstr "Izgūst vienumus"
 
-#: ewsresource.cpp:463 ewsresource.cpp:549
+#: ewsresource.cpp:464 ewsresource.cpp:550
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to retrieve items - internal error"
 msgstr "Neizdevās izgūt vienumus — iekšējā kļūda"
 
-#: ewsresource.cpp:497
+#: ewsresource.cpp:498
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to retrieve folders - internal error"
 msgstr "Neizdevās izgūt mapes — iekšēja kļūda"
 
-#: ewsresource.cpp:503
+#: ewsresource.cpp:504
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process folders retrieval request"
 msgstr "Neizdevās apstrādāt mapju izgūšanas pieprasījumu"
 
-#: ewsresource.cpp:520
+#: ewsresource.cpp:521
 #, kde-format
 msgctxt "@info:status"
 msgid "Invalid incremental folders retrieval request job object"
 msgstr "Nederīgs inkrementāls mapju izgūšanas pieprasījuma uzdevuma objekts"
 
-#: ewsresource.cpp:583
+#: ewsresource.cpp:584
 #, kde-format
 msgctxt "@info:status"
 msgid "Item type not supported for changing"
 msgstr "Nav atbalstīta izmaiņu veikšana vienuma tipam"
 
-#: ewsresource.cpp:596
+#: ewsresource.cpp:597
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating item flags"
 msgstr "Atjaunina vienuma karogus"
 
-#: ewsresource.cpp:611
+#: ewsresource.cpp:612
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process item flags update request"
 msgstr "Neizdevās apstrādāt vienuma karogu atjaunināšanas pieprasījumu"
 
-#: ewsresource.cpp:618
+#: ewsresource.cpp:619
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to update item flags - internal error"
 msgstr "Neizdevās atjaunināt vienuma karogus — iekšēja kļūda"
 
-#: ewsresource.cpp:635
+#: ewsresource.cpp:636
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process item update request"
 msgstr "Neizdevās apstrādāt vienuma atjaunināšanas pieprasījumu"
 
-#: ewsresource.cpp:642
+#: ewsresource.cpp:643
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to update item - internal error"
 msgstr "Neizdevās atjaunināt vienumu — iekšēja kļūda"
 
-#: ewsresource.cpp:680
+#: ewsresource.cpp:681
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process item move request"
 msgstr "Neizdevās apstrādāt vienuma pārvietošanas pieprasījumu"
 
-#: ewsresource.cpp:687
+#: ewsresource.cpp:688
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to move item - internal error"
 msgstr "Neizdevās pārvietot vienumu — iekšēja kļūda"
 
-#: ewsresource.cpp:694
+#: ewsresource.cpp:695
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to move item - invalid number of responses received from server"
 msgstr ""
 "Neizdevās pārvietot vienumu — no servera saņemts nederīgs atbilžu skaits"
 
-#: ewsresource.cpp:790
+#: ewsresource.cpp:791
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process item delete request"
 msgstr "Neizdevās apstrādāt vienuma dzēšanas pieprasījumu"
 
-#: ewsresource.cpp:797
+#: ewsresource.cpp:798
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to delete item - internal error"
 msgstr "Neizdevās dzēst vienumu — iekšēja kļūda"
 
-#: ewsresource.cpp:804
+#: ewsresource.cpp:805
 #, kde-format
 msgctxt "@info:status"
 msgid ""
 "Failed to delete item - invalid number of responses received from server"
 msgstr "Neizdevās dzēst vienumu — no servera saņemts nederīgs atbilžu skaits"
 
-#: ewsresource.cpp:849 ewsresource.cpp:1077
+#: ewsresource.cpp:850 ewsresource.cpp:1078
 #, kde-format
 msgctxt "@info:status"
 msgid "Item type not supported for creation"
 msgstr "Vienuma tips nav atbalstīts izveidošanai"
 
-#: ewsresource.cpp:863
+#: ewsresource.cpp:864
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process item create request"
 msgstr "Neizdevās apstrādāt vienuma izveidošanas pieprasījumu"
 
-#: ewsresource.cpp:869
+#: ewsresource.cpp:870
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to create item - internal error"
 msgstr "Neizdevās izveidot vienumu — iekšēja kļūda"
 
-#: ewsresource.cpp:890
+#: ewsresource.cpp:891
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to add collection - cannot determine EWS folder type"
 msgstr "Neizdevās pievienot kolekciju — nevar noteikt EWS mapes tipu"
 
-#: ewsresource.cpp:912
+#: ewsresource.cpp:913
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process folder create request"
 msgstr "Neizdevās apstrādāt mapes izveidošanas pieprasījumu"
 
-#: ewsresource.cpp:918
+#: ewsresource.cpp:919
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to create folder - internal error"
 msgstr "Neizdevās izveidot mapi — iekšēja kļūda"
 
-#: ewsresource.cpp:930
+#: ewsresource.cpp:931
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to create folder"
 msgstr "Neizdevās izveidot mapi"
 
-#: ewsresource.cpp:956
+#: ewsresource.cpp:957
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process folder move request"
 msgstr "Neizdevās apstrādāt mapes pārvietošanas pieprasījumu"
 
-#: ewsresource.cpp:962
+#: ewsresource.cpp:963
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to move folder - internal error"
 msgstr "Neizdevās pārvietot mapi — iekšēja kļūda"
 
-#: ewsresource.cpp:968
+#: ewsresource.cpp:969
 #, kde-format
 msgctxt "@info:status"
 msgid ""
 "Failed to move folder - invalid number of responses received from server"
 msgstr "Neizdevās pārvietot mapi — no servera saņemts nederīgs atbilžu skaits"
 
-#: ewsresource.cpp:979
+#: ewsresource.cpp:980
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to move folder"
 msgstr "Neizdevās pārvietot mapi"
 
-#: ewsresource.cpp:1010
+#: ewsresource.cpp:1011
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process folder update request"
 msgstr "Neizdevās apstrādāt mapes atjaunināšanas pieprasījumu"
 
-#: ewsresource.cpp:1016
+#: ewsresource.cpp:1017
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to update folder - internal error"
 msgstr "Neizdevās atjaunināt mapi — iekšēja kļūda"
 
-#: ewsresource.cpp:1022
+#: ewsresource.cpp:1023
 #, kde-format
 msgctxt "@info:status"
 msgid ""
 "Failed to update folder - invalid number of responses received from server"
 msgstr "Neizdevās atjaunināt mapi — no servera saņemts nederīgs atbilžu skaits"
 
-#: ewsresource.cpp:1033
+#: ewsresource.cpp:1034
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to update folder"
 msgstr "Neizdevās atjaunināt mapi"
 
-#: ewsresource.cpp:1053
+#: ewsresource.cpp:1054
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process folder delete request"
 msgstr "Neizdevās apstrādāt mapes dzēšanas pieprasījumu"
 
-#: ewsresource.cpp:1059
+#: ewsresource.cpp:1060
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to delete folder - internal error"
 msgstr "Neizdevās dzēst mapi — iekšēja kļūda"
 
-#: ewsresource.cpp:1067
+#: ewsresource.cpp:1068
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to delete folder"
 msgstr "Neizdevās dzēst mapi"
 
-#: ewsresource.cpp:1091 ewsresource.cpp:1125
+#: ewsresource.cpp:1092 ewsresource.cpp:1126
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process item send request"
 msgstr "Neizdevās apstrādāt vienuma sūtīšanas pieprasījumu"
 
-#: ewsresource.cpp:1097 ewsresource.cpp:1131
+#: ewsresource.cpp:1098 ewsresource.cpp:1132
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to send item - internal error"
 msgstr "Neizdevās sūtīt vienumu — iekšēja kļūda"
 
-#: ewsresource.cpp:1136
+#: ewsresource.cpp:1137
 #, kde-format
 msgctxt "@info:status"
 msgid "Invalid number of responses received from server"
 msgstr "No servera saņemts nederīgs atbilžu skaits"
 
-#: ewsresource.cpp:1349
+#: ewsresource.cpp:1350
 #, kde-format
 msgctxt "@info:status"
 msgid "Updating item tags"
 msgstr "Atjaunina vienuma birkas"
 
-#: ewsresource.cpp:1365
+#: ewsresource.cpp:1366
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process item tags update request"
 msgstr "Neizdevās apstrādāt vienuma birku atjaunināšanas pieprasījumu"
 
-#: ewsresource.cpp:1371
+#: ewsresource.cpp:1372
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to update item tags - internal error"
 msgstr "Neizdevās apstrādāt vienuma birkas — iekšēja kļūda"
 
-#: ewsresource.cpp:1411
+#: ewsresource.cpp:1412
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process global tag update request"
 msgstr "Neizdevās apstrādāt globālās birkas atjaunināšanas pieprasījumu"
 
-#: ewsresource.cpp:1427
+#: ewsresource.cpp:1428
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to process global tags retrieval request"
 msgstr "Neizdevās apstrādāt globālo birku atjaunināšanas pieprasījumu"
 
-#: ewsresource.cpp:1521
+#: ewsresource.cpp:1522
 #, kde-format
 msgctxt "@action:button"
 msgid "Authenticate"
 msgstr "Autentificēties"
 
-#: ewsresource.cpp:1533 ewsresource.cpp:1548
+#: ewsresource.cpp:1534 ewsresource.cpp:1549
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed"
 msgstr "Autentificēšanās neizdevās"
 
-#: ewsresource.cpp:1556
+#: ewsresource.cpp:1557
 #, kde-format
 msgctxt "@info:status Resource is ready"
 msgid "Ready"
@@ -1311,6 +1305,10 @@ msgstr "Vienuma atjaunināšana neizdevās: "
 msgctxt "@info:status"
 msgid "Item out of order while processing update item response."
 msgstr "Vienums nedarbojas, kamēr apstrādā vienuma atbildi."
+
+#~ msgctxt "Exchange server connection"
+#~ msgid "Connection failed"
+#~ msgstr "Savienojuma kļūme"
 
 #~ msgctxt "@info:status"
 #~ msgid "Failed to fetch item payload"

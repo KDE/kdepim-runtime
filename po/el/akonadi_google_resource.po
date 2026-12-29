@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_google_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 03:15+0000\n"
+"POT-Creation-Date: 2026-12-29 02:59+0000\n"
 "PO-Revision-Date: 2017-04-20 16:16+0200\n"
 "Last-Translator: Stelios <sstavra@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 2.0\n"
 
-#: calendarhandler.cpp:98
+#: calendarhandler.cpp:99
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid "Retrieving photos"
@@ -27,36 +27,41 @@ msgctxt "@info:status"
 msgid "Retrieving calendars"
 msgstr "Ανάκτηση φωτογραφιών"
 
-#: calendarhandler.cpp:148
+#: calendarhandler.cpp:171
 #, kde-format
 msgctxt "@info:status"
 msgid "Retrieving events for calendar '%1'"
 msgstr ""
 
-#: calendarhandler.cpp:223
+#: calendarhandler.cpp:246
 #, kde-format
 msgid "The calendar sync response is incomplete."
 msgstr ""
 
-#: calendarhandler.cpp:386 taskhandler.cpp:168
+#: calendarhandler.cpp:413 taskhandler.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid "Adding event to calendar '%1'"
 msgstr ""
 
-#: calendarhandler.cpp:396
+#: calendarhandler.cpp:418
+#, kde-format
+msgid "Create significant dates for Google contacts in the address book."
+msgstr ""
+
+#: calendarhandler.cpp:427
 #, kde-format
 msgctxt "@title"
 msgid "Could not add event to Google Calendar"
 msgstr ""
 
-#: calendarhandler.cpp:416
+#: calendarhandler.cpp:447
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing event in calendar '%1'"
 msgstr ""
 
-#: calendarhandler.cpp:427
+#: calendarhandler.cpp:458
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid "Removing contact"
@@ -66,7 +71,14 @@ msgid_plural "Removing %1 events"
 msgstr[0] "Αφαίρεση επαφής"
 msgstr[1] "Αφαίρεση επαφής"
 
-#: calendarhandler.cpp:442
+#: calendarhandler.cpp:474
+#, kde-format
+msgid ""
+"Google does not allow moving birthdays or other significant dates between "
+"calendars."
+msgstr ""
+
+#: calendarhandler.cpp:479
 #, kde-format
 msgctxt "@info:status"
 msgid "Moving %1 event from calendar '%2' to calendar '%3'"
@@ -74,7 +86,7 @@ msgid_plural "Moving %1 events from calendar '%2' to calendar '%3'"
 msgstr[0] ""
 msgstr[1] ""
 
-#: calendarhandler.cpp:508
+#: calendarhandler.cpp:545
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid "Removing contact"
@@ -82,25 +94,25 @@ msgctxt "@info:status"
 msgid "Changing events tags"
 msgstr "Αφαίρεση επαφής"
 
-#: calendarhandler.cpp:512
+#: calendarhandler.cpp:549
 #, fuzzy, kde-format
 #| msgid "Failed to create a new event: %1"
 msgid "Failed to change tags on events"
 msgstr "Αποτυχία δημιουργίας νέου γεγονότος: %1"
 
-#: calendarhandler.cpp:524
+#: calendarhandler.cpp:561
 #, kde-format
 msgctxt "@info:status"
 msgid "Creating calendar '%1'"
 msgstr ""
 
-#: calendarhandler.cpp:552
+#: calendarhandler.cpp:589
 #, kde-format
 msgctxt "@info:status"
 msgid "Changing calendar '%1'"
 msgstr ""
 
-#: calendarhandler.cpp:565
+#: calendarhandler.cpp:602
 #, fuzzy, kde-format
 #| msgid "Remove Calendar?"
 msgctxt "@info:status"
