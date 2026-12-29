@@ -49,6 +49,10 @@ public:
     /// user asks for it after signInRequired().
     void signIn();
 
+    /// Block a deferred browser launch for this attempt. Leave an already
+    /// open sign-in page and silent token refreshes alone.
+    void preventBrowserLaunch();
+
     /// Remove the previous registration’s token before authenticating.
     void forgetTokens();
 
@@ -101,6 +105,7 @@ private:
     QString mWalletKey;
     QString mEnvToken; // GRAPH_ACCESS_TOKEN test hook
     bool mWasReady = false; // ready() already emitted
+    bool mBrowserLaunchBlocked = false;
     bool mInteractive = false; // current attempt is the interactive flow
     std::unique_ptr<QOAuth2AuthorizationCodeFlow> mFlow;
     QOAuthHttpServerReplyHandler *mReplyHandler = nullptr;

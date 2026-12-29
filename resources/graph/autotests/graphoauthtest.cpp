@@ -78,6 +78,17 @@ private Q_SLOTS:
         QCOMPARE(GraphOAuth::classifyFailure(error, httpStatus, serverError, interactive), failure);
     }
 
+    void shouldPreventDeferredBrowserLaunch()
+    {
+        GraphOAuth auth(QString(), QStringLiteral("client-id"), QStringLiteral("graphoauthtest"));
+        QSignalSpy failedSpy(&auth, &GraphOAuth::failed);
+        auth.setUpFlow();
+        auth.preventBrowserLaunch();
+        auth.onRefreshTokenRead(QKeychain::EntryNotFound, QString(), true);
+        QCOMPARE(mOpenedUrls.size(), 0);
+        QCOMPARE(failedSpy.size(), 1);
+    }
+
     void shouldOpenBrowserOnlyWithoutStoredToken_data()
     {
         QTest::addColumn<QKeychain::Error>("error");

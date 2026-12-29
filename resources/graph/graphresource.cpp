@@ -390,6 +390,11 @@ void GraphResource::reconfigureClient()
 void GraphResource::doSetOnline(bool online)
 {
     if (!online) {
+        // A wallet job may finish after the account has already come back
+        // online. A new click will start a fresh authentication attempt.
+        if (mAuth && mAuthPending) {
+            mAuth->preventBrowserLaunch();
+        }
         pauseTasks();
     } else if (mAuth && !mAuthPending && !mReauthenticate && mAuth->hasValidToken()) {
         onAuthReady();

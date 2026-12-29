@@ -152,8 +152,17 @@ void GraphOAuth::startSilentRefresh(const QString &refreshToken)
     mFlow->refreshTokens();
 }
 
+void GraphOAuth::preventBrowserLaunch()
+{
+    mBrowserLaunchBlocked = true;
+}
+
 void GraphOAuth::startInteractive()
 {
+    if (mBrowserLaunchBlocked) {
+        Q_EMIT failed(i18n("The sign-in in the web browser was not completed"));
+        return;
+    }
     mInteractive = true;
     // Closing the browser tab tells nobody; without a limit the account would wait
     // for the sign-in until the resource restarts.
