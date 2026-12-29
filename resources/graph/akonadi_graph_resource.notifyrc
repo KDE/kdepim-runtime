@@ -41,3 +41,8 @@ Comment[sl]=Premik sestanka bi povzročil njegov preklic ali zavrnitev povabila
 Comment[tr]=Bir toplantıyı taşımak, onu iptal eder veya davetiyeyi reddeder
 Comment[uk]=Пересування зустрічі призведе до її скасування або відхилення запрошення
 Action=Popup
+
+[Event/sign-in-required]
+Name=Sign-in required
+Comment=The Microsoft 365 account needs a new sign-in
+Action=Popup

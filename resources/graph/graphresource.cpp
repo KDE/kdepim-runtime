@@ -173,7 +173,17 @@ void GraphResource::delayedInit()
         }
     });
 
-    if (isOnline() && !mAuth) {
+    if (mSettings->signInState() == GraphSettings::SignInPending) {
+        // Akonadi remembers that requireSignIn() took the account offline, but
+        // not why. Try the stored token once more, the wallet may just have been
+        // locked. If it still does not work, the notification comes back.
+        // Consume this request even without a network. The user may switch
+        // the account off before we reconnect. A further restart must still
+        // try only the stored token, even if the wallet entry is missing.
+        mSettings->setSignInState(GraphSettings::StoredToken);
+        mSettings->save();
+        setOnline(true);
+    } else if (isOnline() && !mAuth) {
         setUpAuth();
     }
 }
@@ -184,26 +194,43 @@ void GraphResource::setUpAuth()
         return;
     }
     mAuthPending = true;
-    // OAuth2 (Auth Code + PKCE) against login.microsoftonline.com, Graph scopes.
-    // Silent refresh via the keychain-stored refresh token; interactive browser
-    // login only when that fails. Tokens are persisted via QtKeychain/KWallet.
+    // KMail also brings accounts online automatically. Only the first
+    // attempt for this configuration may open a browser without a click.
+    const bool firstSetUp = mSettings->signInState() == GraphSettings::FirstSetUp;
+    if (mSettings->signInState() != GraphSettings::StoredToken) {
+        mSettings->setSignInState(GraphSettings::StoredToken);
+        mSettings->save();
+    }
     mAuth.reset(new GraphOAuth(mSettings->tenantId(), mSettings->clientId(), identifier(), this));
     connect(mAuth.data(), &GraphOAuth::ready, this, &GraphResource::onAuthReady);
     connect(mAuth.data(), &GraphOAuth::failed, this, &GraphResource::onAuthFailed);
     connect(mAuth.data(), &GraphOAuth::unreachable, this, &GraphResource::onAuthUnreachable);
+    connect(mAuth.data(), &GraphOAuth::signInRequired, this, [this] {
+        requireSignIn(i18nc("@info:status", "Sign-in to Microsoft 365 required"),
+                      i18n("You have been signed out of Microsoft 365. Sign in again to receive new mail."));
+    });
     // Repoint the client before any request can run again: doSetOnline(true) re-enters
     // here while a poll sync or throttling retry may still be in flight, and such a
     // request would otherwise dereference the just-destroyed auth object in
     // GraphRequest::issue(). With the fresh (token-less) auth it gets a 401 instead.
     reconfigureClient();
+    if (std::exchange(mBrowserSignInRequested, false)) {
+        Q_EMIT status(Running, i18nc("@info:status", "Waiting for the sign-in in the web browser"));
+        mAuth->signIn();
+        return;
+    }
     Q_EMIT status(Running, i18nc("@info:status", "Authenticating with Microsoft 365"));
-    mAuth->authenticate();
+    mAuth->authenticate(firstSetUp);
 }
 
 void GraphResource::onAuthReady()
 {
     mAuthPending = false;
     mReauthenticate = false;
+    if (mSignInNotification) {
+        mSignInNotification->close();
+        mSignInNotification = nullptr;
+    }
     if (!isOnline() || mMigrating) {
         return;
     }
@@ -272,10 +299,51 @@ void GraphResource::startSyncing()
 void GraphResource::onAuthFailed(const QString &error)
 {
     qCWarning(GRAPH_LOG) << "auth failed:" << error;
+    requireSignIn(i18nc("@info:status", "Authentication failed: %1", error), i18n("Signing in to Microsoft 365 failed: %1", error));
+}
+
+void GraphResource::requireSignIn(const QString &statusText, const QString &notificationText)
+{
     mAuthPending = false;
     mReauthenticate = true;
+    if (!isOnline()) {
+        // The user switched the account off in the meantime, or the network is
+        // gone. Do not ask now or after a restart. Once the account is online
+        // again, the stored token is tried first.
+        if (mSignInNotification) {
+            mSignInNotification->close();
+            mSignInNotification = nullptr;
+        }
+        Q_EMIT status(Idle);
+        return;
+    }
+    mSettings->setSignInState(GraphSettings::SignInPending);
+    mSettings->save();
+    // Keep queued changes, but stop polling until the user signs in again.
     setOnline(false);
-    Q_EMIT status(Broken, i18nc("@info:status", "Authentication failed: %1", error));
+    Q_EMIT status(Broken, statusText);
+
+    if (mSignInNotification) {
+        mSignInNotification->setText(notificationText.toHtmlEscaped());
+        return;
+    }
+    mSignInNotification = new KNotification(QStringLiteral("sign-in-required"), KNotification::Persistent, this);
+    mSignInNotification->setComponentName(QStringLiteral("akonadi_graph_resource"));
+    mSignInNotification->setTitle(name());
+    mSignInNotification->setText(notificationText.toHtmlEscaped());
+    auto signIn = mSignInNotification->addAction(i18nc("@action:button", "Sign In"));
+    connect(signIn, &KNotificationAction::activated, this, [this] {
+        if (mReauthenticate && !mAuthPending) {
+            // setOnline() calls doSetOnline() synchronously. If there is no
+            // network, a later reconnect must not act on this click.
+            mSettings->setSignInState(GraphSettings::StoredToken);
+            mSettings->save();
+            mBrowserSignInRequested = true;
+            setOnline(true);
+            mBrowserSignInRequested = false;
+        }
+    });
+    mSignInNotification->sendEvent();
 }
 
 void GraphResource::onAuthUnreachable()
@@ -402,6 +470,11 @@ void GraphResource::reloadConfig()
         }
         mSyncStarted = false;
         mAuthPending = false;
+        mBrowserSignInRequested = false;
+        if (mSettings->signInState() != GraphSettings::SignInPending) {
+            mSettings->setSignInState(GraphSettings::FirstSetUp);
+            mSettings->save();
+        }
         signInAgain();
     } else if (mPollTimer && isOnline() && !mAuthPending) {
         if (mSettings->pollInterval() > 0) {

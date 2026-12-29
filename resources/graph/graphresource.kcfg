@@ -27,5 +27,14 @@
       <label>Whether stored remoteIds have been migrated to Graph immutable ids.</label>
       <default>false</default>
     </entry>
+    <entry name="SignInState" type="Enum">
+      <label>How to resume Microsoft 365 authentication.</label>
+      <choices>
+        <choice name="FirstSetUp"/>
+        <choice name="StoredToken"/>
+        <choice name="SignInPending"/>
+      </choices>
+      <default>FirstSetUp</default>
+    </entry>
   </group>
 </kcfg>

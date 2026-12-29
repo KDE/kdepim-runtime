@@ -19,8 +19,6 @@
 #include <QTimer>
 #include <QUrl>
 
-#include <qt6keychain/keychain.h>
-
 #include <chrono>
 #include <limits>
 #include <utility>
@@ -109,7 +107,7 @@ void GraphOAuth::setUpFlow()
     nam->setTransferTimeout(std::chrono::minutes(1));
 }
 
-void GraphOAuth::authenticate()
+void GraphOAuth::authenticate(bool mayOpenBrowser)
 {
     // Test hook: bypass the whole flow with a caller-supplied bearer token
     // (handy for tests and headless debugging).
@@ -123,16 +121,28 @@ void GraphOAuth::authenticate()
 
     auto job = new QKeychain::ReadPasswordJob(kKeychainService, this);
     job->setKey(mWalletKey);
-    connect(job, &QKeychain::Job::finished, this, [this, job] {
+    connect(job, &QKeychain::Job::finished, this, [this, job, mayOpenBrowser] {
         job->deleteLater();
-        const QString refreshToken = job->error() ? QString() : job->textData();
-        if (refreshToken.isEmpty()) {
-            startInteractive();
-        } else {
-            startSilentRefresh(refreshToken);
-        }
+        onRefreshTokenRead(job->error(), job->textData(), mayOpenBrowser);
     });
     job->start();
+}
+
+void GraphOAuth::onRefreshTokenRead(QKeychain::Error error, const QString &refreshToken, bool mayOpenBrowser)
+{
+    // An unavailable or locked wallet is not a new account. Let the user
+    // decide when to open a browser, just as for a rejected refresh token.
+    if (error != QKeychain::NoError && error != QKeychain::EntryNotFound) {
+        Q_EMIT failed(i18n("Could not read the saved credentials"));
+        return;
+    }
+    if (!refreshToken.isEmpty()) {
+        startSilentRefresh(refreshToken);
+    } else if (mayOpenBrowser) {
+        startInteractive();
+    } else {
+        Q_EMIT failed(i18n("The sign-in in the web browser was not completed"));
+    }
 }
 
 void GraphOAuth::startSilentRefresh(const QString &refreshToken)
@@ -196,15 +206,39 @@ void GraphOAuth::onGranted()
     }
 }
 
-void GraphOAuth::onRequestFailed(QAbstractOAuth::Error error)
+GraphOAuth::Failure GraphOAuth::classifyFailure(QAbstractOAuth::Error error, int httpStatus, const QString &serverError, bool interactive)
 {
+    if (interactive) {
+        return Failure::Failed;
+    }
     // Without a network, or while the token service is down, the silent refresh fails
     // too; the refresh token is fine, and a browser sign-in would not get through either.
-    const int httpStatus = std::exchange(mTokenHttpStatus, 0);
-    const QString serverError = std::exchange(mServerError, QString());
     const bool serviceDown = error == QAbstractOAuth::Error::ServerError
         && (httpStatus >= 500 || httpStatus == 429 || serverError == QLatin1String("temporarily_unavailable") || serverError == QLatin1String("server_error"));
-    if (!mInteractive && (error == QAbstractOAuth::Error::NetworkError || serviceDown)) {
+    if (error == QAbstractOAuth::Error::NetworkError || serviceDown) {
+        return Failure::Unreachable;
+    }
+    // A dead refresh token: revoked by signing out everywhere or a password change
+    // (invalid_grant, AADSTS50173), or unused for more than 90 days.
+    return Failure::SignInRequired;
+}
+
+void GraphOAuth::signIn()
+{
+    if (qEnvironmentVariableIsSet("GRAPH_ACCESS_TOKEN")) {
+        authenticate();
+        return;
+    }
+    setUpFlow();
+    startInteractive();
+}
+
+void GraphOAuth::onRequestFailed(QAbstractOAuth::Error error)
+{
+    const int httpStatus = std::exchange(mTokenHttpStatus, 0);
+    const QString serverError = std::exchange(mServerError, QString());
+    switch (classifyFailure(error, httpStatus, serverError, mInteractive)) {
+    case Failure::Unreachable:
         qCInfo(GRAPHCLIENT_LOG) << "token endpoint not reachable" << httpStatus << serverError;
         if (mWasReady && mRefreshTimer) {
             // A background renewal: the current token still works for a while; try
@@ -213,15 +247,21 @@ void GraphOAuth::onRequestFailed(QAbstractOAuth::Error error)
         }
         Q_EMIT unreachable();
         return;
-    }
-    // A dead refresh token (revoked, >90 days idle) fails the silent path — retry
-    // interactively once before giving up.
-    if (!mInteractive) {
-        startInteractive();
+    case Failure::SignInRequired:
+        qCWarning(GRAPHCLIENT_LOG) << "refresh token no longer accepted, sign-in required" << httpStatus << serverError;
+        if (mRefreshTimer) {
+            mRefreshTimer->stop();
+        }
+        Q_EMIT signInRequired();
         return;
+    case Failure::Failed:
+        break;
     }
     if (mInteractiveTimeout) {
         mInteractiveTimeout->stop();
+    }
+    if (mReplyHandler) {
+        mReplyHandler->close();
     }
     Q_EMIT failed(i18n("OAuth2 request failed"));
 }

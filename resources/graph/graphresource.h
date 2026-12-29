@@ -25,6 +25,7 @@
 
 class GraphSettings;
 class GraphOAuth;
+class KNotification;
 class QTimer;
 
 /**
@@ -119,6 +120,7 @@ private:
     void onAuthReady();
     void onAuthUnreachable();
     void onAuthFailed(const QString &error);
+    void requireSignIn(const QString &statusText, const QString &notificationText);
 
     void fetchFoldersJobFinished(KJob *job);
     void fetchItemsJobFinished(KJob *job);
@@ -200,6 +202,8 @@ private:
     QScopedPointer<GraphOAuth> mAuth;
     bool mAuthPending = false;
     bool mReauthenticate = false;
+    bool mBrowserSignInRequested = false;
+    QPointer<KNotification> mSignInNotification;
     bool mMigrating = false;
     bool mSyncStarted = false;
     QScopedPointer<GraphSettings> mSettings;
