@@ -1,0 +1,66 @@
+# Spanish translations for akonadi_directory_resource.po package.
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the kdepim-runtime package.
+# Automatically generated, 2026.
+#
+# SPDX-FileCopyrightText: 2026 Eloy Cuadra <ecuadra@eloihr.net>
+msgid ""
+msgstr ""
+"Project-Id-Version: akonadi_directory_resource\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-27 12:11+0000\n"
+"PO-Revision-Date: 2026-12-28 16:34+0100\n"
+"Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
+"Language-Team: Spanish <kde-l10n-es@kde.org>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Lokalize 26.12.0\n"
+
+#: ConfigurationPage.qml:20
+#, kde-format
+msgctxt "@title:window"
+msgid "Directory Resource Configuration"
+msgstr "Configuración de recurso de directorio"
+
+#: ConfigurationPage.qml:33
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Directory:"
+msgstr "Directorio:"
+
+#: ConfigurationPage.qml:34
+#, kde-format
+msgctxt "@info"
+msgid "If the directory does not exist, it will be created."
+msgstr "El directorio no existe, se creará."
+
+#: ConfigurationPage.qml:40
+#, kde-format
+msgctxt "@info:status"
+msgid "Enter the absolute path of a directory."
+msgstr "Introduzca la ruta absoluta de un directorio."
+
+#: ConfigurationPage.qml:44
+#, kde-format
+msgctxt "@action:button"
+msgid "Select Directory"
+msgstr "Seleccionar directorio"
+
+#: ConfigurationPage.qml:53
+#, kde-format
+msgctxt "@option:check"
+msgid "Read only"
+msgstr "Solo lectura"
+
+#: ConfigurationPage.qml:54
+#, kde-format
+msgctxt "@info"
+msgid ""
+"No changes will be written. Enabled automatically for directories you cannot "
+"write to."
+msgstr ""
+"No se escribirán cambios. Activado automáticamente para directorios en los "
+"que no se puede escribir."

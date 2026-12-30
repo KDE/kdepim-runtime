@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
+"POT-Creation-Date: 2026-12-30 01:12+0000\n"
 "PO-Revision-Date: 2026-09-27 10:53+0200\n"
 "Last-Translator: Ewald Müller <EMuede@netscape.net>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -462,11 +462,6 @@ msgstr "Ordner „%1“ wird von „%2“ nach „%3“ verschoben"
 msgctxt "@info:status"
 msgid "Searching…"
 msgstr "Suche läuft …"
-
-#: imapresource.cpp:716
-#, kde-format
-msgid "IMAP Account"
-msgstr "IMAP-Zugang"
 
 #. i18n: ectx: label, entry (ImapServer), group (network)
 #: imapresource.kcfg:14
@@ -917,13 +912,18 @@ msgstr ""
 msgid "Disconnected during login."
 msgstr "Die Verbindung wurde während der Anmeldung unterbrochen."
 
-#: settings.cpp:125
+#: settings.cpp:29
+#, kde-format
+msgid "IMAP Account"
+msgstr "IMAP-Zugang"
+
+#: settings.cpp:130
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 IMAP account"
 msgstr "Passwort für IMAP-Konto %1 nicht gefunden"
 
-#: settings.cpp:130
+#: settings.cpp:135
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -933,13 +933,13 @@ msgstr ""
 "Beim Abrufen des IMAP-Passworts vom System-Schlüsselbund ist ein Fehler "
 "aufgetreten: „%1“"
 
-#: settings.cpp:158
+#: settings.cpp:163
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 sieve account"
 msgstr "Passwort für Sieve-Konto %1 nicht gefunden"
 
-#: settings.cpp:163
+#: settings.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -949,7 +949,7 @@ msgstr ""
 "Beim Abrufen des Sieve-Passworts vom System-Schlüsselbund ist ein Fehler "
 "aufgetreten: „%1“"
 
-#: settings.cpp:190
+#: settings.cpp:195
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -959,7 +959,7 @@ msgstr ""
 "Beim Speichern des Sieve-Passworts im System-Schlüsselbund ist ein Fehler "
 "aufgetreten: „%1“"
 
-#: settings.cpp:213
+#: settings.cpp:218
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -969,7 +969,7 @@ msgstr ""
 "Beim Speichern des IMAP-Passworts im System-Schlüsselbund ist ein Fehler "
 "aufgetreten: „%1“"
 
-#: settings.cpp:316
+#: settings.cpp:321
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"

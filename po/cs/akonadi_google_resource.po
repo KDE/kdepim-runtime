@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:06+0000\n"
-"PO-Revision-Date: 2026-12-24 11:29+0100\n"
+"PO-Revision-Date: 2026-12-28 10:41+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -34,7 +34,7 @@ msgstr "Načítání událostí pro kalendář '%1'"
 #: calendarhandler.cpp:243
 #, kde-format
 msgid "The calendar sync response is incomplete."
-msgstr ""
+msgstr "Odpověď na synchronizaci kalendáře je neúplná."
 
 #: calendarhandler.cpp:410 taskhandler.cpp:168
 #, kde-format
@@ -45,15 +45,13 @@ msgstr "Přidávání události do kalendáře '%1'"
 #: calendarhandler.cpp:415
 #, kde-format
 msgid "Create significant dates for Google contacts in the address book."
-msgstr ""
+msgstr "V adresáři nastavte významná data pro kontakty z Google."
 
 #: calendarhandler.cpp:424
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not save the Google account settings."
+#, kde-format
 msgctxt "@title"
 msgid "Could not add event to Google Calendar"
-msgstr "Nastavení účtu Google se nepodařilo uložit."
+msgstr "Nepodařilo se přidat událost do Kalendáře Google"
 
 #: calendarhandler.cpp:444
 #, kde-format
@@ -76,6 +74,8 @@ msgid ""
 "Google does not allow moving birthdays or other significant dates between "
 "calendars."
 msgstr ""
+"Google neumožňuje přesouvat data narozenin ani jiná významná data mezi "
+"kalendáři."
 
 #: calendarhandler.cpp:476
 #, kde-format
@@ -286,11 +286,9 @@ msgid "Resource is not configured"
 msgstr "Zdroj není nastaven"
 
 #: googleresource.cpp:280
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not sign in to the Google account."
+#, kde-format
 msgid "Please sign in with the configured Google account."
-msgstr "Nepodařilo se přihlásit k účtu Google."
+msgstr "Přihlaste se prosím pomocí nastaveného účtu Google."
 
 #: googleresource.cpp:474 googleresource.cpp:488 googleresource.cpp:502
 #: googleresource.cpp:517 googleresource.cpp:531 googleresource.cpp:545
@@ -320,7 +318,7 @@ msgstr "Nelze přečíst heslo: %1"
 #, kde-format
 msgctxt "@item:inlistbox Calendar name and owner or identifier"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: googlesettingswidget.cpp:55
 #, kde-format
@@ -417,13 +415,13 @@ msgstr "Načítání kontaktů pro skupinu '%1'"
 #: personhandler.cpp:193
 #, kde-format
 msgid "The contact sync response is incomplete."
-msgstr ""
+msgstr "Odpověď na synchronizaci kontaktů je neúplná."
 
 #: personhandler.cpp:203 personhandler.cpp:279 personhandler.cpp:300
 #: personhandler.cpp:316 personhandler.cpp:396
 #, kde-format
 msgid "Invalid contact received from Google."
-msgstr ""
+msgstr "Od Google přišel neplatný kontakt."
 
 #: personhandler.cpp:360
 #, kde-format
@@ -443,6 +441,7 @@ msgid ""
 "The contact has changed on Google. Synchronize your contacts before editing "
 "it again."
 msgstr ""
+"Kontakt se na Googlu změnil. Před další úpravou si synchronizujte kontakty."
 
 #: personhandler.cpp:428
 #, kde-format

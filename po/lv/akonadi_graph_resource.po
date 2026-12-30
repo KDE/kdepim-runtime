@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_graph_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 01:00+0000\n"
+"POT-Creation-Date: 2026-12-30 01:12+0000\n"
 "PO-Revision-Date: 2026-12-27 17:20+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
@@ -17,20 +17,43 @@ msgstr ""
 "2);\n"
 "X-Generator: Poedit 3.10\n"
 
-#: graphclient/auth/graphoauth.cpp:157
+#: graphclient/auth/graphoauth.cpp:136
+#, kde-format
+msgid "Could not read the saved credentials"
+msgstr ""
+
+#: graphclient/auth/graphoauth.cpp:144 graphclient/auth/graphoauth.cpp:163
+#: graphclient/auth/graphoauth.cpp:176
 #, kde-format
 msgid "The sign-in in the web browser was not completed"
 msgstr ""
 
-#: graphclient/auth/graphoauth.cpp:170
+#: graphclient/auth/graphoauth.cpp:186
+#, kde-format
+msgctxt "@title:tab"
+msgid "Microsoft 365 Sign-In"
+msgstr ""
+
+#: graphclient/auth/graphoauth.cpp:187
+#, kde-format
+msgid "You can close this page now and return to your mail program."
+msgstr ""
+
+#: graphclient/auth/graphoauth.cpp:198
 #, kde-format
 msgid "OAuth2: cannot listen on localhost (no free port?)"
 msgstr "OAuth2: nevar klausīties uz localhost (nav brīva porta?)"
 
-#: graphclient/auth/graphoauth.cpp:226
+#: graphclient/auth/graphoauth.cpp:284
 #, kde-format
 msgid "OAuth2 request failed"
 msgstr "OAuth2 pieprasījums neizdevās"
+
+#: graphclient/auth/graphoauth.cpp:307
+#, fuzzy, kde-format
+#| msgid "Could not resolve the mailbox root folder"
+msgid "Could not remove the previous account credentials"
+msgstr "Nevarēja noteikt pastkastes saknes mapi"
 
 #: graphclient/graphrequest.cpp:96
 #, kde-format
@@ -97,87 +120,116 @@ msgstr "Neizdodas savienoties ar pamata „Microsoft 365“ (Graph) resursu"
 msgid "Message to be sent has no MIME payload"
 msgstr "Nosūtāmajai vēstulei nav MIME satura"
 
-#: graphresource.cpp:199
+#: graphresource.cpp:209
+#, kde-format
+msgctxt "@info:status"
+msgid "Sign-in to Microsoft 365 required"
+msgstr ""
+
+#: graphresource.cpp:210
+#, kde-format
+msgid ""
+"You have been signed out of Microsoft 365. Sign in again to receive new mail."
+msgstr ""
+
+#: graphresource.cpp:223
+#, kde-format
+msgctxt "@info:status"
+msgid "Waiting for the sign-in in the web browser"
+msgstr ""
+
+#: graphresource.cpp:226
 #, kde-format
 msgctxt "@info:status"
 msgid "Authenticating with Microsoft 365"
 msgstr "Autentificējas ar „Microsoft 365“"
 
-#: graphresource.cpp:216
+#: graphresource.cpp:261
 #, kde-format
 msgctxt "@info:status"
 msgid "Migrating item identifiers"
 msgstr "Migrē vienumu identifikatorus"
 
-#: graphresource.cpp:223
+#: graphresource.cpp:268
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to migrate item identifiers: %1"
 msgstr "Neizdevās migrēt vienumu identifikatorus: %1"
 
-#: graphresource.cpp:250
+#: graphresource.cpp:295
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "Gatavs"
 
-#: graphresource.cpp:278
+#: graphresource.cpp:320
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed: %1"
 msgstr "Autentifikācija neizdevās: %1"
 
-#: graphresource.cpp:288
+#: graphresource.cpp:320
+#, kde-format
+msgid "Signing in to Microsoft 365 failed: %1"
+msgstr ""
+
+#: graphresource.cpp:352
+#, kde-format
+msgctxt "@action:button"
+msgid "Sign In"
+msgstr ""
+
+#: graphresource.cpp:374
 #, kde-format
 msgctxt "@info:status"
 msgid "Microsoft 365 is not reachable, trying again shortly"
 msgstr ""
 
-#: graphresource.cpp:423 graphresource.cpp:680
+#: graphresource.cpp:520 graphresource.cpp:777
 #, kde-format
 msgid "Waiting for the item identifier migration to finish"
 msgstr "Gaida, līdz pabeigsies vienumu identifikatoru migrācija"
 
-#: graphresource.cpp:509
+#: graphresource.cpp:606
 #, kde-format
 msgctxt "@item mail folder"
 msgid "Contacts"
 msgstr "Kontakti"
 
-#: graphresource.cpp:876 graphresource.cpp:906
+#: graphresource.cpp:973 graphresource.cpp:1003
 #, kde-format
 msgid "The requested items no longer exist"
 msgstr "Pieprasītie vienumi vairs nepastāv"
 
-#: graphresource.cpp:1256
+#: graphresource.cpp:1353
 #, kde-format
 msgid "Cannot move task %1: no payload"
 msgstr "Nevar pārvietot uzdevumu %1: nav satura"
 
-#: graphresource.cpp:1263
+#: graphresource.cpp:1360
 #, kde-format
 msgid "Cannot move event %1: no payload"
 msgstr "Nevar pārvietot notikumu %1: nav satura"
 
-#: graphresource.cpp:1288
+#: graphresource.cpp:1385
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
 msgstr "Nevar pārvietot notikumu, jo nav pieejams tā pilnais apraksts."
 
-#: graphresource.cpp:1317
+#: graphresource.cpp:1414
 #, kde-format
 msgid ""
 "Cannot remove the original item because the server returned no ID for the "
 "copy."
 msgstr "Nevar noņemt sākotnējo vienumu, jo serveris neatgrieza kopijas ID."
 
-#: graphresource.cpp:1432
+#: graphresource.cpp:1529
 #, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move of item %1. %2"
 msgstr "Neizdevās atsaukt vienuma %1 lokālo pārvietošanu. %2"
 
-#: graphresource.cpp:1450
+#: graphresource.cpp:1547
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -187,13 +239,13 @@ msgstr ""
 "Sapulci „%1“ nevar pārvietot uz citu kalendāru. Noņemot oriģinālu, sapulce "
 "tiktu atcelta vai ielūgums noraidīts."
 
-#: graphresource.cpp:1454
+#: graphresource.cpp:1551
 #, kde-format
 msgctxt "@title:notification"
 msgid "Meeting Not Moved"
 msgstr "Sapulce nav pārvietota"
 
-#: graphresource.cpp:1538
+#: graphresource.cpp:1635
 #, kde-format
 msgid "Moving contacts between folders is not supported"
 msgstr "Kontaktu pārvietošana starp mapēm nav atbalstīta"
@@ -244,6 +296,18 @@ msgstr ""
 #, kde-format
 msgid "Whether stored remoteIds have been migrated to Graph immutable ids."
 msgstr "Vai saglabātie remoteId ir migrēti uz Graph nemainīgajiem ID."
+
+#. i18n: ectx: label, entry (DiscardStoredToken), group (General)
+#: graphresource.kcfg:31
+#, kde-format
+msgid "Remove the previous registration’s credentials before signing in."
+msgstr ""
+
+#. i18n: ectx: label, entry (SignInState), group (General)
+#: graphresource.kcfg:35
+#, kde-format
+msgid "How to resume Microsoft 365 authentication."
+msgstr ""
 
 #: jobs/graphbatchjob.cpp:201
 #, kde-format

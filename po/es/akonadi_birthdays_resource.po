@@ -9,14 +9,14 @@ msgstr ""
 "Project-Id-Version: akonadi_birthdays_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 01:00+0000\n"
-"PO-Revision-Date: 2026-12-05 00:12+0100\n"
+"PO-Revision-Date: 2026-12-28 16:48+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: birthdaysconfigagentwidget.cpp:36
@@ -99,29 +99,25 @@ msgid "Anniversary"
 msgstr "Aniversario"
 
 #: ConfigurationPage.qml:16
-#, fuzzy, kde-format
-#| msgid "Birthdays & Anniversaries"
+#, kde-format
 msgctxt "@title:window"
 msgid "Birthdays & Anniversaries Configuration"
-msgstr "Cumpleaños y aniversarios"
+msgstr "Configuración de cumpleaños y aniversarios"
 
 #: ConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Reminder"
+#, kde-format
 msgctxt "@title:group"
 msgid "Reminder"
 msgstr "Recordatorio"
 
 #: ConfigurationPage.qml:31
-#, fuzzy, kde-format
-#| msgid "Set &reminder"
+#, kde-format
 msgctxt "@option:check"
 msgid "Set reminder"
-msgstr "Fijar &recordatorio"
+msgstr "Definir recordatorio"
 
 #: ConfigurationPage.qml:38
-#, fuzzy, kde-format
-#| msgid "&Remind prior to event:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Remind prior to event (days):"
-msgstr "R&ecordar antes del evento:"
+msgstr "Recordar antes del evento (días):"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 01:00+0000\n"
+"POT-Creation-Date: 2026-12-30 01:12+0000\n"
 "PO-Revision-Date: 2026-10-08 13:25+0200\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -14,21 +14,44 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Lokalize 26.08.1\n"
 
-#: graphclient/auth/graphoauth.cpp:157
+#: graphclient/auth/graphoauth.cpp:136
+#, kde-format
+msgid "Could not read the saved credentials"
+msgstr ""
+
+#: graphclient/auth/graphoauth.cpp:144 graphclient/auth/graphoauth.cpp:163
+#: graphclient/auth/graphoauth.cpp:176
 #, kde-format
 msgid "The sign-in in the web browser was not completed"
 msgstr ""
 
-#: graphclient/auth/graphoauth.cpp:170
+#: graphclient/auth/graphoauth.cpp:186
+#, kde-format
+msgctxt "@title:tab"
+msgid "Microsoft 365 Sign-In"
+msgstr ""
+
+#: graphclient/auth/graphoauth.cpp:187
+#, kde-format
+msgid "You can close this page now and return to your mail program."
+msgstr ""
+
+#: graphclient/auth/graphoauth.cpp:198
 #, kde-format
 msgid "OAuth2: cannot listen on localhost (no free port?)"
 msgstr ""
 "OAuth2 : impossible d'écouter sur port « localhost » (Aucun port libre ?)"
 
-#: graphclient/auth/graphoauth.cpp:226
+#: graphclient/auth/graphoauth.cpp:284
 #, kde-format
 msgid "OAuth2 request failed"
 msgstr "La requête « OAuth2 » a échoué."
+
+#: graphclient/auth/graphoauth.cpp:307
+#, fuzzy, kde-format
+#| msgid "Could not resolve the mailbox root folder"
+msgid "Could not remove the previous account credentials"
+msgstr "Impossible d'identifier le dossier racine de la boite aux lettres"
 
 #: graphclient/graphrequest.cpp:96
 #, kde-format
@@ -99,87 +122,116 @@ msgstr ""
 msgid "Message to be sent has no MIME payload"
 msgstr "Le message à envoyer ne possède aucun contenu « MIME » utile"
 
-#: graphresource.cpp:199
+#: graphresource.cpp:209
+#, kde-format
+msgctxt "@info:status"
+msgid "Sign-in to Microsoft 365 required"
+msgstr ""
+
+#: graphresource.cpp:210
+#, kde-format
+msgid ""
+"You have been signed out of Microsoft 365. Sign in again to receive new mail."
+msgstr ""
+
+#: graphresource.cpp:223
+#, kde-format
+msgctxt "@info:status"
+msgid "Waiting for the sign-in in the web browser"
+msgstr ""
+
+#: graphresource.cpp:226
 #, kde-format
 msgctxt "@info:status"
 msgid "Authenticating with Microsoft 365"
 msgstr "Authentification en cours avec Microsoft 365"
 
-#: graphresource.cpp:216
+#: graphresource.cpp:261
 #, kde-format
 msgctxt "@info:status"
 msgid "Migrating item identifiers"
 msgstr "Migration en cours des identifiants d'éléments"
 
-#: graphresource.cpp:223
+#: graphresource.cpp:268
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to migrate item identifiers: %1"
 msgstr "Échec de la migration des identifiants d'éléments : %1"
 
-#: graphresource.cpp:250
+#: graphresource.cpp:295
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "Prêt"
 
-#: graphresource.cpp:278
+#: graphresource.cpp:320
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed: %1"
 msgstr "Échec de l'authentification : %1"
 
-#: graphresource.cpp:288
+#: graphresource.cpp:320
+#, kde-format
+msgid "Signing in to Microsoft 365 failed: %1"
+msgstr ""
+
+#: graphresource.cpp:352
+#, kde-format
+msgctxt "@action:button"
+msgid "Sign In"
+msgstr ""
+
+#: graphresource.cpp:374
 #, kde-format
 msgctxt "@info:status"
 msgid "Microsoft 365 is not reachable, trying again shortly"
 msgstr ""
 
-#: graphresource.cpp:423 graphresource.cpp:680
+#: graphresource.cpp:520 graphresource.cpp:777
 #, kde-format
 msgid "Waiting for the item identifier migration to finish"
 msgstr "En attente de la fin de la migration des identifiants d'éléments"
 
-#: graphresource.cpp:509
+#: graphresource.cpp:606
 #, kde-format
 msgctxt "@item mail folder"
 msgid "Contacts"
 msgstr "Contacts"
 
-#: graphresource.cpp:876 graphresource.cpp:906
+#: graphresource.cpp:973 graphresource.cpp:1003
 #, kde-format
 msgid "The requested items no longer exist"
 msgstr "Les éléments demandés n'existent plus."
 
-#: graphresource.cpp:1256
+#: graphresource.cpp:1353
 #, kde-format
 msgid "Cannot move task %1: no payload"
 msgstr "Impossible de déplacer la tâche %1 : aucun contenu utile"
 
-#: graphresource.cpp:1263
+#: graphresource.cpp:1360
 #, kde-format
 msgid "Cannot move event %1: no payload"
 msgstr "Impossible de déplacer l'évènement %1 : aucun contenu utile"
 
-#: graphresource.cpp:1288
+#: graphresource.cpp:1385
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
 msgstr ""
 
-#: graphresource.cpp:1317
+#: graphresource.cpp:1414
 #, kde-format
 msgid ""
 "Cannot remove the original item because the server returned no ID for the "
 "copy."
 msgstr ""
 
-#: graphresource.cpp:1432
+#: graphresource.cpp:1529
 #, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move of item %1. %2"
 msgstr ""
 
-#: graphresource.cpp:1450
+#: graphresource.cpp:1547
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -187,13 +239,13 @@ msgid ""
 "original would cancel the meeting or decline the invitation."
 msgstr ""
 
-#: graphresource.cpp:1454
+#: graphresource.cpp:1551
 #, kde-format
 msgctxt "@title:notification"
 msgid "Meeting Not Moved"
 msgstr ""
 
-#: graphresource.cpp:1538
+#: graphresource.cpp:1635
 #, kde-format
 msgid "Moving contacts between folders is not supported"
 msgstr "Le déplacement de contacts entre dossiers est non pris en charge."
@@ -248,6 +300,18 @@ msgid "Whether stored remoteIds have been migrated to Graph immutable ids."
 msgstr ""
 "Définit si les identifiants distants enregistrés ont été migrés vers les "
 "identifiants immuables de Graph."
+
+#. i18n: ectx: label, entry (DiscardStoredToken), group (General)
+#: graphresource.kcfg:31
+#, kde-format
+msgid "Remove the previous registration’s credentials before signing in."
+msgstr ""
+
+#. i18n: ectx: label, entry (SignInState), group (General)
+#: graphresource.kcfg:35
+#, kde-format
+msgid "How to resume Microsoft 365 authentication."
+msgstr ""
 
 #: jobs/graphbatchjob.cpp:201
 #, kde-format

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 01:00+0000\n"
-"PO-Revision-Date: 2026-12-26 06:43+0100\n"
+"POT-Creation-Date: 2026-12-30 01:12+0000\n"
+"PO-Revision-Date: 2026-12-29 06:04+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -18,20 +18,43 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.10\n"
 
-#: graphclient/auth/graphoauth.cpp:157
+#: graphclient/auth/graphoauth.cpp:136
 #, kde-format
-msgid "The sign-in in the web browser was not completed"
+msgid "Could not read the saved credentials"
 msgstr ""
 
-#: graphclient/auth/graphoauth.cpp:170
+#: graphclient/auth/graphoauth.cpp:144 graphclient/auth/graphoauth.cpp:163
+#: graphclient/auth/graphoauth.cpp:176
+#, kde-format
+msgid "The sign-in in the web browser was not completed"
+msgstr "ბრაუზერით სისტემაში შესვლა არ დასრულებულა"
+
+#: graphclient/auth/graphoauth.cpp:186
+#, kde-format
+msgctxt "@title:tab"
+msgid "Microsoft 365 Sign-In"
+msgstr ""
+
+#: graphclient/auth/graphoauth.cpp:187
+#, kde-format
+msgid "You can close this page now and return to your mail program."
+msgstr ""
+
+#: graphclient/auth/graphoauth.cpp:198
 #, kde-format
 msgid "OAuth2: cannot listen on localhost (no free port?)"
 msgstr "OAuth2: localhost-ზე ვერ მოვუსმენ (თავისუფალი პორტის გარეშე?)"
 
-#: graphclient/auth/graphoauth.cpp:226
+#: graphclient/auth/graphoauth.cpp:284
 #, kde-format
 msgid "OAuth2 request failed"
 msgstr "OAuth2-ის მოთხოვნა ჩავარდა"
+
+#: graphclient/auth/graphoauth.cpp:307
+#, fuzzy, kde-format
+#| msgid "Could not resolve the mailbox root folder"
+msgid "Could not remove the previous account credentials"
+msgstr "ელფოსტის ძირითადი საქაღალდის ამოხსნა შეუძლებელია"
 
 #: graphclient/graphrequest.cpp:96
 #, kde-format
@@ -98,75 +121,105 @@ msgstr "Microsoft 365-ის (Graph) მთავარ რესურსთა
 msgid "Message to be sent has no MIME payload"
 msgstr "გასაგზავნ შეტყობინებას MIME სასარგებლო დატვირთვა არ აქვს"
 
-#: graphresource.cpp:199
+#: graphresource.cpp:209
+#, kde-format
+msgctxt "@info:status"
+msgid "Sign-in to Microsoft 365 required"
+msgstr ""
+
+#: graphresource.cpp:210
+#, kde-format
+msgid ""
+"You have been signed out of Microsoft 365. Sign in again to receive new mail."
+msgstr ""
+
+#: graphresource.cpp:223
+#, fuzzy, kde-format
+#| msgid "The sign-in in the web browser was not completed"
+msgctxt "@info:status"
+msgid "Waiting for the sign-in in the web browser"
+msgstr "ბრაუზერით სისტემაში შესვლა არ დასრულებულა"
+
+#: graphresource.cpp:226
 #, kde-format
 msgctxt "@info:status"
 msgid "Authenticating with Microsoft 365"
 msgstr "ავთენტიკაცია Microsoft 365-ზე"
 
-#: graphresource.cpp:216
+#: graphresource.cpp:261
 #, kde-format
 msgctxt "@info:status"
 msgid "Migrating item identifiers"
 msgstr "ელემენტის იდენტიფიკატორების მიგრაცია"
 
-#: graphresource.cpp:223
+#: graphresource.cpp:268
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to migrate item identifiers: %1"
 msgstr "ელემენტის იდენტიფიკატორების მიგრაცია ჩავარდა: %1"
 
-#: graphresource.cpp:250
+#: graphresource.cpp:295
 #, kde-format
 msgctxt "@info:status"
 msgid "Ready"
 msgstr "მზადაა"
 
-#: graphresource.cpp:278
+#: graphresource.cpp:320
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication failed: %1"
 msgstr "ავთენტიკაცია ჩავარდა: %1"
 
-#: graphresource.cpp:288
+#: graphresource.cpp:320
+#, kde-format
+msgid "Signing in to Microsoft 365 failed: %1"
+msgstr ""
+
+#: graphresource.cpp:352
+#, kde-format
+msgctxt "@action:button"
+msgid "Sign In"
+msgstr ""
+
+#: graphresource.cpp:374
 #, kde-format
 msgctxt "@info:status"
 msgid "Microsoft 365 is not reachable, trying again shortly"
-msgstr ""
+msgstr "Microsoft 365 ხელმისაწვდომი არაა. მალე ისევ ვცდი"
 
-#: graphresource.cpp:423 graphresource.cpp:680
+#: graphresource.cpp:520 graphresource.cpp:777
 #, kde-format
 msgid "Waiting for the item identifier migration to finish"
 msgstr "ელემენტის იდენტიფიკაციის მიგრაციის დასასრულის მოლოდინი"
 
-#: graphresource.cpp:509
+#: graphresource.cpp:606
 #, kde-format
 msgctxt "@item mail folder"
 msgid "Contacts"
 msgstr "კონტაქტები"
 
-#: graphresource.cpp:876 graphresource.cpp:906
+#: graphresource.cpp:973 graphresource.cpp:1003
 #, kde-format
 msgid "The requested items no longer exist"
 msgstr "მოთხოვნილი ელემენტი აღარ არსებობს"
 
-#: graphresource.cpp:1256
+#: graphresource.cpp:1353
 #, kde-format
 msgid "Cannot move task %1: no payload"
 msgstr "ამოცანის %1 გადატანა შეუძლებელია: სასარგებლო დატვირთვის გარეშე"
 
-#: graphresource.cpp:1263
+#: graphresource.cpp:1360
 #, kde-format
 msgid "Cannot move event %1: no payload"
 msgstr "მოვლენის %1 გადატანა შეუძლებელია: სასარგებლო დატვირთვის გარეშე"
 
-#: graphresource.cpp:1288
+#: graphresource.cpp:1385
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
 msgstr ""
 "მოვლენის გადატანა შეუძლებელია, რადგან მისი სრული აღწერა ხელმისაწვდომი არაა."
 
-#: graphresource.cpp:1317
+#: graphresource.cpp:1414
 #, kde-format
 msgid ""
 "Cannot remove the original item because the server returned no ID for the "
@@ -175,13 +228,13 @@ msgstr ""
 "ორიგინალი ელემენტის წაშლა შეუძლებელია, რადგან სერვერმა ასლისთვის ID არ "
 "დააბრუნა."
 
-#: graphresource.cpp:1432
+#: graphresource.cpp:1529
 #, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move of item %1. %2"
 msgstr "ელემენტის %1 ლოკალური გადაადგილების გაუქმება შეუძლებელია. %2"
 
-#: graphresource.cpp:1450
+#: graphresource.cpp:1547
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -191,13 +244,13 @@ msgstr ""
 "შეხვედრას \"%1\" სხვა კალენდარში ვერ გადაიტანთ. ორიგინალის წაშლამ, შეიძლება, "
 "გააუქმოს შეხვედრა ან უარყოს მოწვევა."
 
-#: graphresource.cpp:1454
+#: graphresource.cpp:1551
 #, kde-format
 msgctxt "@title:notification"
 msgid "Meeting Not Moved"
 msgstr "შეხვედრა გადატანილი არაა"
 
-#: graphresource.cpp:1538
+#: graphresource.cpp:1635
 #, kde-format
 msgid "Moving contacts between folders is not supported"
 msgstr "საქაღალდეებს შორის კონტაქტების გადატანა მხარდაჭერილი არაა"
@@ -248,6 +301,18 @@ msgstr ""
 msgid "Whether stored remoteIds have been migrated to Graph immutable ids."
 msgstr ""
 "მოხდა, თუ არა დამახსოვრებული remoteId-ების მიგრაცია Graph-ის უცვლელ id-ებზე."
+
+#. i18n: ectx: label, entry (DiscardStoredToken), group (General)
+#: graphresource.kcfg:31
+#, kde-format
+msgid "Remove the previous registration’s credentials before signing in."
+msgstr ""
+
+#. i18n: ectx: label, entry (SignInState), group (General)
+#: graphresource.kcfg:35
+#, kde-format
+msgid "How to resume Microsoft 365 authentication."
+msgstr ""
 
 #: jobs/graphbatchjob.cpp:201
 #, kde-format

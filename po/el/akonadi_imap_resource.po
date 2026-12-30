@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
+"POT-Creation-Date: 2026-12-30 01:12+0000\n"
 "PO-Revision-Date: 2024-09-20 13:46+0300\n"
 "Last-Translator: Antonis Geralis <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -455,11 +455,6 @@ msgstr "Μετακίνηση φακέλου '%1' από το '%2' στο '%3'"
 msgctxt "@info:status"
 msgid "Searching…"
 msgstr "Αναζήτηση…"
-
-#: imapresource.cpp:716
-#, kde-format
-msgid "IMAP Account"
-msgstr "Λογαριασμός IMAP"
 
 #. i18n: ectx: label, entry (ImapServer), group (network)
 #: imapresource.kcfg:14
@@ -909,13 +904,18 @@ msgstr ""
 msgid "Disconnected during login."
 msgstr "Αποσυνδέθηκε κατά την είσοδο."
 
-#: settings.cpp:125
+#: settings.cpp:29
+#, kde-format
+msgid "IMAP Account"
+msgstr "Λογαριασμός IMAP"
+
+#: settings.cpp:130
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 IMAP account"
 msgstr ""
 
-#: settings.cpp:130
+#: settings.cpp:135
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -923,13 +923,13 @@ msgid ""
 "keychain: \"%1\""
 msgstr ""
 
-#: settings.cpp:158
+#: settings.cpp:163
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 sieve account"
 msgstr ""
 
-#: settings.cpp:163
+#: settings.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -937,7 +937,7 @@ msgid ""
 "keychain: \"%1\""
 msgstr ""
 
-#: settings.cpp:190
+#: settings.cpp:195
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -945,7 +945,7 @@ msgid ""
 "\"%1\""
 msgstr ""
 
-#: settings.cpp:213
+#: settings.cpp:218
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -953,7 +953,7 @@ msgid ""
 "\"%1\""
 msgstr ""
 
-#: settings.cpp:316
+#: settings.cpp:321
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"

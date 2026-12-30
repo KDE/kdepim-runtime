@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
+"POT-Creation-Date: 2026-12-30 01:12+0000\n"
 "PO-Revision-Date: 2026-12-28 10:53+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
@@ -424,11 +424,6 @@ msgstr "Map '%1' uit '%2' naar '%3' verplaatsen"
 msgctxt "@info:status"
 msgid "Searching…"
 msgstr "Bezig met zoeken…"
-
-#: imapresource.cpp:716
-#, kde-format
-msgid "IMAP Account"
-msgstr "IMAP-account"
 
 #. i18n: ectx: label, entry (ImapServer), group (network)
 #: imapresource.kcfg:14
@@ -862,13 +857,18 @@ msgstr ""
 msgid "Disconnected during login."
 msgstr "Verbinding verbroken bij aanmelden."
 
-#: settings.cpp:125
+#: settings.cpp:29
+#, kde-format
+msgid "IMAP Account"
+msgstr "IMAP-account"
+
+#: settings.cpp:130
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 IMAP account"
 msgstr "Wachtwoord voor %1 IMAP-account niet gevonden"
 
-#: settings.cpp:130
+#: settings.cpp:135
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -878,13 +878,13 @@ msgstr ""
 "Er was een fout bij het ophalen van het IMAP-wachtwoord uit de sleutelring "
 "van het systeem: \"%1\""
 
-#: settings.cpp:158
+#: settings.cpp:163
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 sieve account"
 msgstr "Wachtwoord voor %1 sieve-account niet gevonden"
 
-#: settings.cpp:163
+#: settings.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -894,7 +894,7 @@ msgstr ""
 "Er was een fout bij het ophalen van het sieve-wachtwoord uit de sleutelring "
 "van het systeem: \"%1\""
 
-#: settings.cpp:190
+#: settings.cpp:195
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -904,7 +904,7 @@ msgstr ""
 "Er was een fout bij het opslaan van het sieve-wachtwoord in de sleutelring "
 "van het systeem: \"%1\""
 
-#: settings.cpp:213
+#: settings.cpp:218
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -914,7 +914,7 @@ msgstr ""
 "Er was een fout bij het opslaan van het IMAP-wachtwoord in de sleutelring "
 "van het systeem: \"%1\""
 
-#: settings.cpp:316
+#: settings.cpp:321
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
+"POT-Creation-Date: 2026-12-30 01:12+0000\n"
 "PO-Revision-Date: 2024-11-23 12:06+0000\n"
 "Last-Translator: Steve Allewell <steve.allewell@gmail.com>\n"
 "Language-Team: British English\n"
@@ -448,11 +448,6 @@ msgctxt "@info:status"
 msgid "Searching…"
 msgstr "Searching…"
 
-#: imapresource.cpp:716
-#, kde-format
-msgid "IMAP Account"
-msgstr "IMAP Account"
-
 #. i18n: ectx: label, entry (ImapServer), group (network)
 #: imapresource.kcfg:14
 #, kde-format
@@ -872,13 +867,18 @@ msgstr ""
 msgid "Disconnected during login."
 msgstr "Disconnected during login."
 
-#: settings.cpp:125
+#: settings.cpp:29
+#, kde-format
+msgid "IMAP Account"
+msgstr "IMAP Account"
+
+#: settings.cpp:130
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 IMAP account"
 msgstr "Password not found for %1 IMAP account"
 
-#: settings.cpp:130
+#: settings.cpp:135
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid ""
@@ -892,13 +892,13 @@ msgstr ""
 "An error occurred when retrieving the IMAP password from the system "
 "keychain: \"%1\""
 
-#: settings.cpp:158
+#: settings.cpp:163
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 sieve account"
 msgstr "Password not found for %1 sieve account"
 
-#: settings.cpp:163
+#: settings.cpp:168
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid ""
@@ -912,7 +912,7 @@ msgstr ""
 "An error occurred when retrieving the sieve password from the system "
 "keychain: \"%1\""
 
-#: settings.cpp:190
+#: settings.cpp:195
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid ""
@@ -926,7 +926,7 @@ msgstr ""
 "An error occurred when saving the sieve password in the system keychain: "
 "\"%1\""
 
-#: settings.cpp:213
+#: settings.cpp:218
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid ""
@@ -940,7 +940,7 @@ msgstr ""
 "An error occurred when saving the IMAP password in the system keychain: "
 "\"%1\""
 
-#: settings.cpp:316
+#: settings.cpp:321
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"

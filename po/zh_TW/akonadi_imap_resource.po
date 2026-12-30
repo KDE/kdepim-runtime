@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
+"POT-Creation-Date: 2026-12-30 01:12+0000\n"
 "PO-Revision-Date: 2025-04-07 14:23+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -445,11 +445,6 @@ msgctxt "@info:status"
 msgid "Searching…"
 msgstr "搜尋中…"
 
-#: imapresource.cpp:716
-#, kde-format
-msgid "IMAP Account"
-msgstr "IMAP 帳號"
-
 #. i18n: ectx: label, entry (ImapServer), group (network)
 #: imapresource.kcfg:14
 #, kde-format
@@ -857,14 +852,19 @@ msgstr ""
 msgid "Disconnected during login."
 msgstr "在登入時斷線。"
 
+#: settings.cpp:29
+#, kde-format
+msgid "IMAP Account"
+msgstr "IMAP 帳號"
+
 # %1 is config()->name() -- Kisaragi
-#: settings.cpp:125
+#: settings.cpp:130
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 IMAP account"
 msgstr "找不到 IMAP 帳號 %1 的密碼"
 
-#: settings.cpp:130
+#: settings.cpp:135
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -872,13 +872,13 @@ msgid ""
 "keychain: \"%1\""
 msgstr "從系統鑰匙圈取得 IMAP 密碼時發生錯誤：「%1」"
 
-#: settings.cpp:158
+#: settings.cpp:163
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 sieve account"
 msgstr "找不到 sieve 帳號 %1 的密碼"
 
-#: settings.cpp:163
+#: settings.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -886,7 +886,7 @@ msgid ""
 "keychain: \"%1\""
 msgstr "從系統鑰匙圈取得 sieve 密碼時發生錯誤：「%1」"
 
-#: settings.cpp:190
+#: settings.cpp:195
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -894,7 +894,7 @@ msgid ""
 "\"%1\""
 msgstr "將 sieve 密碼儲存至系統鑰匙圈時發生錯誤：「%1」"
 
-#: settings.cpp:213
+#: settings.cpp:218
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -902,7 +902,7 @@ msgid ""
 "\"%1\""
 msgstr "將 IMAP 密碼儲存至系統鑰匙圈時發生錯誤：「%1」"
 
-#: settings.cpp:316
+#: settings.cpp:321
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"

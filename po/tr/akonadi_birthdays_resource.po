@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 01:00+0000\n"
-"PO-Revision-Date: 2026-12-05 20:40+0300\n"
+"PO-Revision-Date: 2026-12-29 15:05+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: birthdaysconfigagentwidget.cpp:36
 #, kde-format
@@ -102,29 +102,25 @@ msgid "Anniversary"
 msgstr "Yıl dönümü"
 
 #: ConfigurationPage.qml:16
-#, fuzzy, kde-format
-#| msgid "Birthdays & Anniversaries"
+#, kde-format
 msgctxt "@title:window"
 msgid "Birthdays & Anniversaries Configuration"
-msgstr "Doğum Günleri ve Yıl Dönümleri"
+msgstr "Doğum Günleri ve Yıl Dönümleri Yapılandırması"
 
 #: ConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Reminder"
+#, kde-format
 msgctxt "@title:group"
 msgid "Reminder"
 msgstr "Anımsatıcı"
 
 #: ConfigurationPage.qml:31
-#, fuzzy, kde-format
-#| msgid "Set &reminder"
+#, kde-format
 msgctxt "@option:check"
 msgid "Set reminder"
-msgstr "Anımsatıcıyı &ayarla"
+msgstr "Anımsatıcı ayarla"
 
 #: ConfigurationPage.qml:38
-#, fuzzy, kde-format
-#| msgid "&Remind prior to event:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Remind prior to event (days):"
-msgstr "&Olaydan önce anımsat:"
+msgstr "Etkinlikten önce anımsat (gün):"

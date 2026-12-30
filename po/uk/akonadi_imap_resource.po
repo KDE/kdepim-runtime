@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
-"PO-Revision-Date: 2026-12-25 14:41+0200\n"
+"POT-Creation-Date: 2026-12-30 01:12+0000\n"
+"PO-Revision-Date: 2026-12-29 14:40+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -112,36 +112,34 @@ msgstr ""
 "запису. Бажаєте продовжити?"
 
 #: ConfigurationPage.qml:76
-#, fuzzy, kde-format
-#| msgid "Account Name:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Account type:"
-msgstr "Назва облікового запису:"
+msgstr "Тип облікового запису:"
 
 #: ConfigurationPage.qml:80
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Gmail or Google Workspace"
-msgstr ""
+msgstr "Gmail або Google Workspace"
 
 #: ConfigurationPage.qml:81
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Outlook.com or Microsoft 365"
-msgstr ""
+msgstr "Outlook.com або Microsoft 365"
 
 #: ConfigurationPage.qml:82
-#, fuzzy, kde-format
-#| msgid "IMAP server"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Other IMAP server"
-msgstr "Сервер IMAP"
+msgstr "Інший сервер IMAP"
 
 #: ConfigurationPage.qml:92
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Email address:"
-msgstr ""
+msgstr "Адреса ел. пошти:"
 
 #: ConfigurationPage.qml:92
 #, kde-format
@@ -189,47 +187,44 @@ msgstr "Порт:"
 #, kde-format
 msgctxt "@option:check"
 msgid "Sign in with Google"
-msgstr ""
+msgstr "Вхід до Google"
 
 #: ConfigurationPage.qml:137
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Turn this off to use a Google app password."
+#, kde-format
 msgctxt "@info"
 msgid "Turn this off to use an app password instead."
-msgstr "Вимкніть, щоб використати пароль програми Google."
+msgstr "Вимкніть, щоб використати пароль програми."
 
 #: ConfigurationPage.qml:145
-#, fuzzy, kde-format
-#| msgid "Cancel connection"
+#, kde-format
 msgctxt "@action:button"
 msgid "Cancel Sign-in"
-msgstr "Скасувати з’єднання"
+msgstr "Скасувати вхід"
 
 #: ConfigurationPage.qml:145
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Account…"
-msgstr ""
+msgstr "Налаштувати обліковий запис…"
 
 #: ConfigurationPage.qml:146
 #, kde-format
 msgctxt "@info:status"
 msgid "Continue in your web browser"
-msgstr ""
+msgstr "Продовжити у програмі для перегляду інтернету"
 
 #: ConfigurationPage.qml:146
-#, fuzzy, kde-format
-#| msgid "No server configured yet."
+#, kde-format
 msgctxt "@info:status"
 msgid "Not configured"
-msgstr "Жодного сервера ще не налаштовано."
+msgstr "Не налаштовано"
 
 #: ConfigurationPage.qml:153
 #, kde-format
 msgctxt "@info"
 msgid "IMAP access must be turned on in your Outlook settings."
 msgstr ""
+"У ваших параметрах Outlook має бути увімкнено доступ за допомогою IMAP."
 
 #: ConfigurationPage.qml:157
 #, kde-format
@@ -309,12 +304,12 @@ msgid "ManageSieve password:"
 msgstr "Пароль ManageSieve:"
 
 #: imapconfigquick.cpp:115
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not save the password in the system keychain: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the account credentials in the system keychain: %1"
-msgstr "Не вдалося зберегти пароль у сховищі ключів системи: «%1»"
+msgstr ""
+"Не вдалося зберегти реєстраційні дані облікового запису у сховищі ключів "
+"системи: «%1»"
 
 #: imapconfigquick.cpp:168
 #, kde-format
@@ -326,20 +321,19 @@ msgstr "Не вдалося зберегти параметри обліково
 #, kde-format
 msgctxt "@info"
 msgid "No account was returned."
-msgstr ""
+msgstr "Не повернуто жодного облікового запису."
 
 #: imapconfigquick.cpp:343
 #, kde-format
 msgctxt "@info"
 msgid "Unknown error"
-msgstr ""
+msgstr "Невідома помилка"
 
 #: imapconfigquick.cpp:360
-#, fuzzy, kde-format
-#| msgid "Could Not Log In"
+#, kde-format
 msgctxt "@info"
 msgid "Could not sign in: %1"
-msgstr "Не вдалося увійти"
+msgstr "Не вдалося увійти: %1"
 
 #: imapresource.cpp:224
 #, kde-format
@@ -427,11 +421,6 @@ msgstr "Пересування теки «%1» з «%2» до «%3»"
 msgctxt "@info:status"
 msgid "Searching…"
 msgstr "Пошук…"
-
-#: imapresource.cpp:716
-#, kde-format
-msgid "IMAP Account"
-msgstr "Обліковий запис IMAP"
 
 #. i18n: ectx: label, entry (ImapServer), group (network)
 #: imapresource.kcfg:14
@@ -870,13 +859,18 @@ msgstr ""
 msgid "Disconnected during login."
 msgstr "Від’єднано під час спроби входу."
 
-#: settings.cpp:125
+#: settings.cpp:29
+#, kde-format
+msgid "IMAP Account"
+msgstr "Обліковий запис IMAP"
+
+#: settings.cpp:130
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 IMAP account"
 msgstr "Не знайдено пароля для облікового запису IMAP %1"
 
-#: settings.cpp:130
+#: settings.cpp:135
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -886,13 +880,13 @@ msgstr ""
 "Під час спроби отримати пароль до IMAP зі сховища ключів системи сталася "
 "помилка: «%1»"
 
-#: settings.cpp:158
+#: settings.cpp:163
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 sieve account"
 msgstr "Не знайдено пароля для облікового запису фільтрування %1"
 
-#: settings.cpp:163
+#: settings.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -902,7 +896,7 @@ msgstr ""
 "Під час спроби отримати пароль до фільтрування зі сховища ключів системи "
 "сталася помилка: «%1»"
 
-#: settings.cpp:190
+#: settings.cpp:195
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -912,7 +906,7 @@ msgstr ""
 "Під час спроби зберегти пароль до фільтрування у сховищі ключів системи "
 "сталася помилка: «%1»"
 
-#: settings.cpp:213
+#: settings.cpp:218
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -922,7 +916,7 @@ msgstr ""
 "Під час спроби зберегти пароль до IMAP у сховищі ключів системи сталася "
 "помилка: «%1»"
 
-#: settings.cpp:316
+#: settings.cpp:321
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"

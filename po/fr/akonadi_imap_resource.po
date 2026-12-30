@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
+"POT-Creation-Date: 2026-12-30 01:12+0000\n"
 "PO-Revision-Date: 2026-01-06 16:30+0100\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: \n"
@@ -463,11 +463,6 @@ msgstr "Déplacement du dossier « %1 » de « %2 » vers « %3 »"
 msgctxt "@info:status"
 msgid "Searching…"
 msgstr "Recherche en cours..."
-
-#: imapresource.cpp:716
-#, kde-format
-msgid "IMAP Account"
-msgstr "Compte IMAP"
 
 #. i18n: ectx: label, entry (ImapServer), group (network)
 #: imapresource.kcfg:14
@@ -919,13 +914,18 @@ msgstr ""
 msgid "Disconnected during login."
 msgstr "Déconnecté pendant la connexion."
 
-#: settings.cpp:125
+#: settings.cpp:29
+#, kde-format
+msgid "IMAP Account"
+msgstr "Compte IMAP"
+
+#: settings.cpp:130
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 IMAP account"
 msgstr "Impossible de trouver le mot de passe pour le compte « IMAP » %1"
 
-#: settings.cpp:130
+#: settings.cpp:135
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -935,13 +935,13 @@ msgstr ""
 "Une erreur est survenue lors de la recherche du mot de passe « IMAP » à "
 "partir du trousseau de clés du système : « %1 »"
 
-#: settings.cpp:158
+#: settings.cpp:163
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 sieve account"
 msgstr "Impossible de trouver le mot de passe pour le compte « Sieve » %1"
 
-#: settings.cpp:163
+#: settings.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -951,7 +951,7 @@ msgstr ""
 "Une erreur est survenue lors de la recherche du mot de passe de Sieve à "
 "partir du trousseau de clés du système : « %1 »"
 
-#: settings.cpp:190
+#: settings.cpp:195
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -961,7 +961,7 @@ msgstr ""
 "Une erreur est survenue lors de l'enregistrement du mot de passe de Sieve "
 "dans le trousseau du système : « %1 »"
 
-#: settings.cpp:213
+#: settings.cpp:218
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -971,7 +971,7 @@ msgstr ""
 "Une erreur est survenue lors de l'enregistrement du mot de passe « IMAP » "
 "dans le trousseau système : « %1 »"
 
-#: settings.cpp:316
+#: settings.cpp:321
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"

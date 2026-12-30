@@ -1,0 +1,64 @@
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the kdepim-runtime package.
+# SPDX-FileCopyrightText: 2026 Luigi Toscano <luigi.toscano@tiscali.it>
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kdepim-runtime\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-27 12:11+0000\n"
+"PO-Revision-Date: 2026-12-28 16:42+0100\n"
+"Last-Translator: Luigi Toscano <luigi.toscano@tiscali.it>\n"
+"Language-Team: Italian <kde-i18n-it@kde.org>\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 26.08.3\n"
+
+#: ConfigurationPage.qml:20
+#, kde-format
+msgctxt "@title:window"
+msgid "Directory Resource Configuration"
+msgstr "Configurazione risorsa cartella"
+
+#: ConfigurationPage.qml:33
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Directory:"
+msgstr "Cartella:"
+
+#: ConfigurationPage.qml:34
+#, kde-format
+msgctxt "@info"
+msgid "If the directory does not exist, it will be created."
+msgstr "Se la cartella non esiste, verrà creata."
+
+#: ConfigurationPage.qml:40
+#, kde-format
+msgctxt "@info:status"
+msgid "Enter the absolute path of a directory."
+msgstr "Inserisci il percorso assoluto di una cartella."
+
+#: ConfigurationPage.qml:44
+#, kde-format
+msgctxt "@action:button"
+msgid "Select Directory"
+msgstr "Seleziona cartella"
+
+#: ConfigurationPage.qml:53
+#, kde-format
+msgctxt "@option:check"
+msgid "Read only"
+msgstr "Sola lettura"
+
+#: ConfigurationPage.qml:54
+#, kde-format
+msgctxt "@info"
+msgid ""
+"No changes will be written. Enabled automatically for directories you cannot "
+"write to."
+msgstr ""
+"Non verrà scritta nessuna modifica. È abilitata automaticamente per le "
+"cartelle in cui non puoi scrivere."

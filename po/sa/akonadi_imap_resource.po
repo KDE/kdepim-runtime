@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
+"POT-Creation-Date: 2026-12-30 01:12+0000\n"
 "PO-Revision-Date: 2024-12-24 20:39+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -444,11 +444,6 @@ msgctxt "@info:status"
 msgid "Searching…"
 msgstr "अन्वेषणं कुर्वन्…"
 
-#: imapresource.cpp:716
-#, kde-format
-msgid "IMAP Account"
-msgstr "IMAP खाता"
-
 #. i18n: ectx: label, entry (ImapServer), group (network)
 #: imapresource.kcfg:14
 #, kde-format
@@ -863,13 +858,18 @@ msgstr ""
 msgid "Disconnected during login."
 msgstr "प्रवेशकाले विच्छिन्नः।"
 
-#: settings.cpp:125
+#: settings.cpp:29
+#, kde-format
+msgid "IMAP Account"
+msgstr "IMAP खाता"
+
+#: settings.cpp:130
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 IMAP account"
 msgstr "%1 IMAP खातेः कृते गुप्तशब्दः न प्राप्तः"
 
-#: settings.cpp:130
+#: settings.cpp:135
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid ""
@@ -881,13 +881,13 @@ msgid ""
 "keychain: \"%1\""
 msgstr "प्रणाली कीलश्रृङ्खलातः IMAP गुप्तशब्दं पुनः प्राप्तुं त्रुटिः अभवत्: \"%1\"."
 
-#: settings.cpp:158
+#: settings.cpp:163
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 sieve account"
 msgstr "%1 sieve खातेः कृते गुप्तशब्दः न प्राप्तः"
 
-#: settings.cpp:163
+#: settings.cpp:168
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid ""
@@ -899,7 +899,7 @@ msgid ""
 "keychain: \"%1\""
 msgstr "प्रणाली कीलश्रृङ्खलातः चलनीगुप्तशब्दं पुनः प्राप्तुं त्रुटिः अभवत्: \"%1\"."
 
-#: settings.cpp:190
+#: settings.cpp:195
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid ""
@@ -911,7 +911,7 @@ msgid ""
 "\"%1\""
 msgstr "सिस्टम् कीलचेन् मध्ये चलनीगुप्तशब्दं रक्षन्ते सति त्रुटिः अभवत्: \"%1\"."
 
-#: settings.cpp:213
+#: settings.cpp:218
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid ""
@@ -923,7 +923,7 @@ msgid ""
 "\"%1\""
 msgstr "सिस्टम् कीचेन् मध्ये IMAP गुप्तशब्दं रक्षन्ते सति त्रुटिः अभवत्: \"%1\"."
 
-#: settings.cpp:316
+#: settings.cpp:321
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"

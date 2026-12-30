@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:06+0000\n"
-"PO-Revision-Date: 2026-10-26 13:01+0100\n"
+"PO-Revision-Date: 2026-12-28 10:38+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -20,23 +20,19 @@ msgstr ""
 "X-Generator: Lokalize 26.12.0\n"
 
 #: ConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Personal Contacts"
+#, kde-format
 msgctxt "@title:window"
 msgid "Personal Contacts Configuration"
-msgstr "Osobní kontakty"
+msgstr "Nastavení osobních kontaktů"
 
 #: ConfigurationPage.qml:40
-#, fuzzy, kde-format
-#| msgid "Di&rectory:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Directory:"
-msgstr "Ad&resář:"
+msgstr "Adresář:"
 
 #: ConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgctxt "if the access is limited to read-only"
-#| msgid "Read only"
+#, kde-format
 msgctxt "@option:check"
 msgid "Read only"
 msgstr "Pouze ke čtení"
@@ -47,6 +43,8 @@ msgctxt "@info"
 msgid ""
 "Read-only mode is enabled automatically for folders you cannot write to."
 msgstr ""
+"Režim pouze pro čtení se automaticky aktivuje u složek, do kterých nelze "
+"zapisovat."
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab_3)
 #: contactsagentsettingswidget.ui:27
@@ -105,13 +103,13 @@ msgstr ""
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the Personal Contacts settings."
-msgstr ""
+msgstr "Nastavení osobních kontaktů se nepodařilo uložit."
 
 #: contactsconfigquick.cpp:98
 #, kde-format
 msgctxt "@info"
 msgid "Select an existing folder you can open."
-msgstr ""
+msgstr "Vyberte existující složku, kterou můžete otevřít."
 
 #: contactsconfigquick.cpp:101
 #, kde-format
@@ -119,6 +117,8 @@ msgctxt "@info"
 msgid ""
 "Select a writable folder. Read-only mode is disabled by the configuration."
 msgstr ""
+"Vyberte složku, do které lze zapisovat. Režim pouze pro čtení je v tomto "
+"nastavení vypnutý."
 
 #: contactsresource.cpp:51
 #, kde-format

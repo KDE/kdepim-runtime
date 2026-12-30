@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: akonadi_birthdays_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 01:00+0000\n"
-"PO-Revision-Date: 2026-12-06 17:15+0100\n"
+"PO-Revision-Date: 2026-12-28 18:42+0100\n"
 "Last-Translator: Luigi Toscano <luigi.toscano@tiscali.it>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -98,32 +98,28 @@ msgid "Anniversary"
 msgstr "Anniversario"
 
 #: ConfigurationPage.qml:16
-#, fuzzy, kde-format
-#| msgid "Birthdays & Anniversaries"
+#, kde-format
 msgctxt "@title:window"
 msgid "Birthdays & Anniversaries Configuration"
-msgstr "Compleanni e anniversari"
+msgstr "Configurazione di compleanni e anniversari"
 
 #: ConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Reminder"
+#, kde-format
 msgctxt "@title:group"
 msgid "Reminder"
 msgstr "Promemoria"
 
 #: ConfigurationPage.qml:31
-#, fuzzy, kde-format
-#| msgid "Set &reminder"
+#, kde-format
 msgctxt "@option:check"
 msgid "Set reminder"
-msgstr "Imposta p&romemoria"
+msgstr "Imposta promemoria"
 
 #: ConfigurationPage.qml:38
-#, fuzzy, kde-format
-#| msgid "&Remind prior to event:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Remind prior to event (days):"
-msgstr "Avvisa p&rima dell'evento:"
+msgstr "Avvisa prima dell'evento (giorni):"
 
 #~ msgid "Categories"
 #~ msgstr "Categorie"

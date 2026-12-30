@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 01:00+0000\n"
-"PO-Revision-Date: 2026-12-05 21:30+0300\n"
+"PO-Revision-Date: 2026-12-30 00:05+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: ewsautodiscoveryjob.cpp:45 ewsautodiscoveryjob.cpp:52
 #, kde-format
@@ -104,7 +104,7 @@ msgstr "Özel"
 #, kde-format
 msgctxt "@info"
 msgid "Akonadi Resource for Microsoft Exchange Web Services (EWS)"
-msgstr "Microsoft Exchange Web Services için Akonadi Özkaynağı (EWS)"
+msgstr "Microsoft Exchange Web Services için Akonadi Kaynağı (EWS)"
 
 #: ewsconfigdialog.cpp:151
 #, kde-format
@@ -280,7 +280,7 @@ msgstr ""
 "belirtilmesini sağlar.</p><p><span style=\" font-weight:600;\">Not:</span> "
 "Bir “boş alan adı” ve “alan adı yok” arasında hafif bir fark vardır.</"
 "p><p>Boş bir alan adı ile (alan adı onay kutusu seçili, düzenleme kutusunda "
-"boş alan adı), EWS özkaynağı kullanıcıyı açıkça boş bırakılmış alan adıyla "
+"boş alan adı), EWS kaynağı kullanıcıyı açıkça boş bırakılmış alan adıyla "
 "geçirecektir (“kullanıcı adı”).</p><p>Alan adı ayarlanmamışsa (alan adı onay "
 "kutusu boş) kullanıcı adı, alan adı olmadan geçirilecektir (“kullanıcı "
 "adı”), bu sunucunun alan adını birlikte yapılandırıldığı alan adına "
@@ -748,20 +748,20 @@ msgstr "Üst Exchange hesabı:"
 #: ewsmtaresource.cpp:61
 #, kde-format
 msgid "Unable to connect to master EWS resource"
-msgstr "Ana EWS özkaynağına bağlanılamadı"
+msgstr "Ana EWS kaynağına bağlanılamadı"
 
 #. i18n: ectx: label, entry (EwsResource), group (General)
 #: ewsmtaresource.kcfg:10
 #, kde-format
 msgid "Ews Resource"
-msgstr "EWS Özkaynağı"
+msgstr "EWS Kaynağı"
 
 #. i18n: ectx: tooltip, entry (EwsResource), group (General)
 #. i18n: ectx: whatsthis, entry (EwsResource), group (General)
 #: ewsmtaresource.kcfg:11 ewsmtaresource.kcfg:12
 #, kde-format
 msgid "The name of the parent EWS Resource to use when sending mail"
-msgstr "Posta gönderirken kullanılacak üst EWS özkaynağının adı"
+msgstr "Posta gönderirken kullanılacak üst EWS kaynağının adı"
 
 #: ewsprogressdialog.cpp:34
 #, kde-format

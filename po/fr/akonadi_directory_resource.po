@@ -1,0 +1,57 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: kdepim-runtime\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-27 12:11+0000\n"
+"PO-Revision-Date: 2026-12-29 04:31+0000\n"
+"Last-Translator: KDE Francophone <kde-francophone@kde.org>\n"
+"Language-Team: KDE Francophone <kde-francophone@kde.org>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: ConfigurationPage.qml:20
+#, kde-format
+msgctxt "@title:window"
+msgid "Directory Resource Configuration"
+msgstr ""
+
+#: ConfigurationPage.qml:33
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Directory:"
+msgstr ""
+
+#: ConfigurationPage.qml:34
+#, kde-format
+msgctxt "@info"
+msgid "If the directory does not exist, it will be created."
+msgstr ""
+
+#: ConfigurationPage.qml:40
+#, kde-format
+msgctxt "@info:status"
+msgid "Enter the absolute path of a directory."
+msgstr ""
+
+#: ConfigurationPage.qml:44
+#, kde-format
+msgctxt "@action:button"
+msgid "Select Directory"
+msgstr ""
+
+#: ConfigurationPage.qml:53
+#, kde-format
+msgctxt "@option:check"
+msgid "Read only"
+msgstr ""
+
+#: ConfigurationPage.qml:54
+#, kde-format
+msgctxt "@info"
+msgid ""
+"No changes will be written. Enabled automatically for directories you cannot "
+"write to."
+msgstr ""

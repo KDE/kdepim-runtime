@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
+"POT-Creation-Date: 2026-12-30 01:12+0000\n"
 "PO-Revision-Date: 2026-10-27 16:17+0100\n"
 "Last-Translator: giovanni <g.sora@tiscali.it>\n"
 "Language-Team: Interlingua <kde-i18n-doc@kde.org>\n"
@@ -448,11 +448,6 @@ msgctxt "@info:status"
 msgid "Searching…"
 msgstr "On initia cerca..."
 
-#: imapresource.cpp:716
-#, kde-format
-msgid "IMAP Account"
-msgstr "Conto IMAP"
-
 #. i18n: ectx: label, entry (ImapServer), group (network)
 #: imapresource.kcfg:14
 #, kde-format
@@ -885,13 +880,18 @@ msgstr ""
 msgid "Disconnected during login."
 msgstr "Disconnecteva durante accesso de authentication."
 
-#: settings.cpp:125
+#: settings.cpp:29
+#, kde-format
+msgid "IMAP Account"
+msgstr "Conto IMAP"
+
+#: settings.cpp:130
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 IMAP account"
 msgstr "Contrasigno non trovate perconto de IMAP %1"
 
-#: settings.cpp:130
+#: settings.cpp:135
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -901,13 +901,13 @@ msgstr ""
 "Un error occurreva quando il recuperava le contrasigno de IMAP ex le "
 "portaclaves de systema:  \"%1\""
 
-#: settings.cpp:158
+#: settings.cpp:163
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 sieve account"
 msgstr "Contrasigno nontrovate per le conto de sieve (cribro)  %1"
 
-#: settings.cpp:163
+#: settings.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -917,7 +917,7 @@ msgstr ""
 "Un error occurreva quando il recuperava le contrasigno de sieve ex le "
 "portaclaves de systema: \"%1\""
 
-#: settings.cpp:190
+#: settings.cpp:195
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -927,7 +927,7 @@ msgstr ""
 "Un error occurreva quando il salveguardava le contrasigno de sieve in le "
 "portaclaves de systema:  \"%1\""
 
-#: settings.cpp:213
+#: settings.cpp:218
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -937,7 +937,7 @@ msgstr ""
 "Un error occurreva quando il salveguardava le contrasigno de IMAP in le "
 "portaclaves de systema : \"%1\""
 
-#: settings.cpp:316
+#: settings.cpp:321
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"

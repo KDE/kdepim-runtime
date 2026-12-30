@@ -1,13 +1,13 @@
 # Copyright (C) YEAR This_file_is_part_of_KDE
 # This file is distributed under the same license as the akonadi_google_resource package.
-# SPDX-FileCopyrightText: 2012, 2013, 2014, 2016, 2020, 2021, 2023, 2024, 2025 Luigi Toscano <luigi.toscano@tiscali.it>
+# SPDX-FileCopyrightText: 2012-2014, 2016, 2020-2021, 2023-2026 Luigi Toscano <luigi.toscano@tiscali.it>
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_google_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:06+0000\n"
-"PO-Revision-Date: 2025-06-28 14:42+0200\n"
+"PO-Revision-Date: 2026-12-28 18:46+0100\n"
 "Last-Translator: Luigi Toscano <luigi.toscano@tiscali.it>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 25.04.0\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: calendarhandler.cpp:96
 #, kde-format
@@ -32,7 +32,7 @@ msgstr "Recupero degli eventi per il calendario «%1»"
 #: calendarhandler.cpp:243
 #, kde-format
 msgid "The calendar sync response is incomplete."
-msgstr ""
+msgstr "La risposta della sincronizzazione del calendario è incompleta."
 
 #: calendarhandler.cpp:410 taskhandler.cpp:168
 #, kde-format
@@ -43,13 +43,13 @@ msgstr "Aggiunta evento al calendario «%1»"
 #: calendarhandler.cpp:415
 #, kde-format
 msgid "Create significant dates for Google contacts in the address book."
-msgstr ""
+msgstr "Crea date rilevanti per i contatti di Google nella rubrica."
 
 #: calendarhandler.cpp:424
 #, kde-format
 msgctxt "@title"
 msgid "Could not add event to Google Calendar"
-msgstr ""
+msgstr "Impossibile aggiungere un evento al calendario di Google"
 
 #: calendarhandler.cpp:444
 #, kde-format
@@ -71,6 +71,8 @@ msgid ""
 "Google does not allow moving birthdays or other significant dates between "
 "calendars."
 msgstr ""
+"Google non permette lo spostamento di compleanni o altre date rilevanti tra "
+"i calendari."
 
 #: calendarhandler.cpp:476
 #, kde-format
@@ -113,18 +115,16 @@ msgstr "Rimozione del calendario «%1»"
 #, kde-format
 msgctxt "@title:window"
 msgid "Google Groupware Account Configuration"
-msgstr ""
+msgstr "Configurazione account di Google Groupware"
 
 #: ConfigurationPage.qml:46
-#, fuzzy, kde-format
-#| msgid "Configure…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Configure Account…"
-msgstr "Configura…"
+msgstr "Configura account…"
 
 #: ConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Not configured"
+#, kde-format
 msgctxt "@info:status"
 msgid "Not configured"
 msgstr "Non configurato"
@@ -136,11 +136,10 @@ msgid "Enable interval refresh"
 msgstr "Abilita aggiornamento periodico"
 
 #: ConfigurationPage.qml:61
-#, fuzzy, kde-format
-#| msgid "Refresh interval:"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Refresh interval (minutes):"
-msgstr "Intervallo di aggiornamento:"
+msgstr "Intervallo di aggiornamento (minuti):"
 
 #. i18n: ectx: property (text), widget (QLabel, eventsLimitLabel)
 #: ConfigurationPage.qml:71 googlesettingswidget.ui:82
@@ -149,32 +148,28 @@ msgid "Fetch only events since:"
 msgstr "Recupera gli eventi solo da:"
 
 #: ConfigurationPage.qml:81
-#, fuzzy, kde-format
-#| msgid "Enabled Calendars:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Enabled Calendars"
-msgstr "Calendari abilitati:"
+msgstr "Calendari abilitati"
 
 #: ConfigurationPage.qml:85
-#, fuzzy, kde-format
-#| msgid "Enabled Calendars:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload Calendars"
-msgstr "Calendari abilitati:"
+msgstr "Ricarica calendari"
 
 #: ConfigurationPage.qml:94
-#, fuzzy, kde-format
-#| msgid "Enabled Tasklists:"
+#, kde-format
 msgctxt "@title:group"
 msgid "Enabled Task Lists"
-msgstr "Elenchi delle attività abilitati:"
+msgstr "Elenchi delle attività abilitati"
 
 #: ConfigurationPage.qml:98
-#, fuzzy, kde-format
-#| msgid "Enabled Tasklists:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload Task Lists"
-msgstr "Elenchi delle attività abilitati:"
+msgstr "Ricarica elenchi delle attività"
 
 #: generichandler.cpp:25
 #, kde-format
@@ -208,18 +203,20 @@ msgctxt "@info"
 msgid ""
 "Could not save the Google account credentials in the system keychain: %1"
 msgstr ""
+"Impossibile salvare le credenziali dell'account Google nel portachiavi di "
+"sistema: %1"
 
 #: googleconfigquick.cpp:86
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the Google account settings."
-msgstr ""
+msgstr "Impossibile salvare le impostazioni dell'account Google."
 
 #: googleconfigquick.cpp:150
 #, kde-format
 msgctxt "@info"
 msgid "Could not sign in to the Google account."
-msgstr ""
+msgstr "Impossibile accedere all'account Google."
 
 #: googleresource.cpp:83
 #, kde-format
@@ -287,7 +284,7 @@ msgstr "La risorsa non è configurata"
 #: googleresource.cpp:280
 #, kde-format
 msgid "Please sign in with the configured Google account."
-msgstr ""
+msgstr "Accedere con l'account Google configurato."
 
 #: googleresource.cpp:474 googleresource.cpp:488 googleresource.cpp:502
 #: googleresource.cpp:517 googleresource.cpp:531 googleresource.cpp:545
@@ -317,7 +314,7 @@ msgstr "Impossibile leggere la password: %1"
 #, kde-format
 msgctxt "@item:inlistbox Calendar name and owner or identifier"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: googlesettingswidget.cpp:55
 #, kde-format
@@ -413,13 +410,13 @@ msgstr "Recupero dei contatti per il gruppo «%1»"
 #: personhandler.cpp:193
 #, kde-format
 msgid "The contact sync response is incomplete."
-msgstr ""
+msgstr "La risposta della sincronizzazione del contatto è incompleta."
 
 #: personhandler.cpp:203 personhandler.cpp:279 personhandler.cpp:300
 #: personhandler.cpp:316 personhandler.cpp:396
 #, kde-format
 msgid "Invalid contact received from Google."
-msgstr ""
+msgstr "Contatto non valido ricevuto da Google."
 
 #: personhandler.cpp:360
 #, kde-format
@@ -439,6 +436,8 @@ msgid ""
 "The contact has changed on Google. Synchronize your contacts before editing "
 "it again."
 msgstr ""
+"Il contatto è cambiato su Google. Sincronizzare i proprio contatti prima di "
+"modificarlo nuovamente."
 
 #: personhandler.cpp:428
 #, kde-format

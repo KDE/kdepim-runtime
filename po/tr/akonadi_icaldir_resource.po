@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: akonadi_icaldir_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-16 01:07+0000\n"
-"PO-Revision-Date: 2026-12-07 17:38+0300\n"
+"PO-Revision-Date: 2026-12-30 00:06+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 "X-POOTLE-MTIME: 1502203052.000000\n"
 
 #: icaldirresource.cpp:121
@@ -77,8 +77,8 @@ msgid ""
 "Select the directory whose contents should be represented by this resource. "
 "If the directory does not exist, it will be created."
 msgstr ""
-"Bu özkaynak tarafından sağlanacak içeriğin bulunduğu dizini seçin. Dizin "
-"mevcut değilse oluşturulacaktır."
+"Bu kaynak tarafından sağlanacak içeriğin bulunduğu dizini seçin. Dizin yoksa "
+"oluşturulacaktır."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ReadOnly)
 #: icaldirsagentsettingswidget.ui:68
@@ -134,8 +134,8 @@ msgid ""
 "Enter the path or URL to a directory whose contents should be represented by "
 "this resource. The directory will be created if it does not exist."
 msgstr ""
-"İçeriği bu özkaynak tarafından temsil edilmesi gereken bir dizinin yolunu "
-"veya URL’sini girin. Dizin yoksa oluşturulacaktır."
+"İçeriği bu kaynak tarafından temsil edilmesi gereken bir dizinin yolunu veya "
+"URL’sini girin. Dizin yoksa oluşturulacaktır."
 
 #: icaldirsettingswidget.cpp:48
 #, kde-format

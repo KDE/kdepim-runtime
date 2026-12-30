@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
-"PO-Revision-Date: 2026-12-23 23:13+0100\n"
+"POT-Creation-Date: 2026-12-30 01:12+0000\n"
+"PO-Revision-Date: 2026-12-28 10:44+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -107,36 +107,34 @@ msgstr ""
 "pokračovat?"
 
 #: ConfigurationPage.qml:76
-#, fuzzy, kde-format
-#| msgid "Account Name:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Account type:"
-msgstr "Název účtu:"
+msgstr "Typ účtu:"
 
 #: ConfigurationPage.qml:80
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Gmail or Google Workspace"
-msgstr ""
+msgstr "Gmail nebo Google Workspace"
 
 #: ConfigurationPage.qml:81
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Outlook.com or Microsoft 365"
-msgstr ""
+msgstr "Outlook.com nebo Microsoft 365"
 
 #: ConfigurationPage.qml:82
-#, fuzzy, kde-format
-#| msgid "IMAP server"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Other IMAP server"
-msgstr "Server IMAP"
+msgstr "Jiný server IMAP"
 
 #: ConfigurationPage.qml:92
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Email address:"
-msgstr ""
+msgstr "E-mailová adresa:"
 
 #: ConfigurationPage.qml:92
 #, kde-format
@@ -185,46 +183,45 @@ msgstr "Port:"
 #, kde-format
 msgctxt "@option:check"
 msgid "Sign in with Google"
-msgstr ""
+msgstr "Přihlásit se přes Google"
 
 #: ConfigurationPage.qml:137
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Turn this off to use a Google app password."
+#, kde-format
 msgctxt "@info"
 msgid "Turn this off to use an app password instead."
-msgstr "Tuto možnost vypněte, chcete-li použít heslo pro aplikaci Google."
+msgstr ""
+"Tuto funkci vypněte, pokud chcete místo toho použít heslo pro aplikaci."
 
 #: ConfigurationPage.qml:145
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel Sign-in"
-msgstr ""
+msgstr "Zrušit přihlášení"
 
 #: ConfigurationPage.qml:145
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Account…"
-msgstr ""
+msgstr "Nastavení účtu…"
 
 #: ConfigurationPage.qml:146
 #, kde-format
 msgctxt "@info:status"
 msgid "Continue in your web browser"
-msgstr ""
+msgstr "Pokračovat ve svém webovém prohlížeči"
 
 #: ConfigurationPage.qml:146
-#, fuzzy, kde-format
-#| msgid "No server configured yet."
+#, kde-format
 msgctxt "@info:status"
 msgid "Not configured"
-msgstr "Zatím nenastaven žádný server."
+msgstr "Nenastaveno"
 
 #: ConfigurationPage.qml:153
 #, kde-format
 msgctxt "@info"
 msgid "IMAP access must be turned on in your Outlook settings."
 msgstr ""
+"V nastaveních aplikace Outlook musí být povolen přístup přes protokol IMAP."
 
 #: ConfigurationPage.qml:157
 #, kde-format
@@ -304,12 +301,11 @@ msgid "ManageSieve password:"
 msgstr "Heslo ManageSieve:"
 
 #: imapconfigquick.cpp:115
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not save the password in the system keychain: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the account credentials in the system keychain: %1"
-msgstr "Heslo se nepodařilo uložit do systémové klíčenky: %1"
+msgstr ""
+"Nepodařilo se uložit přihlašovací údaje k účtu do systémové klíčenky: %1"
 
 #: imapconfigquick.cpp:168
 #, kde-format
@@ -321,19 +317,19 @@ msgstr "Nastavení účtu IMAP se nepodařilo uložit."
 #, kde-format
 msgctxt "@info"
 msgid "No account was returned."
-msgstr ""
+msgstr "Nebyl vrácen žádný účet."
 
 #: imapconfigquick.cpp:343
 #, kde-format
 msgctxt "@info"
 msgid "Unknown error"
-msgstr ""
+msgstr "Neznámá chyba"
 
 #: imapconfigquick.cpp:360
 #, kde-format
 msgctxt "@info"
 msgid "Could not sign in: %1"
-msgstr ""
+msgstr "Nepodařilo se přihlásit: %1"
 
 #: imapresource.cpp:224
 #, kde-format
@@ -421,11 +417,6 @@ msgstr "Přesouvám složku '%1' z '%2' do '%3'"
 msgctxt "@info:status"
 msgid "Searching…"
 msgstr "Hledání..."
-
-#: imapresource.cpp:716
-#, kde-format
-msgid "IMAP Account"
-msgstr "IMAP účet"
 
 #. i18n: ectx: label, entry (ImapServer), group (network)
 #: imapresource.kcfg:14
@@ -843,13 +834,18 @@ msgstr ""
 msgid "Disconnected during login."
 msgstr "Odpojeno během přihlašování."
 
-#: settings.cpp:125
+#: settings.cpp:29
+#, kde-format
+msgid "IMAP Account"
+msgstr "IMAP účet"
+
+#: settings.cpp:130
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 IMAP account"
 msgstr "Heslo pro účet IMAP %1 nebylo nalezeno."
 
-#: settings.cpp:130
+#: settings.cpp:135
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -857,13 +853,13 @@ msgid ""
 "keychain: \"%1\""
 msgstr "Při načítání hesla IMAP ze systémové klíčenky došlo k chybě: \"%1\""
 
-#: settings.cpp:158
+#: settings.cpp:163
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 sieve account"
 msgstr "Heslo pro účet sieve %1 nebylo nalezeno."
 
-#: settings.cpp:163
+#: settings.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -871,7 +867,7 @@ msgid ""
 "keychain: \"%1\""
 msgstr "Při načítání hesla sieve ze systémové klíčenky došlo k chybě: \"%1\""
 
-#: settings.cpp:190
+#: settings.cpp:195
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -879,7 +875,7 @@ msgid ""
 "\"%1\""
 msgstr "Při ukládání hesla k sieve do systémové klíčenky došlo k chybě: \"%1\""
 
-#: settings.cpp:213
+#: settings.cpp:218
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -887,7 +883,7 @@ msgid ""
 "\"%1\""
 msgstr "Při ukládání hesla IMAP do systémové klíčenky došlo k chybě: \"%1\""
 
-#: settings.cpp:316
+#: settings.cpp:321
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"

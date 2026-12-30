@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_imap_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
+"POT-Creation-Date: 2026-12-30 01:12+0000\n"
 "PO-Revision-Date: 2026-12-28 09:17-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
@@ -420,11 +420,6 @@ msgstr "Movendo a pasta '%1' de '%2' para '%3'"
 msgctxt "@info:status"
 msgid "Searching…"
 msgstr "Pesquisando…"
-
-#: imapresource.cpp:716
-#, kde-format
-msgid "IMAP Account"
-msgstr "Conta IMAP"
 
 #. i18n: ectx: label, entry (ImapServer), group (network)
 #: imapresource.kcfg:14
@@ -857,13 +852,18 @@ msgstr ""
 msgid "Disconnected during login."
 msgstr "Desconectado durante a autenticação."
 
-#: settings.cpp:125
+#: settings.cpp:29
+#, kde-format
+msgid "IMAP Account"
+msgstr "Conta IMAP"
+
+#: settings.cpp:130
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 IMAP account"
 msgstr "Senha não encontrada para a conta IMAP %1"
 
-#: settings.cpp:130
+#: settings.cpp:135
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -872,13 +872,13 @@ msgid ""
 msgstr ""
 "Um erro ocorreu ao obter a senha IMAP a partir do sistema de keychain: \"%1\""
 
-#: settings.cpp:158
+#: settings.cpp:163
 #, kde-format
 msgctxt "@info:status"
 msgid "Password not found for %1 sieve account"
 msgstr "Senha não encontrada para a conta sieve %1"
 
-#: settings.cpp:163
+#: settings.cpp:168
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -887,7 +887,7 @@ msgid ""
 msgstr ""
 "Um erro ocorreu ao obter a senha sieve a partir do sistema keychain: \"%1\""
 
-#: settings.cpp:190
+#: settings.cpp:195
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -895,7 +895,7 @@ msgid ""
 "\"%1\""
 msgstr "Um erro ocorreu ao salvar a senha sieve no sistema keychain: \"%1\""
 
-#: settings.cpp:213
+#: settings.cpp:218
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -903,7 +903,7 @@ msgid ""
 "\"%1\""
 msgstr "Um erro ocorreu ao salvar a senha IMAP no sistema keychain: \"%1\""
 
-#: settings.cpp:316
+#: settings.cpp:321
 #, kde-format
 msgctxt "@title"
 msgid "Problem with %1 IMAP account"
