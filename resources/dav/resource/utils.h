@@ -61,6 +61,13 @@ createAkonadiCollection(const KDAV::DavCollection &davCollection, const Akonadi:
 createDavItem(const Akonadi::Item &item, const Akonadi::Collection &collection, const Akonadi::Item::List &dependentItems = Akonadi::Item::List());
 
 /**
+ * Returns the mime type for the Akonadi::Item that represents @p davItem, found in a collection accessed with @p protocol.
+ *
+ * It can be empty for protocols other than CardDAV. parseDavData() sets the type of incidences.
+ */
+[[nodiscard]] QString itemMimeType(const KDAV::DavItem &davItem, KDAV::Protocol protocol);
+
+/**
  * Parses the DAV data contained in @p source and puts it in @p target and @extraItems.
  */
 bool parseDavData(const KDAV::DavItem &source, Akonadi::Item &target, Akonadi::Item::List &extraItems);

@@ -1307,7 +1307,7 @@ void DavGroupwareResource::onRetrieveItemsFinished(const Akonadi::Collection &co
         Akonadi::Item item;
         item.setParentCollection(collection);
         item.setRemoteId(davItem.url().toDisplayString());
-        item.setMimeType(davItem.contentType());
+        item.setMimeType(Utils::itemMimeType(davItem, davUrl.protocol()));
         item.setRemoteRevision(davItem.etag());
 
         cache->markAsChanged(item.remoteId());

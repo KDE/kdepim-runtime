@@ -316,6 +316,15 @@ static Akonadi::Tag::List categoriesToTags(const QStringList &categories)
     return tags;
 }
 
+QString Utils::itemMimeType(const KDAV::DavItem &davItem, KDAV::Protocol protocol)
+{
+    // Not every KDAV job reports the content type, but a CardDAV collection only contains contacts
+    if (protocol == KDAV::CardDav) {
+        return KContacts::Addressee::mimeType();
+    }
+    return davItem.contentType();
+}
+
 bool Utils::parseDavData(const KDAV::DavItem &source, Akonadi::Item &target, Akonadi::Item::List &extraItems)
 {
     const QString data = QString::fromUtf8(source.data());
