@@ -6,6 +6,7 @@ Comment=Microsoft 365
 Comment[ca]=Microsoft 365
 Comment[cs]=Microsoft 365
 Comment[es]=Microsoft 365
+Comment[it]=Microsoft 365
 Comment[ka]=Microsoft 365
 Comment[lv]=Microsoft 365
 Comment[nl]=Microsoft 365
@@ -14,12 +15,14 @@ Comment[ru]=Microsoft 365
 Comment[sl]=Microsoft 365
 Comment[tr]=Microsoft 365
 Comment[uk]=Microsoft 365
+Comment[uz]=Microsoft 365
 
 [Event/meeting-move-refused]
 Name=Meeting not moved
 Name[ca]=No s'ha mogut la reunió
 Name[cs]=Schůzka není přesunuta
 Name[es]=Reunión no movida
+Name[it]=Riunione non spostata
 Name[ka]=შეხვედრა გადატანილი არაა
 Name[lv]=Sapulce nav pārvietota
 Name[nl]=Bijeenkomst niet verplaatst
@@ -28,10 +31,12 @@ Name[ru]=Встреча не перемещена
 Name[sl]=Sestanek ni premaknjen
 Name[tr]=Toplantı Taşınmadı
 Name[uk]=Зустріч не пересунуто
+Name[uz]=Uçraşuv köçirilmadi
 Comment=Moving a meeting would cancel it or decline the invitation
 Comment[ca]=Moure una reunió la cancel·laria o rebutjaria la invitació
 Comment[cs]=Přesunutím schůzky by došlo k jejímu zrušení nebo k odmítnutí pozvánky
 Comment[es]=Mover una reunión la cancelaría o declinaría la invitación
+Comment[it]=Lo spostamento di una riunione ne causa l'annullamento o l'invito viene declinato
 Comment[ka]=შეხვედრის გადატანას შეუძლია, გააუქმოს ის ან უარყოს მოსაწვევი
 Comment[lv]=Pārvietojot sapulci, tā tiktu atcelta vai ielūgums noraidīts
 Comment[nl]=Het verplaatsen van een bijeenkomst zou deze annuleren of de uitnodiging afwijzen.
@@ -40,6 +45,7 @@ Comment[ru]=Перемещение встречи привело бы к её о
 Comment[sl]=Premik sestanka bi povzročil njegov preklic ali zavrnitev povabila
 Comment[tr]=Bir toplantıyı taşımak, onu iptal eder veya davetiyeyi reddeder
 Comment[uk]=Пересування зустрічі призведе до її скасування або відхилення запрошення
+Comment[uz]=Uçraşuvni köçiriş uni bekor qiladi yoki taklifni rad etadi
 Action=Popup
 
 [Event/sign-in-required]
