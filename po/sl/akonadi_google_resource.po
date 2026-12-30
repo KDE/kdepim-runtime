@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 02:59+0000\n"
-"PO-Revision-Date: 2026-12-28 06:57+0100\n"
+"PO-Revision-Date: 2026-12-29 06:50+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -48,7 +48,7 @@ msgstr "Dodajanje dogodka v koledar »%1«"
 #: calendarhandler.cpp:418
 #, kde-format
 msgid "Create significant dates for Google contacts in the address book."
-msgstr ""
+msgstr "Ustvarite pomembne datume za stike v Googlovem adresarju."
 
 #: calendarhandler.cpp:427
 #, kde-format
@@ -78,6 +78,8 @@ msgid ""
 "Google does not allow moving birthdays or other significant dates between "
 "calendars."
 msgstr ""
+"Google ne dovoli premikanja rojstnih dni ali drugih pomembnih datumov med "
+"koledarji."
 
 #: calendarhandler.cpp:479
 #, kde-format

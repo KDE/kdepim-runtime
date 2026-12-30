@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-09-12 00:45+0000\n"
-"PO-Revision-Date: 2026-05-21 12:03+0300\n"
+"PO-Revision-Date: 2026-12-30 00:06+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.04.0\n"
+"X-Generator: Lokalize 26.12.0\n"
 "X-POOTLE-MTIME: 1413131131.000000\n"
 
 #: maildispatcheragent.cpp:79 maildispatcheragent.cpp:224
@@ -120,12 +120,12 @@ msgstr "İleti gönderilemedi. Geçersiz taşıma."
 #: sendjob.cpp:95
 #, kde-format
 msgid "Failed to get D-Bus interface of resource %1."
-msgstr "%1 özkaynağı için D-Bus arayüzü edinilemedi."
+msgstr "%1 kaynağı için D-Bus arayüzü edinilemedi."
 
 #: sendjob.cpp:108
 #, kde-format
 msgid "Invalid D-Bus reply from resource %1."
-msgstr "%1 özkaynağından geçersiz D-Bus yanıtı."
+msgstr "%1 kaynağından geçersiz D-Bus yanıtı."
 
 #: sendjob.cpp:229
 #, kde-format

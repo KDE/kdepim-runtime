@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 02:59+0000\n"
-"PO-Revision-Date: 2026-12-28 11:05+0100\n"
+"PO-Revision-Date: 2026-12-29 15:04+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -47,6 +47,8 @@ msgstr "S'està afegint l'esdeveniment al calendari «%1»"
 #, kde-format
 msgid "Create significant dates for Google contacts in the address book."
 msgstr ""
+"Crea dates significatives per als contactes de Google a la llibreta "
+"d'adreces."
 
 #: calendarhandler.cpp:427
 #, kde-format
@@ -74,6 +76,8 @@ msgid ""
 "Google does not allow moving birthdays or other significant dates between "
 "calendars."
 msgstr ""
+"Google no permet moure aniversaris o altres dates significatives entre "
+"calendaris."
 
 #: calendarhandler.cpp:479
 #, kde-format

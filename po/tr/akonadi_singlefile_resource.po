@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-16 04:02+0000\n"
-"PO-Revision-Date: 2026-12-07 17:37+0300\n"
+"PO-Revision-Date: 2026-12-30 00:06+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -20,14 +20,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 "X-POOTLE-MTIME: 1413102277.000000\n"
 
 #. i18n: ectx: property (toolTip), widget (QTabWidget, tabWidget)
 #: settingsdialog.ui:29
 #, kde-format
 msgid "Directory settings of the resource."
-msgstr "Özkaynağın dizin ayarları."
+msgstr "Kaynağın dizin ayarları."
 
 #. i18n: ectx: property (whatsThis), widget (QTabWidget, tabWidget)
 #: settingsdialog.ui:32
@@ -35,7 +35,7 @@ msgstr "Özkaynağın dizin ayarları."
 msgid ""
 "Select settings of the directory whose contents should be represented by "
 "this resource."
-msgstr "Bu özkaynak tarafından temsil edilecek dizin ayarlarını seçin."
+msgstr "Bu kaynak tarafından temsil edilecek dizin ayarlarını seçin."
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab)
 #: settingsdialog.ui:39
@@ -135,7 +135,7 @@ msgstr "Kendiliğinden kaydetme zaman aralığı (dakika)."
 #: settingsdialog.ui:155
 #, kde-format
 msgid "Select autosave interval time for the resource data (in minutes)."
-msgstr "Özkaynak verisi için kendiliğinden kaydetme aralığını seçin (dakika)."
+msgstr "Kaynak verisi için kendiliğinden kaydetme aralığını seçin (dakika)."
 
 #: singlefileresource.h:68
 #, kde-format
@@ -145,7 +145,7 @@ msgstr "Seçili dosya yok."
 #: singlefileresource.h:70
 #, kde-format
 msgid "The resource not configured yet"
-msgstr "Özkaynak henüz yapılandırılmadı"
+msgstr "Kaynak henüz yapılandırılmadı"
 
 #: singlefileresource.h:102 singlefileresource.h:131 singlefileresource.h:226
 #: singlefileresourcebase.cpp:281 singlefileresourcebase.cpp:299
@@ -325,7 +325,7 @@ msgid ""
 msgstr ""
 "Geçerli bir takvim dosyası içeren bir dosya yolu veya URL girin. "
 "<para><note>Ne yazık ki, bir kez oluşturulduktan sonra bu konum üzerinde "
-"değişiklik yapılamaz. Konumu değiştirmek için bu özkaynağı silin ve "
+"değişiklik yapılamaz. Konumu değiştirmek için bu kaynağı silin ve "
 "güncellenmiş yolu içeren yeni bir tane oluşturun.</note></para>"
 
 #: singlefileresourceconfigwidgetbase.cpp:145

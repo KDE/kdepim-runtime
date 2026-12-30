@@ -5,21 +5,21 @@
 # obsoleteman <tulliana@gmail.com>, 2012.
 # Volkan Gezer <volkangezer@gmail.com>, 2013-2014, 2017.
 # Kaan Ozdincer <kaanozdincer@gmail.com>, 2014.
-# SPDX-FileCopyrightText: 2022, 2023, 2024, 2025 Emir SARI <emir_sari@icloud.com>
+# SPDX-FileCopyrightText: 2022-2026 Emir SARI <emir_sari@icloud.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-runtime-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 02:59+0000\n"
-"PO-Revision-Date: 2025-06-27 10:03+0300\n"
-"Last-Translator: Emir SARI <emir_sari@îcloud.com>\n"
+"PO-Revision-Date: 2026-12-30 00:05+0300\n"
+"Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 25.04.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: calendarhandler.cpp:99
 #, kde-format
@@ -36,7 +36,7 @@ msgstr "“%1” takvimi için etkinlikler alınıyor"
 #: calendarhandler.cpp:246
 #, kde-format
 msgid "The calendar sync response is incomplete."
-msgstr ""
+msgstr "Takvim eşzamanlama yanıtı eksik."
 
 #: calendarhandler.cpp:413 taskhandler.cpp:168
 #, kde-format
@@ -47,13 +47,13 @@ msgstr "“%1” takvimine etkinlik ekleniyor"
 #: calendarhandler.cpp:418
 #, kde-format
 msgid "Create significant dates for Google contacts in the address book."
-msgstr ""
+msgstr "Adres defterindeki Google kişileri için önemli tarihler oluşturun."
 
 #: calendarhandler.cpp:427
 #, kde-format
 msgctxt "@title"
 msgid "Could not add event to Google Calendar"
-msgstr ""
+msgstr "Etkinlik Google Takvim’e Eklenemedi"
 
 #: calendarhandler.cpp:447
 #, kde-format
@@ -75,6 +75,8 @@ msgid ""
 "Google does not allow moving birthdays or other significant dates between "
 "calendars."
 msgstr ""
+"Google; doğum günlerinin veya diğer önemli tarihlerin takvimler arasında "
+"taşınmasına izin vermiyor."
 
 #: calendarhandler.cpp:479
 #, kde-format
@@ -200,12 +202,12 @@ msgstr "Oturum Aç"
 #, kde-format
 msgctxt "@info:status"
 msgid "Resource is not configured"
-msgstr "Özkaynak yapılandırılmamış"
+msgstr "Kaynak yapılandırılmamış"
 
 #: googleresource.cpp:287
 #, kde-format
 msgid "Please sign in with the configured Google account."
-msgstr ""
+msgstr "Yapılandırılmış Google hesabıyla oturum açın."
 
 #: googleresource.cpp:481 googleresource.cpp:495 googleresource.cpp:509
 #: googleresource.cpp:524 googleresource.cpp:538 googleresource.cpp:552
@@ -235,7 +237,7 @@ msgstr "Parola okunamıyor: %1"
 #, kde-format
 msgctxt "@item:inlistbox Calendar name and owner or identifier"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: googlesettingswidget.cpp:55
 #, kde-format
@@ -251,11 +253,11 @@ msgid "<b>Not configured</b>"
 msgstr "<b>Yapılandırılmadı</b>"
 
 #: googlesettingswidget.cpp:187
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@info"
 msgid ""
 "Could not save the Google account credentials in the system keychain: %1"
-msgstr ""
+msgstr "Google hesabı bilgileri, sistem anahtar zincirine kaydedilemedi: %1"
 
 #. i18n: ectx: property (text), widget (QLabel, accountTextLabel)
 #: googlesettingswidget.ui:23
@@ -350,13 +352,13 @@ msgstr "“%1” grubu için kişiler alınıyor"
 #: personhandler.cpp:197
 #, kde-format
 msgid "The contact sync response is incomplete."
-msgstr ""
+msgstr "Kişi eşzamanlama yanıtı eksik."
 
 #: personhandler.cpp:207 personhandler.cpp:283 personhandler.cpp:304
 #: personhandler.cpp:320 personhandler.cpp:400
 #, kde-format
 msgid "Invalid contact received from Google."
-msgstr ""
+msgstr "Google’dan geçersiz kişi alındı."
 
 #: personhandler.cpp:364
 #, kde-format
@@ -376,6 +378,8 @@ msgid ""
 "The contact has changed on Google. Synchronize your contacts before editing "
 "it again."
 msgstr ""
+"Kişi, Google üzerinde değişmiş. Yeniden düzenlemeden önce kişilerinizi "
+"eşzamanlayın."
 
 #: personhandler.cpp:432
 #, kde-format

@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 02:59+0000\n"
-"PO-Revision-Date: 2026-12-28 10:49+0100\n"
+"PO-Revision-Date: 2026-12-29 10:05+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -43,7 +43,7 @@ msgstr "Gebeurtenis aan agenda '%1' wordt toegevoegd"
 #: calendarhandler.cpp:418
 #, kde-format
 msgid "Create significant dates for Google contacts in the address book."
-msgstr ""
+msgstr "Maak belangrijke datums aan voor Google-contacten in het adresboek."
 
 #: calendarhandler.cpp:427
 #, kde-format
@@ -71,6 +71,8 @@ msgid ""
 "Google does not allow moving birthdays or other significant dates between "
 "calendars."
 msgstr ""
+"Google staat niet toe dat verjaardagen of andere belangrijke datums worden "
+"verplaatst tussen agenda's."
 
 #: calendarhandler.cpp:479
 #, kde-format
@@ -253,6 +255,8 @@ msgctxt "@info"
 msgid ""
 "Could not save the Google account credentials in the system keychain: %1"
 msgstr ""
+"De inloggegevens voor het Google-account konden niet worden opgeslagen in de "
+"systeem-sleutelhanger: %1"
 
 #. i18n: ectx: property (text), widget (QLabel, accountTextLabel)
 #: googlesettingswidget.ui:23
