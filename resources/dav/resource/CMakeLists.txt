@@ -223,3 +223,7 @@ target_link_libraries(
         KPim6::AkonadiCore
         qt6keychain
 )
+
+if(BUILD_TESTING)
+    add_subdirectory(autotests)
+endif()
