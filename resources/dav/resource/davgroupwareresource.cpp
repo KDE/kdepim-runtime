@@ -490,11 +490,13 @@ bool DavGroupwareResource::retrieveItem(const Akonadi::Item &item, const QSet<QB
     }
 
     KDAV::DavItem davItem;
+    davItem.setUrl(davUrl);
     davItem.setContentType(QStringLiteral("text/calendar"));
     davItem.setEtag(item.remoteRevision());
 
     auto job = new KDAV::DavItemFetchJob(davItem);
     job->setProperty("item", QVariant::fromValue(item));
+    job->setProperty("collection", QVariant::fromValue(item.parentCollection()));
     connect(job, &KDAV::DavItemFetchJob::result, this, &DavGroupwareResource::onRetrieveItemFinished);
     job->start();
 
@@ -1704,6 +1706,7 @@ void DavGroupwareResource::onDeletedItemRecreated(KJob *job)
         davItem.setUrl(davUrl);
         auto fetchJob = new KDAV::DavItemFetchJob(davItem);
         fetchJob->setProperty("item", QVariant::fromValue(item));
+        fetchJob->setProperty("collection", QVariant::fromValue(collection));
         fetchJob->setProperty("dependentItems", QVariant::fromValue(dependentItems));
         connect(fetchJob, &KDAV::DavItemFetchJob::result, this, &DavGroupwareResource::onItemRefreshed);
         fetchJob->start();
