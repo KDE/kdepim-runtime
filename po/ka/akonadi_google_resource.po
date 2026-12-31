@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 02:59+0000\n"
-"PO-Revision-Date: 2025-06-27 05:13+0200\n"
+"PO-Revision-Date: 2026-12-30 08:47+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.10\n"
 
 #: calendarhandler.cpp:99
 #, kde-format
@@ -33,7 +33,7 @@ msgstr "მოვლენების მიღება კალენდრ�
 #: calendarhandler.cpp:246
 #, kde-format
 msgid "The calendar sync response is incomplete."
-msgstr ""
+msgstr "კალენდრის სინქრონიზაციის პასუხი არასრულია."
 
 #: calendarhandler.cpp:413 taskhandler.cpp:168
 #, kde-format
@@ -45,12 +45,14 @@ msgstr "მოვლენის დამატება კალენდა�
 #, kde-format
 msgid "Create significant dates for Google contacts in the address book."
 msgstr ""
+"შექმენით მნიშვნელოვანი თარიღები Google-ის კონტაქტებისთვის მისამართების "
+"წიგნში."
 
 #: calendarhandler.cpp:427
 #, kde-format
 msgctxt "@title"
 msgid "Could not add event to Google Calendar"
-msgstr ""
+msgstr "Google Calendar-ში მოვლენის დამატება შეუძლებელია"
 
 #: calendarhandler.cpp:447
 #, kde-format
@@ -72,6 +74,8 @@ msgid ""
 "Google does not allow moving birthdays or other significant dates between "
 "calendars."
 msgstr ""
+"Google-ს არ აქვს დაბადების დღეებისა და სხვა მნიშვნელოვანი თარიღების "
+"კალენდრების შორის გადატანის მხარდაჭერა."
 
 #: calendarhandler.cpp:479
 #, kde-format
@@ -202,7 +206,7 @@ msgstr "რესურსი ჯერ მორგებული არაა
 #: googleresource.cpp:287
 #, kde-format
 msgid "Please sign in with the configured Google account."
-msgstr ""
+msgstr "შედით მორგებული Google-ის ანგარიშით."
 
 #: googleresource.cpp:481 googleresource.cpp:495 googleresource.cpp:509
 #: googleresource.cpp:524 googleresource.cpp:538 googleresource.cpp:552
@@ -232,7 +236,7 @@ msgstr "პაროლის წაკითხვის შეცდომა:
 #, kde-format
 msgctxt "@item:inlistbox Calendar name and owner or identifier"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: googlesettingswidget.cpp:55
 #, kde-format
@@ -253,6 +257,8 @@ msgctxt "@info"
 msgid ""
 "Could not save the Google account credentials in the system keychain: %1"
 msgstr ""
+"Google-ის ანგარიშის ავტორიზაციის პარამეტრების სისტემურ ბრელოკში შენახვა "
+"შეუძლებელია: %1"
 
 #. i18n: ectx: property (text), widget (QLabel, accountTextLabel)
 #: googlesettingswidget.ui:23
@@ -347,13 +353,13 @@ msgstr "კონტაქტების მიღება ჯგუფის�
 #: personhandler.cpp:197
 #, kde-format
 msgid "The contact sync response is incomplete."
-msgstr ""
+msgstr "კალენდრის სინქრონიზაციის პასუხი არასრულია."
 
 #: personhandler.cpp:207 personhandler.cpp:283 personhandler.cpp:304
 #: personhandler.cpp:320 personhandler.cpp:400
 #, kde-format
 msgid "Invalid contact received from Google."
-msgstr ""
+msgstr "Google-დან მიღებულია არასწორი კონტაქტი."
 
 #: personhandler.cpp:364
 #, kde-format
@@ -373,6 +379,8 @@ msgid ""
 "The contact has changed on Google. Synchronize your contacts before editing "
 "it again."
 msgstr ""
+"კონტაქტი შეიცვალა Google-ზე. მის ჩასასწორებლად კიდევ ერთხელ მოახდინეთ "
+"კონტაქტების სინქრონიზაცია."
 
 #: personhandler.cpp:432
 #, kde-format
