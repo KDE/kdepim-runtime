@@ -40,6 +40,7 @@ Dependencies:
 
 Options:
  enable-lsan: true
+ enable-ubsan: true
  cppcheck-arguments:
   - --enable=warning,performance,portability,style
   - --suppress-xml=cppcheck-suppressions.xml
