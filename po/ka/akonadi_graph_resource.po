@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:12+0000\n"
-"PO-Revision-Date: 2026-12-29 06:04+0100\n"
+"PO-Revision-Date: 2026-12-30 07:28+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -21,7 +21,7 @@ msgstr ""
 #: graphclient/auth/graphoauth.cpp:136
 #, kde-format
 msgid "Could not read the saved credentials"
-msgstr ""
+msgstr "შენახული ავტორიზაციის დეტალების წაკითხვა შეუძლებელია"
 
 #: graphclient/auth/graphoauth.cpp:144 graphclient/auth/graphoauth.cpp:163
 #: graphclient/auth/graphoauth.cpp:176
@@ -33,12 +33,13 @@ msgstr "ბრაუზერით სისტემაში შესვლ�
 #, kde-format
 msgctxt "@title:tab"
 msgid "Microsoft 365 Sign-In"
-msgstr ""
+msgstr "შესვლა Microsoft 365-ზე"
 
 #: graphclient/auth/graphoauth.cpp:187
 #, kde-format
 msgid "You can close this page now and return to your mail program."
 msgstr ""
+"ახლა შეგიძლიათ, დახუროთ ეს გვერდი და დაბრუნდეთ თქვენი ელფოსტის პროგრამაში."
 
 #: graphclient/auth/graphoauth.cpp:198
 #, kde-format
@@ -51,10 +52,9 @@ msgid "OAuth2 request failed"
 msgstr "OAuth2-ის მოთხოვნა ჩავარდა"
 
 #: graphclient/auth/graphoauth.cpp:307
-#, fuzzy, kde-format
-#| msgid "Could not resolve the mailbox root folder"
+#, kde-format
 msgid "Could not remove the previous account credentials"
-msgstr "ელფოსტის ძირითადი საქაღალდის ამოხსნა შეუძლებელია"
+msgstr "წინა ანგარიშის ავტორიზაციის დეტალების წაშლა შეუძლებელია"
 
 #: graphclient/graphrequest.cpp:96
 #, kde-format
@@ -125,20 +125,20 @@ msgstr "გასაგზავნ შეტყობინებას MIME �
 #, kde-format
 msgctxt "@info:status"
 msgid "Sign-in to Microsoft 365 required"
-msgstr ""
+msgstr "საჭიროა Microsoft 365-ზე შესვლა"
 
 #: graphresource.cpp:210
 #, kde-format
 msgid ""
 "You have been signed out of Microsoft 365. Sign in again to receive new mail."
 msgstr ""
+"თქვენ გამოხვედით Microsoft 265-დან. ახალი ფოსტის მისაღებად შედით თავიდან."
 
 #: graphresource.cpp:223
-#, fuzzy, kde-format
-#| msgid "The sign-in in the web browser was not completed"
+#, kde-format
 msgctxt "@info:status"
 msgid "Waiting for the sign-in in the web browser"
-msgstr "ბრაუზერით სისტემაში შესვლა არ დასრულებულა"
+msgstr "ბრაუზერით სისტემაში შესვლის მოლოდინი"
 
 #: graphresource.cpp:226
 #, kde-format
@@ -173,13 +173,13 @@ msgstr "ავთენტიკაცია ჩავარდა: %1"
 #: graphresource.cpp:320
 #, kde-format
 msgid "Signing in to Microsoft 365 failed: %1"
-msgstr ""
+msgstr "Microsoft 365-ზე შესვლა ჩავარდა: %1"
 
 #: graphresource.cpp:352
 #, kde-format
 msgctxt "@action:button"
 msgid "Sign In"
-msgstr ""
+msgstr "შესვლა"
 
 #: graphresource.cpp:374
 #, kde-format
@@ -306,13 +306,13 @@ msgstr ""
 #: graphresource.kcfg:31
 #, kde-format
 msgid "Remove the previous registration’s credentials before signing in."
-msgstr ""
+msgstr "შესვლამდე წაშალეთ წინა რეგისტრაციის ავტორიზაციის დეტალები."
 
 #. i18n: ectx: label, entry (SignInState), group (General)
 #: graphresource.kcfg:35
 #, kde-format
 msgid "How to resume Microsoft 365 authentication."
-msgstr ""
+msgstr "როგორ გავაგრძელო ავთენტიკაცია Microsoft 265-ზე."
 
 #: jobs/graphbatchjob.cpp:201
 #, kde-format

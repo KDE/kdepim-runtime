@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:06+0000\n"
-"PO-Revision-Date: 2026-12-27 17:20+0200\n"
+"PO-Revision-Date: 2026-12-29 13:04+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -35,7 +35,7 @@ msgstr "Izgūst notikumus kalendāram „%1“"
 #: calendarhandler.cpp:243
 #, kde-format
 msgid "The calendar sync response is incomplete."
-msgstr ""
+msgstr "Kalendāra sinhronizācijas atbilde ir nepilnīga."
 
 #: calendarhandler.cpp:410 taskhandler.cpp:168
 #, kde-format
@@ -46,15 +46,13 @@ msgstr "Pievieno notikumu kalendārā „%1“"
 #: calendarhandler.cpp:415
 #, kde-format
 msgid "Create significant dates for Google contacts in the address book."
-msgstr ""
+msgstr "Nozīmīgus datumus „Google“ kontaktiem izveidojiet adrešu grāmatā."
 
 #: calendarhandler.cpp:424
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not save the Google account settings."
+#, kde-format
 msgctxt "@title"
 msgid "Could not add event to Google Calendar"
-msgstr "Neizdevās saglabāt „Google“ konta iestatījumus."
+msgstr "Neizdevās pievienot notikumu „Google“ kalendāram"
 
 #: calendarhandler.cpp:444
 #, kde-format
@@ -77,6 +75,8 @@ msgid ""
 "Google does not allow moving birthdays or other significant dates between "
 "calendars."
 msgstr ""
+"„Google“ neļauj pārvietot dzimšanas dienas un citus nozīmīgus datumus starp "
+"kalendāriem."
 
 #: calendarhandler.cpp:476
 #, kde-format
@@ -287,11 +287,9 @@ msgid "Resource is not configured"
 msgstr "Resurss nav konfigurēts"
 
 #: googleresource.cpp:280
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not sign in to the Google account."
+#, kde-format
 msgid "Please sign in with the configured Google account."
-msgstr "Neizdevās pierakstīties „Google“ kontā."
+msgstr "Pierakstieties ar konfigurēto „Google“ kontu."
 
 #: googleresource.cpp:474 googleresource.cpp:488 googleresource.cpp:502
 #: googleresource.cpp:517 googleresource.cpp:531 googleresource.cpp:545
@@ -321,7 +319,7 @@ msgstr "Neizdodas nolasīt paroli: %1"
 #, kde-format
 msgctxt "@item:inlistbox Calendar name and owner or identifier"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: googlesettingswidget.cpp:55
 #, kde-format
@@ -418,13 +416,13 @@ msgstr "Izgūst kontaktus grupai „%1“"
 #: personhandler.cpp:193
 #, kde-format
 msgid "The contact sync response is incomplete."
-msgstr ""
+msgstr "Kontaktu sinhronizācijas atbilde ir nepilnīga."
 
 #: personhandler.cpp:203 personhandler.cpp:279 personhandler.cpp:300
 #: personhandler.cpp:316 personhandler.cpp:396
 #, kde-format
 msgid "Invalid contact received from Google."
-msgstr ""
+msgstr "No „Google“ saņemts nederīgs kontakts."
 
 #: personhandler.cpp:360
 #, kde-format
@@ -444,6 +442,8 @@ msgid ""
 "The contact has changed on Google. Synchronize your contacts before editing "
 "it again."
 msgstr ""
+"Kontakts pakalpojumā „Google“ ir mainīts. Pirms to atkal rediģējat, "
+"sinhronizējiet kontaktus."
 
 #: personhandler.cpp:428
 #, kde-format

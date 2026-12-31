@@ -10,35 +10,31 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:06+0000\n"
-"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"PO-Revision-Date: 2026-12-29 13:04+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 24.12.0\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
+"X-Generator: Lokalize 24.12.0\n"
 
 #: ConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Personal Contacts"
+#, kde-format
 msgctxt "@title:window"
 msgid "Personal Contacts Configuration"
-msgstr "Personīgie kontakti"
+msgstr "Personīgo kontaktu konfigurācija"
 
 #: ConfigurationPage.qml:40
-#, fuzzy, kde-format
-#| msgid "Di&rectory:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Directory:"
-msgstr "&Mape:"
+msgstr "Mape:"
 
 #: ConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgctxt "if the access is limited to read-only"
-#| msgid "Read only"
+#, kde-format
 msgctxt "@option:check"
 msgid "Read only"
 msgstr "Tikai lasāms"
@@ -49,6 +45,7 @@ msgctxt "@info"
 msgid ""
 "Read-only mode is enabled automatically for folders you cannot write to."
 msgstr ""
+"Mapēm, kurās nevarat rakstīt, automātiski ieslēdz tikai lasīšanas režīmu."
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab_3)
 #: contactsagentsettingswidget.ui:27
@@ -105,13 +102,13 @@ msgstr ""
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the Personal Contacts settings."
-msgstr ""
+msgstr "Neizdevās saglabāt personīgo kontaktu iestatījumus."
 
 #: contactsconfigquick.cpp:98
 #, kde-format
 msgctxt "@info"
 msgid "Select an existing folder you can open."
-msgstr ""
+msgstr "Atlasiet esošu mapi, kuru varat atvērt."
 
 #: contactsconfigquick.cpp:101
 #, kde-format
@@ -119,6 +116,7 @@ msgctxt "@info"
 msgid ""
 "Select a writable folder. Read-only mode is disabled by the configuration."
 msgstr ""
+"Atlasiet rakstāmu mapi. Tikai lasīšanas režīms konfigurācijā ir izslēgts."
 
 #: contactsresource.cpp:51
 #, kde-format

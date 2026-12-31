@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:12+0000\n"
-"PO-Revision-Date: 2026-12-29 07:20+0100\n"
+"PO-Revision-Date: 2026-12-30 10:13+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -21,7 +21,7 @@ msgstr ""
 #: graphclient/auth/graphoauth.cpp:136
 #, kde-format
 msgid "Could not read the saved credentials"
-msgstr ""
+msgstr "Ni bilo mogoče prebrati shranjenih poverilnic"
 
 #: graphclient/auth/graphoauth.cpp:144 graphclient/auth/graphoauth.cpp:163
 #: graphclient/auth/graphoauth.cpp:176
@@ -33,12 +33,12 @@ msgstr "Prijava v spletnem brskalniku ni bila dokončana"
 #, kde-format
 msgctxt "@title:tab"
 msgid "Microsoft 365 Sign-In"
-msgstr ""
+msgstr "Prijava v Microsoft 365"
 
 #: graphclient/auth/graphoauth.cpp:187
 #, kde-format
 msgid "You can close this page now and return to your mail program."
-msgstr ""
+msgstr "Zdaj lahko zaprete to stran in se vrnete v svoj poštni program."
 
 #: graphclient/auth/graphoauth.cpp:198
 #, kde-format
@@ -51,10 +51,9 @@ msgid "OAuth2 request failed"
 msgstr "Zahteva OAuth2 ni uspela"
 
 #: graphclient/auth/graphoauth.cpp:307
-#, fuzzy, kde-format
-#| msgid "Could not resolve the mailbox root folder"
+#, kde-format
 msgid "Could not remove the previous account credentials"
-msgstr "Ni bilo mogoče razrešiti korenske mape nabiralnika"
+msgstr "Ni bilo mogoče odstraniti prejšnjih poverilnic računa"
 
 #: graphclient/graphrequest.cpp:96
 #, kde-format
@@ -125,20 +124,21 @@ msgstr "Sporočilo za pošiljanje nima MIME-koristne vsebine"
 #, kde-format
 msgctxt "@info:status"
 msgid "Sign-in to Microsoft 365 required"
-msgstr ""
+msgstr "Zahtevana je prijava v Microsoft 365"
 
 #: graphresource.cpp:210
 #, kde-format
 msgid ""
 "You have been signed out of Microsoft 365. Sign in again to receive new mail."
 msgstr ""
+"Odjavljeni ste iz storitve Microsoft 365. Prijavite se znova, da boste "
+"prejeli novo pošto."
 
 #: graphresource.cpp:223
-#, fuzzy, kde-format
-#| msgid "The sign-in in the web browser was not completed"
+#, kde-format
 msgctxt "@info:status"
 msgid "Waiting for the sign-in in the web browser"
-msgstr "Prijava v spletnem brskalniku ni bila dokončana"
+msgstr "Čakanje na prijavo v spletnem brskalniku"
 
 #: graphresource.cpp:226
 #, kde-format
@@ -173,13 +173,13 @@ msgstr "Avtenticiranje je spodletelo: %1"
 #: graphresource.cpp:320
 #, kde-format
 msgid "Signing in to Microsoft 365 failed: %1"
-msgstr ""
+msgstr "Prijava v Microsoft 365 ni uspela: %1"
 
 #: graphresource.cpp:352
 #, kde-format
 msgctxt "@action:button"
 msgid "Sign In"
-msgstr ""
+msgstr "Prijava"
 
 #: graphresource.cpp:374
 #, kde-format
@@ -308,13 +308,13 @@ msgstr ""
 #: graphresource.kcfg:31
 #, kde-format
 msgid "Remove the previous registration’s credentials before signing in."
-msgstr ""
+msgstr "Odstranite poverilnice prejšnje registracije pred prijavo."
 
 #. i18n: ectx: label, entry (SignInState), group (General)
 #: graphresource.kcfg:35
 #, kde-format
 msgid "How to resume Microsoft 365 authentication."
-msgstr ""
+msgstr "Kako nadaljevati avtentikacijo v storitvi Microsoft 365."
 
 #: jobs/graphbatchjob.cpp:201
 #, kde-format

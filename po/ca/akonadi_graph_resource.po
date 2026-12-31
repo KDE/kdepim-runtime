@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:12+0000\n"
-"PO-Revision-Date: 2026-12-29 09:33+0100\n"
+"PO-Revision-Date: 2026-12-30 18:05+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -22,7 +22,7 @@ msgstr ""
 #: graphclient/auth/graphoauth.cpp:136
 #, kde-format
 msgid "Could not read the saved credentials"
-msgstr ""
+msgstr "No s'han pogut llegir les credencials desades"
 
 #: graphclient/auth/graphoauth.cpp:144 graphclient/auth/graphoauth.cpp:163
 #: graphclient/auth/graphoauth.cpp:176
@@ -34,12 +34,12 @@ msgstr "No s'ha completat l'inici de sessió al navegador web"
 #, kde-format
 msgctxt "@title:tab"
 msgid "Microsoft 365 Sign-In"
-msgstr ""
+msgstr "Inici de sessió al Microsoft 365"
 
 #: graphclient/auth/graphoauth.cpp:187
 #, kde-format
 msgid "You can close this page now and return to your mail program."
-msgstr ""
+msgstr "Ara podeu tancar aquesta pestanya i tornar al programa de correu."
 
 #: graphclient/auth/graphoauth.cpp:198
 #, kde-format
@@ -52,10 +52,9 @@ msgid "OAuth2 request failed"
 msgstr "Ha fallat la sol·licitud d'OAuth2"
 
 #: graphclient/auth/graphoauth.cpp:307
-#, fuzzy, kde-format
-#| msgid "Could not resolve the mailbox root folder"
+#, kde-format
 msgid "Could not remove the previous account credentials"
-msgstr "No s'ha pogut resoldre la carpeta arrel de la bústia"
+msgstr "No s'han pogut eliminar les credencials anteriors del compte"
 
 #: graphclient/graphrequest.cpp:96
 #, kde-format
@@ -127,20 +126,21 @@ msgstr "El missatge que s'ha d'enviar no té contingut MIME"
 #, kde-format
 msgctxt "@info:status"
 msgid "Sign-in to Microsoft 365 required"
-msgstr ""
+msgstr "Es requereix iniciar la sessió a Microsoft 365"
 
 #: graphresource.cpp:210
 #, kde-format
 msgid ""
 "You have been signed out of Microsoft 365. Sign in again to receive new mail."
 msgstr ""
+"Heu tancat la sessió del Microsoft 365. Torneu a iniciar la sessió per a "
+"rebre correu nou."
 
 #: graphresource.cpp:223
-#, fuzzy, kde-format
-#| msgid "The sign-in in the web browser was not completed"
+#, kde-format
 msgctxt "@info:status"
 msgid "Waiting for the sign-in in the web browser"
-msgstr "No s'ha completat l'inici de sessió al navegador web"
+msgstr "S'està esperant l'inici de sessió al navegador web"
 
 #: graphresource.cpp:226
 #, kde-format
@@ -175,13 +175,13 @@ msgstr "Ha fallat en l'autenticació: %1"
 #: graphresource.cpp:320
 #, kde-format
 msgid "Signing in to Microsoft 365 failed: %1"
-msgstr ""
+msgstr "Ha fallat l'inici de sessió al Microsoft 365: %1"
 
 #: graphresource.cpp:352
 #, kde-format
 msgctxt "@action:button"
 msgid "Sign In"
-msgstr ""
+msgstr "Inicia la sessió"
 
 #: graphresource.cpp:374
 #, kde-format
@@ -314,12 +314,13 @@ msgstr ""
 #, kde-format
 msgid "Remove the previous registration’s credentials before signing in."
 msgstr ""
+"Elimina les credencials de registre anteriors abans d'iniciar la sessió."
 
 #. i18n: ectx: label, entry (SignInState), group (General)
 #: graphresource.kcfg:35
 #, kde-format
 msgid "How to resume Microsoft 365 authentication."
-msgstr ""
+msgstr "Com reprendre l'autenticació al Microsoft 365."
 
 #: jobs/graphbatchjob.cpp:201
 #, kde-format

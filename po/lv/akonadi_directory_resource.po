@@ -1,0 +1,62 @@
+# Rihards Priedītis <rprieditis@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: akonadi_directory_resource\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-27 12:11+0000\n"
+"PO-Revision-Date: 2026-12-29 13:04+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
+"Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
+"Language: lv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
+"2);\n"
+
+#: ConfigurationPage.qml:20
+#, kde-format
+msgctxt "@title:window"
+msgid "Directory Resource Configuration"
+msgstr "Mapes resursa konfigurācija"
+
+#: ConfigurationPage.qml:33
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Directory:"
+msgstr "Mape:"
+
+#: ConfigurationPage.qml:34
+#, kde-format
+msgctxt "@info"
+msgid "If the directory does not exist, it will be created."
+msgstr "Ja mape nepastāv, to izveidos."
+
+#: ConfigurationPage.qml:40
+#, kde-format
+msgctxt "@info:status"
+msgid "Enter the absolute path of a directory."
+msgstr "Ievadiet absolūto ceļu uz mapi."
+
+#: ConfigurationPage.qml:44
+#, kde-format
+msgctxt "@action:button"
+msgid "Select Directory"
+msgstr "Atlasīt mapi"
+
+#: ConfigurationPage.qml:53
+#, kde-format
+msgctxt "@option:check"
+msgid "Read only"
+msgstr "Tikai lasāms"
+
+#: ConfigurationPage.qml:54
+#, kde-format
+msgctxt "@info"
+msgid ""
+"No changes will be written. Enabled automatically for directories you cannot "
+"write to."
+msgstr ""
+"Izmaiņas netiks ierakstītas. Mapēm, kurās nevarat rakstīt, ieslēdz "
+"automātiski."

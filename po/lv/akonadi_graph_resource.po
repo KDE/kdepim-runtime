@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: akonadi_graph_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:12+0000\n"
-"PO-Revision-Date: 2026-12-27 17:20+0200\n"
+"PO-Revision-Date: 2026-12-29 13:04+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -26,7 +26,7 @@ msgstr ""
 #: graphclient/auth/graphoauth.cpp:176
 #, kde-format
 msgid "The sign-in in the web browser was not completed"
-msgstr ""
+msgstr "Pierakstīšanās tīmekļa pārlūkā netika pabeigta"
 
 #: graphclient/auth/graphoauth.cpp:186
 #, kde-format
@@ -133,10 +133,11 @@ msgid ""
 msgstr ""
 
 #: graphresource.cpp:223
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "The sign-in in the web browser was not completed"
 msgctxt "@info:status"
 msgid "Waiting for the sign-in in the web browser"
-msgstr ""
+msgstr "Pierakstīšanās tīmekļa pārlūkā netika pabeigta"
 
 #: graphresource.cpp:226
 #, kde-format
@@ -183,7 +184,7 @@ msgstr ""
 #, kde-format
 msgctxt "@info:status"
 msgid "Microsoft 365 is not reachable, trying again shortly"
-msgstr ""
+msgstr "Microsoft 365 nav sasniedzams, drīz mēģinās vēlreiz"
 
 #: graphresource.cpp:520 graphresource.cpp:777
 #, kde-format

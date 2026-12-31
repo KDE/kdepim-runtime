@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:12+0000\n"
-"PO-Revision-Date: 2026-12-24 21:03+0100\n"
+"PO-Revision-Date: 2026-12-30 18:28+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -20,24 +20,26 @@ msgstr ""
 #: graphclient/auth/graphoauth.cpp:136
 #, kde-format
 msgid "Could not read the saved credentials"
-msgstr ""
+msgstr "Неуспешно четене на идентификационни данни"
 
 #: graphclient/auth/graphoauth.cpp:144 graphclient/auth/graphoauth.cpp:163
 #: graphclient/auth/graphoauth.cpp:176
 #, kde-format
 msgid "The sign-in in the web browser was not completed"
-msgstr ""
+msgstr "Вписването в уеб браузъра не беше завършено"
 
 #: graphclient/auth/graphoauth.cpp:186
 #, kde-format
 msgctxt "@title:tab"
 msgid "Microsoft 365 Sign-In"
-msgstr ""
+msgstr "Вписване в Microsoft 365"
 
 #: graphclient/auth/graphoauth.cpp:187
 #, kde-format
 msgid "You can close this page now and return to your mail program."
 msgstr ""
+"Вече можете да затворите тази страница и да се върнете към пощенската си "
+"програма."
 
 #: graphclient/auth/graphoauth.cpp:198
 #, kde-format
@@ -50,10 +52,9 @@ msgid "OAuth2 request failed"
 msgstr "Грешка при заявка за OAuth2"
 
 #: graphclient/auth/graphoauth.cpp:307
-#, fuzzy, kde-format
-#| msgid "Could not resolve the mailbox root folder"
+#, kde-format
 msgid "Could not remove the previous account credentials"
-msgstr "Неуспешно разрешаване на основната папка на пощенската кутия"
+msgstr "Неуспешно премахване на предишните идентификационни данни"
 
 #: graphclient/graphrequest.cpp:96
 #, kde-format
@@ -126,19 +127,21 @@ msgstr "Съобщението за изпращане няма MIME съдър�
 #, kde-format
 msgctxt "@info:status"
 msgid "Sign-in to Microsoft 365 required"
-msgstr ""
+msgstr "Изисква се вписване в Microsoft 365"
 
 #: graphresource.cpp:210
 #, kde-format
 msgid ""
 "You have been signed out of Microsoft 365. Sign in again to receive new mail."
 msgstr ""
+"Бяхте отписани от Microsoft 365. Впишете се отново, за да получавате нови "
+"писма."
 
 #: graphresource.cpp:223
 #, kde-format
 msgctxt "@info:status"
 msgid "Waiting for the sign-in in the web browser"
-msgstr ""
+msgstr "Изчаква се вписването в уеб браузъра"
 
 #: graphresource.cpp:226
 #, kde-format
@@ -173,19 +176,19 @@ msgstr "Грешка при удостоверяването: %1"
 #: graphresource.cpp:320
 #, kde-format
 msgid "Signing in to Microsoft 365 failed: %1"
-msgstr ""
+msgstr "Вписването в Microsoft 365 е неуспешно: %1"
 
 #: graphresource.cpp:352
 #, kde-format
 msgctxt "@action:button"
 msgid "Sign In"
-msgstr ""
+msgstr "Вписване"
 
 #: graphresource.cpp:374
 #, kde-format
 msgctxt "@info:status"
 msgid "Microsoft 365 is not reachable, trying again shortly"
-msgstr ""
+msgstr "Microsoft 365 е недостъпен, повторен опит за свързване след малко"
 
 #: graphresource.cpp:520 graphresource.cpp:777
 #, kde-format
@@ -231,12 +234,10 @@ msgstr ""
 "върнал идентификатор (ID) на копието."
 
 #: graphresource.cpp:1529
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not undo the local move. %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move of item %1. %2"
-msgstr "Не може да се отмени локално преместване. %1"
+msgstr "Не може да се отмени локално преместване на елемент %1. %2"
 
 #: graphresource.cpp:1547
 #, kde-format
@@ -245,12 +246,14 @@ msgid ""
 "The meeting \"%1\" cannot be moved to another calendar. Removing the "
 "original would cancel the meeting or decline the invitation."
 msgstr ""
+"Срещата „%1“ не може да бъде преместена в друг календар. Премахването на "
+"оригинала ще отмени срещата или ще отклони поканата."
 
 #: graphresource.cpp:1551
 #, kde-format
 msgctxt "@title:notification"
 msgid "Meeting Not Moved"
-msgstr ""
+msgstr "Срещата не е преместена"
 
 #: graphresource.cpp:1635
 #, kde-format
@@ -312,12 +315,14 @@ msgstr ""
 #, kde-format
 msgid "Remove the previous registration’s credentials before signing in."
 msgstr ""
+"Премахнете идентификационните данните от предишната регистрация, преди да се "
+"впишете."
 
 #. i18n: ectx: label, entry (SignInState), group (General)
 #: graphresource.kcfg:35
 #, kde-format
 msgid "How to resume Microsoft 365 authentication."
-msgstr ""
+msgstr "Възобновяване на удостоверяването в Microsoft 365."
 
 #: jobs/graphbatchjob.cpp:201
 #, kde-format
@@ -349,8 +354,9 @@ msgstr "Грешка при извличане на съдържанието н�
 #, kde-format
 msgid "Another item in the original folder already has this server ID."
 msgstr ""
+"Друг елемент в оригиналната папка вече има този сървърен идентификатор."
 
 #: jobs/graphmovebackjob.cpp:118
 #, kde-format
 msgid "The item is no longer in the expected folder."
-msgstr ""
+msgstr "Елементът вече не е в очакваната папка."

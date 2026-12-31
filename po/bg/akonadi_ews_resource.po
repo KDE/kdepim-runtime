@@ -1330,7 +1330,3 @@ msgstr "Актуализирането на елемента е неуспешн
 msgctxt "@info:status"
 msgid "Item out of order while processing update item response."
 msgstr "Елементът е недостъпен, докато се обработва отговор на елемента."
-
-#~ msgctxt "Exchange server connection"
-#~ msgid "Connection failed"
-#~ msgstr "Свързването е неуспешно"

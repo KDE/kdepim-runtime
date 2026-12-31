@@ -1,0 +1,64 @@
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the kdepim-runtime package.
+#
+# SPDX-FileCopyrightText: 2026 Mincho Kondarev <mkondarev@yahoo.de>
+msgid ""
+msgstr ""
+"Project-Id-Version: kdepim-runtime\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-27 12:11+0000\n"
+"PO-Revision-Date: 2026-12-30 17:48+0100\n"
+"Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
+"Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Lokalize 26.12.0\n"
+
+#: ConfigurationPage.qml:20
+#, kde-format
+msgctxt "@title:window"
+msgid "Directory Resource Configuration"
+msgstr "Конфигурация на ресурса DAV"
+
+#: ConfigurationPage.qml:33
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Directory:"
+msgstr "Директория:"
+
+#: ConfigurationPage.qml:34
+#, kde-format
+msgctxt "@info"
+msgid "If the directory does not exist, it will be created."
+msgstr "Ако директорията не съществува, ще бъде създадена."
+
+#: ConfigurationPage.qml:40
+#, kde-format
+msgctxt "@info:status"
+msgid "Enter the absolute path of a directory."
+msgstr "Въведете абсолютния път до директорията."
+
+#: ConfigurationPage.qml:44
+#, kde-format
+msgctxt "@action:button"
+msgid "Select Directory"
+msgstr "Избор на директория"
+
+#: ConfigurationPage.qml:53
+#, kde-format
+msgctxt "@option:check"
+msgid "Read only"
+msgstr "Само за четене"
+
+#: ConfigurationPage.qml:54
+#, kde-format
+msgctxt "@info"
+msgid ""
+"No changes will be written. Enabled automatically for directories you cannot "
+"write to."
+msgstr ""
+"Промените няма да бъдат записвани. Включва се автоматично за директории, в "
+"които нямате права за запис."
