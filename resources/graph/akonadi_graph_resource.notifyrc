@@ -3,6 +3,7 @@
 [Global]
 IconName=akonadi
 Comment=Microsoft 365
+Comment[bg]=Microsoft 365
 Comment[ca]=Microsoft 365
 Comment[cs]=Microsoft 365
 Comment[es]=Microsoft 365
@@ -19,6 +20,7 @@ Comment[uz]=Microsoft 365
 
 [Event/meeting-move-refused]
 Name=Meeting not moved
+Name[bg]=Срещата не е преместена
 Name[ca]=No s'ha mogut la reunió
 Name[cs]=Schůzka není přesunuta
 Name[es]=Reunión no movida
@@ -33,6 +35,7 @@ Name[tr]=Toplantı Taşınmadı
 Name[uk]=Зустріч не пересунуто
 Name[uz]=Uçraşuv köçirilmadi
 Comment=Moving a meeting would cancel it or decline the invitation
+Comment[bg]=Преместването на среща ще я отмени или ще отклони поканата
 Comment[ca]=Moure una reunió la cancel·laria o rebutjaria la invitació
 Comment[cs]=Přesunutím schůzky by došlo k jejímu zrušení nebo k odmítnutí pozvánky
 Comment[es]=Mover una reunión la cancelaría o declinaría la invitación
@@ -50,5 +53,23 @@ Action=Popup
 
 [Event/sign-in-required]
 Name=Sign-in required
+Name[bg]=Изисква се вписване
+Name[ca]=Es requereix iniciar la sessió
+Name[es]=Se necesita iniciar sesión
+Name[ka]=საჭიროა შესვლა
+Name[nl]=Aanmelden vereist
+Name[pt_BR]=É necessário fazer login
+Name[sl]=Zahtevana je prijava
+Name[tr]=Oturum Açma Gerekli
+Name[uk]=Слід увійти до системи
 Comment=The Microsoft 365 account needs a new sign-in
+Comment[bg]=Акаунтът в Microsoft 365 изисква ново вписване
+Comment[ca]=El compte de Microsoft 365 necessita un inici de sessió nou
+Comment[es]=La cuenta de Microsoft 365 necesita un nuevo inicio de sesión
+Comment[ka]=Microsoft 365-ის ანგარიშს ახალი შესვლა სჭირდება
+Comment[nl]=Het Microsoft 365-account heeft opnieuw aanmelden nodig
+Comment[pt_BR]=A conta do Microsoft 365 precisa de um novo login
+Comment[sl]=Račun Microsoft 365 zahteva novo prijavo
+Comment[tr]=Microsoft 365 hesabında yeniden oturum açılması gerekiyor
+Comment[uk]=Для користування обліковим записом Microsoft 365 слід увійти до нього заново
 Action=Popup
