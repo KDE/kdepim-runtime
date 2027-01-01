@@ -12,7 +12,7 @@
 
 class QDir;
 
-class ContactsResource : public Akonadi::ResourceBase, public Akonadi::AgentBase::ObserverV2
+class ContactsResource : public Akonadi::ResourceBase, public Akonadi::AgentBase::ObserverV3
 {
     Q_OBJECT
 
@@ -35,16 +35,13 @@ protected Q_SLOTS:
 protected:
     void itemAdded(const Akonadi::Item &item, const Akonadi::Collection &collection) override;
     void itemChanged(const Akonadi::Item &item, const QSet<QByteArray> &parts) override;
-    void itemRemoved(const Akonadi::Item &item) override;
+    void itemsRemoved(const Akonadi::Item::List &items) override;
 
     void collectionAdded(const Akonadi::Collection &collection, const Akonadi::Collection &parent) override;
-    void collectionChanged(const Akonadi::Collection &collection) override;
-    // do not hide the other variant, use implementation from base class
-    // which just forwards to the one above
-    using Akonadi::AgentBase::ObserverV2::collectionChanged;
+    void collectionChanged(const Akonadi::Collection &collection, const QSet<QByteArray> &changedAttributes) override;
     void collectionRemoved(const Akonadi::Collection &collection) override;
 
-    void itemMoved(const Akonadi::Item &item, const Akonadi::Collection &collectionSource, const Akonadi::Collection &collectionDestination) override;
+    void itemsMoved(const Akonadi::Item::List &items, const Akonadi::Collection &collectionSource, const Akonadi::Collection &collectionDestination) override;
     void collectionMoved(const Akonadi::Collection &collection,
                          const Akonadi::Collection &collectionSource,
                          const Akonadi::Collection &collectionDestination) override;

@@ -332,26 +332,30 @@ void ContactsResource::itemChanged(const Akonadi::Item &item, const QSet<QByteAr
     changeCommitted(newItem);
 }
 
-void ContactsResource::itemRemoved(const Akonadi::Item &item)
+void ContactsResource::itemsRemoved(const Akonadi::Item::List &items)
 {
     if (mSettings.readOnly()) {
-        cancelTask(i18n("Trying to write to a read-only file: '%1'", item.remoteId()));
+        cancelTask(i18n("Trying to write to a read-only directory: '%1'", baseDirectoryPath()));
         return;
     }
 
-    // If the parent collection has no valid remote id, the parent
-    // collection will be removed in a second, so stop here and remove
-    // all items in collectionRemoved().
-    if (item.parentCollection().remoteId().isEmpty()) {
-        changeProcessed();
-        return;
-    }
+    for (const auto &item : items) {
+        // collectionRemoved() will delete the files when the parent is removed.
+        if (item.parentCollection().remoteId().isEmpty()) {
+            continue;
+        }
 
-    const QString fileName = directoryForCollection(item.parentCollection()) + u'/' + item.remoteId();
+        const QString directory = directoryForCollection(item.parentCollection());
+        if (directory.isEmpty()) {
+            cancelTask(i18n("Unknown folder for contact '%1'.", item.remoteId()));
+            return;
+        }
 
-    if (!QFile::remove(fileName)) {
-        cancelTask(i18n("Unable to remove file '%1'", fileName));
-        return;
+        QFile file(directory + u'/' + item.remoteId());
+        if (!file.remove()) {
+            cancelTask(i18n("Unable to remove file '%1': %2", file.fileName(), file.errorString()));
+            return;
+        }
     }
 
     changeProcessed();
@@ -378,7 +382,7 @@ void ContactsResource::collectionAdded(const Akonadi::Collection &collection, co
     changeCommitted(newCollection);
 }
 
-void ContactsResource::collectionChanged(const Akonadi::Collection &collection)
+void ContactsResource::collectionChanged(const Akonadi::Collection &collection, const QSet<QByteArray> &)
 {
     if (mSettings.readOnly()) {
         cancelTask(i18n("Trying to write to a read-only directory: '%1'", collection.remoteId()));
@@ -431,16 +435,33 @@ void ContactsResource::collectionRemoved(const Akonadi::Collection &collection)
     changeProcessed();
 }
 
-void ContactsResource::itemMoved(const Akonadi::Item &item, const Akonadi::Collection &collectionSource, const Akonadi::Collection &collectionDestination)
+void ContactsResource::itemsMoved(const Akonadi::Item::List &items,
+                                  const Akonadi::Collection &collectionSource,
+                                  const Akonadi::Collection &collectionDestination)
 {
-    const QString sourceFileName = directoryForCollection(collectionSource) + u'/' + item.remoteId();
-    const QString targetFileName = directoryForCollection(collectionDestination) + u'/' + item.remoteId();
-
-    if (QFile::rename(sourceFileName, targetFileName)) {
-        changeProcessed();
-    } else {
-        cancelTask(i18n("Unable to move file '%1' to '%2', '%2' already exists.", sourceFileName, targetFileName));
+    const QString sourceDirectory = directoryForCollection(collectionSource);
+    if (sourceDirectory.isEmpty()) {
+        cancelTask(i18n("Unable to determine the source folder for the contacts."));
+        return;
     }
+
+    const QString targetDirectory = directoryForCollection(collectionDestination);
+    if (targetDirectory.isEmpty()) {
+        cancelTask(i18n("Unable to determine the destination folder for the contacts."));
+        return;
+    }
+
+    for (const auto &item : items) {
+        const QString sourceFileName = sourceDirectory + u'/' + item.remoteId();
+        const QString targetFileName = targetDirectory + u'/' + item.remoteId();
+        QFile file(sourceFileName);
+        if (!file.rename(targetFileName)) {
+            cancelTask(i18n("Unable to move file '%1' to '%2': %3", sourceFileName, targetFileName, file.errorString()));
+            return;
+        }
+    }
+
+    changesCommitted(items);
 }
 
 void ContactsResource::collectionMoved(const Akonadi::Collection &collection,
