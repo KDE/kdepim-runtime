@@ -22,6 +22,7 @@
 #include <QDBusConnection>
 #include <QDir>
 #include <QFile>
+#include <vector>
 
 #include "entriesfetchjob.h"
 #include "etesync_debug.h"
@@ -514,16 +515,16 @@ void EteSyncResource::itemChanged(const Akonadi::Item &item, const QSet<QByteArr
     changeProcessed();
 }
 
-void EteSyncResource::itemRemoved(const Akonadi::Item &item)
+void EteSyncResource::itemsRemoved(const Akonadi::Item::List &items)
 {
-    qCDebug(ETESYNC_LOG) << "Item removed" << item.mimeType();
+    qCDebug(ETESYNC_LOG) << "Removing items" << items.size();
 
     if (credentialsRequired()) {
         deferTask();
         return;
     }
 
-    Collection collection = item.parentCollection();
+    const Collection collection = items.first().parentCollection();
 
     EtebaseCollectionManagerPtr collectionManager(etebase_account_get_collection_manager(mClientState->account()));
     EtebaseCollectionPtr etesyncCollection = mClientState->getEtebaseCollectionFromCache(collection.remoteId());
@@ -533,40 +534,41 @@ void EteSyncResource::itemRemoved(const Akonadi::Item &item)
         return;
     }
     EtebaseItemManagerPtr itemManager(etebase_collection_manager_get_item_manager(collectionManager.get(), etesyncCollection.get()));
-    EtebaseItemPtr etesyncItem = mClientState->getEtebaseItemFromCache(item.remoteId(), etesyncCollection.get());
-    if (!etesyncItem) {
-        qCDebug(ETESYNC_LOG) << "Could not get etesyncItem from cache" << item.remoteId();
-        cancelTask(i18n("Could not get etesyncItem from cache '%1'", item.remoteId()));
-        return;
+    std::vector<EtebaseItemPtr> cachedItems;
+    std::vector<const EtebaseItem *> deletedItems;
+    cachedItems.reserve(items.size());
+    deletedItems.reserve(items.size());
+    const int64_t modificationTimeSinceEpoch = QDateTime::currentMSecsSinceEpoch();
+    for (const auto &item : items) {
+        auto etesyncItem = mClientState->getEtebaseItemFromCache(item.remoteId(), etesyncCollection.get());
+        if (!etesyncItem) {
+            cancelTask(i18n("Could not get etesyncItem from cache '%1'", item.remoteId()));
+            return;
+        }
+
+        EtebaseItemMetadataPtr itemMetadata(etebase_item_get_meta(etesyncItem.get()));
+        if (!itemMetadata) {
+            handleError();
+            return;
+        }
+        etebase_item_metadata_set_mtime(itemMetadata.get(), &modificationTimeSinceEpoch);
+        if (etebase_item_set_meta(etesyncItem.get(), itemMetadata.get()) || etebase_item_delete(etesyncItem.get())) {
+            handleError();
+            return;
+        }
+
+        deletedItems.push_back(etesyncItem.get());
+        cachedItems.push_back(std::move(etesyncItem));
     }
 
-    // Update metadata (only mtime in this case)
-    int64_t modificationTimeSinceEpoch = QDateTime::currentMSecsSinceEpoch();
-    EtebaseItemMetadataPtr itemMetadata(etebase_item_get_meta(etesyncItem.get()));
-    etebase_item_metadata_set_mtime(itemMetadata.get(), &modificationTimeSinceEpoch);
-    etebase_item_set_meta(etesyncItem.get(), itemMetadata.get());
-
-    qCDebug(ETESYNC_LOG) << "Updated metadata mtime";
-
-    // Set item deleted
-    etebase_item_delete(etesyncItem.get());
-
-    qCDebug(ETESYNC_LOG) << "Set item deleted";
-
-    // Upload to server
-    const EtebaseItem *items[] = {etesyncItem.get()};
-
-    if (etebase_item_manager_batch(itemManager.get(), items, ETEBASE_UTILS_C_ARRAY_LEN(items), NULL)) {
-        qCDebug(ETESYNC_LOG) << "Error uploading item deletion" << item.remoteId();
-        qCDebug(ETESYNC_LOG) << "Etebase error:" << etebase_error_get_message();
+    if (etebase_item_manager_batch(itemManager.get(), deletedItems.data(), deletedItems.size(), nullptr)) {
         handleError();
         return;
-    } else {
-        qCDebug(ETESYNC_LOG) << "Uploaded item deletion to server";
     }
 
-    // Delete cache
-    mClientState->deleteEtebaseItemCache(item.remoteId(), etesyncCollection.get());
+    for (const auto &item : items) {
+        mClientState->deleteEtebaseItemCache(item.remoteId(), etesyncCollection.get());
+    }
 
     changeProcessed();
 }

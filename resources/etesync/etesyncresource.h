@@ -13,7 +13,7 @@
 #include "etesyncclientstate.h"
 #include "settings.h"
 
-class EteSyncResource : public Akonadi::ResourceBase, public Akonadi::AgentBase::ObserverV2
+class EteSyncResource : public Akonadi::ResourceBase, public Akonadi::AgentBase::ObserverV3
 {
     Q_OBJECT
 
@@ -29,7 +29,7 @@ protected Q_SLOTS:
 
     void itemAdded(const Akonadi::Item &item, const Akonadi::Collection &collection) override;
     void itemChanged(const Akonadi::Item &item, const QSet<QByteArray> &parts) override;
-    void itemRemoved(const Akonadi::Item &item) override;
+    void itemsRemoved(const Akonadi::Item::List &items) override;
 
     void collectionAdded(const Akonadi::Collection &collection, const Akonadi::Collection &parent) override;
     void collectionChanged(const Akonadi::Collection &collection, const QSet<QByteArray> &changedAttributes) override;
