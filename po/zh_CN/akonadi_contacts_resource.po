@@ -19,26 +19,22 @@ msgstr ""
 "X-Crowdin-File-ID: 45275\n"
 
 #: ConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Personal Contacts"
+#, kde-format
 msgctxt "@title:window"
 msgid "Personal Contacts Configuration"
-msgstr "联系人"
+msgstr ""
 
 #: ConfigurationPage.qml:40
-#, fuzzy, kde-format
-#| msgid "Di&rectory:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Directory:"
-msgstr "目录(&R)："
+msgstr ""
 
 #: ConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgctxt "if the access is limited to read-only"
-#| msgid "Read only"
+#, kde-format
 msgctxt "@option:check"
 msgid "Read only"
-msgstr "只读"
+msgstr ""
 
 #: ConfigurationPage.qml:48
 #, kde-format

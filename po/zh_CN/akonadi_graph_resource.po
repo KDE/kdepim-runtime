@@ -51,10 +51,9 @@ msgid "OAuth2 request failed"
 msgstr "OAuth2 请求失败"
 
 #: graphclient/auth/graphoauth.cpp:307
-#, fuzzy, kde-format
-#| msgid "Could not resolve the mailbox root folder"
+#, kde-format
 msgid "Could not remove the previous account credentials"
-msgstr "无法解析邮箱根文件夹"
+msgstr ""
 
 #: graphclient/graphrequest.cpp:96
 #, kde-format

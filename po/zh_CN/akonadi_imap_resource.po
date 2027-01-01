@@ -100,11 +100,10 @@ msgid ""
 msgstr ""
 
 #: ConfigurationPage.qml:76
-#, fuzzy, kde-format
-#| msgid "Account Name:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Account type:"
-msgstr "账户名称："
+msgstr ""
 
 #: ConfigurationPage.qml:80
 #, kde-format
@@ -119,11 +118,10 @@ msgid "Outlook.com or Microsoft 365"
 msgstr ""
 
 #: ConfigurationPage.qml:82
-#, fuzzy, kde-format
-#| msgid "IMAP server"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Other IMAP server"
-msgstr "IMAP 服务器"
+msgstr ""
 
 #: ConfigurationPage.qml:92
 #, kde-format
@@ -204,11 +202,10 @@ msgid "Continue in your web browser"
 msgstr ""
 
 #: ConfigurationPage.qml:146
-#, fuzzy, kde-format
-#| msgid "No server configured yet."
+#, kde-format
 msgctxt "@info:status"
 msgid "Not configured"
-msgstr "尚未配置服务器。"
+msgstr ""
 
 #: ConfigurationPage.qml:153
 #, kde-format
@@ -294,14 +291,10 @@ msgid "ManageSieve password:"
 msgstr ""
 
 #: imapconfigquick.cpp:115
-#, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid ""
-#| "An error occurred when saving the IMAP password in the system keychain: "
-#| "\"%1\""
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the account credentials in the system keychain: %1"
-msgstr "保存系统密钥链中的 IMAP 密码时发生错误：“%1”"
+msgstr ""
 
 #: imapconfigquick.cpp:168
 #, kde-format

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:06+0000\n"
-"PO-Revision-Date: 2026-10-31 18:56+0400\n"
+"PO-Revision-Date: 2026-12-31 10:15+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -20,23 +20,19 @@ msgstr ""
 "X-Generator: Lokalize 26.08.1\n"
 
 #: ConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Personal Contacts"
+#, kde-format
 msgctxt "@title:window"
 msgid "Personal Contacts Configuration"
-msgstr "المتراسلون الشّخصيّون"
+msgstr "إعدادات المتراسلين الشخصيين"
 
 #: ConfigurationPage.qml:40
-#, fuzzy, kde-format
-#| msgid "Di&rectory:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Directory:"
-msgstr "ال&دّليل:"
+msgstr "الدليل:"
 
 #: ConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgctxt "if the access is limited to read-only"
-#| msgid "Read only"
+#, kde-format
 msgctxt "@option:check"
 msgid "Read only"
 msgstr "للقراءة فقط"
@@ -46,7 +42,7 @@ msgstr "للقراءة فقط"
 msgctxt "@info"
 msgid ""
 "Read-only mode is enabled automatically for folders you cannot write to."
-msgstr ""
+msgstr "يُفعّل نمط القراءة فقط آليًا للمجلدات التي لا يمكنك الكتابة فيها."
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab_3)
 #: contactsagentsettingswidget.ui:27
@@ -103,20 +99,20 @@ msgstr ""
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the Personal Contacts settings."
-msgstr ""
+msgstr "تعذّر حفظ إعدادات المتراسلين الشخصيين."
 
 #: contactsconfigquick.cpp:98
 #, kde-format
 msgctxt "@info"
 msgid "Select an existing folder you can open."
-msgstr ""
+msgstr "اختر مجلدًا موجودًا يمكنك فتحه."
 
 #: contactsconfigquick.cpp:101
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Select a writable folder. Read-only mode is disabled by the configuration."
-msgstr ""
+msgstr "اختر مجلدًا قابلًا للكتابة. يُعطّل الضبط نمط القراءة فقط."
 
 #: contactsresource.cpp:51
 #, kde-format

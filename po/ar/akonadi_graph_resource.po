@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:12+0000\n"
-"PO-Revision-Date: 2026-10-31 18:57+0400\n"
+"PO-Revision-Date: 2026-12-31 10:16+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -21,24 +21,24 @@ msgstr ""
 #: graphclient/auth/graphoauth.cpp:136
 #, kde-format
 msgid "Could not read the saved credentials"
-msgstr ""
+msgstr "تعذّرت قراءة بيانات الاعتماد المحفوظة"
 
 #: graphclient/auth/graphoauth.cpp:144 graphclient/auth/graphoauth.cpp:163
 #: graphclient/auth/graphoauth.cpp:176
 #, kde-format
 msgid "The sign-in in the web browser was not completed"
-msgstr ""
+msgstr "لم يكتمل تسجيل الدخول في متصفح الويب"
 
 #: graphclient/auth/graphoauth.cpp:186
 #, kde-format
 msgctxt "@title:tab"
 msgid "Microsoft 365 Sign-In"
-msgstr ""
+msgstr "تسجيل الدخول إلى Microsoft 365"
 
 #: graphclient/auth/graphoauth.cpp:187
 #, kde-format
 msgid "You can close this page now and return to your mail program."
-msgstr ""
+msgstr "يمكنك إغلاق هذه الصفحة الآن والعودة إلى برنامج البريد."
 
 #: graphclient/auth/graphoauth.cpp:198
 #, kde-format
@@ -51,10 +51,9 @@ msgid "OAuth2 request failed"
 msgstr "فشل طلب OAuth2"
 
 #: graphclient/auth/graphoauth.cpp:307
-#, fuzzy, kde-format
-#| msgid "Could not resolve the mailbox root folder"
+#, kde-format
 msgid "Could not remove the previous account credentials"
-msgstr "تعذّر حل مجلد جذر صندوق البريد"
+msgstr "تعذّرت إزالة بيانات اعتماد الحساب السابق"
 
 #: graphclient/graphrequest.cpp:96
 #, kde-format
@@ -125,19 +124,19 @@ msgstr "الرسالة المراد إرسالها لا تحتوي على حمو
 #, kde-format
 msgctxt "@info:status"
 msgid "Sign-in to Microsoft 365 required"
-msgstr ""
+msgstr "يلزم تسجيل الدخول إلى Microsoft 365"
 
 #: graphresource.cpp:210
 #, kde-format
 msgid ""
 "You have been signed out of Microsoft 365. Sign in again to receive new mail."
-msgstr ""
+msgstr "سُجّل خروجك من Microsoft 365. سجّل الدخول مجددًا لتلقي البريد الجديد."
 
 #: graphresource.cpp:223
 #, kde-format
 msgctxt "@info:status"
 msgid "Waiting for the sign-in in the web browser"
-msgstr ""
+msgstr "في انتظار تسجيل الدخول في متصفح الويب"
 
 #: graphresource.cpp:226
 #, kde-format
@@ -172,19 +171,19 @@ msgstr "فشل الاستيثاق: %1"
 #: graphresource.cpp:320
 #, kde-format
 msgid "Signing in to Microsoft 365 failed: %1"
-msgstr ""
+msgstr "فشل تسجيل الدخول إلى Microsoft 365: %1"
 
 #: graphresource.cpp:352
 #, kde-format
 msgctxt "@action:button"
 msgid "Sign In"
-msgstr ""
+msgstr "تسجيل الدخول"
 
 #: graphresource.cpp:374
 #, kde-format
 msgctxt "@info:status"
 msgid "Microsoft 365 is not reachable, trying again shortly"
-msgstr ""
+msgstr "يتعذّر الوصول إلى Microsoft 365، ستُجرّب المحاولة مجددًا قريبًا"
 
 #: graphresource.cpp:520 graphresource.cpp:777
 #, kde-format
@@ -215,20 +214,20 @@ msgstr "تعذّر نقل الحدث %1: لا حمولة"
 #: graphresource.cpp:1385
 #, kde-format
 msgid "Cannot move the event because its full description is unavailable."
-msgstr ""
+msgstr "يتعذّر نقل الحدث لأن وصفه الكامل غير متاح."
 
 #: graphresource.cpp:1414
 #, kde-format
 msgid ""
 "Cannot remove the original item because the server returned no ID for the "
 "copy."
-msgstr ""
+msgstr "يتعذّر إزالة العنصر الأصلي لأن الخادم لم يُرجع معرّفًا للنسخة."
 
 #: graphresource.cpp:1529
 #, kde-format
 msgctxt "@info"
 msgid "Could not undo the local move of item %1. %2"
-msgstr ""
+msgstr "تعذّر التراجع عن النقل المحلي للعنصر %1. %2"
 
 #: graphresource.cpp:1547
 #, kde-format
@@ -237,12 +236,14 @@ msgid ""
 "The meeting \"%1\" cannot be moved to another calendar. Removing the "
 "original would cancel the meeting or decline the invitation."
 msgstr ""
+"لا يمكن نقل الاجتماع \"%1\" إلى تقويم آخر. إزالة الأصل ستلغي الاجتماع أو "
+"ترفض الدعوة."
 
 #: graphresource.cpp:1551
 #, kde-format
 msgctxt "@title:notification"
 msgid "Meeting Not Moved"
-msgstr ""
+msgstr "لم يُنقل الاجتماع"
 
 #: graphresource.cpp:1635
 #, kde-format
@@ -298,13 +299,13 @@ msgstr "ما إذا كانت المعرّفات البعيدة المخزنة ق
 #: graphresource.kcfg:31
 #, kde-format
 msgid "Remove the previous registration’s credentials before signing in."
-msgstr ""
+msgstr "أزل بيانات اعتماد التسجيل السابق قبل تسجيل الدخول."
 
 #. i18n: ectx: label, entry (SignInState), group (General)
 #: graphresource.kcfg:35
 #, kde-format
 msgid "How to resume Microsoft 365 authentication."
-msgstr ""
+msgstr "كيفية استئناف الاستيثاق مع Microsoft 365."
 
 #: jobs/graphbatchjob.cpp:201
 #, kde-format
@@ -335,9 +336,9 @@ msgstr "فشل جلب محتوى الرسالة %1 (HTTP %2)"
 #: jobs/graphmovebackjob.cpp:89
 #, kde-format
 msgid "Another item in the original folder already has this server ID."
-msgstr ""
+msgstr "يوجد عنصر آخر في المجلد الأصلي يحمل معرّف الخادم هذا بالفعل."
 
 #: jobs/graphmovebackjob.cpp:118
 #, kde-format
 msgid "The item is no longer in the expected folder."
-msgstr ""
+msgstr "لم يعد العنصر في المجلد المتوقع."

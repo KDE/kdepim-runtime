@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:12+0000\n"
-"PO-Revision-Date: 2026-12-24 10:23+0400\n"
+"PO-Revision-Date: 2026-12-31 10:17+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -103,36 +103,34 @@ msgstr ""
 "كل بريد هذا الحساب مرة أخرى. هل تريد المتابعة؟"
 
 #: ConfigurationPage.qml:76
-#, fuzzy, kde-format
-#| msgid "Account Name:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Account type:"
-msgstr "اسم الحساب:"
+msgstr "نوع الحساب:"
 
 #: ConfigurationPage.qml:80
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Gmail or Google Workspace"
-msgstr ""
+msgstr "Gmail أو Google Workspace"
 
 #: ConfigurationPage.qml:81
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Outlook.com or Microsoft 365"
-msgstr ""
+msgstr "Outlook.com أو Microsoft 365"
 
 #: ConfigurationPage.qml:82
-#, fuzzy, kde-format
-#| msgid "IMAP server"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Other IMAP server"
-msgstr "خادم IMAP"
+msgstr "خادم IMAP آخر"
 
 #: ConfigurationPage.qml:92
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Email address:"
-msgstr ""
+msgstr "عنوان البريد الإلكتروني:"
 
 #: ConfigurationPage.qml:92
 #, kde-format
@@ -180,46 +178,43 @@ msgstr "المنفذ:"
 #, kde-format
 msgctxt "@option:check"
 msgid "Sign in with Google"
-msgstr ""
+msgstr "سجّل الدخول عبر غوغل"
 
 #: ConfigurationPage.qml:137
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Turn this off to use a Google app password."
+#, kde-format
 msgctxt "@info"
 msgid "Turn this off to use an app password instead."
-msgstr "أوقف هذا لاستخدام كلمة مرور تطبيق Google."
+msgstr "أوقف هذا الخيار لاستخدام كلمة مرور التطبيق بدلًا من ذلك."
 
 #: ConfigurationPage.qml:145
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel Sign-in"
-msgstr ""
+msgstr "ألغِ تسجيل الدخول"
 
 #: ConfigurationPage.qml:145
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Account…"
-msgstr ""
+msgstr "اضبط الحساب…"
 
 #: ConfigurationPage.qml:146
 #, kde-format
 msgctxt "@info:status"
 msgid "Continue in your web browser"
-msgstr ""
+msgstr "تابع في متصفح الويب"
 
 #: ConfigurationPage.qml:146
-#, fuzzy, kde-format
-#| msgid "No server configured yet."
+#, kde-format
 msgctxt "@info:status"
 msgid "Not configured"
-msgstr "لم يُضبط خادم بعد."
+msgstr "غير مضبوط"
 
 #: ConfigurationPage.qml:153
 #, kde-format
 msgctxt "@info"
 msgid "IMAP access must be turned on in your Outlook settings."
-msgstr ""
+msgstr "يجب تشغيل وصول IMAP في إعدادات Outlook."
 
 #: ConfigurationPage.qml:157
 #, kde-format
@@ -299,12 +294,10 @@ msgid "ManageSieve password:"
 msgstr "كلمة سر ManageSieve:"
 
 #: imapconfigquick.cpp:115
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not save the password in the system keychain: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not save the account credentials in the system keychain: %1"
-msgstr "تعذر حفظ كلمة السر في سلسلة مفاتيح النظام: %1"
+msgstr "تعذّر حفظ بيانات اعتماد الحساب في سلسلة مفاتيح النظام: %1"
 
 #: imapconfigquick.cpp:168
 #, kde-format
@@ -316,19 +309,19 @@ msgstr "تعذّر حفظ إعدادات حساب IMAP."
 #, kde-format
 msgctxt "@info"
 msgid "No account was returned."
-msgstr ""
+msgstr "لم يُرجَع أي حساب."
 
 #: imapconfigquick.cpp:343
 #, kde-format
 msgctxt "@info"
 msgid "Unknown error"
-msgstr ""
+msgstr "خطأ غير معروف"
 
 #: imapconfigquick.cpp:360
 #, kde-format
 msgctxt "@info"
 msgid "Could not sign in: %1"
-msgstr ""
+msgstr "تعذّر تسجيل الدخول: %1"
 
 #: imapresource.cpp:224
 #, kde-format
