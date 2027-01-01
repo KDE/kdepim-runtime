@@ -203,7 +203,7 @@ void VCardDirResource::itemChanged(const Akonadi::Item &item, const QSet<QByteAr
     }
 }
 
-void VCardDirResource::itemRemoved(const Akonadi::Item &item)
+void VCardDirResource::itemsRemoved(const Akonadi::Item::List &items)
 {
     if (VcardDirResourceSettings::self()->readOnly()) {
         Q_EMIT error(i18n("Trying to write to a read-only directory: '%1'", vCardDirectoryName()));
@@ -211,11 +211,10 @@ void VCardDirResource::itemRemoved(const Akonadi::Item &item)
         return;
     }
 
-    // remove it from the cache...
-    mAddressees.remove(item.remoteId());
-
-    // ... and remove it from the file system
-    QFile::remove(vCardDirectoryFileName(item.remoteId()));
+    for (const auto &item : items) {
+        mAddressees.remove(item.remoteId());
+        QFile::remove(vCardDirectoryFileName(item.remoteId()));
+    }
 
     changeProcessed();
 }

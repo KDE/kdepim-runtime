@@ -194,7 +194,7 @@ void ICalDirResource::itemChanged(const Akonadi::Item &item, const QSet<QByteArr
     }
 }
 
-void ICalDirResource::itemRemoved(const Akonadi::Item &item)
+void ICalDirResource::itemsRemoved(const Akonadi::Item::List &items)
 {
     if (IcalDirResourceSettings::self()->readOnly()) {
         Q_EMIT error(i18n("Trying to write to a read-only directory: '%1'", iCalDirectoryName()));
@@ -202,16 +202,15 @@ void ICalDirResource::itemRemoved(const Akonadi::Item &item)
         return;
     }
 
-    // remove it from the cache...
-    mIncidences.remove(item.remoteId());
-
-    // ... and remove it from the file system
-    QFile::remove(iCalDirectoryFileName(item.remoteId()));
+    for (const auto &item : items) {
+        mIncidences.remove(item.remoteId());
+        QFile::remove(iCalDirectoryFileName(item.remoteId()));
+    }
 
     changeProcessed();
 }
 
-void ICalDirResource::collectionChanged(const Collection &collection)
+void ICalDirResource::collectionChanged(const Collection &collection, const QSet<QByteArray> &)
 {
     if (collection.hasAttribute<EntityDisplayAttribute>()) {
         auto attr = collection.attribute<EntityDisplayAttribute>();
