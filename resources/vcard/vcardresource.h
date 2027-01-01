@@ -37,7 +37,7 @@ protected:
 
     void itemAdded(const Akonadi::Item &item, const Akonadi::Collection &collection) override;
     void itemChanged(const Akonadi::Item &item, const QSet<QByteArray> &parts) override;
-    void itemRemoved(const Akonadi::Item &item) override;
+    void itemsRemoved(const Akonadi::Item::List &items) override;
 
 private:
     [[nodiscard]] bool doRetrieveItem(Akonadi::Item &item);

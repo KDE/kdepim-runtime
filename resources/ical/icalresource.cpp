@@ -123,7 +123,7 @@ bool ICalResource::readFromFile(const QString &fileName)
     return result;
 }
 
-void ICalResource::itemRemoved(const Akonadi::Item &item)
+void ICalResource::itemsRemoved(const Akonadi::Item::List &items)
 {
     if (!mCalendar) {
         qCritical() << "akonadi_ical_resource: mCalendar is 0!";
@@ -131,16 +131,17 @@ void ICalResource::itemRemoved(const Akonadi::Item &item)
         return;
     }
 
-    const Incidence::Ptr i = mCalendar->instance(item.remoteId());
-    if (i) {
-        if (!mCalendar->deleteIncidence(i)) {
+    for (const auto &item : items) {
+        const auto incidence = mCalendar->instance(item.remoteId());
+        if (!incidence) {
+            qCritical() << "akonadi_ical_resource: Can't find incidence with instance identifier " << item.remoteId() << "; item.id() = " << item.id();
+            continue;
+        }
+        if (!mCalendar->deleteIncidence(incidence)) {
             qCritical() << "akonadi_ical_resource: Can't delete incidence with instance identifier " << item.remoteId() << "; item.id() = " << item.id();
             cancelTask();
             return;
         }
-    } else {
-        qCritical() << "akonadi_ical_resource: itemRemoved(): Can't find incidence with instance identifier " << item.remoteId()
-                    << "; item.id() = " << item.id();
     }
     scheduleWrite();
     changeProcessed();
@@ -327,7 +328,7 @@ void ICalResource::itemsTagsChanged(const Akonadi::Item::List &items, const QSet
     changesCommitted(items);
 }
 
-void ICalResource::collectionChanged(const Akonadi::Collection &col)
+void ICalResource::collectionChanged(const Akonadi::Collection &col, const QSet<QByteArray> &changedAttributes)
 {
     if (!readOnly() && calendar()) {
         if (calendar()->name() != col.displayName()) {
@@ -343,7 +344,7 @@ void ICalResource::collectionChanged(const Akonadi::Collection &col)
             scheduleWrite();
         }
     }
-    SingleFileResource::collectionChanged(col);
+    SingleFileResource::collectionChanged(col, changedAttributes);
 }
 
 KCalendarCore::MemoryCalendar::Ptr ICalResource::calendar() const

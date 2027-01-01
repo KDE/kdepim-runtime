@@ -228,9 +228,9 @@ void MboxResource::itemChanged(const Akonadi::Item &item, const QSet<QByteArray>
     changeProcessed();
 }
 
-void MboxResource::itemRemoved(const Akonadi::Item &item)
+void MboxResource::itemsRemoved(const Akonadi::Item::List &items)
 {
-    auto fetchJob = new CollectionFetchJob(Collection(collectionId(item.remoteId())), CollectionFetchJob::Base);
+    auto fetchJob = new CollectionFetchJob(Collection(collectionId(items.first().remoteId())), CollectionFetchJob::Base);
 
     if (!fetchJob->exec()) {
         cancelTask(i18n("Could not fetch the collection: %1", fetchJob->errorString()));
@@ -241,13 +241,16 @@ void MboxResource::itemRemoved(const Akonadi::Item &item)
     Collection mboxCollection = fetchJob->collections().at(0);
     auto attr = mboxCollection.attribute<DeletedItemsAttribute>(Akonadi::Collection::AddIfMissing);
 
-    if (mSettings->compactFrequency() == Settings::per_x_messages && mSettings->messageCount() == static_cast<uint>(attr->offsetCount() + 1)) {
-        qCDebug(MBOXRESOURCE_LOG) << "Compacting mbox file";
-        mMBox->purge(attr->deletedItemEntries() << KMBox::MBoxEntry(itemOffset(item.remoteId())));
-        scheduleWrite();
-        mboxCollection.removeAttribute<DeletedItemsAttribute>();
-    } else {
+    for (const auto &item : items) {
         attr->addDeletedItemOffset(itemOffset(item.remoteId()));
+    }
+
+    if (mSettings->compactFrequency() == Settings::per_x_messages && static_cast<uint>(attr->offsetCount()) >= mSettings->messageCount()) {
+        qCDebug(MBOXRESOURCE_LOG) << "Compacting mbox file";
+        if (mMBox->purge(attr->deletedItemEntries())) {
+            scheduleWrite();
+            mboxCollection.removeAttribute<DeletedItemsAttribute>();
+        }
     }
 
     auto modifyJob = new CollectionModifyJob(mboxCollection);

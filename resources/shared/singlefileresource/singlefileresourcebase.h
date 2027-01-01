@@ -24,7 +24,7 @@ namespace Akonadi
  * Base class for single file based resources.
  * @see SingleFileResource
  */
-class AKONADI_SINGLEFILERESOURCE_EXPORT SingleFileResourceBase : public ResourceBase, public AgentBase::Observer
+class AKONADI_SINGLEFILERESOURCE_EXPORT SingleFileResourceBase : public ResourceBase, public AgentBase::ObserverV3
 {
     Q_OBJECT
 public:
@@ -35,7 +35,7 @@ public:
      */
     void setSupportedMimetypes(const QStringList &mimeTypes, const QString &icon = QString());
 
-    void collectionChanged(const Akonadi::Collection &collection) override;
+    void collectionChanged(const Akonadi::Collection &collection, const QSet<QByteArray> &changedAttributes) override;
 
 public Q_SLOTS:
     [[nodiscard]] QFuture<bool> reloadFile();

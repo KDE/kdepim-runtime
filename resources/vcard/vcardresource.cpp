@@ -123,12 +123,13 @@ void VCardResource::itemChanged(const Akonadi::Item &item, const QSet<QByteArray
     }
 }
 
-void VCardResource::itemRemoved(const Akonadi::Item &item)
+void VCardResource::itemsRemoved(const Akonadi::Item::List &items)
 {
-    mAddressees.remove(item.remoteId());
+    for (const auto &item : items) {
+        mAddressees.remove(item.remoteId());
+    }
 
     scheduleWrite();
-
     changeProcessed();
 }
 

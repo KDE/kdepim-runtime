@@ -274,7 +274,7 @@ public:
         }
     }
 
-    void collectionChanged(const Collection &collection) override
+    void collectionChanged(const Collection &collection, const QSet<QByteArray> &changedAttributes) override
     {
         QString newName;
         if (collection.hasAttribute<EntityDisplayAttribute>()) {
@@ -286,7 +286,7 @@ public:
             mSettings->setDisplayName(newName);
             mSettings->save();
         }
-        SingleFileResourceBase::collectionChanged(collection);
+        SingleFileResourceBase::collectionChanged(collection, changedAttributes);
     }
 
     Collection rootCollection() const override

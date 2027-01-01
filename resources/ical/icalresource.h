@@ -50,8 +50,8 @@ protected:
     void itemAdded(const Akonadi::Item &item, const Akonadi::Collection &) override;
     void itemChanged(const Akonadi::Item &item, const QSet<QByteArray> &parts) override;
     void itemsTagsChanged(const Akonadi::Item::List &items, const QSet<Akonadi::Tag> &tagsAdded, const QSet<Akonadi::Tag> &tagsRemoved) override;
-    void itemRemoved(const Akonadi::Item &item) override;
-    void collectionChanged(const Akonadi::Collection &col) override;
+    void itemsRemoved(const Akonadi::Item::List &items) override;
+    void collectionChanged(const Akonadi::Collection &col, const QSet<QByteArray> &changedAttributes) override;
 
     /** Return the local calendar. */
     KCalendarCore::MemoryCalendar::Ptr calendar() const;

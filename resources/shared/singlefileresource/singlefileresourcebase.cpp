@@ -164,7 +164,7 @@ void SingleFileResourceBase::setSupportedMimetypes(const QStringList &mimeTypes,
     mCollectionIcon = icon;
 }
 
-void SingleFileResourceBase::collectionChanged(const Akonadi::Collection &collection)
+void SingleFileResourceBase::collectionChanged(const Akonadi::Collection &collection, const QSet<QByteArray> &)
 {
     const QString newName = collection.displayName();
     if (collection.hasAttribute<EntityDisplayAttribute>()) {
