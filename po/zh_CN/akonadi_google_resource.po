@@ -491,6 +491,3 @@ msgstr "正在修改任务列表“%1”"
 msgctxt "@info:status"
 msgid "Removing task list '%1'"
 msgstr "正在删除任务列表“%1”"
-
-#~ msgid "Failed to refresh tokens"
-#~ msgstr "获取刷新令牌失败"

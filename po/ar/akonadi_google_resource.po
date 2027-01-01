@@ -1,14 +1,14 @@
 # Copyright (C) YEAR This_file_is_part_of_KDE
 # This file is distributed under the same license as the PACKAGE package.
 # Safa Alfulaij <safa1996alfulaij@gmail.com>, 2016, 2018.
-# SPDX-FileCopyrightText: 2022, 2024, 2025 Zayed Al-Saidi <zayed.alsaidi@gmail.com>
+# SPDX-FileCopyrightText: 2022, 2024-2026 Zayed Al-Saidi <zayed.alsaidi@gmail.com>
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 02:59+0000\n"
-"PO-Revision-Date: 2025-08-03 23:12+0400\n"
+"PO-Revision-Date: 2026-12-31 10:16+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
-"X-Generator: Lokalize 23.08.5\n"
+"X-Generator: Lokalize 26.08.1\n"
 
 #: calendarhandler.cpp:99
 #, kde-format
@@ -34,7 +34,7 @@ msgstr "استرداد الأحداث للتقويم '%1'"
 #: calendarhandler.cpp:246
 #, kde-format
 msgid "The calendar sync response is incomplete."
-msgstr ""
+msgstr "استجابة مزامنة التقويم غير مكتملة."
 
 #: calendarhandler.cpp:413 taskhandler.cpp:168
 #, kde-format
@@ -45,13 +45,13 @@ msgstr "إضافة حدث إلى التقويم '%1'"
 #: calendarhandler.cpp:418
 #, kde-format
 msgid "Create significant dates for Google contacts in the address book."
-msgstr ""
+msgstr "أنشئ تواريخ مهمة لمتراسلي Google في دفتر العناوين."
 
 #: calendarhandler.cpp:427
 #, kde-format
 msgctxt "@title"
 msgid "Could not add event to Google Calendar"
-msgstr ""
+msgstr "تعذّر إضافة الحدث إلى تقويم Google"
 
 #: calendarhandler.cpp:447
 #, kde-format
@@ -77,6 +77,7 @@ msgid ""
 "Google does not allow moving birthdays or other significant dates between "
 "calendars."
 msgstr ""
+"لا تسمح غوغل بنقل أعياد الميلاد أو التواريخ المهمة الأخرى بين التقاويم."
 
 #: calendarhandler.cpp:479
 #, kde-format
@@ -211,7 +212,7 @@ msgstr "المورد غير مضبوط"
 #: googleresource.cpp:287
 #, kde-format
 msgid "Please sign in with the configured Google account."
-msgstr ""
+msgstr "يُرجى تسجيل الدخول بحساب Google المضبوط."
 
 #: googleresource.cpp:481 googleresource.cpp:495 googleresource.cpp:509
 #: googleresource.cpp:524 googleresource.cpp:538 googleresource.cpp:552
@@ -241,7 +242,7 @@ msgstr "فشل في قراءة كلمة السر: %1"
 #, kde-format
 msgctxt "@item:inlistbox Calendar name and owner or identifier"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: googlesettingswidget.cpp:55
 #, kde-format
@@ -265,7 +266,7 @@ msgstr "<b>غير مضبوط</b>"
 msgctxt "@info"
 msgid ""
 "Could not save the Google account credentials in the system keychain: %1"
-msgstr ""
+msgstr "تعذّر حفظ بيانات اعتماد حساب Google في سلسلة مفاتيح النظام: %1"
 
 #. i18n: ectx: property (text), widget (QLabel, accountTextLabel)
 #: googlesettingswidget.ui:23
@@ -360,13 +361,13 @@ msgstr "استرداد المتراسلين للمجموعة '%1'"
 #: personhandler.cpp:197
 #, kde-format
 msgid "The contact sync response is incomplete."
-msgstr ""
+msgstr "استجابة مزامنة المتراسلين غير مكتملة."
 
 #: personhandler.cpp:207 personhandler.cpp:283 personhandler.cpp:304
 #: personhandler.cpp:320 personhandler.cpp:400
 #, kde-format
 msgid "Invalid contact received from Google."
-msgstr ""
+msgstr "وصل متراسل غير صالح من Google."
 
 #: personhandler.cpp:364
 #, kde-format
@@ -385,7 +386,7 @@ msgstr "يغير متراسل"
 msgid ""
 "The contact has changed on Google. Synchronize your contacts before editing "
 "it again."
-msgstr ""
+msgstr "تغيّر المتراسل على Google. زامن متراسليك قبل تحريره مجددًا."
 
 #: personhandler.cpp:432
 #, kde-format
