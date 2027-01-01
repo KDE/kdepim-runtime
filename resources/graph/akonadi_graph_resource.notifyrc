@@ -3,6 +3,7 @@
 [Global]
 IconName=akonadi
 Comment=Microsoft 365
+Comment[ar]=مايكروسوفت 365
 Comment[bg]=Microsoft 365
 Comment[ca]=Microsoft 365
 Comment[cs]=Microsoft 365
@@ -20,6 +21,7 @@ Comment[uz]=Microsoft 365
 
 [Event/meeting-move-refused]
 Name=Meeting not moved
+Name[ar]=لم يُنقل الاجتماع
 Name[bg]=Срещата не е преместена
 Name[ca]=No s'ha mogut la reunió
 Name[cs]=Schůzka není přesunuta
@@ -35,6 +37,7 @@ Name[tr]=Toplantı Taşınmadı
 Name[uk]=Зустріч не пересунуто
 Name[uz]=Uçraşuv köçirilmadi
 Comment=Moving a meeting would cancel it or decline the invitation
+Comment[ar]=نقل الاجتماع قد يلغيه أو يرفض الدعوة
 Comment[bg]=Преместването на среща ще я отмени или ще отклони поканата
 Comment[ca]=Moure una reunió la cancel·laria o rebutjaria la invitació
 Comment[cs]=Přesunutím schůzky by došlo k jejímu zrušení nebo k odmítnutí pozvánky
@@ -53,6 +56,7 @@ Action=Popup
 
 [Event/sign-in-required]
 Name=Sign-in required
+Name[ar]=يلزم تسجيل الدخول
 Name[bg]=Изисква се вписване
 Name[ca]=Es requereix iniciar la sessió
 Name[es]=Se necesita iniciar sesión
@@ -63,6 +67,7 @@ Name[sl]=Zahtevana je prijava
 Name[tr]=Oturum Açma Gerekli
 Name[uk]=Слід увійти до системи
 Comment=The Microsoft 365 account needs a new sign-in
+Comment[ar]=يحتاج حساب مايكروسوفت 365 إلى تسجيل دخول جديد
 Comment[bg]=Акаунтът в Microsoft 365 изисква ново вписване
 Comment[ca]=El compte de Microsoft 365 necessita un inici de sessió nou
 Comment[es]=La cuenta de Microsoft 365 necesita un nuevo inicio de sesión
