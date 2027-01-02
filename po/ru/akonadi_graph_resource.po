@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: akonadi_graph_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:12+0000\n"
-"PO-Revision-Date: 2026-12-26 07:48+0200\n"
+"PO-Revision-Date: 2026-12-30 07:49+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -20,24 +20,24 @@ msgstr ""
 #: graphclient/auth/graphoauth.cpp:136
 #, kde-format
 msgid "Could not read the saved credentials"
-msgstr ""
+msgstr "Не удалось прочитать сохранённые данные для входа"
 
 #: graphclient/auth/graphoauth.cpp:144 graphclient/auth/graphoauth.cpp:163
 #: graphclient/auth/graphoauth.cpp:176
 #, kde-format
 msgid "The sign-in in the web browser was not completed"
-msgstr ""
+msgstr "Вход в веб-браузере не завершён"
 
 #: graphclient/auth/graphoauth.cpp:186
 #, kde-format
 msgctxt "@title:tab"
 msgid "Microsoft 365 Sign-In"
-msgstr ""
+msgstr "Вход в Microsoft 365"
 
 #: graphclient/auth/graphoauth.cpp:187
 #, kde-format
 msgid "You can close this page now and return to your mail program."
-msgstr ""
+msgstr "Теперь можно закрыть эту страницу и вернуться в почтовую программу."
 
 #: graphclient/auth/graphoauth.cpp:198
 #, kde-format
@@ -51,10 +51,9 @@ msgid "OAuth2 request failed"
 msgstr "Не удалось выполнить запрос OAuth2"
 
 #: graphclient/auth/graphoauth.cpp:307
-#, fuzzy, kde-format
-#| msgid "Could not resolve the mailbox root folder"
+#, kde-format
 msgid "Could not remove the previous account credentials"
-msgstr "Не удалось определить корневую папку почтового ящика"
+msgstr "Не удалось удалить данные для входа в прежнюю учётную запись"
 
 #: graphclient/graphrequest.cpp:96
 #, kde-format
@@ -128,19 +127,20 @@ msgstr "Отправляемое сообщение не содержит дан
 #, kde-format
 msgctxt "@info:status"
 msgid "Sign-in to Microsoft 365 required"
-msgstr ""
+msgstr "Требуется вход в Microsoft 365"
 
 #: graphresource.cpp:210
 #, kde-format
 msgid ""
 "You have been signed out of Microsoft 365. Sign in again to receive new mail."
 msgstr ""
+"Выполнен выход из Microsoft 365. Войдите снова, чтобы получать новые письма."
 
 #: graphresource.cpp:223
 #, kde-format
 msgctxt "@info:status"
 msgid "Waiting for the sign-in in the web browser"
-msgstr ""
+msgstr "Ожидание входа в веб-браузере"
 
 #: graphresource.cpp:226
 #, kde-format
@@ -175,19 +175,20 @@ msgstr "Ошибка аутентификации: %1"
 #: graphresource.cpp:320
 #, kde-format
 msgid "Signing in to Microsoft 365 failed: %1"
-msgstr ""
+msgstr "Не удалось войти в Microsoft 365: %1"
 
 #: graphresource.cpp:352
 #, kde-format
 msgctxt "@action:button"
 msgid "Sign In"
-msgstr ""
+msgstr "Войти"
 
 #: graphresource.cpp:374
 #, kde-format
 msgctxt "@info:status"
 msgid "Microsoft 365 is not reachable, trying again shortly"
 msgstr ""
+"Служба Microsoft 365 недоступна, скоро будет выполнена повторная попытка"
 
 #: graphresource.cpp:520 graphresource.cpp:777
 #, kde-format
@@ -309,13 +310,13 @@ msgstr ""
 #: graphresource.kcfg:31
 #, kde-format
 msgid "Remove the previous registration’s credentials before signing in."
-msgstr ""
+msgstr "Удалять данные для входа прежней регистрации перед входом."
 
 #. i18n: ectx: label, entry (SignInState), group (General)
 #: graphresource.kcfg:35
 #, kde-format
 msgid "How to resume Microsoft 365 authentication."
-msgstr ""
+msgstr "Способ возобновления аутентификации в Microsoft 365."
 
 #: jobs/graphbatchjob.cpp:201
 #, kde-format

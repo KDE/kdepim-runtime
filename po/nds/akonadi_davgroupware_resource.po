@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_davcalendar_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 01:04+0000\n"
+"POT-Creation-Date: 2027-01-02 01:00+0000\n"
 "PO-Revision-Date: 2014-08-15 15:50+0200\n"
 "Last-Translator: Sönke Dibbern <s_dibbern@web.de>\n"
 "Language-Team: Low Saxon <kde-i18n-nds@kde.org>\n"
@@ -292,111 +292,111 @@ msgstr "Sammeln warrt haalt"
 msgid "Asked to retrieve items for an unknown collection: %1"
 msgstr "Anfraag, Indrääg för en nich begäng Sammeln to halen: %1"
 
-#: davgroupwareresource.cpp:515
+#: davgroupwareresource.cpp:517
 #, kde-format
 msgid "Invalid collection for item %1."
 msgstr "Leeg Sammeln för Indrag %1."
 
-#: davgroupwareresource.cpp:899
+#: davgroupwareresource.cpp:901
 #, fuzzy, kde-format
 #| msgid "Unable to add item: %1"
 msgid "Unable to modify items: %1"
 msgstr "Element lett sik nich tofögen: %1"
 
-#: davgroupwareresource.cpp:972
+#: davgroupwareresource.cpp:974
 #, fuzzy, kde-format
 #| msgid "Unable to remove collection: %1"
 msgid "Unable to modify collection: %1"
 msgstr "Sammeln lett sik nich wegmaken: %1"
 
-#: davgroupwareresource.cpp:1103
+#: davgroupwareresource.cpp:1105
 #, fuzzy, kde-format
 #| msgid "Unable to remove collection: %1"
 msgid "Unable to create collection: %1"
 msgstr "Sammeln lett sik nich wegmaken: %1"
 
-#: davgroupwareresource.cpp:1132
+#: davgroupwareresource.cpp:1134
 #, kde-format
 msgid "Unable to remove collection: %1"
 msgstr "Sammeln lett sik nich wegmaken: %1"
 
-#: davgroupwareresource.cpp:1154
+#: davgroupwareresource.cpp:1156
 #, fuzzy, kde-format
 #| msgid "Unable to retrieve collections: %1"
 msgid "Unable to retrieve collection: %1"
 msgstr "Sammeln laat sik nich halen: %1"
 
-#: davgroupwareresource.cpp:1169
+#: davgroupwareresource.cpp:1171
 #, fuzzy, kde-format
 #| msgid "Unable to retrieve collections: %1"
 msgid "Failed to retrieve collection: %1"
 msgstr "Sammeln laat sik nich halen: %1"
 
-#: davgroupwareresource.cpp:1213
+#: davgroupwareresource.cpp:1215
 #, kde-format
 msgid "Unable to retrieve collections: %1"
 msgstr "Sammeln laat sik nich halen: %1"
 
-#: davgroupwareresource.cpp:1373 davgroupwareresource.cpp:1937
-#: davgroupwareresource.cpp:1966
+#: davgroupwareresource.cpp:1375 davgroupwareresource.cpp:1940
+#: davgroupwareresource.cpp:1969
 #, kde-format
 msgid "Unable to retrieve items: %1"
 msgstr "Element laat sik nich halen: %1"
 
-#: davgroupwareresource.cpp:1504
+#: davgroupwareresource.cpp:1506
 #, kde-format
 msgid "Unable to retrieve item: %1"
 msgstr "Element lett sik nich halen: %1"
 
-#: davgroupwareresource.cpp:1524
+#: davgroupwareresource.cpp:1526
 #, kde-format
 msgid ""
 "Unable to retrieve item: failed to parse item data. Maybe it was deleted "
 "already."
 msgstr ""
 
-#: davgroupwareresource.cpp:1585
+#: davgroupwareresource.cpp:1587
 #, kde-format
 msgid "Unable to add item: %1"
 msgstr "Element lett sik nich tofögen: %1"
 
-#: davgroupwareresource.cpp:1632 davgroupwareresource.cpp:1744
-#: davgroupwareresource.cpp:1756
+#: davgroupwareresource.cpp:1634 davgroupwareresource.cpp:1747
+#: davgroupwareresource.cpp:1759
 #, kde-format
 msgid "Unable to change item: %1"
 msgstr "Element lett sik nich ännern: %1"
 
-#: davgroupwareresource.cpp:1775
+#: davgroupwareresource.cpp:1778
 #, kde-format
 msgid "Unable to remove item: %1"
 msgstr "Element lett sik nich wegmaken: %1"
 
-#: davgroupwareresource.cpp:1862 davgroupwareresource.cpp:1863
+#: davgroupwareresource.cpp:1865 davgroupwareresource.cpp:1866
 #, kde-format
 msgid "The resource is not configured yet"
 msgstr "De Ressource is noch nich inricht."
 
-#: davgroupwareresource.cpp:1904
+#: davgroupwareresource.cpp:1907
 #, kde-format
 msgid "A change could not be sent to the server, it will be sent again later."
 msgstr ""
 
-#: davgroupwareresource.cpp:1905
+#: davgroupwareresource.cpp:1908
 #, kde-format
 msgid "\"%1\" could not be sent to the server, it will be sent again later."
 msgstr ""
 
-#: davgroupwareresource.cpp:1907
+#: davgroupwareresource.cpp:1910
 #, kde-format
 msgid "The server refused a change, it is only stored on this computer."
 msgstr ""
 
-#: davgroupwareresource.cpp:1908
+#: davgroupwareresource.cpp:1911
 #, kde-format
 msgid "The server refused \"%1\", this change is only stored on this computer."
 msgstr ""
 
-#: davgroupwareresource.cpp:1914
+#: davgroupwareresource.cpp:1917
 #, kde-format
 msgctxt "@title"
 msgid "%1: changes not sent"

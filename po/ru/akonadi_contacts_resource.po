@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:06+0000\n"
-"PO-Revision-Date: 2026-10-26 07:46+0200\n"
+"PO-Revision-Date: 2026-12-28 07:53+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Basealt Translation Team\n"
 "Language: ru\n"
@@ -28,23 +28,19 @@ msgstr ""
 "X-Text-Markup: kde4\n"
 
 #: ConfigurationPage.qml:24
-#, fuzzy, kde-format
-#| msgid "Personal Contacts"
+#, kde-format
 msgctxt "@title:window"
 msgid "Personal Contacts Configuration"
-msgstr "Личные контакты"
+msgstr "Настройка личных контактов"
 
 #: ConfigurationPage.qml:40
-#, fuzzy, kde-format
-#| msgid "Di&rectory:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Directory:"
-msgstr "&Папка:"
+msgstr "Папка:"
 
 #: ConfigurationPage.qml:47
-#, fuzzy, kde-format
-#| msgctxt "if the access is limited to read-only"
-#| msgid "Read only"
+#, kde-format
 msgctxt "@option:check"
 msgid "Read only"
 msgstr "Только для чтения"
@@ -55,6 +51,8 @@ msgctxt "@info"
 msgid ""
 "Read-only mode is enabled automatically for folders you cannot write to."
 msgstr ""
+"Для папок, недоступных для записи, режим только для чтения включается "
+"автоматически."
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab_3)
 #: contactsagentsettingswidget.ui:27
@@ -113,13 +111,13 @@ msgstr ""
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the Personal Contacts settings."
-msgstr ""
+msgstr "Не удалось сохранить параметры личных контактов."
 
 #: contactsconfigquick.cpp:98
 #, kde-format
 msgctxt "@info"
 msgid "Select an existing folder you can open."
-msgstr ""
+msgstr "Выберите существующую папку, которую можно открыть."
 
 #: contactsconfigquick.cpp:101
 #, kde-format
@@ -127,6 +125,8 @@ msgctxt "@info"
 msgid ""
 "Select a writable folder. Read-only mode is disabled by the configuration."
 msgstr ""
+"Выберите папку, доступную для записи. Режим только для чтения отключён в "
+"файле конфигурации."
 
 #: contactsresource.cpp:51
 #, kde-format

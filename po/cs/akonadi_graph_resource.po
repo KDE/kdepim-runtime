@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kdepim-runtime\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:12+0000\n"
-"PO-Revision-Date: 2026-12-29 10:16+0100\n"
+"PO-Revision-Date: 2026-12-30 10:42+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -22,7 +22,7 @@ msgstr ""
 #: graphclient/auth/graphoauth.cpp:136
 #, kde-format
 msgid "Could not read the saved credentials"
-msgstr ""
+msgstr "Nepodařilo se načíst uložené přihlašovací údaje"
 
 #: graphclient/auth/graphoauth.cpp:144 graphclient/auth/graphoauth.cpp:163
 #: graphclient/auth/graphoauth.cpp:176
@@ -34,12 +34,13 @@ msgstr "Přihlášení ve webovém prohlížeči nebylo dokončeno"
 #, kde-format
 msgctxt "@title:tab"
 msgid "Microsoft 365 Sign-In"
-msgstr ""
+msgstr "Přihlášení do Microsoft 365"
 
 #: graphclient/auth/graphoauth.cpp:187
 #, kde-format
 msgid "You can close this page now and return to your mail program."
 msgstr ""
+"Tuto stránku můžete nyní zavřít a vrátit se do svého e-mailového programu."
 
 #: graphclient/auth/graphoauth.cpp:198
 #, kde-format
@@ -52,10 +53,9 @@ msgid "OAuth2 request failed"
 msgstr "Požadavek OAuth2 selhal"
 
 #: graphclient/auth/graphoauth.cpp:307
-#, fuzzy, kde-format
-#| msgid "Could not resolve the mailbox root folder"
+#, kde-format
 msgid "Could not remove the previous account credentials"
-msgstr "Nepodařilo se najít kořenovou složku poštovní schránky"
+msgstr "Nepodařilo se odstranit přihlašovací údaje předchozího účtu"
 
 #: graphclient/graphrequest.cpp:96
 #, kde-format
@@ -126,20 +126,21 @@ msgstr "Zpráva, která má být odeslána, nemá obsah ve formátu MIME"
 #, kde-format
 msgctxt "@info:status"
 msgid "Sign-in to Microsoft 365 required"
-msgstr ""
+msgstr "Požadováno přihlášení do Microsoft 365"
 
 #: graphresource.cpp:210
 #, kde-format
 msgid ""
 "You have been signed out of Microsoft 365. Sign in again to receive new mail."
 msgstr ""
+"Byli jste odhlášeni ze služby Microsoft 365. Přihlaste se znovu, abyste "
+"mohli přijímat nové e-maily."
 
 #: graphresource.cpp:223
-#, fuzzy, kde-format
-#| msgid "The sign-in in the web browser was not completed"
+#, kde-format
 msgctxt "@info:status"
 msgid "Waiting for the sign-in in the web browser"
-msgstr "Přihlášení ve webovém prohlížeči nebylo dokončeno"
+msgstr "Čekání na přihlášení ve webovém prohlížeči"
 
 #: graphresource.cpp:226
 #, kde-format
@@ -174,13 +175,13 @@ msgstr "Ověření selhalo: %1"
 #: graphresource.cpp:320
 #, kde-format
 msgid "Signing in to Microsoft 365 failed: %1"
-msgstr ""
+msgstr "Přihlášení do služby Microsoft 365 se nezdařilo: %1"
 
 #: graphresource.cpp:352
 #, kde-format
 msgctxt "@action:button"
 msgid "Sign In"
-msgstr ""
+msgstr "Přihlásit se"
 
 #: graphresource.cpp:374
 #, kde-format
@@ -307,13 +308,13 @@ msgstr ""
 #: graphresource.kcfg:31
 #, kde-format
 msgid "Remove the previous registration’s credentials before signing in."
-msgstr ""
+msgstr "Před přihlášením odstranit přihlašovací údaje z předchozí registrace."
 
 #. i18n: ectx: label, entry (SignInState), group (General)
 #: graphresource.kcfg:35
 #, kde-format
 msgid "How to resume Microsoft 365 authentication."
-msgstr ""
+msgstr "Jak obnovit ověřování v Microsoft 365."
 
 #: jobs/graphbatchjob.cpp:201
 #, kde-format
